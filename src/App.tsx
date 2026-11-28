@@ -58,7 +58,6 @@ const Team = lazy(() => import("./pages/Team"));
 const Install = lazy(() => import("./pages/Install"));
 const Planning = lazy(() => import("./pages/Planning"));
 const Presentation = lazy(() => import("./pages/Presentation"));
-const PricingExport = lazy(() => import("./pages/PricingExport"));
 const CategoryWorkspace = lazy(() => import("./pages/CategoryWorkspace"));
 const AcceptInvite = lazy(() => import("./pages/AcceptInvite"));
 const AcceptQuote = lazy(() => import("./pages/AcceptQuote"));
@@ -158,7 +157,6 @@ function LicensedAppContent() {
                   <Route path="/driver-activity" element={<DriverActivity />} />
                   <Route path="/tachograph" element={<Tachograph />} />
                   <Route path="/fuel" element={<FuelCards />} />
-                  <Route path="/pricing-export" element={<PricingExport />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
                 </Suspense>

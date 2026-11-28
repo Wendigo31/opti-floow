@@ -1,5 +1,5 @@
 /**
- * Forfaits affichés publiquement (page d'activation, présentation, export /pricing-export).
+ * Forfaits affichés publiquement (page d'activation, présentation).
  *
  * ⚠️ DÉCISION COMMERCIALE — aucun montant sur les pages publiques : « Sur devis ».
  * Vérifié par src/test/marketing-no-prices.test.ts.

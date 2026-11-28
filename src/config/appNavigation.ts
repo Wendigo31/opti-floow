@@ -394,10 +394,23 @@ export function canSeeNavPage(page: NavPageConfig, ctx: NavAccessContext): boole
 
 /** Vrai si l'espace (catégorie) lui-même est accessible au rôle courant. */
 
+/** Page ouverte nommément au rôle (allowedRoles de la page le cite). */
+function pageNamesRole(page: NavPageConfig, ctx: NavAccessContext): boolean {
+  return !!ctx.role && !!page.allowedRoles?.includes(ctx.role);
+}
+
+/**
+ * Un espace est visible s'il est ouvert au rôle, ou s'il contient une page ouverte
+ * nommément à ce rôle (ex. Relevés tachy pour l'Exploitation dans l'espace RH).
+ */
 export function canSeeNavCategory(category: NavCategoryConfig, ctx: NavAccessContext): boolean {
+  return isRoleAllowed(category.allowedRoles, ctx) || category.pages.some((page) => pageNamesRole(page, ctx));
+}
 
-  return isRoleAllowed(category.allowedRoles, ctx);
-
+/** Page visible dans cet espace : dans un espace fermé au rôle, seules les pages qui le citent. */
+export function canSeeNavPageIn(category: NavCategoryConfig, page: NavPageConfig, ctx: NavAccessContext): boolean {
+  if (!canSeeNavPage(page, ctx)) return false;
+  return isRoleAllowed(category.allowedRoles, ctx) || pageNamesRole(page, ctx);
 }
 
 
@@ -414,7 +427,7 @@ export function getVisibleNavCategories(ctx: NavAccessContext): (NavCategoryConf
 
       ...category,
 
-      pages: category.pages.filter((page) => canSeeNavPage(page, ctx)),
+      pages: category.pages.filter((page) => canSeeNavPageIn(category, page, ctx)),
 
     }))
 

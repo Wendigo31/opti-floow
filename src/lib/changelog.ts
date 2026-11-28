@@ -16,6 +16,8 @@ export const CHANGELOG: Release[] = [
     date: "2026-11-28",
     title: "Affichage sur téléphone et corrections",
     changes: [
+      "Rôles : les pages ouvertes à un rôle s'affichent enfin pour lui (Exploitation : Relevés tachy, Remontées conducteurs, Pénalités ; Comptabilité : Carburant, Relevés tachy, Remontées conducteurs), sans ouvrir le reste de l'espace",
+      "Retrait de la page interne d'export des tarifs",
       "Téléphone : la barre du haut ne coupe plus le bouton de déconnexion",
       "Le logiciel ne plante plus si le support renvoie une réponse vide",
       "Le bandeau « Service indisponible » ne cache plus le haut de la page ; bouton des documents légaux lisible sur téléphone",

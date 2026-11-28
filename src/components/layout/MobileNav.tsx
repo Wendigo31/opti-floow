@@ -10,7 +10,7 @@ import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/s
 import { Button } from '@/components/ui/button';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { useNavAccessContext } from '@/hooks/useVisibleNavigation';
-import { NAV_CATEGORIES, canSeeNavPage, canSeeNavCategory } from '@/config/appNavigation';
+import { NAV_CATEGORIES, canSeeNavPageIn, canSeeNavCategory } from '@/config/appNavigation';
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -60,7 +60,7 @@ export function MobileNav() {
         <nav className="flex-1 p-4 space-y-4 overflow-y-auto max-h-[calc(100vh-80px)]">
           {NAV_CATEGORIES.map((category) => {
             if (!canSeeNavCategory(category, accessCtx)) return null;
-            const visiblePages = category.pages.filter((page) => canSeeNavPage(page, accessCtx));
+            const visiblePages = category.pages.filter((page) => canSeeNavPageIn(category, page, accessCtx));
             if (visiblePages.length === 0) return null;
 
             return (

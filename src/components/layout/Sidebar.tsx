@@ -10,7 +10,7 @@ import { SupportButton } from '@/components/support/SupportButton';
 import { useLicenseContext } from '@/context/LicenseContext';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useNavAccessContext } from '@/hooks/useVisibleNavigation';
-import { NAV_CATEGORIES, canSeeNavPage, canSeeNavCategory, getCategoryIdForPath } from '@/config/appNavigation';
+import { NAV_CATEGORIES, canSeeNavPageIn, canSeeNavCategory, getCategoryIdForPath } from '@/config/appNavigation';
 
 // Feature labels for the "restricted features" tooltip
 const FEATURE_LABELS: Record<string, string> = {
@@ -78,7 +78,7 @@ export function Sidebar() {
     ? rawActiveCategory
     : null;
   const visiblePages = activeCategory
-    ? activeCategory.pages.filter((page) => canSeeNavPage(page, accessCtx))
+    ? activeCategory.pages.filter((page) => canSeeNavPageIn(activeCategory, page, accessCtx))
     : [];
 
   // Onglet actif : paramètre ?tab= dans un espace, sinon la route directe.
