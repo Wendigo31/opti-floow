@@ -73,7 +73,7 @@ export default function Settings() {
       <CardContent>
         {licenseId && (
           <>
-            <Button variant="outline" className="gap-2" onClick={() => setDocsOpen(true)}>
+            <Button variant="outline" className="h-auto whitespace-normal text-left gap-2" onClick={() => setDocsOpen(true)}>
               <FileText className="w-4 h-4" /> Mettre en ligne / voir les documents légaux
             </Button>
             <CompanyDocumentsDialog licenseId={licenseId} open={docsOpen} onOpenChange={setDocsOpen} />

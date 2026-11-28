@@ -124,7 +124,7 @@ export function TopBar({ leftOffsetClass }: TopBarProps) {
             {/* Mobile Navigation */}
             {isMobile && <MobileNav />}
             {/* Current time */}
-            <div className="flex items-center gap-2 text-sm text-muted-foreground bg-muted/50 px-3 py-1.5 rounded-full">
+            <div className="hidden sm:flex items-center gap-2 text-sm text-muted-foreground bg-muted/50 px-3 py-1.5 rounded-full">
               <Clock className="w-3.5 h-3.5" />
               <span className="font-medium">{format(currentTime, 'HH:mm')}</span>
             </div>
@@ -148,7 +148,8 @@ export function TopBar({ leftOffsetClass }: TopBarProps) {
           </div>
 
           {/* Right side - Actions */}
-          <div className="flex items-center gap-2 md:gap-3">
+          {/* Sur téléphone, icônes un peu plus petites pour que la déconnexion reste visible. */}
+          <div className="flex min-w-0 items-center gap-0.5 sm:gap-2 md:gap-3 max-sm:[&_.h-10]:h-8 max-sm:[&_.h-10]:w-8">
             {/* Cloud : synchronisation, hors ligne, collègues connectés (identique dans les 3 logiciels) */}
             <CloudStatus pageLabel={pageLabel} onReconnect={clearLicense} />
 

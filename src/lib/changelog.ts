@@ -12,6 +12,16 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.12.9",
+    date: "2026-11-28",
+    title: "Affichage sur téléphone et corrections",
+    changes: [
+      "Téléphone : la barre du haut ne coupe plus le bouton de déconnexion",
+      "Le logiciel ne plante plus si le support renvoie une réponse vide",
+      "Le bandeau « Service indisponible » ne cache plus le haut de la page ; bouton des documents légaux lisible sur téléphone",
+    ],
+  },
+  {
     version: "2.12.8",
     date: "2026-11-27",
     title: "Double authentification renforcée, économie de serveur, export Excel",

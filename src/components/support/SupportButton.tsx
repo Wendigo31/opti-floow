@@ -103,11 +103,9 @@ export function SupportButton({
 
   const load = useCallback(async () => {
     try {
-      setThreads(
-        licenseId
-          ? await mySupportThreads(licenseId)
-          : await guestSupportThreads(),
-      );
+      const list = licenseId ? await mySupportThreads(licenseId) : await guestSupportThreads();
+      // Réponse vide ou inattendue du serveur : liste vide (sinon tout le logiciel plantait).
+      setThreads(Array.isArray(list) ? list : []);
     } catch {
       /* hors ligne ou session expirée : nouvel essai au prochain passage */
     }
