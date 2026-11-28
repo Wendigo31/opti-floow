@@ -16,6 +16,8 @@ export const CHANGELOG: Release[] = [
     date: "2026-11-28",
     title: "Démarrage guidé, affichage sur téléphone et corrections",
     changes: [
+      "Planning : « Envoyer l'itinéraire » — trajet poids lourd au gabarit du camion, points de passage imposés, consigne ; le conducteur est guidé dessus dans son appli (tous les jours de la ligne)",
+      "Limitations poids lourd de France (ponts bas, poids, largeur, interdictions) extraites chaque semaine pour les alertes de l'appli conducteur",
       "Onglet fermé ouvert par lien direct : message clair (« Réservé à un autre rôle », « Non inclus dans votre forfait »…) avec demande d'activation, comme OptiFret et OptiXpress, au lieu d'un retour silencieux à l'accueil",
       "Téléphone : en-têtes du Prévisionnel et du Calculateur remis en colonne",
       "Accueil : encadré « Pour démarrer » pour une société vide (étapes cochées toutes seules, liens directs), réservé à la Direction, masquable",

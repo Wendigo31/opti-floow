@@ -38,3 +38,23 @@ describe('GPS poids lourd', () => {
     expect(formatDistance(1234)).toBe('1,2 km');
   });
 });
+
+describe('itinéraire envoyé au conducteur', () => {
+  it('allège le tracé en gardant les manœuvres', async () => {
+    const { simplifyRoute } = await import('./truckGps');
+    // ligne droite de 1 000 points avec un virage au point 600
+    const line: [number, number][] = Array.from({ length: 1000 }, (_, i) => (i < 600 ? [43.6 + i * 0.0001, 1.44] : [43.66, 1.44 + (i - 600) * 0.0001]));
+    const steps = [{ instruction: 'Tournez à droite', action: 'turn', direction: 'right', lengthM: 0, durationS: 0, index: 600 }, { instruction: 'Arrivée', action: 'arrive', lengthM: 0, durationS: 0, index: 999 }];
+    const r = simplifyRoute(line, steps);
+    expect(r.line.length).toBeLessThan(10);
+    expect(r.line[r.steps[0].index]).toEqual([43.66, 1.44]);
+    expect(r.steps[1].index).toBe(r.line.length - 1);
+  });
+  it('lien Google Maps qui suit le tracé', async () => {
+    const { googleMapsFollowUrl } = await import('./truckGps');
+    const line: [number, number][] = Array.from({ length: 100 }, (_, i) => [43 + i * 0.01, 1]);
+    const url = googleMapsFollowUrl({ line });
+    expect(url).toContain('destination=43.99000,1.00000');
+    expect(decodeURIComponent(url.split('waypoints=')[1].split('&')[0]).split('|')).toHaveLength(8);
+  });
+});

@@ -20,8 +20,10 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
+import { SendRouteDialog } from '@/components/gps/SendRouteDialog';
+import type { DriverRoute } from '@/lib/truckGps';
 import { TruckGpsDialog } from '@/components/gps/TruckGpsDialog';
-import { Navigation, Save, Copy, FileText, MapPin, Clock, UserPlus, Plus, Trash2, X, Link2, AlertTriangle, Sparkles, Loader2, Phone, Mail } from 'lucide-react';
+import { Navigation, Route as RouteIcon, Save, Copy, FileText, MapPin, Clock, UserPlus, Plus, Trash2, X, Link2, AlertTriangle, Sparkles, Loader2, Phone, Mail } from 'lucide-react';
 import { DriverSearchSelect } from '@/components/planning/DriverSearchSelect';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
@@ -76,6 +78,7 @@ export function PlanningRowDetailPanel({
   const [driverId, setDriverId] = useState('');
   const [vehicleId, setVehicleId] = useState('');
   const [gpsOpen, setGpsOpen] = useState(false);
+  const [routeOpen, setRouteOpen] = useState(false);
   const [sectorManager, setSectorManager] = useState('');
   const [startTime, setStartTime] = useState('');
   const [originAddress, setOriginAddress] = useState('');
@@ -622,6 +625,17 @@ export function PlanningRowDetailPanel({
           >
             <Navigation className="h-3 w-3" /> GPS poids lourd
           </Button>
+          {/* Itinéraire prédéfini envoyé dans l'appli du conducteur (tous les jours de la ligne) */}
+          <Button
+            size="sm"
+            variant="secondary"
+            className="gap-1"
+            disabled={!driverId || (!originAddress.trim() && !destinationAddress.trim())}
+            title={!driverId ? 'Affectez d’abord un conducteur' : 'Trajet poids lourd imposé, guidé dans l’appli du conducteur'}
+            onClick={() => setRouteOpen(true)}
+          >
+            <RouteIcon className="h-3 w-3" /> {first?.driver_route ? 'Itinéraire envoyé' : 'Envoyer l’itinéraire'}
+          </Button>
           <Button variant="outline" size="sm" onClick={generateDriverText} className="gap-1">
             <Copy className="h-3 w-3" /> Générer texte conducteur
           </Button>
@@ -630,6 +644,29 @@ export function PlanningRowDetailPanel({
           </Button>
         </SheetFooter>
       </SheetContent>
+      <SendRouteDialog
+        open={routeOpen}
+        onOpenChange={setRouteOpen}
+        title={tourName}
+        driverName={drivers.find(d => d.id === driverId)?.name}
+        current={(first?.driver_route as unknown as DriverRoute | null) ?? null}
+        stops={[
+          { label: 'Chargement', address: originAddress },
+          ...stops.filter(st => st.address.trim()).map((st, i) => ({ label: st.label || `Étape ${i + 1}`, address: st.address })),
+          { label: 'Livraison', address: destinationAddress },
+        ].filter(st => st.address.trim())}
+        truck={(() => {
+          const v = vehicles.find(vh => vh.id === vehicleId);
+          return v ? { weight: v.weight, height: v.height, length: v.length, width: v.width, axles: v.axles } : null;
+        })()}
+        onSave={async (route) => {
+          let ok = true;
+          for (const entry of entries) {
+            ok = (await onUpdateEntry(entry.id, { driver_route: route as never })) && ok;
+          }
+          return ok;
+        }}
+      />
       <TruckGpsDialog
         open={gpsOpen}
         onOpenChange={setGpsOpen}

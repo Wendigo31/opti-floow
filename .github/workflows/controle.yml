@@ -5,7 +5,7 @@ name: Contrôle
 on:
   push:
     branches: [main]
-    paths-ignore: ["**.md", "supabase/**", "public/**"]
+    paths-ignore: ["**.md", "supabase/**", "public/**", "scripts/limitations/**", ".github/workflows/limitations-pl.yml"]
   workflow_dispatch:
 
 # Un nouvel envoi annule le contrôle encore en cours (économise les minutes GitHub).

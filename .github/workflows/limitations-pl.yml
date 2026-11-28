@@ -1,0 +1,55 @@
+# Limitations poids lourd de France pour l'appli conducteur (alertes gabarit) — chaque lundi.
+# Source : OpenStreetMap (Geofabrik), mêmes données que la Maxheight Map. Les carreaux sont
+# publiés dans la branche « limitations-data » (réécrite chaque semaine, un seul commit), lue par
+# l'appli conducteur : https://raw.githubusercontent.com/Wendigo31/opti-floow/limitations-data/v1/
+# Données © contributeurs OpenStreetMap, licence ODbL.
+name: Limitations poids lourd
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: limitations-pl
+  cancel-in-progress: false
+
+jobs:
+  extraire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/limitations
+      - name: Outils
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - name: Carte de France (Geofabrik)
+        run: curl -fsSL --retry 3 -o france.osm.pbf https://download.geofabrik.de/europe/france-latest.osm.pbf && ls -lh france.osm.pbf
+      - name: Garder les limitations poids lourd
+        run: |
+          osmium tags-filter france.osm.pbf \
+            nw/maxheight nw/maxheight:physical w/maxweight w/maxweightrating w/maxwidth \
+            w/hgv=no,destination n/barrier=height_restrictor \
+            -o limitations.osm.pbf --overwrite
+          rm france.osm.pbf
+          osmium export limitations.osm.pbf -f geojsonseq --add-unique-id=type_id -o limitations.geojsonseq --overwrite
+          ls -lh limitations.*
+      - name: Carreaux
+        run: |
+          mkdir -p site/v1
+          python3 -I scripts/limitations/build_tiles.py limitations.geojsonseq site/v1
+          printf '%s\n' "# Limitations poids lourd de France (appli conducteur OptiGroup)" "" "Hauteur, poids, largeur, interdictions PL, en carreaux de 0,1 degre (v1/lat10_lon10.json), index : v1/index.json." "Donnees (c) contributeurs OpenStreetMap, licence ODbL : https://www.openstreetmap.org/copyright" > site/README.md
+          du -sh site
+      - name: Publier (branche limitations-data, un seul commit)
+        run: |
+          cd site
+          git init -q -b limitations-data
+          git config user.name "limitations-pl"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Limitations poids lourd — $(date -u +%Y-%m-%d) (© contributeurs OpenStreetMap, ODbL)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" limitations-data

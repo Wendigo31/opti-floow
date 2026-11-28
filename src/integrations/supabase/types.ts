@@ -2544,6 +2544,7 @@ export type Database = {
       }
       planning_entries: {
         Row: {
+          driver_route: Json | null
           client_id: string | null
           created_at: string
           destination_address: string | null
@@ -2576,6 +2577,7 @@ export type Database = {
           vehicle_id: string | null
         }
         Insert: {
+          driver_route?: Json | null
           client_id?: string | null
           created_at?: string
           destination_address?: string | null
@@ -2608,6 +2610,7 @@ export type Database = {
           vehicle_id?: string | null
         }
         Update: {
+          driver_route?: Json | null
           client_id?: string | null
           created_at?: string
           destination_address?: string | null

@@ -112,3 +112,95 @@ export function externalGpsLinks(dest: LatLng): { label: string; href: string; t
     { label: 'Google Maps (sans profil camion)', href: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}&travelmode=driving`, truck: false },
   ];
 }
+
+// ─── Itinéraire envoyé au conducteur (nov. 2026) ───────────────────────────────────────────
+// L'exploitation calcule un trajet poids lourd (here-route, gabarit du camion, points de passage
+// imposés) et l'enregistre sur l'affrètement (OptiFret) ou la ligne de planning (OptiFlow).
+// L'appli conducteur l'affiche et guide le conducteur dessus, sans recalcul de son côté.
+
+export interface TruckSpecs {
+  weight: number; // kg
+  height: number; // m
+  length: number; // m
+  width: number; // m
+  axles: number;
+}
+
+export interface DriverRoute {
+  v: 1;
+  sentAt: string;
+  sentBy?: string | null;
+  note?: string | null;
+  truck: TruckSpecs;
+  distanceKm: number;
+  durationH: number;
+  tollCost?: number | null;
+  avoid?: { tolls?: boolean; highways?: boolean };
+  /** Arrêts dans l'ordre (chargement, points de passage imposés, étapes, livraison). */
+  stops: { label: string; pos: LatLng; imposed?: boolean }[];
+  line: LatLng[];
+  steps: GpsStep[];
+}
+
+/** Écart (m) entre le point p et le segment [a, b] (projection locale). */
+function segmentDistance(p: LatLng, a: LatLng, b: LatLng): number {
+  const k = Math.cos(rad(p[0]));
+  const ax = (a[1] - p[1]) * k, ay = a[0] - p[0];
+  const bx = (b[1] - p[1]) * k, by = b[0] - p[0];
+  const dx = bx - ax, dy = by - ay;
+  const len = dx * dx + dy * dy;
+  const t = len ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len)) : 0;
+  const x = ax + t * dx, y = ay + t * dy;
+  return Math.sqrt(x * x + y * y) * 111320;
+}
+
+/**
+ * Allège un tracé (Douglas-Peucker) en gardant les points des manœuvres, pour l'enregistrer
+ * et l'envoyer au téléphone. Les manœuvres sont renumérotées sur le tracé allégé.
+ */
+export function simplifyRoute(line: LatLng[], steps: GpsStep[], toleranceM = 12, maxPoints = 1500): { line: LatLng[]; steps: GpsStep[] } {
+  if (line.length <= 2) return { line, steps };
+  let tol = toleranceM;
+  let keep: boolean[] = [];
+  for (let pass = 0; pass < 6; pass++) {
+    keep = new Array(line.length).fill(false);
+    keep[0] = keep[line.length - 1] = true;
+    for (const s of steps) if (s.index >= 0 && s.index < line.length) keep[s.index] = true;
+    const stack: [number, number][] = [[0, line.length - 1]];
+    while (stack.length) {
+      const [i, j] = stack.pop()!;
+      let best = -1, bestD = tol;
+      for (let m = i + 1; m < j; m++) {
+        const d = segmentDistance(line[m], line[i], line[j]);
+        if (d > bestD) { bestD = d; best = m; }
+      }
+      if (best >= 0) { keep[best] = true; stack.push([i, best], [best, j]); }
+    }
+    if (keep.filter(Boolean).length <= maxPoints) break;
+    tol *= 2;
+  }
+  const map = new Array<number>(line.length);
+  const out: LatLng[] = [];
+  for (let i = 0; i < line.length; i++) {
+    if (keep[i]) out.push([Math.round(line[i][0] * 1e5) / 1e5, Math.round(line[i][1] * 1e5) / 1e5]);
+    map[i] = out.length - 1;
+  }
+  return { line: out, steps: steps.map((s) => ({ ...s, index: Math.max(0, map[Math.min(Math.max(s.index, 0), line.length - 1)]) })) };
+}
+
+/**
+ * Lien Google Maps qui suit le tracé poids lourd : destination + jusqu'à 8 points de passage
+ * pris le long du trajet calculé (Google n'a pas de profil camion ; les points l'empêchent de
+ * prendre un autre chemin).
+ */
+export function googleMapsFollowUrl(route: Pick<DriverRoute, 'line'>, fromIndex = 0): string {
+  const line = route.line.slice(fromIndex);
+  const dest = line[line.length - 1];
+  const n = Math.min(8, Math.max(0, line.length - 2));
+  const via: string[] = [];
+  for (let i = 1; i <= n; i++) {
+    const p = line[Math.round((i * (line.length - 1)) / (n + 1))];
+    via.push(`${p[0].toFixed(5)},${p[1].toFixed(5)}`);
+  }
+  return `https://www.google.com/maps/dir/?api=1&destination=${dest[0].toFixed(5)},${dest[1].toFixed(5)}${via.length ? `&waypoints=${encodeURIComponent(via.join('|'))}` : ''}&travelmode=driving`;
+}

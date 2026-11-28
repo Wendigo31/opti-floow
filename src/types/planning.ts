@@ -33,6 +33,8 @@
   sector_manager: string | null;
   // Multi-address stops
   stops: { address: string; label?: string }[];
+  /** Itinéraire poids lourd envoyé au conducteur (DriverRoute, lib/truckGps). */
+  driver_route?: import('@/integrations/supabase/types').Json | null;
   // Line references
   line_reference: string | null;
   return_line_reference: string | null;
@@ -68,6 +70,8 @@
   line_reference?: string | null;
   return_line_reference?: string | null;
   saved_tour_id?: string | null;
+  /** Itinéraire poids lourd envoyé au conducteur (DriverRoute, lib/truckGps). */
+  driver_route?: import('@/integrations/supabase/types').Json | null;
 }
  
  export interface TourInput {
