@@ -26,7 +26,18 @@ def irrelevant(t):
     if t.get('service') in ('parking_aisle', 'drive-through'): return True
     if t.get('amenity') == 'parking' or 'parking' in t: return True
     if t.get('highway') == 'service' and any(p in t.get('name', '').lower() for p in PARKING_NAMES): return True
+    # Voie de service à moins de 3 m : entrée de parking, de garage ou de cour, jamais pour un PL.
+    if t.get('highway') == 'service':
+        h = [x for x in (to_m(t.get('maxheight')), to_m(t.get('maxheight:physical'))) if x is not None]
+        if h and min(h) < 3 and not any(k in t for k in ('maxweight', 'maxwidth', 'hgv')): return True
     return False
+
+
+def to_m(v):
+    try:
+        return float(str(v).lower().replace(',', '.').replace('m', '').strip())
+    except (TypeError, ValueError):
+        return None
 
 
 def useful(t, is_node):
