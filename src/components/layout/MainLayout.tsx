@@ -9,6 +9,7 @@ import { useLicenseContext } from '@/context/LicenseContext';
 import { useLicense } from '@/hooks/useLicense';
 import { LoadingScreen } from './LoadingScreen';
 import { TutorialDialog, TUTORIAL_SEEN_KEY } from '../onboarding/TutorialDialog';
+import { TutorialInvite, isSmallScreen } from '../onboarding/TutorialInvite';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { SidebarProvider, useSidebarContext } from '@/context/SidebarContext';
 import { getCategoryIdForPath } from '@/config/appNavigation';
@@ -26,6 +27,7 @@ function MainLayoutContent({ children }: MainLayoutProps) {
   
   // Tutorial on first session
   const [showTutorial, setShowTutorial] = useState(false);
+  const [tutorialInvite, setTutorialInvite] = useState(false);
 
   // Mémoïsé : passé en dépendance d'effet dans LoadingScreen. Une référence qui change à
   // chaque rendu y relancerait le minuteur de sortie (2.5s) depuis zéro à chaque re-rendu
@@ -37,7 +39,8 @@ function MainLayoutContent({ children }: MainLayoutProps) {
     // navigateur ET sur le compte (il ne revient plus à chaque session).
     void shouldShowTutorial(TUTORIAL_SEEN_KEY).then((show) => {
       if (!show) return;
-      setShowTutorial(true);
+      if (isSmallScreen()) setTutorialInvite(true);
+      else setShowTutorial(true);
       markTutorialSeen(TUTORIAL_SEEN_KEY);
     });
   }, []);
@@ -92,6 +95,9 @@ function MainLayoutContent({ children }: MainLayoutProps) {
       </div>
 
       <TutorialDialog open={showTutorial} onOpenChange={setShowTutorial} />
+      {tutorialInvite && !showTutorial && (
+        <TutorialInvite onStart={() => { setTutorialInvite(false); setShowTutorial(true); }} onDismiss={() => setTutorialInvite(false)} />
+      )}
     </>
   );
 }

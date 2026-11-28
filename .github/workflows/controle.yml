@@ -1,0 +1,39 @@
+# Contrôle automatique à chaque envoi de code : types, tests, puis simulation navigateur
+# (société de démonstration, chaque page, ordinateur + téléphone). Aucune vraie donnée utilisée.
+name: Contrôle
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "supabase/**", "public/**"]
+  workflow_dispatch:
+
+# Un nouvel envoi annule le contrôle encore en cours (économise les minutes GitHub).
+concurrency:
+  group: controle-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Installation
+        run: npm install --no-audit --no-fund
+      - name: Types
+        run: npx tsc --noEmit -p tsconfig.app.json
+      - name: Tests
+        run: npx vitest run
+      - name: Simulation navigateur (OptiFlow)
+        run: |
+          npm install --no-save --no-audit --no-fund playwright-core
+          npx vite build --config vite.demo.config.ts
+          npx vite preview --config vite.demo.config.ts --host 127.0.0.1 --port 4800 --strictPort &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:4800/ >/dev/null && break; sleep 1; done
+          node scripts/ui-check.mjs http://127.0.0.1:4800 "/,/calculator,/itinerary,/dashboard,/forecast,/history,/clients,/drivers,/vehicles,/charges,/invoices,/pallets,/tours,/tenders,/planning,/settings,/team,/payslips,/penalties,/accountant,/driver-activity,/tachograph,/fuel" "direction,exploitation" query
+

@@ -304,8 +304,8 @@ export default function Calculator() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
           <h1 className="text-3xl font-bold text-foreground">Calculateur de trajet</h1>
           <p className="text-muted-foreground mt-1">Calculez précisément le coût et la rentabilité de vos trajets</p>
         </div>

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -282,7 +283,7 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
                       <div className="grid grid-cols-2 md:grid-cols-3 gap-2 max-h-40 overflow-y-auto p-2 bg-muted/20 rounded-lg">
                         {clients.length === 0 ? (
                           <p className="col-span-full text-muted-foreground text-sm text-center py-4">
-                            Aucun client. Créez des clients d'abord.
+                            Aucun client. <Link to="/clients" className="font-medium text-primary underline underline-offset-2">Créer des clients</Link>.
                           </p>
                         ) : (
                           clients.map(client => (

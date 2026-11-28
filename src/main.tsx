@@ -2,6 +2,7 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
+import { installTableCards } from "./lib/tableCards";
 import { captureLoginHint } from "./lib/loginHint";
 captureLoginHint();
 import { initThemeMode } from "./lib/themeMode";
@@ -55,6 +56,8 @@ if (lastCacheVersion !== CACHE_VERSION) {
   localStorage.setItem("optiflow_cache_version", CACHE_VERSION);
   console.log("[Cache] Cleared all caches for version", CACHE_VERSION);
 }
+
+installTableCards();
 
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

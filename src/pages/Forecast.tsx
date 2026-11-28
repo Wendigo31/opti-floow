@@ -248,8 +248,8 @@ export default function Forecast() {
     <FeatureGate feature="page_forecast">
       <div className="space-y-8">
         {/* Header */}
-        <div className="flex items-center justify-between">
-          <div>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
             <h1 className="text-3xl font-bold text-foreground">Prévisionnel</h1>
             <p className="text-muted-foreground mt-1">
               Planifiez vos revenus et dépenses
@@ -265,7 +265,7 @@ export default function Forecast() {
 
         {/* Filters */}
         <div className="glass-card p-6 opacity-0 animate-slide-up" style={{ animationDelay: '100ms', animationFillMode: 'forwards' }}>
-          <div className="flex items-center gap-3 mb-4">
+          <div className="flex items-center gap-3 mb-4 flex-wrap">
             <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
               <Filter className="w-5 h-5 text-primary" />
             </div>

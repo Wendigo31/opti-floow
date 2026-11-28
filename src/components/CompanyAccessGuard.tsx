@@ -2,7 +2,9 @@ import type { ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useLicense } from '@/hooks/useLicense';
 import { useNavAccessContext } from '@/hooks/useVisibleNavigation';
-import { canAccessPath } from '@/config/appNavigation';
+import { canAccessPath, lockForPath } from '@/config/appNavigation';
+import { LockedPage } from '@/components/permissions/LockedPage';
+import { MainLayout } from '@/components/layout/MainLayout';
 import { CompanyContactGate } from '@/components/CompanyContactGate';
 import { CentralBanner } from '@/components/CentralBanner';
 import { CompanyDocumentsBanner } from '@/components/CompanyDocuments';
@@ -14,7 +16,7 @@ import { LogoLoader } from '@/components/LogoLoader';
  * 1. Première connexion : tant que la Direction n'a pas saisi le téléphone et
  *    l'email de la société, toute la société est bloquée ;
  * 2. Une page hors du rôle de l'utilisateur, ou désactivée pour la société
- *    depuis OptiCentral, renvoie à l'accueil (y compris par lien direct).
+ *    depuis OptiCentral, affiche pourquoi (y compris par lien direct).
  */
 export function CompanyAccessGuard({ children }: { children: ReactNode }) {
   const location = useLocation();
@@ -50,7 +52,15 @@ export function CompanyAccessGuard({ children }: { children: ReactNode }) {
 
   // Tant que le rôle n'est pas connu, on ne renvoie personne à tort.
   if ((ctx.role || ctx.isDirection) && !canAccessPath(location.pathname, ctx)) {
-    return <Navigate to="/" replace />;
+    // Onglet fermé : on dit pourquoi (forfait, fonction, rôle, retrait par la direction),
+    // comme OptiFret et OptiXpress, plutôt que de renvoyer en silence à l'accueil.
+    const lock = lockForPath(location.pathname, ctx);
+    if (!lock) return <Navigate to="/" replace />;
+    return (
+      <MainLayout>
+        <LockedPage reason={lock.reason} label={lock.label} path={lock.path} />
+      </MainLayout>
+    );
   }
 
   return (

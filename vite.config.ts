@@ -96,6 +96,18 @@ export default defineConfig(({ mode }) => ({
         "@tauri-apps/plugin-process",
         "@tauri-apps/api",
       ],
+      output: {
+        // Socle (React, navigation, Supabase, requêtes) dans des fichiers à part : il ne change
+        // presque jamais, le navigateur le garde en cache et ne retélécharge que le code modifié
+        // après chaque publication.
+        manualChunks(id: string) {
+          if (!id.includes("node_modules")) return undefined;
+          if (/[\\/]node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom|@remix-run)[\\/]/.test(id)) return "socle-react";
+          if (id.includes("@supabase")) return "socle-supabase";
+          if (id.includes("@tanstack")) return "socle-requetes";
+          return undefined;
+        },
+      },
     },
   },
   test: {

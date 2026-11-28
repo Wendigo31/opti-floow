@@ -539,3 +539,51 @@ export function canAccessPath(pathname: string, ctx: NavAccessContext): boolean 
 
 }
 
+
+
+/** Pourquoi un onglet est fermé à l'utilisateur — même écran et mêmes textes qu'OptiFret et OptiXpress. */
+export type LockReason = 'company' | 'feature' | 'user' | 'role';
+
+export const LOCK_TEXT: Record<LockReason, { title: string; detail: string }> = {
+  company: {
+    title: 'Non inclus dans votre forfait',
+    detail: "Cet onglet n'est pas activé pour votre société. Vous pouvez demander son activation à OptiGroup.",
+  },
+  feature: {
+    title: 'Fonction désactivée',
+    detail: "Cette fonction n'est pas activée pour votre société. Vous pouvez demander son activation à OptiGroup.",
+  },
+  user: {
+    title: 'Accès retiré par votre direction',
+    detail: 'Votre direction a retiré cet onglet de vos accès. Adressez-vous à elle ou aux RH pour le récupérer.',
+  },
+  role: {
+    title: 'Réservé à un autre rôle',
+    detail: "Cet onglet ne fait pas partie des accès de votre rôle. Votre direction peut changer votre rôle dans l'équipe.",
+  },
+};
+
+function pageLockReason(page: NavPageConfig, ctx: NavAccessContext): LockReason | null {
+  if (ctx.hiddenPaths?.includes(page.to)) return 'company';
+  if (page.requiredFeature && !ctx.hasFeature(page.requiredFeature)) return 'feature';
+  if (page.userFeatureKey && !ctx.canAccessUserFeature(page.userFeatureKey)) return 'user';
+  if (page.userFeatureKeys?.some((k) => !ctx.canAccessUserFeature(k))) return 'user';
+  if (!isRoleAllowed(page.allowedRoles, ctx)) return 'role';
+  return null;
+}
+
+/** Raison pour laquelle un chemin est fermé (null = ouvert ou hors menu), et nom de l'onglet. */
+export function lockForPath(pathname: string, ctx: NavAccessContext): { reason: LockReason; label: string; path: string } | null {
+  const target = PATH_ALIASES[pathname] ?? pathname;
+  const pages = NAV_CATEGORIES.flatMap((c) =>
+    c.pages
+      .filter((p) => p.to === target)
+      .map((p) => ({ p, reason: pageLockReason(p, ctx) ?? (isRoleAllowed(c.allowedRoles, ctx) || pageNamesRole(p, ctx) ? null : ('role' as LockReason)) })),
+  );
+  if (!pages.length || pages.some((x) => x.reason === null)) return null;
+  for (const r of ['company', 'feature', 'user', 'role'] as LockReason[]) {
+    const hit = pages.find((x) => x.reason === r);
+    if (hit) return { reason: r, label: hit.p.label, path: target };
+  }
+  return null;
+}

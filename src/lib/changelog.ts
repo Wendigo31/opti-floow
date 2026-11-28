@@ -14,8 +14,16 @@ export const CHANGELOG: Release[] = [
   {
     version: "2.12.9",
     date: "2026-11-28",
-    title: "Affichage sur téléphone et corrections",
+    title: "Démarrage guidé, affichage sur téléphone et corrections",
     changes: [
+      "Onglet fermé ouvert par lien direct : message clair (« Réservé à un autre rôle », « Non inclus dans votre forfait »…) avec demande d'activation, comme OptiFret et OptiXpress, au lieu d'un retour silencieux à l'accueil",
+      "Téléphone : en-têtes du Prévisionnel et du Calculateur remis en colonne",
+      "Accueil : encadré « Pour démarrer » pour une société vide (étapes cochées toutes seules, liens directs), réservé à la Direction, masquable",
+      "Téléphone : les listes s'affichent en cartes lisibles au lieu de tableaux qui débordent (le planning garde sa grille)",
+      "Téléphone : la visite guidée ne couvre plus l'écran au premier lancement, elle est proposée en bas",
+      "Messages « aucun conducteur / client… » : lien direct vers la bonne page",
+      "Bandeau « Service indisponible » en bas de l'écran : il ne cache plus le menu ni la déconnexion",
+      "Chargement plus rapide après chaque mise à jour (le socle du logiciel reste en cache)",
       "Rôles : les pages ouvertes à un rôle s'affichent enfin pour lui (Exploitation : Relevés tachy, Remontées conducteurs, Pénalités ; Comptabilité : Carburant, Relevés tachy, Remontées conducteurs), sans ouvrir le reste de l'espace",
       "Retrait de la page interne d'export des tarifs",
       "Téléphone : la barre du haut ne coupe plus le bouton de déconnexion",

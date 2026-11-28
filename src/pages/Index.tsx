@@ -1,11 +1,23 @@
 import { useNavigate } from 'react-router-dom';
 import { useVisibleNavigation } from '@/hooks/useVisibleNavigation';
 import { CATEGORY_ACCENT } from '@/config/categoryAccent';
+import { useLicenseContext } from '@/context/LicenseContext';
+import { GettingStarted, type StartStep } from '@/components/onboarding/GettingStarted';
+
+// Société vide : premières étapes pour obtenir un vrai coût de revient.
+const START_STEPS: StartStep[] = [
+  { key: 'vehicles', label: 'Ajouter un véhicule', table: 'user_vehicles', to: '/vehicles', cta: 'Ajouter' },
+  { key: 'drivers', label: 'Ajouter un conducteur', table: 'user_drivers', to: '/drivers', cta: 'Ajouter' },
+  { key: 'charges', label: 'Saisir les charges fixes', table: 'user_charges', to: '/charges', cta: 'Saisir' },
+  { key: 'clients', label: 'Ajouter un client', table: 'clients', to: '/clients', cta: 'Ajouter' },
+  { key: 'trips', label: 'Calculer un premier trajet', table: 'trips', to: '/calculator', cta: 'Calculer' },
+];
 
 /** Accueil post-connexion : les icônes des catégories, centrées à l'écran. */
 const Index = () => {
   const navigate = useNavigate();
   const categories = useVisibleNavigation();
+  const { licenseId, userRole } = useLicenseContext();
 
   return (
     <div className="relative flex min-h-[calc(100dvh-7rem)] flex-col items-center justify-center overflow-hidden">
@@ -65,6 +77,8 @@ const Index = () => {
             );
           })}
         </div>
+
+        {(userRole === 'direction' || !userRole) && <GettingStarted licenseId={licenseId} steps={START_STEPS} />}
       </div>
     </div>
   );

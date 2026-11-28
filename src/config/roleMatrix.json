@@ -1,0 +1,16 @@
+{
+  "_lisez-moi": "Accès par rôle communs aux 3 logiciels (la Direction voit tout). Fichier IDENTIQUE dans OptiFret, OptiFlow et OptiXpress : le modifier dans les 3. Un test vérifie dans chaque logiciel que ses onglets suivent cette liste.",
+  "analyse": ["comptabilite"],
+  "vehicules": ["exploitation"],
+  "conducteurs": ["exploitation", "rh"],
+  "clients": ["exploitation", "comptabilite"],
+  "factures": ["comptabilite"],
+  "charges_fixes": ["comptabilite"],
+  "equipe": ["rh"],
+  "paie": ["rh", "comptabilite"],
+  "penalites": ["exploitation", "comptabilite"],
+  "expert_comptable": ["comptabilite"],
+  "carburant": ["exploitation", "comptabilite"],
+  "planning": ["exploitation", "rh"],
+  "app_conducteur": ["exploitation", "rh"]
+}

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useMemo, useState } from 'react';
 import { format, addMonths, subMonths, parse } from 'date-fns';
 import { fr } from 'date-fns/locale';
@@ -180,7 +181,7 @@ export function PayslipsPanel({
               <p className="p-6 text-muted-foreground">Chargement…</p>
             ) : (
               <div className="divide-y divide-border">
-                {drivers.length === 0 && others.length === 0 && <p className="p-6 text-muted-foreground">Aucun conducteur : ajoutez-les dans « Conducteurs ».</p>}
+                {drivers.length === 0 && others.length === 0 && <p className="p-6 text-muted-foreground">Aucun conducteur : <Link to="/drivers" className="font-medium text-primary underline underline-offset-2">ajoutez-les dans Conducteurs</Link>.</p>}
                 {[...drivers.map((d) => ({ key: d.id, driverId: d.id as string | null, name: d.name, row: rows.find((r) => r.driver_id === d.id) })),
                   ...others.map((r) => ({ key: r.id, driverId: null, name: r.employee_name, row: r }))].map(({ key, driverId, name, row }) => (
                   <div key={key} className="flex flex-wrap items-center gap-3 p-4">

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { clientLabel } from '@/lib/clientLabel';
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
@@ -325,7 +326,7 @@ export default function TripHistory() {
             <CardContent className="py-12 text-center text-muted-foreground">
               {searchTerm || clientFilter !== 'all' 
                 ? 'Aucune tournée trouvée' 
-                : 'Aucune tournée enregistrée. Sauvegardez vos calculs depuis la page Itinéraire.'}
+                : (<>Aucune tournée enregistrée. <Link to="/itinerary" className="font-medium text-primary underline underline-offset-2">Sauvegardez vos calculs depuis l'Itinéraire</Link>.</>)}
             </CardContent>
           </Card>
         ) : (

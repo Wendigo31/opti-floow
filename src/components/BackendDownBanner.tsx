@@ -49,7 +49,7 @@ export function BackendDownBanner() {
   return (
     <div
       role="alert"
-      className="sticky top-0 z-[100] bg-amber-500 px-4 py-2 text-center text-sm font-medium text-black shadow"
+      className="fixed inset-x-0 bottom-0 z-[100] bg-amber-500 px-4 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-center text-sm font-medium text-black shadow-[0_-2px_8px_rgba(0,0,0,0.15)]"
     >
       Service momentanément indisponible : vos données ne peuvent pas être chargées pour le moment. Réessayez un peu plus tard.
     </div>
