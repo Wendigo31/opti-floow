@@ -12,6 +12,16 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.13.0",
+    date: "2026-11-29",
+    title: "Indicateurs clés et indice gazole CNR automatique",
+    changes: [
+      "Tableau de bord : « Indicateurs clés » du mois — coût et prix au kilomètre, marge et marge par client, à partir des tournées du planning et des trajets ; mêmes indicateurs dans OptiFret et OptiXpress",
+      "Indexation gazole : dernier indice CNR publié affiché, bouton « Utiliser » et mise à jour automatique de l'indice du mois sur les factures",
+      "Navigation : passage à la version 7 du routeur (sécurité)",
+    ],
+  },
+  {
     version: "2.12.9",
     date: "2026-11-28",
     title: "Démarrage guidé, affichage sur téléphone et corrections",

@@ -16,7 +16,8 @@ import { useBillableWork } from '@/hooks/useBillableWork';
 import { useRateCards } from '@/hooks/useRateCards';
 import { useLicenseContext } from '@/context/LicenseContext';
 import { computeInvoiceTotals, formatEuro, generateId, lineTotal, type InvoiceLine } from '@/lib/invoices';
-import { withFuelLine, type FuelIndexSettings } from '@/lib/fuelIndex';
+import { withFuelLine, withLatestCnr, type FuelIndexSettings } from '@/lib/fuelIndex';
+import { useCnrIndex } from '@/hooks/useCnrIndex';
 import type { FlowInvoice, InvoiceDraft } from '@/hooks/useFlowInvoices';
 
 const STATUS_LABEL: Record<string, string> = { completed: 'réalisée', in_progress: 'en cours', planned: 'planifiée' };
@@ -95,7 +96,10 @@ export function FlowInvoiceDialog({
   const onThis = new Set(lines.map((l) => l.sourceRouteId).filter(Boolean) as string[]);
   const available = (work.data ?? []).filter((w) => !usedKeys.has(w.key) || onThis.has(w.key));
   const totals = computeInvoiceTotals(lines, taxRate);
-  const fuelReady = fuel.enabled && !!fuel.refIndex && !!fuel.currentIndex;
+  // Indice du mois repris du dernier publié par le CNR si la société l'a demandé.
+  const { latest: cnrLatest } = useCnrIndex(fuel.cnrSeries ?? 'trm');
+  const fuelEff = withLatestCnr(fuel, cnrLatest);
+  const fuelReady = fuelEff.enabled && !!fuelEff.refIndex && !!fuelEff.currentIndex;
 
   const addPicked = () => {
     const add = available
@@ -222,7 +226,7 @@ export function FlowInvoiceDialog({
               <Label>Lignes de la facture</Label>
               <div className="flex gap-1">
                 {fuelReady && (
-                  <Button type="button" size="sm" variant="ghost" className="gap-1.5" onClick={() => setLines(withFuelLine(lines, fuel))}>
+                  <Button type="button" size="sm" variant="ghost" className="gap-1.5" onClick={() => setLines(withFuelLine(lines, fuelEff))}>
                     <Fuel className="h-4 w-4" /> Indexation gazole
                   </Button>
                 )}

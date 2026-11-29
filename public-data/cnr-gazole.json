@@ -1,0 +1,23 @@
+{
+  "_lisez-moi": "Indices CNR gazole professionnels mensuels (base 100 = décembre 2000), lus par OptiFret, OptiFlow et OptiXpress pour l'indexation gazole. Valeurs recopiées des publications du CNR (cnr.fr), mises à jour chaque fin de mois après la publication (avant-dernier jour du mois).",
+  "source": "https://www.cnr.fr/indicateur/indice-cnr-gazole-professionnel",
+  "updated": "2026-11-29",
+  "series": {
+    "trm": {
+      "label": "Indice CNR gazole professionnel (TRM, PTAC ≥ 7,5 t)",
+      "values": {
+        "2026-01": 187.66, "2026-02": 193.34, "2026-03": 248.08, "2026-04": 269.49,
+        "2026-05": 250.00, "2026-06": 229.03, "2026-07": 242.15, "2026-08": 265.80,
+        "2026-09": 282.12, "2026-10": 288.10
+      }
+    },
+    "trm75": {
+      "label": "Indice CNR gazole professionnel moins de 7,5 tonnes (TRM)",
+      "values": {
+        "2026-01": 196.16, "2026-02": 201.41, "2026-03": 251.94, "2026-04": 271.70,
+        "2026-05": 253.71, "2026-06": 234.36, "2026-07": 246.47, "2026-08": 268.29,
+        "2026-10": 288.88
+      }
+    }
+  }
+}

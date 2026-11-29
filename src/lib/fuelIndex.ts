@@ -15,6 +15,15 @@ export interface FuelIndexSettings {
   currentIndex: number | null;
   /** Ajustement du prix du gazole propre à la société, en €/L HT (+ ou −), ajouté au prix officiel relevé en direct. */
   priceAdjust?: number;
+  /** Indice du mois repris tout seul à chaque publication du CNR. */
+  cnrAuto?: boolean;
+  /** Indice suivi : poids lourds (trm) ou moins de 7,5 t (trm75). */
+  cnrSeries?: "trm" | "trm75";
+}
+
+/** Réglages avec l'indice du mois remplacé par le dernier publié, si la société l'a demandé. */
+export function withLatestCnr(s: FuelIndexSettings, latest: { value: number } | null | undefined): FuelIndexSettings {
+  return s.cnrAuto && latest ? { ...s, currentIndex: latest.value } : s;
 }
 
 export const DEFAULT_FUEL_INDEX: FuelIndexSettings = { enabled: false, sharePct: 25, refIndex: null, currentIndex: null, priceAdjust: 0 };

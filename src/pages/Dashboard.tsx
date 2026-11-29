@@ -1,5 +1,8 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { CnrTripsCard } from '@/components/cnr/CnrTripsCard';
+import { KeyIndicatorsCard } from '@/components/dashboard/KeyIndicatorsCard';
+import { computeKeyIndicators, monthBounds } from '@/lib/keyIndicators';
+import { useKeyIndicatorRows } from '@/hooks/useKeyIndicatorRows';
 import { Euro, Gauge, BarChart3, FileDown, Image, FileSpreadsheet, Banknote, PiggyBank, Sparkles, Filter, X, TrendingUp } from 'lucide-react';
 import { StatCard } from '@/components/dashboard/StatCard';
 import { CostChart } from '@/components/dashboard/CostChart';
@@ -52,6 +55,10 @@ export default function Dashboard() {
   const drivers = [...cdiDrivers, ...cddDrivers, ...interimDrivers, ...autreDrivers, ...jokerDrivers];
   const { clients } = useClients();
   const { tours } = useSavedTours();
+  // Indicateurs clés communs aux 3 logiciels : tournées du planning et trajets du mois.
+  const kpiPeriod = useMemo(() => monthBounds(new Date()), []);
+  const kpiRows = useKeyIndicatorRows(kpiPeriod.start, kpiPeriod.end);
+  const keyIndicators = useMemo(() => computeKeyIndicators(kpiRows.data ?? []), [kpiRows.data]);
   // Seule la source serveur (company_users, via useTeam) fait foi pour le rôle :
   // un repli sur licenseData.userRole (mis en cache dans localStorage) serait
   // modifiable à la main par n'importe quel utilisateur et contournerait cette
@@ -492,6 +499,14 @@ export default function Dashboard() {
 
       {/* Margin Alerts */}
       {marginSettings.showInDashboard && <MarginAlertsList maxItems={3} />}
+
+      <KeyIndicatorsCard
+        indicators={keyIndicators}
+        periodLabel={kpiPeriod.label}
+        unitLabel="tournées"
+        loading={kpiRows.isLoading}
+        notTracked={['kilomètres à vide', 'remplissage', 'ponctualité']}
+      />
 
       {/* Tabs for Analysis and AI */}
       <Tabs defaultValue="analysis" className="w-full">

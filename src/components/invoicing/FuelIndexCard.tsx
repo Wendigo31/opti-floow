@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { formatEuro } from "@/lib/invoices";
 import { fuelSurcharge, type FuelIndexSettings } from "@/lib/fuelIndex";
+import { CnrLatestHint } from "@/components/invoicing/CnrLatestHint";
 
 /**
  * Indexation gazole (obligatoire dans les contrats de transport, art. L3222-1
@@ -77,6 +78,14 @@ export function FuelIndexCard({ value, onSave }: { value: FuelIndexSettings; onS
               <Input id="fuel-cur" inputMode="decimal" value={form.currentIndex ?? ""} onChange={(e) => setForm({ ...form, currentIndex: num(e.target.value) })} />
             </div>
           </div>
+          <CnrLatestHint
+            series={form.cnrSeries ?? "trm"}
+            current={form.currentIndex}
+            auto={!!form.cnrAuto}
+            onUse={(v) => setForm({ ...form, currentIndex: v })}
+            onAutoChange={(a) => setForm({ ...form, cnrAuto: a })}
+            onSeriesChange={(cs) => setForm({ ...form, cnrSeries: cs })}
+          />
           <p className="text-sm text-muted-foreground">
             {form.refIndex && form.currentIndex
               ? `Exemple : pour 1 000 € HT de transport, l'indexation ajoute ${formatEuro(example)} HT.`
