@@ -200,6 +200,19 @@ export function generateInvoicePdf(invoice: Invoice, issuer: InvoiceIssuer): jsP
     y += 4;
   }
   pdf.text(`Paiement à ${issuer.paymentTermsDays} jours.`, margin, y);
+  // Mentions obligatoires (art. 242 nonies A du CGI, réforme du 1er septembre 2026) :
+  // catégorie de l'opération, option pour les débits, pénalités si absentes du bas de page.
+  const legal = [
+    "Catégorie de l'opération : prestation de services.",
+    issuer.vatOnDebits ? "Option pour le paiement de la taxe d'après les débits." : "",
+    /40\s?€/.test(issuer.footerNote || "")
+      ? ""
+      : "Pénalités de retard : 3 fois le taux d'intérêt légal. Indemnité forfaitaire pour frais de recouvrement : 40 €.",
+  ].filter(Boolean);
+  legal.forEach((l) => {
+    y += 4;
+    pdf.text(l, margin, y);
+  });
 
   // Pied de page
   const pages = pdf.getNumberOfPages();

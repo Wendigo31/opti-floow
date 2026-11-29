@@ -88,6 +88,8 @@ export interface InvoiceIssuer {
   bic: string;
   paymentTermsDays: number;
   footerNote: string;
+  /** Option pour le paiement de la TVA d'après les débits (mention obligatoire si choisie, réforme du 1er septembre 2026). */
+  vatOnDebits?: boolean;
 }
 
 export const DEFAULT_INVOICE_ISSUER: InvoiceIssuer = {

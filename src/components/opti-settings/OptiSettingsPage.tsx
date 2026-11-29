@@ -24,6 +24,7 @@ import {
   type OptiSettings, type TeamActivity, type TeamMember,
 } from '@/components/opti-settings/optiSettingsApi';
 import { buildOpp, downloadText, oppFileName, type OppExport } from '@/components/opti-settings/oppFormat';
+import { MyAppsCard } from '@/components/opti-settings/MyAppsCard';
 import { buildExcel, downloadBlob, excelFileName } from '@/components/opti-settings/oppExcel';
 
 export interface Release {
@@ -513,6 +514,7 @@ export function OptiSettingsPage(props: OptiSettingsPageProps) {
           <div className="space-y-5">
             {s && <MeCard s={s} />}
             {s && <VatCard s={s} onSaved={(rate) => setS({ ...s, vat_rate: rate })} />}
+            <MyAppsCard appName={props.appName} />
           </div>
           <div className="lg:col-span-2">{props.documents}</div>
         </div>

@@ -59,18 +59,29 @@ if (lastCacheVersion !== CACHE_VERSION) {
 
 installTableCards();
 
-createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
-    {isSupportSessionPath() ? (
-      <SupportSessionStart app="flow" />
-    ) : (
-      <>
-        <SupportSessionBanner />
-        <App />
-      </>
-    )}
-  </React.StrictMode>,
-);
+// Compte unique : « ?handoff=<code> » ouvre la session venue d'un autre logiciel OptiGroup
+// avant le premier affichage (le code est retiré de l'adresse).
+const startApp = () =>
+  createRoot(document.getElementById("root")!).render(
+    <React.StrictMode>
+      {isSupportSessionPath() ? (
+        <SupportSessionStart app="flow" />
+      ) : (
+        <>
+          <SupportSessionBanner />
+          <App />
+        </>
+      )}
+    </React.StrictMode>,
+  );
+if (new URLSearchParams(window.location.search).has("handoff")) {
+  void Promise.all([import("./lib/handoff"), import("@/integrations/supabase/client")])
+    .then(([h, c]) => h.consumeHandoff(c.supabase))
+    .catch(() => false)
+    .finally(startApp);
+} else {
+  startApp();
+}
 
 // Écran de lancement (index.html) : retiré en fondu une fois l'application montée.
 const hideAppLoader = () => {

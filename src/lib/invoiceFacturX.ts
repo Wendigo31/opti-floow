@@ -32,6 +32,7 @@ export function facturXDoc(invoice: Invoice, issuer: InvoiceIssuer): FacturXDoc 
       invoice.periodStart && invoice.periodEnd ? `Prestations du ${invoice.periodStart} au ${invoice.periodEnd}.` : "",
       fuel ? `Dont indexation gazole : ${Math.abs(fuel).toFixed(2)} EUR HT.` : "",
       invoice.creditReason ? `Motif : ${invoice.creditReason}` : "",
+      issuer.vatOnDebits ? "Option pour le paiement de la taxe d'après les débits." : "",
     ].filter(Boolean),
     paymentTermsDays: days,
     paid: invoice.status === "paid",

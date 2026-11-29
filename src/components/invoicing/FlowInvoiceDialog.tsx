@@ -270,6 +270,11 @@ export function FlowInvoiceDialog({
           </div>
         </div>
 
+        {client && !String(client.siret || '').replace(/\D/g, '') && (
+          <p className="text-xs text-warning">
+            SIREN du client absent : il est obligatoire sur la facture d'un client professionnel depuis le 1er septembre 2026. Complétez la fiche client.
+          </p>
+        )}
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)} disabled={busy}>Annuler</Button>
           <Button onClick={() => void submit()} disabled={busy} className="gap-2">

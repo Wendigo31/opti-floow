@@ -12,6 +12,17 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.14.0",
+    date: "2026-11-29",
+    title: "Factures conformes et compte unique",
+    changes: [
+      "Factures : mentions de la réforme du 1er septembre 2026 — catégorie de l'opération, option pour la TVA d'après les débits (Facturation › Émetteur), pénalités de retard toujours imprimées, sur le PDF et dans le Factur-X",
+      "Facture : avertissement si le SIREN du client manque (obligatoire pour un client professionnel)",
+      "Paramètres › Licence : « Synchroniser toute l'entreprise » réservé à la Direction",
+      "Paramètres : « Mes autres logiciels » — ouvrir OptiFret ou OptiXpress sans retaper son mot de passe (mise en service prochainement)",
+    ],
+  },
+  {
     version: "2.13.0",
     date: "2026-11-29",
     title: "Indicateurs clés et indice gazole CNR automatique",

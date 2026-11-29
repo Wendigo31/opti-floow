@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { Building2, Save, Wand2 } from "lucide-react";
 import { toast } from "sonner";
@@ -188,6 +189,20 @@ export function IssuerCard({ issuer, onSave }: IssuerCardProps) {
             />
           </div>
         </div>
+
+        <label className="flex items-start gap-3 rounded-md border p-3 text-sm">
+          <Switch
+            checked={!!form.vatOnDebits}
+            onCheckedChange={(v) => set("vatOnDebits", v)}
+            aria-label="Option pour le paiement de la TVA d'après les débits"
+          />
+          <span>
+            Option pour le paiement de la TVA d'après les débits
+            <span className="block text-xs text-muted-foreground">
+              À cocher seulement si votre société a choisi cette option auprès des impôts : la mention est alors obligatoire sur chaque facture (depuis le 1er septembre 2026). Par défaut, le transport paie la TVA à l'encaissement.
+            </span>
+          </span>
+        </label>
 
         <div className="space-y-2">
           <Label htmlFor="issuer-footer">Mentions de bas de facture</Label>

@@ -34,6 +34,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { useLicense, FeatureKey } from '@/hooks/useLicense';
+import { useTeam } from '@/hooks/useTeam';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { cn } from '@/lib/utils';
@@ -136,6 +137,7 @@ type PlanType = 'optiflow';
 
 export function LicenseSyncSettings() {
   const { toast } = useToast();
+  const { isDirection } = useTeam();
   const { licenseData, planType, refreshLicense, isOffline, hasFeature } = useLicense();
   const [syncing, setSyncing] = useState(false);
   const [lastSync, setLastSync] = useState<Date | null>(null);
@@ -354,7 +356,8 @@ export function LicenseSyncSettings() {
               Synchroniser ma licence
             </Button>
             
-            {(true) && (
+            {/* Réservé à la Direction : agit sur tous les comptes de la société. */}
+            {isDirection && (
               <Button
                 onClick={handleSyncAllCompanyUsers}
                 disabled={syncing || isOffline}
