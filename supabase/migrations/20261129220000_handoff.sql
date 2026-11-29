@@ -65,7 +65,7 @@ begin
     return jsonb_build_object('found', exists (
       select 1 from public.company_users c join public.licenses l on l.id = c.license_id
        where lower(c.email) = lower(p_payload->>'email')
-         and coalesce(c.is_active, true) and coalesce(l.is_active, true)
+         and coalesce(c.is_active, true) and coalesce(l.is_active, true) and c.user_id is not null
          and regexp_replace(coalesce(nullif(l.siren, ''), left(l.siret, 9), ''), '\D', '', 'g') = v_target
          and length(v_target) = 9));
   end if;
