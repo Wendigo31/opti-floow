@@ -505,7 +505,7 @@ export default function Dashboard() {
         periodLabel={kpiPeriod.label}
         unitLabel="tournées"
         loading={kpiRows.isLoading}
-        notTracked={['kilomètres à vide', 'remplissage', 'ponctualité']}
+        notTracked={['remplissage']}
       />
 
       {/* Tabs for Analysis and AI */}

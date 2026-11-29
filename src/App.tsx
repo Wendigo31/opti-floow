@@ -61,6 +61,7 @@ const Presentation = lazy(() => import("./pages/Presentation"));
 const CategoryWorkspace = lazy(() => import("./pages/CategoryWorkspace"));
 const AcceptInvite = lazy(() => import("./pages/AcceptInvite"));
 const AcceptQuote = lazy(() => import("./pages/AcceptQuote"));
+const ClientStatement = lazy(() => import("./pages/ClientStatement"));
 // Application conducteur (lien personnel, sans connexion).
 const DriverDay = lazy(() => import("./pages/DriverApp"));
 const queryClient = new QueryClient();
@@ -183,6 +184,8 @@ function AppRoutes() {
   // Lien public d'acceptation de devis (client, sans compte) : même tier
   // que /accept-invite, en dehors du garde isLicensed ci-dessous.
   const isAcceptQuoteRoute = location.pathname === '/accepter-devis';
+  // Relevé mensuel à valider par le client (lien public, sans compte).
+  const isStatementRoute = location.pathname === '/releve';
   // Application conducteur : lien personnel /conducteur?token=..., sans licence.
   const isDriverRoute = location.pathname === '/conducteur';
   // Espace expert-comptable : lien personnel /espace-comptable#t=..., sans licence.
@@ -201,6 +204,10 @@ function AppRoutes() {
       ) : isAcceptQuoteRoute ? (
         <Suspense fallback={<RouteSuspenseFallback />}>
           <AcceptQuote />
+        </Suspense>
+      ) : isStatementRoute ? (
+        <Suspense fallback={<RouteSuspenseFallback />}>
+          <ClientStatement />
         </Suspense>
       ) : isAccountantRoute ? (
         <Suspense fallback={<RouteSuspenseFallback />}>
@@ -233,6 +240,7 @@ function AppContent() {
     pathname === '/presentation' ? '/presentation' :
     pathname === '/accept-invite' ? `/accept-invite${search}` :
     pathname === '/accepter-devis' ? `/accepter-devis${search}` :
+    pathname === '/releve' ? `/releve${search}` :
     pathname === '/conducteur' ? `/conducteur${search}` :
     pathname === '/espace-comptable' ? '/espace-comptable' :
     '/';

@@ -14,6 +14,7 @@ import { IssuerCard } from '@/components/invoicing/IssuerCard';
 import { FuelIndexCard } from '@/components/invoicing/FuelIndexCard';
 import { CreditNoteDialog } from '@/components/invoices/CreditNoteDialog';
 import { FecExportDialog } from '@/components/invoicing/FecExportDialog';
+import { StatementsTab } from '@/components/invoicing/StatementsTab';
 import { amountDueTTC, computeInvoiceTotals, creditableHT, formatDateFr, formatEuro } from '@/lib/invoices';
 import { downloadBytes } from '@/lib/facturx';
 import { invoiceFacturXBytes } from '@/lib/invoiceFacturX';
@@ -150,8 +151,13 @@ export default function Invoices() {
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList>
           <TabsTrigger value="invoices">Factures</TabsTrigger>
+          <TabsTrigger value="statements">Relevés à valider</TabsTrigger>
           <TabsTrigger value="issuer">Ma société</TabsTrigger>
         </TabsList>
+
+        <TabsContent value="statements">
+          <StatementsTab />
+        </TabsContent>
 
         <TabsContent value="issuer" className="space-y-6">
           <IssuerCard issuer={inv.issuer} onSave={(issuer) => void run(() => inv.saveSettings({ issuer }))} />

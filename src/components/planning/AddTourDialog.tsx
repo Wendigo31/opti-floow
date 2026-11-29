@@ -45,6 +45,8 @@ import { Plus, UserPlus, Save, FileText, ChevronDown, Loader2, AlertTriangle } f
    drivers: Driver[];
    vehicles: Vehicle[];
    onSave: (input: TourInput, weeksAhead?: number) => Promise<boolean>;
+   /** Champs préremplis (ex. lus sur un bon de commande). */
+   prefill?: Partial<TourInput> | null;
  }
  
  export function AddTourDialog({
@@ -54,6 +56,7 @@ import { Plus, UserPlus, Save, FileText, ChevronDown, Loader2, AlertTriangle } f
    drivers,
    vehicles,
    onSave,
+   prefill,
  }: AddTourDialogProps) {
    const [formData, setFormData] = useState<TourInput>({
      tour_name: '',
@@ -76,6 +79,9 @@ import { Plus, UserPlus, Save, FileText, ChevronDown, Loader2, AlertTriangle } f
      saved_tour_id: null,
    });
 
+   useEffect(() => {
+     if (open && prefill) setFormData((prev) => ({ ...prev, ...prefill }));
+   }, [open, prefill]);
    const [showRelay, setShowRelay] = useState(false);
    const [weeksAhead, setWeeksAhead] = useState(4);
    const [isSubmitting, setIsSubmitting] = useState(false);

@@ -24,6 +24,9 @@ export interface IndicatorRow {
   loadRatio?: number | null;
   /** Livré à l'heure (true), en retard (false), ou non mesurable (null). */
   onTime?: boolean | null;
+  /** Arrêts livrés / non livrés de la prestation (messagerie) ; absents = non suivis. */
+  stopsDelivered?: number | null;
+  stopsFailed?: number | null;
 }
 
 export interface ClientMargin {
@@ -54,6 +57,10 @@ export interface KeyIndicators {
   punctuality: number | null;
   /** Nombre de livraisons qui ont servi au calcul de la ponctualité. */
   punctualitySample: number;
+  /** Part des arrêts livrés au premier passage (livrés / livrés + non livrés). */
+  deliveryRate: number | null;
+  /** Nombre d'arrêts qui ont servi au calcul du taux de livraison. */
+  deliverySample: number;
   /** Clients classés par chiffre d'affaires décroissant. */
   clients: ClientMargin[];
 }
@@ -79,6 +86,8 @@ export function computeKeyIndicators(rows: IndicatorRow[]): KeyIndicators {
   let fillCount = 0;
   let onTime = 0;
   let punctualitySample = 0;
+  let stopsOk = 0;
+  let stopsKo = 0;
   const byClient = new Map<string, { count: number; revenue: number; costedRevenue: number; cost: number; costed: number }>();
 
   for (const r of rows) {
@@ -98,6 +107,10 @@ export function computeKeyIndicators(rows: IndicatorRow[]): KeyIndicators {
     const f = r.loadRatio == null ? null : num(r.loadRatio);
     if (f != null && f >= 0) { fillSum += Math.min(f, 1); fillCount += 1; }
     if (r.onTime === true || r.onTime === false) { punctualitySample += 1; if (r.onTime) onTime += 1; }
+    const ok = r.stopsDelivered == null ? null : num(r.stopsDelivered);
+    const ko = r.stopsFailed == null ? null : num(r.stopsFailed);
+    if (ok != null && ok >= 0) stopsOk += ok;
+    if (ko != null && ko >= 0) stopsKo += ko;
 
     const name = (r.client || '').trim() || 'Sans client';
     const cur = byClient.get(name) ?? { count: 0, revenue: 0, costedRevenue: 0, cost: 0, costed: 0 };
@@ -133,6 +146,8 @@ export function computeKeyIndicators(rows: IndicatorRow[]): KeyIndicators {
     fillRate: fillCount > 0 ? fillSum / fillCount : null,
     punctuality: punctualitySample > 0 ? onTime / punctualitySample : null,
     punctualitySample,
+    deliveryRate: stopsOk + stopsKo > 0 ? stopsOk / (stopsOk + stopsKo) : null,
+    deliverySample: stopsOk + stopsKo,
     clients,
   };
 }

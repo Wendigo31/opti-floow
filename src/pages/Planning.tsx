@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { ChevronLeft, ChevronRight, Plus, Calendar as CalendarIcon, Upload, Search, X, Filter, AlertCircle } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Plus, Calendar as CalendarIcon, Upload, Search, X, Filter, AlertCircle, Radio, Sparkles } from 'lucide-react';
 import { format, startOfWeek, addDays, addWeeks, subWeeks, isSameDay } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import { usePlanning, type PlanningFilters as PlanningServerFilters } from '@/hooks/usePlanning';
@@ -15,6 +15,9 @@ import { useCloudDrivers } from '@/hooks/useCloudDrivers';
 import { useClients } from '@/hooks/useClients';
 import { AddTourDialog } from '@/components/planning/AddTourDialog';
 import { ImportPlanningDialog } from '@/components/planning/ImportPlanningDialog';
+import { LiveDriversDialog } from '@/components/gps/LiveDriversDialog';
+import { PurchaseOrderImportDialog, orderNotes, placeAddress, type PurchaseOrder } from '@/components/orders/PurchaseOrderImportDialog';
+import type { TourInput } from '@/types/planning';
 import { PlanningFilters } from '@/components/planning/PlanningFilters';
 import { PlanningRowDetailPanel } from '@/components/planning/PlanningRowDetailPanel';
 import type { PlanningEntry, PlanningEntryInput } from '@/types/planning';
@@ -261,7 +264,13 @@ function VirtualizedGrid({ filteredGroups, weekDays, getDriverDisplay, getClient
   );
 }
 
+
+const normName = (s: string | null | undefined) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
 export default function Planning() {
+  const [liveOpen, setLiveOpen] = useState(false);
+  const [orderOpen, setOrderOpen] = useState(false);
+  const [tourPrefill, setTourPrefill] = useState<Partial<TourInput> | null>(null);
   const { licenseId } = useLicenseContext();
   const navigate = useNavigate();
   const { progress: importProgress } = usePlanningImport();
@@ -525,8 +534,35 @@ export default function Planning() {
 
   const dayFilterLabels = DAY_COLUMNS.map(d => d.label);
 
+  // Bon de commande lu → tournée ponctuelle préremplie (le jour du chargement).
+  const fromOrder = (o: PurchaseOrder) => {
+    const date = o.pickup.date && /^\d{4}-\d{2}-\d{2}$/.test(o.pickup.date) ? o.pickup.date : format(new Date(), 'yyyy-MM-dd');
+    const dow = (new Date(`${date}T00:00:00`).getDay() + 6) % 7;
+    const n = normName(o.client_name);
+    const client = n ? clients.find((c) => { const a = normName(c.company || c.name); return !!a && (a.includes(n) || n.includes(a)); }) : undefined;
+    const name = [o.client_name, o.order_reference].filter(Boolean).join(' — ') || `Commande du ${date.split('-').reverse().join('/')}`;
+    setTourPrefill({
+      tour_name: name,
+      client_id: client?.id ?? null,
+      recurring_days: [dow],
+      is_all_year: false,
+      start_date: date,
+      end_date: date,
+      start_time: o.pickup.time_from || null,
+      end_time: o.delivery.time_to || o.delivery.time_from || null,
+      origin_address: [o.pickup.company, placeAddress(o.pickup)].filter(Boolean).join(', ') || null,
+      destination_address: [o.delivery.company, placeAddress(o.delivery)].filter(Boolean).join(', ') || null,
+      notes: orderNotes(o) || null,
+    });
+    setIsTourDialogOpen(true);
+  };
+
+  const liveNames = Object.fromEntries(allDrivers.map((d) => [d.id, d.firstName && d.lastName ? `${d.firstName} ${d.lastName}` : d.name || 'Conducteur']));
+
   return (
     <div className="space-y-4 h-full flex flex-col">
+      <LiveDriversDialog open={liveOpen} onOpenChange={setLiveOpen} names={liveNames} />
+      <PurchaseOrderImportDialog open={orderOpen} onOpenChange={setOrderOpen} licenseId={licenseId} onRead={fromOrder} target="la tournée" />
       {/* Header */}
       <div className="flex items-center justify-between flex-shrink-0 flex-wrap gap-2">
         <div>
@@ -540,6 +576,12 @@ export default function Planning() {
           </Button>
           <Button variant="outline" size="sm" onClick={() => setIsImportDialogOpen(true)} className="gap-1.5">
             <Upload className="h-4 w-4" /> Importer Excel
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => setOrderOpen(true)} className="gap-1.5">
+            <Sparkles className="h-4 w-4" /> Bon de commande
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => setLiveOpen(true)} className="gap-1.5">
+            <Radio className="h-4 w-4" /> Suivi en direct
           </Button>
 
           <div className="h-6 w-px bg-border mx-1" />
@@ -729,7 +771,8 @@ export default function Planning() {
       {/* Add Tour Dialog */}
       <AddTourDialog
         open={isTourDialogOpen}
-        onOpenChange={setIsTourDialogOpen}
+        onOpenChange={(o) => { setIsTourDialogOpen(o); if (!o) setTourPrefill(null); }}
+        prefill={tourPrefill}
         clients={clients}
         drivers={allDrivers}
         vehicles={vehicles.filter(v => v.isActive && v.type === 'tracteur')}

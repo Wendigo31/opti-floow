@@ -44,3 +44,6 @@ verify_jwt = false
 
 [functions.handoff]
 verify_jwt = false
+
+[functions.read-purchase-order]
+verify_jwt = false

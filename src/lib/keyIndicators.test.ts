@@ -41,6 +41,17 @@ describe('indicateurs clés communs', () => {
     expect(k.punctualitySample).toBe(2);
   });
 
+  it('taux de livraison au premier passage', () => {
+    const k = computeKeyIndicators([
+      { date: '2026-11-02', client: 'A', revenue: 100, cost: null, km: null, stopsDelivered: 18, stopsFailed: 2 },
+      { date: '2026-11-03', client: 'A', revenue: 100, cost: null, km: null, stopsDelivered: 10, stopsFailed: 0 },
+      { date: '2026-11-04', client: 'B', revenue: 100, cost: null, km: null },
+    ]);
+    expect(k.deliverySample).toBe(30);
+    expect(k.deliveryRate).toBeCloseTo(28 / 30);
+    expect(computeKeyIndicators([{ date: '2026-11-04', client: 'B', revenue: 1, cost: null, km: null }]).deliveryRate).toBeNull();
+  });
+
   it('bornes du mois et filtre de période', () => {
     const b = monthBounds(new Date(2026, 1, 10));
     expect(b.start).toBe('2026-02-01');

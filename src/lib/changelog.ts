@@ -12,6 +12,17 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.15.0",
+    date: "2026-11-29",
+    title: "Suivi en direct, relevés à valider et bons de commande",
+    changes: [
+      "Planning : « Suivi en direct » — carte des conducteurs en tournée, d'après leur appli OptiGroup Conducteur (mise à jour chaque minute)",
+      "Factures › Relevés à valider : envoyez au client la liste des tournées du mois, il valide ou signale un écart en un clic, sans compte, avant facturation",
+      "Planning : « Bon de commande » — déposez le PDF reçu du client, la tournée s'ouvre préremplie (mise en service prochainement)",
+      "Indicateurs clés : ponctualité (tournée terminée au plus tard 15 min après l'heure prévue) et km à vide (compteur du pointage moins les km des tournées)",
+    ],
+  },
+  {
     version: "2.14.0",
     date: "2026-11-29",
     title: "Factures conformes et compte unique",

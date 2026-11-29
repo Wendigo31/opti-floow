@@ -34,6 +34,7 @@ export function KeyIndicatorsCard({
   if (k.margin != null) tiles.push({ label: 'Marge', value: eur(k.margin), hint: k.marginRate != null ? `${pct(k.marginRate)} du CA` : '', tone: k.margin < 0 ? 'bad' : 'good' });
   if (k.emptyKmRate != null) tiles.push({ label: 'Km à vide', value: pct(k.emptyKmRate), hint: 'Des kilomètres parcourus', tone: k.emptyKmRate > 0.25 ? 'bad' : undefined });
   if (k.fillRate != null) tiles.push({ label: 'Remplissage', value: pct(k.fillRate), hint: 'Moyen des véhicules' });
+  if (k.deliveryRate != null) tiles.push({ label: 'Livrés au 1er passage', value: pct(k.deliveryRate), hint: `Sur ${k.deliverySample} arrêt${k.deliverySample > 1 ? 's' : ''}`, tone: k.deliveryRate < 0.95 ? 'bad' : 'good' });
   if (k.punctuality != null) tiles.push({ label: 'Ponctualité', value: pct(k.punctuality), hint: `Sur ${k.punctualitySample} livraison${k.punctualitySample > 1 ? 's' : ''}`, tone: k.punctuality < 0.9 ? 'bad' : 'good' });
 
   const clients = k.clients.slice(0, 6);
