@@ -12,10 +12,14 @@ import { checkRules, hm, parseDriverCard, type TachoAlert, type TachoCard } from
 import { computePrePayroll, type PrePayroll } from '@/lib/prePayroll';
 import { CATEGORY_INFO, type DriverCategory } from '@/lib/driverContract';
 import { driverKey, loadTachoMonth, matchDriver, rowToDay, saveTachoCard, type TachoRow } from '@/lib/tachoRecords';
+import { isVehicleUnitFile, parseVehicleUnit, type VuDownload } from '@/lib/tachoVehicle';
+import { archiveTachoFile, saveVehicleDays } from '@/lib/tachoArchive';
+import { TachoVehiclesCard } from '@/components/tachograph/TachoVehiclesCard';
 
 export interface TachoDriver { id: string; name: string; category: DriverCategory }
 
-interface Pending { file: string; card: TachoCard; driverId: string }
+interface Pending { file: string; raw: File; card: TachoCard; driverId: string }
+interface PendingVehicle { file: string; raw: File; vu: VuDownload }
 
 const fr = (d: string) => d.split('-').reverse().join('/');
 const n = (v: number) => v.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
@@ -36,6 +40,7 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
   const [month, setMonth] = useState(() => new Date().toISOString().slice(0, 7));
   const [selected, setSelected] = useState<string>('');
   const [pending, setPending] = useState<Pending[]>([]);
+  const [pendingVu, setPendingVu] = useState<PendingVehicle[]>([]);
   const [saving, setSaving] = useState(false);
 
   const { data: rows = [], isLoading, error } = useQuery({
@@ -71,15 +76,22 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
   const onFiles = async (files: FileList | null) => {
     if (!files?.length || !canEdit) return;
     const next: Pending[] = [];
+    const nextVu: PendingVehicle[] = [];
     for (const f of Array.from(files)) {
       try {
-        const card = parseDriverCard(await f.arrayBuffer());
-        next.push({ file: f.name, card, driverId: matchDriver(card, drivers)?.id ?? '' });
+        const buf = await f.arrayBuffer();
+        if (isVehicleUnitFile(buf)) {
+          nextVu.push({ file: f.name, raw: f, vu: parseVehicleUnit(buf) });
+          continue;
+        }
+        const card = parseDriverCard(buf);
+        next.push({ file: f.name, raw: f, card, driverId: matchDriver(card, drivers)?.id ?? '' });
       } catch (e) {
         toast.error(`${f.name} : ${(e as Error).message}`);
       }
     }
     setPending((p) => [...p, ...next]);
+    setPendingVu((p) => [...p, ...nextVu]);
   };
 
   const saveAll = async () => {
@@ -87,13 +99,28 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
     setSaving(true);
     try {
       let total = 0;
+      let archiveFailed = 0;
+      // Fichier d'origine archivé 12 mois ; un échec d'archivage n'empêche pas l'enregistrement.
+      const archive = async (f: File, kind: 'card' | 'vehicle', label: string | null, dates: string[]) => {
+        try { await archiveTachoFile(licenseId, f, kind, { label, periodStart: dates[0] ?? null, periodEnd: dates[dates.length - 1] ?? null }); }
+        catch { archiveFailed += 1; }
+      };
       for (const p of pending) {
         const d = p.driverId ? byId.get(p.driverId) : undefined;
         total += await saveTachoCard(licenseId, p.card, d ? { id: d.id, name: d.name } : null, p.file);
+        await archive(p.raw, 'card', [p.card.firstNames, p.card.surname].filter(Boolean).join(' ') || p.card.cardNumber, p.card.days.map((x) => x.date));
+      }
+      for (const p of pendingVu) {
+        total += await saveVehicleDays(licenseId, p.vu, p.file);
+        await archive(p.raw, 'vehicle', p.vu.registration || p.vu.vin, p.vu.days.map((x) => x.date));
       }
       toast.success(`${total} journée(s) enregistrée(s)`);
+      if (archiveFailed) toast.warning(`${archiveFailed} fichier(s) non archivé(s) : gardez une copie de votre côté.`);
       setPending([]);
+      setPendingVu([]);
       qc.invalidateQueries({ queryKey: ['tacho-days'] });
+      qc.invalidateQueries({ queryKey: ['tacho-vehicle-days'] });
+      qc.invalidateQueries({ queryKey: ['tacho-files'] });
     } catch (e) {
       toast.error(`Enregistrement impossible : ${(e as Error).message}`);
     } finally {
@@ -118,22 +145,22 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-bold"><Gauge className="h-6 w-6 text-primary" /> Relevés tachy</h1>
-          <p className="text-sm text-muted-foreground">Cartes conducteur importées : synthèse du mois pour la paie, détail jour par jour et infractions au règlement 561/2006.</p>
+          <p className="text-sm text-muted-foreground">Cartes conducteur et chronotachygraphes importés : synthèse du mois pour la paie, détail jour par jour, infractions au règlement 561/2006 et fichiers d'origine archivés.</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <input ref={input} type="file" accept=".ddd,.DDD,.c1b,.C1B,.tgd,.TGD,.esm,.ESM,.v1b,.V1B" multiple className="sr-only"
             onChange={(e) => { void onFiles(e.target.files); e.target.value = ''; }} />
           <Button variant="outline" className="gap-2" onClick={exportCsv} disabled={!months.length}><Download className="h-4 w-4" /> Export CSV du mois</Button>
           {canEdit
-            ? <Button className="gap-2" onClick={() => input.current?.click()}><FileUp className="h-4 w-4" /> Importer des cartes (.ddd)</Button>
+            ? <Button className="gap-2" onClick={() => input.current?.click()}><FileUp className="h-4 w-4" /> Importer des fichiers (.ddd)</Button>
             : <Badge variant="secondary" className="self-center">Consultation seule — import par la Direction ou les RH</Badge>}
         </div>
       </div>
 
-      {canEdit && pending.length > 0 && (
+      {canEdit && (pending.length > 0 || pendingVu.length > 0) && (
         <Card className="border-primary/40">
           <CardHeader className="pb-2">
-            <CardTitle className="text-base">{pending.length} carte(s) à enregistrer</CardTitle>
+            <CardTitle className="text-base">{[pending.length ? `${pending.length} carte(s)` : '', pendingVu.length ? `${pendingVu.length} fichier(s) véhicule` : ''].filter(Boolean).join(' et ')} à enregistrer</CardTitle>
             <CardDescription>Vérifiez le conducteur de chaque carte. Les journées déjà enregistrées sont mises à jour, pas dupliquées.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-2">
@@ -150,8 +177,16 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
                 </Select>
               </div>
             ))}
+            {pendingVu.map((p, i) => (
+              <div key={`vu-${p.file}-${i}`} className="flex flex-wrap items-center gap-3 rounded border p-2 text-sm">
+                <span className="min-w-48 font-medium">Véhicule {p.vu.registration || p.vu.vin || p.file}</span>
+                <span className="text-muted-foreground">{p.vu.days.length} jour(s) · tachygraphe {p.vu.generation === 2 ? 'intelligent' : '1re génération'}</span>
+                {p.vu.days.some((d) => d.drivingWithoutCardMin > 0) && <Badge variant="destructive">Conduite sans carte</Badge>}
+              </div>
+            ))}
+            <p className="text-xs text-muted-foreground">Les fichiers d'origine sont archivés 12 mois (obligation légale).</p>
             <div className="flex justify-end gap-2 pt-1">
-              <Button variant="outline" onClick={() => setPending([])}>Annuler</Button>
+              <Button variant="outline" onClick={() => { setPending([]); setPendingVu([]); }}>Annuler</Button>
               <Button onClick={saveAll} disabled={saving}>{saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Enregistrer</Button>
             </div>
           </CardContent>
@@ -300,6 +335,8 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
           </TabsContent>
         </Tabs>
       )}
+
+      <TachoVehiclesCard licenseId={licenseId} month={month} />
     </div>
   );
 }

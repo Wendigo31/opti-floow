@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAccountantAccess } from '@/hooks/useAccountantAccess';
 import { makeZip, type ZipEntry } from '@/lib/zip';
-import { PennylaneCard } from '@/components/accounting/PennylaneCard';
+import { PennylaneCard, type PurchaseDoc } from '@/components/accounting/PennylaneCard';
 
 /**
  * Comptabilité › Expert-comptable : dossier comptable du mois (ZIP déposé et
@@ -36,11 +36,14 @@ export function AccountantSpace({
   companyName,
   appName,
   buildFiles,
+  buildPurchases,
 }: {
   licenseId: string | null | undefined;
   companyName: string;
   appName: string;
   buildFiles: (period: string) => Promise<DossierBuild>;
+  /** Factures d'achat avec PDF à envoyer à Pennylane (OptiFret). */
+  buildPurchases?: (period: string) => Promise<PurchaseDoc[]>;
 }) {
   const acc = useAccountantAccess(licenseId);
   const [period, setPeriod] = useState(lastMonth());
@@ -125,7 +128,7 @@ export function AccountantSpace({
         </CardContent>
       </Card>
 
-      <PennylaneCard licenseId={licenseId} period={period} periodLabel={/^\d{4}-\d{2}$/.test(period) ? monthLabel(period) : period} buildFiles={buildFiles} />
+      <PennylaneCard licenseId={licenseId} period={period} periodLabel={/^\d{4}-\d{2}$/.test(period) ? monthLabel(period) : period} buildFiles={buildFiles} buildPurchases={buildPurchases} />
 
       <Card>
         <CardHeader>

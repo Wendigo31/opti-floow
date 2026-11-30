@@ -12,6 +12,15 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.17.0",
+    date: "2026-11-30",
+    title: "Chronotachygraphes et archives tachy",
+    changes: [
+      "Relevés tachy : import des fichiers du chronotachygraphe (véhicule), 1re génération et tachygraphe intelligent — kilométrage, conducteurs dont la carte était insérée, conduite sans carte signalée",
+      "Relevés tachy : chaque fichier .ddd importé (carte ou véhicule) est archivé tel quel au moins 12 mois, téléchargeable en cas de contrôle",
+    ],
+  },
+  {
     version: "2.16.0",
     date: "2026-11-30",
     title: "Km à vide, remplissage et Pennylane",

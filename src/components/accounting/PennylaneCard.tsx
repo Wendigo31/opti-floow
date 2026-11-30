@@ -28,11 +28,19 @@ const toBase64 = (d: ZipEntry['data']) => {
 };
 const fr = (iso?: string | null) => (iso ? new Date(iso).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) : '—');
 
-export function PennylaneCard({ licenseId, period, periodLabel, buildFiles }: {
+/** Facture d'achat avec son PDF d'origine (ex. facture d'un transporteur sous-traitant). */
+export interface PurchaseDoc {
+  key: string; pdf: Uint8Array; fileName: string; supplier: string; supplierSiren?: string | null;
+  number: string; date: string; deadline: string; ht: number; tax: number; ttc: number;
+}
+
+export function PennylaneCard({ licenseId, period, periodLabel, buildFiles, buildPurchases }: {
   licenseId: string | null | undefined;
   period: string;
   periodLabel: string;
   buildFiles: (period: string) => Promise<{ files: ZipEntry[] }>;
+  /** Factures d'achat du mois avec leur PDF (OptiFret : factures des transporteurs). */
+  buildPurchases?: (period: string) => Promise<PurchaseDoc[]>;
 }) {
   const [status, setStatus] = useState<Status | null>(null);
   const [missing, setMissing] = useState(false);
@@ -77,15 +85,24 @@ export function PennylaneCard({ licenseId, period, periodLabel, buildFiles }: {
     let sent = 0, already = 0, failed = 0;
     try {
       const docs = invoiceFiles((await buildFiles(period)).files);
-      if (!docs.length) { toast.info(`Aucune facture émise en ${periodLabel}.`); return; }
-      for (const [i, d] of docs.entries()) {
-        setProgress(`${i + 1} / ${docs.length}`);
+      const purchases = buildPurchases ? await buildPurchases(period) : [];
+      if (!docs.length && !purchases.length) { toast.info(`Aucune facture en ${periodLabel}.`); return; }
+      const jobs: { label: string; body: Record<string, unknown> }[] = [
+        ...docs.map((d) => ({ label: d.name.split('/').pop() || d.name, body: { action: 'send', name: `${period}/${d.name}`, pdf_base64: toBase64(d.data) } })),
+        ...purchases.map((p) => ({
+          label: `${p.supplier} n° ${p.number}`,
+          body: { action: 'send-supplier', name: `achats/${p.key}`, pdf_base64: toBase64(p.pdf), supplier_name: p.supplier, supplier_siren: p.supplierSiren ?? null,
+            invoice_number: p.number, date: p.date, deadline: p.deadline, amount_ht: p.ht, tax: p.tax, total: p.ttc },
+        })),
+      ];
+      for (const [i, j] of jobs.entries()) {
+        setProgress(`${i + 1} / ${jobs.length}`);
         try {
-          const r = await call({ action: 'send', name: `${period}/${d.name}`, pdf_base64: toBase64(d.data) });
+          const r = await call(j.body);
           if (r.already) already += 1; else sent += 1;
         } catch (e) {
           failed += 1;
-          if (failed === 1) toast.error(`${d.name.split('/').pop()} : ${(e as Error).message}`);
+          if (failed === 1) toast.error(`${j.label} : ${(e as Error).message}`);
         }
       }
       const parts = [`${sent} envoyé${sent > 1 ? 's' : ''}`, already ? `${already} déjà dans Pennylane` : '', failed ? `${failed} en erreur` : ''].filter(Boolean);
@@ -97,7 +114,7 @@ export function PennylaneCard({ licenseId, period, periodLabel, buildFiles }: {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base"><Link2 className="h-4 w-4" /> Pennylane</CardTitle>
-        <CardDescription>Envoyez vos factures et avoirs (Factur-X) directement dans votre Pennylane : votre expert-comptable n'a plus rien à ressaisir.</CardDescription>
+        <CardDescription>Envoyez vos factures et avoirs (Factur-X){buildPurchases ? ', et les factures de vos transporteurs dont le PDF est joint,' : ''} directement dans votre Pennylane : votre expert-comptable n'a plus rien à ressaisir. Le FEC reste dans le dossier du mois : Pennylane tient sa propre comptabilité.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {missing ? (
@@ -128,7 +145,7 @@ export function PennylaneCard({ licenseId, period, periodLabel, buildFiles }: {
                 {busy === 'connect' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Link2 className="h-4 w-4" />} Connecter
               </Button>
             </div>
-            <p className="text-xs text-muted-foreground">Dans Pennylane : Paramètres › Connectivité › Développeurs › Générer un token, avec le droit « Factures clients » en lecture et écriture. La clé est conservée sur nos serveurs et n'est plus jamais affichée.</p>
+            <p className="text-xs text-muted-foreground">Dans Pennylane : Paramètres › Connectivité › Développeurs › Générer un token, avec les droits « Factures clients »{buildPurchases ? ', « Factures fournisseurs » et « Fournisseurs »' : ''} en lecture et écriture. La clé est conservée sur nos serveurs et n'est plus jamais affichée.</p>
           </div>
         )}
       </CardContent>
