@@ -12,6 +12,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.19.1",
+    date: "2026-11-30",
+    title: "Sécurité des dépendances",
+    changes: [
+      "Outils de construction mis à jour (Vite 8) : plus aucune faille connue grave dans les dépendances",
+    ],
+  },
+  {
     version: "2.19.0",
     date: "2026-11-30",
     title: "Langues : grands écrans",
