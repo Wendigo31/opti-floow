@@ -100,7 +100,7 @@ create index if not exists client_statements_license_idx on public.client_statem
 alter table public.client_statements enable row level security;
 drop policy if exists client_statements_office on public.client_statements;
 create policy client_statements_office on public.client_statements for all to authenticated
-  using (license_id = public.get_user_license_id()) with check (license_id = public.get_user_license_id());
+  using (public._my_role_in(license_id) is not null) with check (public._my_role_in(license_id) is not null);
 
 -- Lecture publique d'un relevé par son lien (sans connexion).
 create or replace function public.statement_view(p_token text)
