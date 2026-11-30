@@ -130,93 +130,19 @@ export async function handleValidate(body: any, supabase: any, req: Request, cli
     .eq("license_id", license.id)
     .maybeSingle();
 
-  // Compte avec mot de passe personnel (connexion email + mot de passe) : l'ancienne
-  // connexion par identifiant société remplacerait ce mot de passe. On la refuse.
+  // L'utilisateur doit être connecté avec son compte personnel (email + mot de passe), et
+  // ce compte doit être celui de l'email demandé. Avant, le code société suffisait : le serveur
+  // créait le compte (ou remplaçait son mot de passe par le code) et ouvrait la session, si bien
+  // que n'importe qui connaissant le code et l'email d'un salarié se connectait à sa place.
+  let authUserId: string | null = null;
   {
-    const { data: personal } = await supabase
-      .from("company_users")
-      .select("id")
-      .eq("license_id", license.id)
-      .ilike("email", normalizedEmail)
-      .or("password_set_at.not.is.null,must_change_password.eq.true")
-      .maybeSingle();
-    if (personal) {
-      return errorResponse("Ce compte a un mot de passe personnel : connectez-vous avec votre email et votre mot de passe.", 403);
+    const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+    const { data } = jwt.split(".").length === 3 ? await supabase.auth.getUser(jwt) : { data: null };
+    const user = data?.user;
+    if (!user || String(user.email || "").toLowerCase() !== normalizedEmail) {
+      return errorResponse("Connectez-vous avec votre email et votre mot de passe personnel.", 403);
     }
-  }
-
-  // --- Supabase Auth Integration ---
-  let authSession = null;
-  let authUserId = null;
-
-  try {
-    console.log("[validate-license] Attempting to sign in user:", normalizedEmail);
-    const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
-      email: normalizedEmail, password: normalizedCode,
-    });
-
-    if (signInError) {
-      console.log("[validate-license] Sign-in failed, attempting to create user:", signInError.message);
-      const { data: newUser, error: createError } = await supabase.auth.admin.createUser({
-        email: normalizedEmail, password: normalizedCode, email_confirm: true,
-        user_metadata: {
-          license_id: license.id, first_name: license.first_name,
-          last_name: license.last_name, company_name: license.company_name, plan_type: license.plan_type,
-        },
-      });
-
-      if (createError) {
-        if (createError.message.includes('already been registered') || createError.message.includes('already exists')) {
-          console.log("[validate-license] User exists, attempting password update");
-          const { data: { users } } = await supabase.auth.admin.listUsers();
-          const existingUser = users?.find((u: any) => u.email === normalizedEmail);
-
-          if (existingUser) {
-            const { error: updateError } = await supabase.auth.admin.updateUserById(existingUser.id, {
-              password: normalizedCode,
-              user_metadata: {
-                license_id: license.id, first_name: license.first_name,
-                last_name: license.last_name, company_name: license.company_name, plan_type: license.plan_type,
-              },
-            });
-
-            if (!updateError) {
-              const { data: retrySignIn, error: retryError } = await supabase.auth.signInWithPassword({
-                email: normalizedEmail, password: normalizedCode,
-              });
-              if (!retryError && retrySignIn.session) {
-                authSession = retrySignIn.session;
-                authUserId = retrySignIn.user?.id;
-                console.log("[validate-license] User signed in after password update");
-              }
-            }
-          }
-        } else {
-          console.error("[validate-license] Failed to create user:", createError);
-        }
-      } else if (newUser?.user) {
-        console.log("[validate-license] User created, signing in");
-        const { data: newSignIn, error: newSignInError } = await supabase.auth.signInWithPassword({
-          email: normalizedEmail, password: normalizedCode,
-        });
-        if (!newSignInError && newSignIn.session) {
-          authSession = newSignIn.session;
-          authUserId = newSignIn.user?.id;
-        }
-      }
-    } else if (signInData.session) {
-      authSession = signInData.session;
-      authUserId = signInData.user?.id;
-      console.log("[validate-license] User signed in successfully");
-      await supabase.auth.admin.updateUserById(authUserId, {
-        user_metadata: {
-          license_id: license.id, first_name: license.first_name,
-          last_name: license.last_name, company_name: license.company_name, plan_type: license.plan_type,
-        },
-      });
-    }
-  } catch (authError) {
-    console.error("[validate-license] Auth error (non-blocking):", authError);
+    authUserId = user.id;
   }
 
   // Update activation info
@@ -255,7 +181,12 @@ export async function handleValidate(body: any, supabase: any, req: Request, cli
             .from("company_users").select("id").eq("license_id", license.id).eq("role", "direction").maybeSingle();
 
           const isLicenseOwnerEmail = license.email === normalizedEmail;
-          const role = (!existingDirection && isLicenseOwnerEmail) ? 'direction' : 'exploitation';
+          // Seul le titulaire de la licence peut entrer sans invitation (et seulement s'il n'y a pas
+          // encore de Direction) : avant, n'importe quel compte connaissant le code s'ajoutait.
+          if (existingDirection || !isLicenseOwnerEmail) {
+            return errorResponse("Email non associé à cette société : demandez une invitation à la Direction.", 403);
+          }
+          const role = 'direction';
 
           const { error: insertError } = await supabase.from("company_users").insert({
             license_id: license.id, user_id: authUserId, email: normalizedEmail, role,
@@ -283,19 +214,19 @@ export async function handleValidate(body: any, supabase: any, req: Request, cli
     user_agent: userAgent.substring(0, 500), device_type: deviceType, success: true,
   });
 
-  console.log("[validate-license] License validated successfully for:", normalizedEmail, "with auth:", !!authSession);
+  console.log("[validate-license] License validated successfully for:", normalizedEmail, "with auth:", !!authUserId);
 
   // Fetch user-specific feature overrides
   let userFeatureOverrides: { feature_key: string; enabled: boolean }[] = [];
   let userRole: string | null = null;
 
-  if (authSession?.user?.id) {
+  if (authUserId) {
     try {
       const { data: companyUser } = await supabase
         .from("company_users")
         .select("id, role")
         .eq("license_id", license.id)
-        .eq("user_id", authSession.user.id)
+        .eq("user_id", authUserId)
         .maybeSingle();
 
       if (companyUser) {
@@ -334,13 +265,7 @@ export async function handleValidate(body: any, supabase: any, req: Request, cli
     userFeatureOverrides: userFeatureOverrides.length > 0 ? userFeatureOverrides : null,
   };
 
-  if (authSession) {
-    responsePayload.session = {
-      access_token: authSession.access_token, refresh_token: authSession.refresh_token,
-      expires_in: authSession.expires_in, expires_at: authSession.expires_at,
-      user: { id: authSession.user?.id, email: authSession.user?.email },
-    };
-  }
+  // Plus de session renvoyée : l'utilisateur garde celle de son compte personnel.
 
   return jsonResponse(responsePayload);
 }
