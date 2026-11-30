@@ -19,3 +19,7 @@ drop policy if exists payroll_settings_rw on public.payroll_settings;
 create policy payroll_settings_payroll on public.payroll_settings for all to authenticated
   using (public._my_role_in(license_id) in ('direction', 'rh', 'comptabilite'))
   with check (public._my_role_in(license_id) in ('direction', 'rh', 'comptabilite'));
+
+-- Les règles ci-dessus appellent _my_role_in : les utilisateurs connectés doivent pouvoir l’exécuter
+-- (elle ne renvoie que le rôle de la personne connectée dans la société demandée).
+grant execute on function public._my_role_in(uuid) to authenticated;
