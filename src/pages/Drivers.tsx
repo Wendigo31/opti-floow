@@ -38,6 +38,7 @@ import { DeclareAbsenceDialog } from '@/components/drivers/DeclareAbsenceDialog'
 import { DriverForm } from '@/components/drivers/DriverForm';
 import { DriverCategoryTab } from '@/components/drivers/DriverCategoryTab';
 import { PAY_FIELDS, type DriverContractType, type ExtendedDriver } from '@/types/driver';
+import { t } from '@/lib/i18n';
 
 export default function Drivers() {
   const { canManage, deny } = useCanManage('drivers');
@@ -177,7 +178,7 @@ export default function Drivers() {
       clearSelection();
     } catch (error) {
       console.error('Error bulk deleting drivers:', error);
-      toast.error('Erreur lors de la suppression');
+      toast.error(t("Erreur lors de la suppression"));
     } finally {
       setIsDeletingBulk(false);
     }
@@ -230,7 +231,7 @@ export default function Drivers() {
       return true;
     } catch (e) {
       console.error('Merge drivers error:', e);
-      toast.error('Erreur lors de la fusion');
+      toast.error(t("Erreur lors de la fusion"));
       return false;
     }
   };
@@ -713,14 +714,14 @@ export default function Drivers() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Gestion des conducteurs</h1>
+          <h1 className="text-3xl font-bold text-foreground">{t("Gestion des conducteurs")}</h1>
           <p className="text-muted-foreground mt-1">
-            Configurez vos conducteurs et leurs coûts
+            {t("Configurez vos conducteurs et leurs coûts")}
           </p>
           {!isUnlimited('maxDrivers') && !canAddDriver && (
             <p className="text-xs text-warning mt-1 flex items-center gap-1">
               <Lock className="w-3 h-3" />
-              Limite de conducteurs atteinte
+              {t("Limite de conducteurs atteinte")}
             </p>
           )}
         </div>
@@ -728,16 +729,16 @@ export default function Drivers() {
           {!isUnlimited('maxDrivers') && !canAddDriver && (
             <Button variant="outline" size="sm" onClick={() => navigate('/settings')} className="gap-2">
               <Sparkles className="w-4 h-4" />
-              Débloquer plus de conducteurs
+              {t("Débloquer plus de conducteurs")}
             </Button>
           )}
          <Button variant="outline" size="sm" onClick={() => setIsDeclareAbsenceOpen(true)} className="gap-2">
            <CalendarOff className="w-4 h-4 text-amber-500" />
-           Déclarer une absence
+           {t("Déclarer une absence")}
          </Button>
          <Button variant="outline" size="sm" onClick={() => setIsImportDialogOpen(true)} className="gap-2">
            <Upload className="w-4 h-4" />
-           Importer Excel
+           {t("Importer Excel")}
          </Button>
         </div>
       </div>
@@ -747,7 +748,7 @@ export default function Drivers() {
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
-            placeholder="Rechercher un conducteur..."
+            placeholder={t("Rechercher un conducteur...")}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="pl-10"
@@ -756,12 +757,12 @@ export default function Drivers() {
         <Select value={sortBy} onValueChange={(v) => setSortBy(v as typeof sortBy)}>
           <SelectTrigger className="w-[180px]">
             <ArrowUpDown className="w-4 h-4 mr-2" />
-            <SelectValue placeholder="Trier par" />
+            <SelectValue placeholder={t("Trier par")} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="name">Alphabétique</SelectItem>
-            <SelectItem value="contract">Contrat / Agence</SelectItem>
-            <SelectItem value="cost">Coût mensuel</SelectItem>
+            <SelectItem value="name">{t("Alphabétique")}</SelectItem>
+            <SelectItem value="contract">{t("Contrat / Agence")}</SelectItem>
+            <SelectItem value="cost">{t("Coût mensuel")}</SelectItem>
           </SelectContent>
         </Select>
         <div className="flex items-center gap-1 border rounded-md p-1">
@@ -799,27 +800,27 @@ export default function Drivers() {
             </span>
             <Button variant="ghost" size="sm" onClick={clearSelection}>
               <X className="w-4 h-4 mr-1" />
-              Annuler
+              {t("Annuler")}
             </Button>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Button variant="outline" size="sm" onClick={selectAllVisible}>
               <CheckSquare className="w-4 h-4 mr-2" />
-              Tout sélectionner
+              {t("Tout sélectionner")}
             </Button>
             {checkedDriverIds.size >= 2 && (
               <Button variant="outline" size="sm" onClick={() => setMergeOpen(true)} className="gap-2">
                 <Merge className="w-4 h-4" />
-                Fusionner
+                {t("Fusionner")}
               </Button>
             )}
             <Button onClick={() => setIsAssignDialogOpen(true)} className="gap-2">
               <UserPlus className="w-4 h-4" />
-              Assigner
+              {t("Assigner")}
             </Button>
             <Button variant="outline" size="sm" onClick={handleDuplicate} className="gap-2">
               <Copy className="w-4 h-4" />
-              Dupliquer
+              {t("Dupliquer")}
             </Button>
             <Button 
               variant="destructive" 
@@ -864,7 +865,7 @@ export default function Drivers() {
             </TabsTrigger>
             <TabsTrigger value="absences" className="gap-2">
               <CalendarOff className="w-4 h-4" />
-              <span className="hidden sm:inline">Absences</span>
+              <span className="hidden sm:inline">{t("Absences")}</span>
             </TabsTrigger>
             {uncreatedDrivers.length > 0 && (
               <TabsTrigger value="uncreated" className="gap-2">
@@ -904,8 +905,8 @@ export default function Drivers() {
             formSlot={driverFormSlot}
             emptyState={{
               icon: User,
-              title: 'Aucun conducteur CDI',
-              description: 'Commencez par ajouter un conducteur pour calculer les coûts salariaux.',
+              title: t("Aucun conducteur CDI"),
+              description: t("Commencez par ajouter un conducteur pour calculer les coûts salariaux."),
               ctaLabel: 'Ajouter un conducteur',
             }}
             onAdd={handleAdd}
@@ -935,8 +936,8 @@ export default function Drivers() {
             formSlot={driverFormSlot}
             emptyState={{
               icon: User,
-              title: 'Aucun conducteur CDD',
-              description: 'Ajoutez des conducteurs en contrat CDD.',
+              title: t("Aucun conducteur CDD"),
+              description: t("Ajoutez des conducteurs en contrat CDD."),
               ctaLabel: 'Ajouter un conducteur CDD',
             }}
             onAdd={handleAdd}
@@ -966,8 +967,8 @@ export default function Drivers() {
             formSlot={driverFormSlot}
             emptyState={{
               icon: Users2,
-              title: 'Aucun intérimaire',
-              description: 'Ajoutez des conducteurs intérimaires avec leur coût agence.',
+              title: t("Aucun intérimaire"),
+              description: t("Ajoutez des conducteurs intérimaires avec leur coût agence."),
               ctaLabel: 'Ajouter un intérimaire',
             }}
             onAdd={handleAdd}
@@ -997,8 +998,8 @@ export default function Drivers() {
             formSlot={driverFormSlot}
             emptyState={{
               icon: User,
-              title: 'Aucun profil "Autre"',
-              description: 'Ajoutez des profils non-conducteurs à utiliser dans le planning (ex: responsable, accompagnateur).',
+              title: t("Aucun profil \"Autre\""),
+              description: t("Ajoutez des profils non-conducteurs à utiliser dans le planning (ex: responsable, accompagnateur)."),
               ctaLabel: 'Ajouter un profil',
             }}
             onAdd={handleAdd}
@@ -1028,8 +1029,8 @@ export default function Drivers() {
             formSlot={driverFormSlot}
             emptyState={{
               icon: Sparkles,
-              title: 'Aucun joker / polyvalent',
-              description: 'Ajoutez des conducteurs polyvalents pouvant remplacer sur différentes lignes.',
+              title: t("Aucun joker / polyvalent"),
+              description: t("Ajoutez des conducteurs polyvalents pouvant remplacer sur différentes lignes."),
               ctaLabel: 'Ajouter un joker',
             }}
             onAdd={handleAdd}
@@ -1052,21 +1053,21 @@ export default function Drivers() {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <p className="text-sm text-muted-foreground">
-                Ces conducteurs ont été détectés lors de l'import du planning mais n'existent pas encore dans votre base.
+                {t("Ces conducteurs ont été détectés lors de l'import du planning mais n'existent pas encore dans votre base.")}
               </p>
               <Button variant="outline" size="sm" onClick={clearUncreated}>
                 <Trash2 className="w-4 h-4 mr-2" />
-                Tout effacer
+                {t("Tout effacer")}
               </Button>
             </div>
             <div className="glass-card overflow-hidden">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Nom du conducteur</TableHead>
-                    <TableHead>Source</TableHead>
-                    <TableHead>Détecté le</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
+                    <TableHead>{t("Nom du conducteur")}</TableHead>
+                    <TableHead>{t("Source")}</TableHead>
+                    <TableHead>{t("Détecté le")}</TableHead>
+                    <TableHead className="text-right">{t("Actions")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -1090,7 +1091,7 @@ export default function Drivers() {
                             }}
                           >
                             <Plus className="w-4 h-4 mr-1" />
-                            Créer CDI
+                            {t("Créer CDI")}
                           </Button>
                           <Button
                             size="sm"
@@ -1103,7 +1104,7 @@ export default function Drivers() {
                             }}
                           >
                             <Plus className="w-4 h-4 mr-1" />
-                            Créer Intérim
+                            {t("Créer Intérim")}
                           </Button>
                           <Button
                             size="icon"
@@ -1131,8 +1132,8 @@ export default function Drivers() {
        <DataImportDialog
          open={isImportDialogOpen}
          onOpenChange={setIsImportDialogOpen}
-         title="Importer des conducteurs"
-         description="Votre fichier Excel ou CSV, quelle que soit sa forme : les colonnes sont reconnues automatiquement. Vous pouvez aussi partir du modèle."
+         title={t("Importer des conducteurs")}
+         description={t("Votre fichier Excel ou CSV, quelle que soit sa forme : les colonnes sont reconnues automatiquement. Vous pouvez aussi partir du modèle.")}
          fields={DRIVER_FIELDS}
          templateName="modele-conducteurs-optiflow"
          templateExamples={DRIVER_TEMPLATE_EXAMPLES}

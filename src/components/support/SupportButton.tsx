@@ -41,6 +41,7 @@ import {
 } from "@/lib/support";
 import { setVisibleInterval } from '@/lib/visibleInterval';
 import { OptiGroupLink } from "./OptiGroupLink";
+import { t } from '@/lib/i18n';
 
 const KIND_ICONS = {
   bug: Bug,
@@ -117,8 +118,8 @@ export function SupportButton({
     return setVisibleInterval(() => void load(), open ? 15_000 : 5 * 60_000);
   }, [load, open]);
 
-  const unread = threads.filter((t) => t.unread).length;
-  const current = threads.find((t) => t.id === view) ?? null;
+  const unread = threads.filter((tt) => tt.unread).length;
+  const current = threads.find((tt) => tt.id === view) ?? null;
 
   useEffect(() => {
     if (current?.unread)
@@ -215,10 +216,10 @@ export function SupportButton({
         type="button"
         onClick={() => setOpen(true)}
         className="flex items-center gap-2 rounded-full border bg-card px-3 py-2 text-sm shadow-lg hover:bg-accent"
-        aria-label="Support : signaler un bug ou discuter avec un administrateur"
+        aria-label={t("Support : signaler un bug ou discuter avec un administrateur")}
       >
         <LifeBuoy className="h-4 w-4 text-primary" />
-        <span className="hidden sm:inline">Support</span>
+        <span className="hidden sm:inline">{t("Support")}</span>
         {unread > 0 && (
           <span className="rounded-full bg-primary px-1.5 text-[10px] font-bold text-primary-foreground">
             {unread}
@@ -231,12 +232,12 @@ export function SupportButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        title="Support : signaler un bug ou discuter avec un administrateur"
-        aria-label="Support"
+        title={t("Support : signaler un bug ou discuter avec un administrateur")}
+        aria-label={t("Support")}
         className={`relative flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground ${collapsed ? "justify-center px-0" : ""}`}
       >
         <LifeBuoy className="h-4 w-4 shrink-0" />
-        {!collapsed && <span className="flex-1 text-left">Support</span>}
+        {!collapsed && <span className="flex-1 text-left">{t("Support")}</span>}
         {unread > 0 && (
           <span
             className={`rounded-full bg-primary px-1.5 text-[10px] font-bold text-primary-foreground ${collapsed ? "absolute right-1 top-1" : ""}`}
@@ -269,7 +270,7 @@ export function SupportButton({
                 <button
                   type="button"
                   onClick={() => setView("home")}
-                  aria-label="Retour"
+                  aria-label={t("Retour")}
                   className="rounded p-1 hover:bg-accent"
                 >
                   <ArrowLeft className="h-4 w-4" />
@@ -314,31 +315,31 @@ export function SupportButton({
               {threads.length > 0 && (
                 <div>
                   <p className="mb-1 text-xs font-medium text-muted-foreground">
-                    Mes demandes
+                    {t("Mes demandes")}
                   </p>
                   <ul className="divide-y rounded-lg border">
-                    {threads.map((t) => {
-                      const Icon = KIND_ICONS[t.kind];
+                    {threads.map((tt) => {
+                      const Icon = KIND_ICONS[tt.kind];
                       return (
-                        <li key={t.id}>
+                        <li key={tt.id}>
                           <button
                             type="button"
-                            onClick={() => setView(t.id)}
+                            onClick={() => setView(tt.id)}
                             className="flex w-full items-center gap-2 p-2.5 text-left text-sm hover:bg-accent"
                           >
                             <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
                             <span className="min-w-0 flex-1">
                               <span className="block truncate font-medium">
-                                {t.subject}
+                                {tt.subject}
                               </span>
                               <span className="block text-xs text-muted-foreground">
-                                {STATUS[t.status]} · {time(t.last_message_at)}
+                                {STATUS[tt.status]} · {time(tt.last_message_at)}
                               </span>
                             </span>
-                            {t.unread && (
+                            {tt.unread && (
                               <span
                                 className="h-2 w-2 rounded-full bg-primary"
-                                aria-label="Nouvelle réponse"
+                                aria-label={t("Nouvelle réponse")}
                               />
                             )}
                           </button>
@@ -366,14 +367,14 @@ export function SupportButton({
                 <div className="grid gap-2 sm:grid-cols-2">
                   <Input
                     type="email"
-                    placeholder="Votre email *"
+                    placeholder={t("Votre email *")}
                     autoComplete="email"
                     value={email}
                     maxLength={200}
                     onChange={(e) => setEmail(e.target.value)}
                   />
                   <Input
-                    placeholder="Nom et société"
+                    placeholder={t("Nom et société")}
                     autoComplete="name"
                     value={name}
                     maxLength={120}
@@ -385,7 +386,7 @@ export function SupportButton({
               {kind === "bug" && (
                 <>
                   <fieldset className="space-y-1.5">
-                    <legend className="mb-1.5 text-xs font-medium text-muted-foreground">Gravité</legend>
+                    <legend className="mb-1.5 text-xs font-medium text-muted-foreground">{t("Gravité")}</legend>
                     <div className="grid gap-1.5 sm:grid-cols-3">
                       {(Object.keys(SEVERITY) as Severity[]).map((k) => {
                         const [title, hint] = SEVERITY[k].split(" — ");
@@ -410,16 +411,16 @@ export function SupportButton({
                       })}
                     </div>
                   </fieldset>
-                  <Field label="Ce qui s'est passé *">
+                  <Field label={t("Ce qui s'est passé *")}>
                     <Textarea
                       rows={3}
-                      placeholder="Ex. : en validant la facture, la page reste blanche et affiche « erreur 500 »."
+                      placeholder={t("Ex. : en validant la facture, la page reste blanche et affiche « erreur 500 ».")}
                       value={body}
                       maxLength={2500}
                       onChange={(e) => setBody(e.target.value)}
                     />
                   </Field>
-                  <Field label="Étapes pour reproduire">
+                  <Field label={t("Étapes pour reproduire")}>
                     <Textarea
                       rows={3}
                       placeholder={"1. Ouvrir Factures\n2. Choisir le client Dupont\n3. Cliquer sur Valider"}
@@ -429,15 +430,15 @@ export function SupportButton({
                     />
                   </Field>
                   <div className="grid gap-3 sm:grid-cols-2">
-                    <Field label="Résultat attendu">
+                    <Field label={t("Résultat attendu")}>
                       <Input
-                        placeholder="Ex. : la facture est créée"
+                        placeholder={t("Ex. : la facture est créée")}
                         value={expected}
                         maxLength={500}
                         onChange={(e) => setExpected(e.target.value)}
                       />
                     </Field>
-                    <Field label="Ça arrive">
+                    <Field label={t("Ça arrive")}>
                       <select
                         className="h-10 w-full rounded-md border bg-background px-3 text-sm"
                         value={frequency}
@@ -456,25 +457,25 @@ export function SupportButton({
 
               {kind === "question" && (
                 <>
-                  <Field label="Sujet">
+                  <Field label={t("Sujet")}>
                     <div className="flex flex-wrap gap-1.5">
-                      {QUESTION_TOPICS.map((t) => (
+                      {QUESTION_TOPICS.map((tt) => (
                         <button
-                          key={t}
+                          key={tt}
                           type="button"
-                          aria-pressed={topic === t}
-                          onClick={() => setTopic(t)}
-                          className={`rounded-full border px-3 py-1 text-xs transition-colors ${topic === t ? "border-primary bg-primary/10 text-foreground" : "text-muted-foreground hover:bg-accent"}`}
+                          aria-pressed={topic === tt}
+                          onClick={() => setTopic(tt)}
+                          className={`rounded-full border px-3 py-1 text-xs transition-colors ${topic === tt ? "border-primary bg-primary/10 text-foreground" : "text-muted-foreground hover:bg-accent"}`}
                         >
-                          {t}
+                          {tt}
                         </button>
                       ))}
                     </div>
                   </Field>
-                  <Field label="Votre question *">
+                  <Field label={t("Votre question *")}>
                     <Textarea
                       rows={5}
-                      placeholder="Expliquez ce que vous cherchez à faire."
+                      placeholder={t("Expliquez ce que vous cherchez à faire.")}
                       value={body}
                       maxLength={4000}
                       onChange={(e) => setBody(e.target.value)}
@@ -485,10 +486,10 @@ export function SupportButton({
 
               {kind === "chat" && (
                 <>
-                  <Field label="Votre message *">
+                  <Field label={t("Votre message *")}>
                     <Textarea
                       rows={5}
-                      placeholder="Bonjour, je souhaiterais…"
+                      placeholder={t("Bonjour, je souhaiterais…")}
                       value={body}
                       maxLength={4000}
                       onChange={(e) => setBody(e.target.value)}
@@ -501,12 +502,12 @@ export function SupportButton({
                       checked={callback}
                       onChange={(e) => setCallback(e.target.checked)}
                     />
-                    Je préfère être rappelé par téléphone
+                    {t("Je préfère être rappelé par téléphone")}
                   </label>
                   {callback && (
                     <Input
                       type="tel"
-                      placeholder="Votre numéro"
+                      placeholder={t("Votre numéro")}
                       value={phone}
                       maxLength={30}
                       onChange={(e) => setPhone(e.target.value)}
@@ -515,9 +516,9 @@ export function SupportButton({
                 </>
               )}
 
-              <Field label="Titre (facultatif)">
+              <Field label={t("Titre (facultatif)")}>
                 <Input
-                  placeholder="Résumé en quelques mots"
+                  placeholder={t("Résumé en quelques mots")}
                   value={subject}
                   maxLength={140}
                   onChange={(e) => setSubject(e.target.value)}
@@ -535,7 +536,7 @@ export function SupportButton({
                       <button
                         type="button"
                         onClick={() => setShots((p) => p.filter((_, j) => j !== i))}
-                        aria-label="Retirer la capture"
+                        aria-label={t("Retirer la capture")}
                         className="absolute right-0.5 top-0.5 rounded-full bg-background/90 p-0.5 shadow"
                       >
                         <X className="h-3 w-3" />
@@ -549,7 +550,7 @@ export function SupportButton({
                       className="flex h-16 w-24 flex-col items-center justify-center gap-1 rounded-md border border-dashed text-[11px] text-muted-foreground hover:bg-accent"
                     >
                       <ImagePlus className="h-4 w-4" />
-                      Ajouter
+                      {t("Ajouter")}
                     </button>
                   )}
                   <input
@@ -575,15 +576,13 @@ export function SupportButton({
                     onChange={(e) => setAllowSession(e.target.checked)}
                   />
                   <span>
-                    <span className="font-medium">J'autorise le support à ouvrir ma session</span> pour
-                    reproduire le problème (accès tracé, fermé automatiquement après 2 h).
+                    <span className="font-medium">{t("J'autorise le support à ouvrir ma session")}</span> {t("pour reproduire le problème (accès tracé, fermé automatiquement après 2 h).")}
                   </span>
                 </label>
               )}
               {kind === "bug" && (
                 <p className="text-xs text-muted-foreground">
-                  La page affichée, votre navigateur et les dernières erreurs techniques sont joints
-                  automatiquement.
+                  {t("La page affichée, votre navigateur et les dernières erreurs techniques sont joints automatiquement.")}
                 </p>
               )}
               {error && <p className="text-sm text-destructive">{error}</p>}
@@ -631,7 +630,7 @@ export function SupportButton({
               <div className="flex gap-2">
                 <Textarea
                   rows={2}
-                  placeholder="Votre réponse"
+                  placeholder={t("Votre réponse")}
                   value={body}
                   maxLength={5000}
                   onChange={(e) => setBody(e.target.value)}
@@ -643,7 +642,7 @@ export function SupportButton({
                 <Button
                   onClick={() => void reply()}
                   disabled={busy || !body.trim()}
-                  aria-label="Envoyer"
+                  aria-label={t("Envoyer")}
                 >
                   {busy ? (
                     <Loader2 className="h-4 w-4 animate-spin" />

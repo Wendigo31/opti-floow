@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { AlertTriangle, Merge, ChevronDown, ChevronUp, Check, X, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n';
 
 export interface DuplicateItem {
   id: string;
@@ -178,7 +179,7 @@ export function DuplicateDetectionBanner({
                       variant="ghost"
                       className="h-7 w-7 p-0"
                       onClick={() => handleDismiss(group.key)}
-                      title="Ignorer"
+                      title={t("Ignorer")}
                     >
                       <X className="h-3 w-3" />
                     </Button>

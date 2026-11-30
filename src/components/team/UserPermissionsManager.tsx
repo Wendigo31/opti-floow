@@ -28,31 +28,32 @@ import {
   Save,
 } from 'lucide-react';
 import { TeamMember, ROLE_LABELS } from '@/types/team';
+import { t } from '@/lib/i18n';
 
 // Feature definitions for granular permissions
 const PERMISSION_FEATURES = {
   // Page access
-  page_calculator: { label: 'Calculateur', icon: Calculator, category: 'Pages' },
-  page_itinerary: { label: 'Itinéraire', icon: Route, category: 'Pages' },
-  page_tours: { label: 'Tournées', icon: Route, category: 'Pages' },
-  page_dashboard: { label: 'Tableau de bord', icon: BarChart3, category: 'Pages' },
-  page_forecast: { label: 'Prévisionnel', icon: TrendingUp, category: 'Pages' },
-  page_vehicles: { label: 'Véhicules', icon: Truck, category: 'Pages' },
-  page_drivers: { label: 'Conducteurs', icon: Users, category: 'Pages' },
-  page_charges: { label: 'Charges', icon: Building2, category: 'Pages' },
-  page_clients: { label: 'Clients', icon: UserCircle, category: 'Pages' },
+  page_calculator: { label: t("Calculateur"), icon: Calculator, category: 'Pages' },
+  page_itinerary: { label: t("Itinéraire"), icon: Route, category: 'Pages' },
+  page_tours: { label: t("Tournées"), icon: Route, category: 'Pages' },
+  page_dashboard: { label: t("Tableau de bord"), icon: BarChart3, category: 'Pages' },
+  page_forecast: { label: t("Prévisionnel"), icon: TrendingUp, category: 'Pages' },
+  page_vehicles: { label: t("Véhicules"), icon: Truck, category: 'Pages' },
+  page_drivers: { label: t("Conducteurs"), icon: Users, category: 'Pages' },
+  page_charges: { label: t("Charges"), icon: Building2, category: 'Pages' },
+  page_clients: { label: t("Clients"), icon: UserCircle, category: 'Pages' },
   
   // Financial visibility
-  view_costs: { label: 'Voir les coûts', icon: DollarSign, category: 'Données financières' },
-  view_margins: { label: 'Voir les marges', icon: TrendingUp, category: 'Données financières' },
-  view_profits: { label: 'Voir les bénéfices', icon: DollarSign, category: 'Données financières' },
-  view_pricing: { label: 'Voir les tarifs', icon: DollarSign, category: 'Données financières' },
+  view_costs: { label: t("Voir les coûts"), icon: DollarSign, category: 'Données financières' },
+  view_margins: { label: t("Voir les marges"), icon: TrendingUp, category: 'Données financières' },
+  view_profits: { label: t("Voir les bénéfices"), icon: DollarSign, category: 'Données financières' },
+  view_pricing: { label: t("Voir les tarifs"), icon: DollarSign, category: 'Données financières' },
   
   // CRUD actions
-  crud_vehicles: { label: 'Gérer véhicules', icon: Truck, category: 'Actions' },
-  crud_drivers: { label: 'Gérer conducteurs', icon: Users, category: 'Actions' },
-  crud_clients: { label: 'Gérer clients', icon: UserCircle, category: 'Actions' },
-  crud_tours: { label: 'Gérer tournées', icon: Route, category: 'Actions' },
+  crud_vehicles: { label: t("Gérer véhicules"), icon: Truck, category: 'Actions' },
+  crud_drivers: { label: t("Gérer conducteurs"), icon: Users, category: 'Actions' },
+  crud_clients: { label: t("Gérer clients"), icon: UserCircle, category: 'Actions' },
+  crud_tours: { label: t("Gérer tournées"), icon: Route, category: 'Actions' },
 } as const;
 
 type FeatureKey = keyof typeof PERMISSION_FEATURES;
@@ -104,7 +105,7 @@ export function UserPermissionsManager() {
 
       if (error) {
         console.error('Error fetching overrides:', error);
-        toast.error('Erreur lors du chargement des permissions');
+        toast.error(t("Erreur lors du chargement des permissions"));
       }
 
       const permissions: MemberPermissions[] = filteredMembers.map(member => ({
@@ -123,7 +124,7 @@ export function UserPermissionsManager() {
       setMemberPermissions(permissions);
     } catch (e) {
       console.error('Error in fetchOverrides:', e);
-      toast.error('Erreur inattendue lors du chargement des permissions');
+      toast.error(t("Erreur inattendue lors du chargement des permissions"));
     } finally {
       setIsLoading(false);
     }
@@ -190,7 +191,7 @@ export function UserPermissionsManager() {
     try {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) {
-        toast.error('Non authentifié');
+        toast.error(t("Non authentifié"));
         return;
       }
 
@@ -215,7 +216,7 @@ export function UserPermissionsManager() {
 
         if (error) {
           console.error('Error saving overrides:', error);
-          toast.error('Erreur lors de la sauvegarde');
+          toast.error(t("Erreur lors de la sauvegarde"));
           return;
         }
       }
@@ -225,10 +226,10 @@ export function UserPermissionsManager() {
         p.member.id === memberId ? { ...p, hasChanges: false } : p
       ));
 
-      toast.success('Permissions enregistrées');
+      toast.success(t("Permissions enregistrées"));
     } catch (e) {
       console.error('Error in savePermissions:', e);
-      toast.error('Erreur inattendue');
+      toast.error(t("Erreur inattendue"));
     } finally {
       setSavingMemberId(null);
     }
@@ -261,17 +262,17 @@ export function UserPermissionsManager() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Shield className="h-5 w-5" />
-            Permissions utilisateurs
+            {t("Permissions utilisateurs")}
           </CardTitle>
           <CardDescription>
-            Configurez les accès granulaires pour chaque membre
+            {t("Configurez les accès granulaires pour chaque membre")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8 text-muted-foreground">
             <Users className="h-8 w-8 mx-auto mb-2 opacity-50" />
-            <p>Aucun membre à configurer</p>
-            <p className="text-sm">Invitez des collaborateurs depuis l'onglet Équipe</p>
+            <p>{t("Aucun membre à configurer")}</p>
+            <p className="text-sm">{t("Invitez des collaborateurs depuis l'onglet Équipe")}</p>
           </div>
         </CardContent>
       </Card>
@@ -283,10 +284,10 @@ export function UserPermissionsManager() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Shield className="h-5 w-5" />
-          Permissions utilisateurs
+          {t("Permissions utilisateurs")}
         </CardTitle>
         <CardDescription>
-          Configurez les accès granulaires pour chaque membre (pages, données financières, actions)
+          {t("Configurez les accès granulaires pour chaque membre (pages, données financières, actions)")}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -327,7 +328,7 @@ export function UserPermissionsManager() {
                     )}
                     {hasChanges && (
                       <Badge variant="default" className="text-xs bg-orange-500">
-                        Non sauvegardé
+                        {t("Non sauvegardé")}
                       </Badge>
                     )}
                   </div>
@@ -388,11 +389,11 @@ export function UserPermissionsManager() {
         ))}
 
         <div className="bg-muted/30 rounded-lg p-4 text-sm text-muted-foreground">
-          <p className="font-medium text-foreground mb-1">💡 Fonctionnement</p>
+          <p className="font-medium text-foreground mb-1">{t("💡 Fonctionnement")}</p>
           <ul className="list-disc list-inside space-y-1">
-            <li>Par défaut, toutes les fonctionnalités sont activées</li>
-            <li>Désactivez une fonctionnalité pour la masquer à l'utilisateur</li>
-            <li>Les restrictions sont synchronisées avec le panneau d'administration</li>
+            <li>{t("Par défaut, toutes les fonctionnalités sont activées")}</li>
+            <li>{t("Désactivez une fonctionnalité pour la masquer à l'utilisateur")}</li>
+            <li>{t("Les restrictions sont synchronisées avec le panneau d'administration")}</li>
           </ul>
         </div>
       </CardContent>

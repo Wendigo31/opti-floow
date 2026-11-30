@@ -35,6 +35,7 @@ import type { Vehicle } from '@/types/vehicle';
 import { getVehicleAvailabilityStatus, vehicleAvailabilityStatuses } from '@/types/vehicle';
 import type { Driver } from '@/types';
 import type { ClientWithCreator } from '@/hooks/useClients';
+import { t } from '@/lib/i18n';
 
 interface PlanningRowDetailPanelProps {
   open: boolean;
@@ -297,7 +298,7 @@ export function PlanningRowDetailPanel({
     }
     const text = lines.join('\n');
     navigator.clipboard.writeText(text);
-    toast.success('Texte copié dans le presse-papier');
+    toast.success(t("Texte copié dans le presse-papier"));
   };
 
   return (
@@ -311,10 +312,10 @@ export function PlanningRowDetailPanel({
               <button
                 type="button"
                 onClick={() => navigate(`/tours?openTour=${savedTourId}`)}
-                title="Ouvrir la tournée enregistrée (tarif, ordre de mission)"
+                title={t("Ouvrir la tournée enregistrée (tarif, ordre de mission)")}
               >
                 <Badge variant="outline" className="text-xs gap-1 text-primary border-primary/30 hover:bg-primary/10">
-                  <Link2 className="h-3 w-3" /> Voir la tournée
+                  <Link2 className="h-3 w-3" /> {t("Voir la tournée")}
                 </Badge>
               </button>
             )}
@@ -324,14 +325,14 @@ export function PlanningRowDetailPanel({
         <div className="space-y-4 mt-6">
           {/* Ligne / Tour name */}
           <div className="space-y-1.5">
-            <Label className="text-xs">Ligne (nom de tournée)</Label>
-            <Input value={tourName} onChange={e => setTourName(e.target.value)} placeholder="Nom de la ligne" />
+            <Label className="text-xs">{t("Ligne (nom de tournée)")}</Label>
+            <Input value={tourName} onChange={e => setTourName(e.target.value)} placeholder={t("Nom de la ligne")} />
           </div>
 
           {/* Assignation à une tournée réelle — c'est ce lien qui fait apparaître
               la mission dans le Prévisionnel (Comptabilité/Direction). */}
           <div className="space-y-1.5">
-            <Label className="text-xs flex items-center gap-1"><Link2 className="h-3 w-3" /> Tournée liée (Prévisionnel)</Label>
+            <Label className="text-xs flex items-center gap-1"><Link2 className="h-3 w-3" /> {t("Tournée liée (Prévisionnel)")}</Label>
             <Select
               value={savedTourId || '_none'}
               onValueChange={v => {
@@ -347,9 +348,9 @@ export function PlanningRowDetailPanel({
               }}
               disabled={loadingSavedTours}
             >
-              <SelectTrigger><SelectValue placeholder="Aucune tournée liée" /></SelectTrigger>
+              <SelectTrigger><SelectValue placeholder={t("Aucune tournée liée")} /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="_none">Aucune</SelectItem>
+                <SelectItem value="_none">{t("Aucune")}</SelectItem>
                 {savedTours.map(t => (
                   <SelectItem key={t.id} value={t.id}>
                     {t.name} — {t.revenue ? `${t.revenue} €` : 'sans tarif'}
@@ -367,22 +368,22 @@ export function PlanningRowDetailPanel({
           {/* Line references */}
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label className="text-xs">Référence ligne</Label>
-              <Input value={lineReference} onChange={e => setLineReference(e.target.value)} placeholder="Réf. aller" />
+              <Label className="text-xs">{t("Référence ligne")}</Label>
+              <Input value={lineReference} onChange={e => setLineReference(e.target.value)} placeholder={t("Réf. aller")} />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-xs">Référence retour</Label>
-              <Input value={returnLineReference} onChange={e => setReturnLineReference(e.target.value)} placeholder="Réf. retour" />
+              <Label className="text-xs">{t("Référence retour")}</Label>
+              <Input value={returnLineReference} onChange={e => setReturnLineReference(e.target.value)} placeholder={t("Réf. retour")} />
             </div>
           </div>
 
           {/* Client */}
           <div className="space-y-1.5">
-            <Label className="text-xs">Client</Label>
+            <Label className="text-xs">{t("Client")}</Label>
             <Select value={clientId || '_none'} onValueChange={v => setClientId(v === '_none' ? '' : v)}>
-              <SelectTrigger><SelectValue placeholder="Client" /></SelectTrigger>
+              <SelectTrigger><SelectValue placeholder={t("Client")} /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="_none">Aucun</SelectItem>
+                <SelectItem value="_none">{t("Aucun")}</SelectItem>
                 {clients.map(c => <SelectItem key={c.id} value={c.id}>{clientLabel(c)}</SelectItem>)}
               </SelectContent>
             </Select>
@@ -390,18 +391,18 @@ export function PlanningRowDetailPanel({
 
           {/* Sector manager */}
           <div className="space-y-1.5">
-            <Label className="text-xs">Responsable secteur</Label>
-            <Input value={sectorManager} onChange={e => setSectorManager(e.target.value)} placeholder="Nom du responsable" />
+            <Label className="text-xs">{t("Responsable secteur")}</Label>
+            <Input value={sectorManager} onChange={e => setSectorManager(e.target.value)} placeholder={t("Nom du responsable")} />
           </div>
 
           {/* Driver */}
           <div className="space-y-1.5">
-            <Label className="text-xs">Conducteur titulaire</Label>
+            <Label className="text-xs">{t("Conducteur titulaire")}</Label>
             <DriverSearchSelect
               drivers={drivers}
               value={driverId}
               onChange={v => setDriverId(v)}
-              placeholder="Rechercher un conducteur..."
+              placeholder={t("Rechercher un conducteur...")}
             />
             {driverAbsenceConflicts.length > 0 && (
               <p className="text-xs text-amber-600 flex items-start gap-1.5 mt-1.5">
@@ -447,11 +448,11 @@ export function PlanningRowDetailPanel({
 
           {/* Vehicle */}
           <div className="space-y-1.5">
-            <Label className="text-xs">Véhicule</Label>
+            <Label className="text-xs">{t("Véhicule")}</Label>
             <Select value={vehicleId || '_none'} onValueChange={v => setVehicleId(v === '_none' ? '' : v)}>
-              <SelectTrigger><SelectValue placeholder="Véhicule" /></SelectTrigger>
+              <SelectTrigger><SelectValue placeholder={t("Véhicule")} /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="_none">Aucun</SelectItem>
+                <SelectItem value="_none">{t("Aucun")}</SelectItem>
                 {vehicles.map(v => {
                   const isGeneric = !v.licensePlate;
                   // Check if this registered vehicle is already used on any date of this traction's entries
@@ -467,12 +468,12 @@ export function PlanningRowDetailPanel({
                     <SelectItem key={v.id} value={v.id} disabled={isConflict}>
                       <div className="flex items-center gap-2">
                         {isGeneric ? (
-                          <Badge variant="outline" className="text-[10px] px-1 py-0 h-4 font-normal">TYPE</Badge>
+                          <Badge variant="outline" className="text-[10px] px-1 py-0 h-4 font-normal">{t("TYPE")}</Badge>
                         ) : (
                           <Badge variant="secondary" className="text-[10px] px-1 py-0 h-4 font-normal">{v.licensePlate}</Badge>
                         )}
                         <span>{v.name}</span>
-                        {isConflict && <span className="text-destructive text-[10px]">(Déjà affecté)</span>}
+                        {isConflict && <span className="text-destructive text-[10px]">{t("(Déjà affecté)")}</span>}
                         {!isConflict && isUnavailable && (
                           <span className="text-amber-600 text-[10px]">({availabilityLabel})</span>
                         )}
@@ -485,29 +486,29 @@ export function PlanningRowDetailPanel({
             {/* Info about generic vehicles */}
             {vehicleId && vehicles.find(v => v.id === vehicleId && !v.licensePlate) && (
               <p className="text-[10px] text-muted-foreground">
-                ℹ️ Véhicule-type : peut être utilisé sur plusieurs tractions
+                {t("ℹ️ Véhicule-type : peut être utilisé sur plusieurs tractions")}
               </p>
             )}
           </div>
 
           {/* Time */}
           <div className="space-y-1.5">
-            <Label className="text-xs flex items-center gap-1"><Clock className="h-3 w-3" /> Heure prise de service</Label>
+            <Label className="text-xs flex items-center gap-1"><Clock className="h-3 w-3" /> {t("Heure prise de service")}</Label>
             <Input type="time" value={startTime} onChange={e => setStartTime(e.target.value)} />
           </div>
 
           {/* Addresses - Origin */}
           <div className="space-y-1.5">
-            <Label className="text-xs flex items-center gap-1"><MapPin className="h-3 w-3" /> Adresse de départ</Label>
-            <Input value={originAddress} onChange={e => setOriginAddress(e.target.value)} placeholder="Adresse de départ" />
+            <Label className="text-xs flex items-center gap-1"><MapPin className="h-3 w-3" /> {t("Adresse de départ")}</Label>
+            <Input value={originAddress} onChange={e => setOriginAddress(e.target.value)} placeholder={t("Adresse de départ")} />
           </div>
 
           {/* Intermediate stops */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <Label className="text-xs flex items-center gap-1"><MapPin className="h-3 w-3" /> Étapes intermédiaires</Label>
+              <Label className="text-xs flex items-center gap-1"><MapPin className="h-3 w-3" /> {t("Étapes intermédiaires")}</Label>
               <Button type="button" variant="ghost" size="sm" onClick={addStop} className="gap-1 text-xs h-7">
-                <Plus className="h-3 w-3" /> Ajouter
+                <Plus className="h-3 w-3" /> {t("Ajouter")}
               </Button>
             </div>
             {stops.map((stop, i) => (
@@ -522,7 +523,7 @@ export function PlanningRowDetailPanel({
                   <Input
                     value={stop.label || ''}
                     onChange={e => updateStop(i, 'label', e.target.value)}
-                    placeholder="Label (optionnel)"
+                    placeholder={t("Label (optionnel)")}
                     className="text-xs h-7 text-muted-foreground"
                   />
                 </div>
@@ -535,8 +536,8 @@ export function PlanningRowDetailPanel({
 
           {/* Destination */}
           <div className="space-y-1.5">
-            <Label className="text-xs flex items-center gap-1"><MapPin className="h-3 w-3" /> Adresse d'arrivée</Label>
-            <Input value={destinationAddress} onChange={e => setDestinationAddress(e.target.value)} placeholder="Adresse d'arrivée" />
+            <Label className="text-xs flex items-center gap-1"><MapPin className="h-3 w-3" /> {t("Adresse d'arrivée")}</Label>
+            <Input value={destinationAddress} onChange={e => setDestinationAddress(e.target.value)} placeholder={t("Adresse d'arrivée")} />
           </div>
 
           {/* Relay */}
@@ -548,12 +549,12 @@ export function PlanningRowDetailPanel({
             {showRelay && (
               <div className="grid grid-cols-1 gap-3 mt-3 p-3 rounded-lg bg-muted/30 border">
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Conducteur relais</Label>
+                  <Label className="text-xs">{t("Conducteur relais")}</Label>
                   <DriverSearchSelect
                     drivers={drivers}
                     value={relayDriverId}
                     onChange={v => setRelayDriverId(v)}
-                    placeholder="Rechercher un relais..."
+                    placeholder={t("Rechercher un relais...")}
                     excludeId={driverId}
                   />
                   {relayAbsenceConflicts.length > 0 && (
@@ -566,12 +567,12 @@ export function PlanningRowDetailPanel({
                   )}
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Heure relais</Label>
+                  <Label className="text-xs">{t("Heure relais")}</Label>
                   <Input type="time" value={relayTime} onChange={e => setRelayTime(e.target.value)} />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Lieu relais</Label>
-                  <Input value={relayLocation} onChange={e => setRelayLocation(e.target.value)} placeholder="Aire de..." />
+                  <Label className="text-xs">{t("Lieu relais")}</Label>
+                  <Input value={relayLocation} onChange={e => setRelayLocation(e.target.value)} placeholder={t("Aire de...")} />
                 </div>
               </div>
             )}
@@ -580,13 +581,13 @@ export function PlanningRowDetailPanel({
           {/* Mission orders are now managed in the Tours page (linked via saved_tour_id). */}
           {savedTourId && (
             <div className="p-3 rounded-lg bg-primary/5 border border-primary/20 text-xs text-muted-foreground">
-              📋 L'ordre de mission de cette tournée est désormais géré dans la page <strong>Tournées</strong>. Cliquez sur la traction sur le planning pour ouvrir directement la tournée liée.
+              {t("📋 L'ordre de mission de cette tournée est désormais géré dans la page")} <strong>{t("Tournées")}</strong>{t(". Cliquez sur la traction sur le planning pour ouvrir directement la tournée liée.")}
             </div>
           )}
 
           {/* Delete section */}
           <div className="pt-4 border-t space-y-2">
-            <Label className="text-xs text-destructive font-medium">Zone de suppression</Label>
+            <Label className="text-xs text-destructive font-medium">{t("Zone de suppression")}</Label>
             <div className="flex flex-wrap gap-2">
               <Button variant="outline" size="sm" className="gap-1 text-destructive border-destructive/30 hover:bg-destructive/10 text-xs" onClick={handleDeleteTraction}>
                 <Trash2 className="h-3 w-3" /> Supprimer toute la traction ({entries.length} jours)
@@ -594,7 +595,7 @@ export function PlanningRowDetailPanel({
             </div>
             {entries.length > 1 && (
               <div className="space-y-1 mt-2">
-                <p className="text-[10px] text-muted-foreground">Ou supprimer des jours individuels :</p>
+                <p className="text-[10px] text-muted-foreground">{t("Ou supprimer des jours individuels :")}</p>
                 <div className="flex flex-wrap gap-1">
                   {entries.map(entry => (
                     <Button
@@ -623,7 +624,7 @@ export function PlanningRowDetailPanel({
             title={!originAddress.trim() && !destinationAddress.trim() ? 'Renseignez l’adresse de départ ou d’arrivée' : 'Guidage camion vers le chargement puis la livraison'}
             onClick={() => setGpsOpen(true)}
           >
-            <Navigation className="h-3 w-3" /> GPS poids lourd
+            <Navigation className="h-3 w-3" /> {t("GPS poids lourd")}
           </Button>
           {/* Itinéraire prédéfini envoyé dans l'appli du conducteur (tous les jours de la ligne) */}
           <Button
@@ -637,10 +638,10 @@ export function PlanningRowDetailPanel({
             <RouteIcon className="h-3 w-3" /> {first?.driver_route ? 'Itinéraire envoyé' : 'Envoyer l’itinéraire'}
           </Button>
           <Button variant="outline" size="sm" onClick={generateDriverText} className="gap-1">
-            <Copy className="h-3 w-3" /> Générer texte conducteur
+            <Copy className="h-3 w-3" /> {t("Générer texte conducteur")}
           </Button>
           <Button size="sm" onClick={handleSaveAll} className="gap-1">
-            <Save className="h-3 w-3" /> Enregistrer tout
+            <Save className="h-3 w-3" /> {t("Enregistrer tout")}
           </Button>
         </SheetFooter>
       </SheetContent>
@@ -651,9 +652,9 @@ export function PlanningRowDetailPanel({
         driverName={drivers.find(d => d.id === driverId)?.name}
         current={(first?.driver_route as unknown as DriverRoute | null) ?? null}
         stops={[
-          { label: 'Chargement', address: originAddress },
+          { label: t("Chargement"), address: originAddress },
           ...stops.filter(st => st.address.trim()).map((st, i) => ({ label: st.label || `Étape ${i + 1}`, address: st.address })),
-          { label: 'Livraison', address: destinationAddress },
+          { label: t("Livraison"), address: destinationAddress },
         ].filter(st => st.address.trim())}
         truck={(() => {
           const v = vehicles.find(vh => vh.id === vehicleId);
@@ -672,9 +673,9 @@ export function PlanningRowDetailPanel({
         onOpenChange={setGpsOpen}
         title={tourName}
         stops={[
-          { label: 'Chargement', address: originAddress },
+          { label: t("Chargement"), address: originAddress },
           ...stops.filter(st => st.address.trim()).map((st, i) => ({ label: st.label || `Étape ${i + 1}`, address: st.address })),
-          { label: 'Livraison', address: destinationAddress },
+          { label: t("Livraison"), address: destinationAddress },
         ].filter(st => st.address.trim())}
         truck={(() => {
           const v = vehicles.find(vh => vh.id === vehicleId);

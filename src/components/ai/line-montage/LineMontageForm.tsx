@@ -30,6 +30,7 @@ import { AddressInput } from '@/components/route/AddressInput';
 import { QuickDriverDialog } from '@/components/ai/QuickDriverDialog';
 import { computeDriverDailyCost } from '@/lib/driverDailyCost';
 import type { Position, StopWaypoint } from '@/types/lineMontage';
+import { t } from '@/lib/i18n';
 
 interface LineMontageFormProps {
   origin: string;
@@ -257,14 +258,14 @@ export function LineMontageForm({
       <div className="glass-card p-5 space-y-4 opacity-0 animate-slide-up" style={{ animationDelay: '25ms', animationFillMode: 'forwards' }}>
         <div className="flex items-center gap-2 mb-2">
           <Layers className="w-5 h-5 text-primary" />
-          <h2 className="font-semibold text-foreground">Configuration du montage</h2>
+          <h2 className="font-semibold text-foreground">{t("Configuration du montage")}</h2>
         </div>
 
         {/* Input mode tabs */}
         <Tabs value={inputMode} onValueChange={(v) => setInputMode(v as 'form' | 'text')}>
           <TabsList className="grid grid-cols-2 w-full">
-            <TabsTrigger value="form">📝 Formulaire</TabsTrigger>
-            <TabsTrigger value="text">💬 Texte libre</TabsTrigger>
+            <TabsTrigger value="form">{t("📝 Formulaire")}</TabsTrigger>
+            <TabsTrigger value="text">{t("💬 Texte libre")}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="form" className="space-y-3 mt-3">
@@ -272,7 +273,7 @@ export function LineMontageForm({
             <div className="flex items-center justify-between p-3 rounded-lg bg-muted/30">
               <Label className="flex items-center gap-2 cursor-pointer">
                 <ArrowLeftRight className="w-4 h-4" />
-                Aller-retour croisé (2 clients)
+                {t("Aller-retour croisé (2 clients)")}
               </Label>
               <Switch checked={crossRoundTrip} onCheckedChange={setCrossRoundTrip} />
             </div>
@@ -281,9 +282,9 @@ export function LineMontageForm({
             <div className={cn('space-y-3', crossRoundTrip && 'p-3 rounded-lg border border-border/60')}>
               {crossRoundTrip && (
                 <div className="flex items-center gap-2 text-xs font-semibold text-primary uppercase">
-                  <Badge variant="default">Aller</Badge>
+                  <Badge variant="default">{t("Aller")}</Badge>
                   <Input
-                    placeholder="Nom client aller (optionnel)"
+                    placeholder={t("Nom client aller (optionnel)")}
                     value={outboundClientName}
                     onChange={e => setOutboundClientName(e.target.value)}
                     className="h-8 text-xs"
@@ -294,16 +295,16 @@ export function LineMontageForm({
                 value={origin}
                 onChange={setOrigin}
                 onSelect={(addr, pos) => { setOrigin(addr); setOriginPosition(pos); }}
-                placeholder="Adresse de départ"
-                label="Origine"
+                placeholder={t("Adresse de départ")}
+                label={t("Origine")}
                 icon="start"
               />
               <AddressInput
                 value={destination}
                 onChange={setDestination}
                 onSelect={(addr, pos) => { setDestination(addr); setDestinationPosition(pos); }}
-                placeholder="Adresse d'arrivée"
-                label="Destination"
+                placeholder={t("Adresse d'arrivée")}
+                label={t("Destination")}
                 icon="end"
               />
 
@@ -324,7 +325,7 @@ export function LineMontageForm({
                 </div>
               ))}
               <Button variant="outline" size="sm" className="gap-1" onClick={addStop}>
-                <Plus className="w-3 h-3" /> Ajouter un arrêt
+                <Plus className="w-3 h-3" /> {t("Ajouter un arrêt")}
               </Button>
             </div>
 
@@ -332,9 +333,9 @@ export function LineMontageForm({
             {crossRoundTrip && (
               <div className="space-y-3 p-3 rounded-lg border border-border/60 bg-muted/10">
                 <div className="flex items-center gap-2 text-xs font-semibold text-primary uppercase">
-                  <Badge variant="secondary">Retour</Badge>
+                  <Badge variant="secondary">{t("Retour")}</Badge>
                   <Input
-                    placeholder="Nom client retour (optionnel)"
+                    placeholder={t("Nom client retour (optionnel)")}
                     value={returnClientName}
                     onChange={e => setReturnClientName(e.target.value)}
                     className="h-8 text-xs"
@@ -344,25 +345,25 @@ export function LineMontageForm({
                   value={returnOrigin}
                   onChange={setReturnOrigin}
                   onSelect={(addr) => setReturnOrigin(addr)}
-                  placeholder="Adresse de départ retour"
-                  label="Origine retour"
+                  placeholder={t("Adresse de départ retour")}
+                  label={t("Origine retour")}
                   icon="start"
                 />
                 <AddressInput
                   value={returnDestination}
                   onChange={setReturnDestination}
                   onSelect={(addr) => setReturnDestination(addr)}
-                  placeholder="Adresse d'arrivée retour"
-                  label="Destination retour"
+                  placeholder={t("Adresse d'arrivée retour")}
+                  label={t("Destination retour")}
                   icon="end"
                 />
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <Label className="text-xs flex items-center gap-1"><Clock className="w-3 h-3" /> Chargement retour</Label>
+                    <Label className="text-xs flex items-center gap-1"><Clock className="w-3 h-3" /> {t("Chargement retour")}</Label>
                     <Input type="time" value={returnLoadingTime} onChange={e => setReturnLoadingTime(e.target.value)} className="h-9" />
                   </div>
                   <div>
-                    <Label className="text-xs flex items-center gap-1"><Clock className="w-3 h-3" /> Livraison retour</Label>
+                    <Label className="text-xs flex items-center gap-1"><Clock className="w-3 h-3" /> {t("Livraison retour")}</Label>
                     <Input type="time" value={returnDeliveryTime} onChange={e => setReturnDeliveryTime(e.target.value)} className="h-9" />
                   </div>
                 </div>
@@ -371,16 +372,16 @@ export function LineMontageForm({
           </TabsContent>
 
           <TabsContent value="text" className="space-y-3 mt-3">
-            <Label className="text-sm">Décrivez votre besoin de ligne</Label>
+            <Label className="text-sm">{t("Décrivez votre besoin de ligne")}</Label>
             <Textarea
               value={freeText}
               onChange={e => setFreeText(e.target.value)}
-              placeholder="Ex : Je veux mettre en place une ligne entre Lyon (client Carrefour) et Paris (client Auchan) en aller-retour quotidien, avec relais à Mâcon, départ 6h, retour avec chargement à 14h. 2 conducteurs CDI, pas de découché."
+              placeholder={t("Ex : Je veux mettre en place une ligne entre Lyon (client Carrefour) et Paris (client Auchan) en aller-retour quotidien, avec relais à Mâcon, départ 6h, retour avec chargement à 14h. 2 conducteurs CDI, pas de découché.")}
               rows={8}
               className="resize-none"
             />
             <p className="text-xs text-muted-foreground">
-              💡 L'IA détectera automatiquement adresses, clients, fréquence, contraintes et générera le montage optimal.
+              {t("💡 L'IA détectera automatiquement adresses, clients, fréquence, contraintes et générera le montage optimal.")}
             </p>
           </TabsContent>
         </Tabs>
@@ -388,10 +389,10 @@ export function LineMontageForm({
         {/* Vehicle */}
         <div>
           <Label className="flex items-center gap-2">
-            <Truck className="w-4 h-4" /> Véhicule
+            <Truck className="w-4 h-4" /> {t("Véhicule")}
           </Label>
           <Select value={selectedVehicleId} onValueChange={setSelectedVehicleId}>
-            <SelectTrigger><SelectValue placeholder="Choisir un véhicule" /></SelectTrigger>
+            <SelectTrigger><SelectValue placeholder={t("Choisir un véhicule")} /></SelectTrigger>
             <SelectContent>
               {vehicles.map(v => (
                 <SelectItem key={v.id} value={v.id}>
@@ -406,7 +407,7 @@ export function LineMontageForm({
         <div>
           <div className="flex items-center justify-between mb-1">
             <Label className="flex items-center gap-2">
-              <Users className="w-4 h-4" /> Conducteurs
+              <Users className="w-4 h-4" /> {t("Conducteurs")}
             </Label>
             <Button
               type="button"
@@ -415,7 +416,7 @@ export function LineMontageForm({
               className="h-7 gap-1 text-xs"
               onClick={() => setQuickDriverOpen(true)}
             >
-              <Plus className="w-3 h-3" /> Créer (CDI/CDD/Intérim)
+              <Plus className="w-3 h-3" /> {t("Créer (CDI/CDD/Intérim)")}
             </Button>
           </div>
           {allDrivers.length > 0 ? (
@@ -425,7 +426,7 @@ export function LineMontageForm({
                 <div className="relative">
                   <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                   <Input
-                    placeholder="Rechercher un conducteur..."
+                    placeholder={t("Rechercher un conducteur...")}
                     value={driverSearch}
                     onChange={(e) => setDriverSearch(e.target.value)}
                     className="pl-8 h-8 text-sm"
@@ -433,12 +434,12 @@ export function LineMontageForm({
                 </div>
                 <div className="flex flex-wrap gap-1">
                   {([
-                    { key: 'all', label: 'Tous' },
-                    { key: 'cdi', label: 'CDI' },
-                    { key: 'cdd', label: 'CDD' },
-                    { key: 'interim', label: 'Intérim' },
-                    { key: 'joker', label: 'Joker' },
-                    { key: 'autre', label: 'Autre' },
+                    { key: 'all', label: t("Tous") },
+                    { key: 'cdi', label: t("CDI") },
+                    { key: 'cdd', label: t("CDD") },
+                    { key: 'interim', label: t("Intérim") },
+                    { key: 'joker', label: t("Joker") },
+                    { key: 'autre', label: t("Autre") },
                   ] as const).map((f) => {
                     const count = f.key === 'all'
                       ? allDrivers.length
@@ -476,7 +477,7 @@ export function LineMontageForm({
                   if (filtered.length === 0) {
                     return (
                       <p className="text-xs text-muted-foreground text-center py-3">
-                        Aucun conducteur trouvé
+                        {t("Aucun conducteur trouvé")}
                       </p>
                     );
                   }
@@ -504,7 +505,7 @@ export function LineMontageForm({
           ) : (
             <div className="mt-2 space-y-2">
               <p className="text-xs text-muted-foreground">
-                Aucun conducteur enregistré. Cliquez « Créer » ci-dessus pour ajouter un CDI, CDD ou intérimaire — ou indiquez un nombre théorique :
+                {t("Aucun conducteur enregistré. Cliquez « Créer » ci-dessus pour ajouter un CDI, CDD ou intérimaire — ou indiquez un nombre théorique :")}
               </p>
               <Select value={String(driverCount)} onValueChange={v => setDriverCount(Number(v))}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
@@ -539,7 +540,7 @@ export function LineMontageForm({
         {/* Overnight */}
         <div className="flex items-center justify-between p-3 rounded-lg bg-muted/30">
           <Label className="flex items-center gap-2 cursor-pointer">
-            <Moon className="w-4 h-4" /> Découché autorisé
+            <Moon className="w-4 h-4" /> {t("Découché autorisé")}
           </Label>
           <Switch checked={allowOvernight} onCheckedChange={setAllowOvernight} />
         </div>
@@ -547,31 +548,31 @@ export function LineMontageForm({
         {/* Route type — enriched */}
         <div className="space-y-2 p-3 rounded-lg border border-border/60 bg-muted/20">
           <Label className="flex items-center gap-2 text-sm font-semibold">
-            <Route className="w-4 h-4" /> Type de route
+            <Route className="w-4 h-4" /> {t("Type de route")}
           </Label>
           <Select value={routeType} onValueChange={(v: any) => setRouteType(v)}>
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="highway">🛣️ 100% Autoroute (rapide, péages)</SelectItem>
-              <SelectItem value="national">🛤️ 100% Nationale / Départementale (sans péage)</SelectItem>
-              <SelectItem value="mixed_70_30">⚖️ Mixte 70% Autoroute / 30% Nationale</SelectItem>
-              <SelectItem value="mixed_50_50">⚖️ Mixte 50% / 50%</SelectItem>
-              <SelectItem value="mixed_30_70">⚖️ Mixte 30% Autoroute / 70% Nationale</SelectItem>
-              <SelectItem value="eco">🌱 Éco (consommation minimale)</SelectItem>
-              <SelectItem value="fastest">⚡ Le plus rapide (sans contrainte)</SelectItem>
-              <SelectItem value="shortest">📏 Le plus court (km min)</SelectItem>
+              <SelectItem value="highway">{t("🛣️ 100% Autoroute (rapide, péages)")}</SelectItem>
+              <SelectItem value="national">{t("🛤️ 100% Nationale / Départementale (sans péage)")}</SelectItem>
+              <SelectItem value="mixed_70_30">{t("⚖️ Mixte 70% Autoroute / 30% Nationale")}</SelectItem>
+              <SelectItem value="mixed_50_50">{t("⚖️ Mixte 50% / 50%")}</SelectItem>
+              <SelectItem value="mixed_30_70">{t("⚖️ Mixte 30% Autoroute / 70% Nationale")}</SelectItem>
+              <SelectItem value="eco">{t("🌱 Éco (consommation minimale)")}</SelectItem>
+              <SelectItem value="fastest">{t("⚡ Le plus rapide (sans contrainte)")}</SelectItem>
+              <SelectItem value="shortest">{t("📏 Le plus court (km min)")}</SelectItem>
             </SelectContent>
           </Select>
 
-          <Label className="flex items-center gap-2 text-xs mt-2">Critère prioritaire</Label>
+          <Label className="flex items-center gap-2 text-xs mt-2">{t("Critère prioritaire")}</Label>
           <Select value={routePriority} onValueChange={(v: any) => setRoutePriority(v)}>
             <SelectTrigger className="h-9"><SelectValue /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="cost">💰 Coût total minimum</SelectItem>
-              <SelectItem value="time">⏱️ Temps minimum</SelectItem>
-              <SelectItem value="distance">📏 Distance minimum</SelectItem>
-              <SelectItem value="comfort">😌 Confort conducteur</SelectItem>
-              <SelectItem value="emissions">🌍 Émissions CO₂ minimum</SelectItem>
+              <SelectItem value="cost">{t("💰 Coût total minimum")}</SelectItem>
+              <SelectItem value="time">{t("⏱️ Temps minimum")}</SelectItem>
+              <SelectItem value="distance">{t("📏 Distance minimum")}</SelectItem>
+              <SelectItem value="comfort">{t("😌 Confort conducteur")}</SelectItem>
+              <SelectItem value="emissions">{t("🌍 Émissions CO₂ minimum")}</SelectItem>
             </SelectContent>
           </Select>
 
@@ -579,7 +580,7 @@ export function LineMontageForm({
             <div>
               <Label className="text-xs flex items-center gap-2">
                 <Checkbox checked={enableTollBudget} onCheckedChange={(v) => setEnableTollBudget(!!v)} />
-                <span>Budget péages max (€)</span>
+                <span>{t("Budget péages max (€)")}</span>
               </Label>
               <Input
                 type="number"
@@ -591,7 +592,7 @@ export function LineMontageForm({
               />
             </div>
             <div>
-              <Label className="text-xs">Vitesse max (km/h)</Label>
+              <Label className="text-xs">{t("Vitesse max (km/h)")}</Label>
               <Input
                 type="number"
                 value={maxSpeedKmh}
@@ -605,7 +606,7 @@ export function LineMontageForm({
             <div>
               <Label className="text-xs flex items-center gap-2">
                 <Checkbox checked={enableVehicleHeight} onCheckedChange={(v) => setEnableVehicleHeight(!!v)} />
-                <span>Hauteur véhicule (m)</span>
+                <span>{t("Hauteur véhicule (m)")}</span>
               </Label>
               <Input
                 type="number"
@@ -620,7 +621,7 @@ export function LineMontageForm({
             <div>
               <Label className="text-xs flex items-center gap-2">
                 <Checkbox checked={enableVehicleWeight} onCheckedChange={(v) => setEnableVehicleWeight(!!v)} />
-                <span>Poids véhicule (t)</span>
+                <span>{t("Poids véhicule (t)")}</span>
               </Label>
               <Input
                 type="number"
@@ -637,31 +638,31 @@ export function LineMontageForm({
           <div className="space-y-1.5 mt-2">
             <label className="flex items-center gap-2 text-xs cursor-pointer">
               <Checkbox checked={preferTruckRoutes} onCheckedChange={(v) => setPreferTruckRoutes(!!v)} />
-              <span>Privilégier itinéraires PL adaptés</span>
+              <span>{t("Privilégier itinéraires PL adaptés")}</span>
             </label>
             <label className="flex items-center gap-2 text-xs cursor-pointer">
               <Checkbox checked={avoidUrbanZones} onCheckedChange={(v) => setAvoidUrbanZones(!!v)} />
-              <span>Éviter zones urbaines denses</span>
+              <span>{t("Éviter zones urbaines denses")}</span>
             </label>
             <label className="flex items-center gap-2 text-xs cursor-pointer">
               <Checkbox checked={avoidLowEmissionZones} onCheckedChange={(v) => setAvoidLowEmissionZones(!!v)} />
-              <span>Éviter ZFE (Zones Faibles Émissions)</span>
+              <span>{t("Éviter ZFE (Zones Faibles Émissions)")}</span>
             </label>
             <label className="flex items-center gap-2 text-xs cursor-pointer">
               <Checkbox checked={avoidFerries} onCheckedChange={(v) => setAvoidFerries(!!v)} />
-              <span>Éviter ferries / navettes</span>
+              <span>{t("Éviter ferries / navettes")}</span>
             </label>
             <label className="flex items-center gap-2 text-xs cursor-pointer">
               <Checkbox checked={avoidBorderCrossings} onCheckedChange={(v) => setAvoidBorderCrossings(!!v)} />
-              <span>Éviter passages frontaliers</span>
+              <span>{t("Éviter passages frontaliers")}</span>
             </label>
             <label className="flex items-center gap-2 text-xs cursor-pointer">
               <Checkbox checked={allowNightDriving} onCheckedChange={(v) => setAllowNightDriving(!!v)} />
-              <span>Autoriser conduite de nuit (22h-6h)</span>
+              <span>{t("Autoriser conduite de nuit (22h-6h)")}</span>
             </label>
             <label className="flex items-center gap-2 text-xs cursor-pointer">
               <Checkbox checked={allowWeekendDriving} onCheckedChange={(v) => setAllowWeekendDriving(!!v)} />
-              <span>Autoriser conduite weekend</span>
+              <span>{t("Autoriser conduite weekend")}</span>
             </label>
           </div>
         </div>
@@ -669,31 +670,31 @@ export function LineMontageForm({
         {/* Relay count */}
         <div>
           <Label className="flex items-center gap-2">
-            <ArrowLeftRight className="w-4 h-4" /> Nombre de relais
+            <ArrowLeftRight className="w-4 h-4" /> {t("Nombre de relais")}
           </Label>
           <Select value={String(relayCount)} onValueChange={v => setRelayCount(Number(v))}>
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="0">Aucun relais</SelectItem>
-              <SelectItem value="1">1 relais</SelectItem>
-              <SelectItem value="2">2 relais</SelectItem>
-              <SelectItem value="3">3 relais</SelectItem>
-              <SelectItem value="4">4 relais</SelectItem>
-              <SelectItem value="5">5 relais</SelectItem>
-              <SelectItem value="6">6 relais</SelectItem>
+              <SelectItem value="0">{t("Aucun relais")}</SelectItem>
+              <SelectItem value="1">{t("1 relais")}</SelectItem>
+              <SelectItem value="2">{t("2 relais")}</SelectItem>
+              <SelectItem value="3">{t("3 relais")}</SelectItem>
+              <SelectItem value="4">{t("4 relais")}</SelectItem>
+              <SelectItem value="5">{t("5 relais")}</SelectItem>
+              <SelectItem value="6">{t("6 relais")}</SelectItem>
             </SelectContent>
           </Select>
         </div>
 
         {/* Frequency */}
         <div>
-          <Label>Fréquence</Label>
+          <Label>{t("Fréquence")}</Label>
           <Select value={frequency} onValueChange={(v: any) => setFrequency(v)}>
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="single">Aller simple</SelectItem>
-              <SelectItem value="daily_round">Aller-retour quotidien</SelectItem>
-              <SelectItem value="weekly">Hebdomadaire</SelectItem>
+              <SelectItem value="single">{t("Aller simple")}</SelectItem>
+              <SelectItem value="daily_round">{t("Aller-retour quotidien")}</SelectItem>
+              <SelectItem value="weekly">{t("Hebdomadaire")}</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -701,21 +702,21 @@ export function LineMontageForm({
         {/* Times */}
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <Label className="flex items-center gap-1"><Clock className="w-3 h-3" /> Heure chargement</Label>
+            <Label className="flex items-center gap-1"><Clock className="w-3 h-3" /> {t("Heure chargement")}</Label>
             <Input type="time" value={loadingTime} onChange={e => setLoadingTime(e.target.value)} />
           </div>
           <div>
-            <Label className="flex items-center gap-1"><Clock className="w-3 h-3" /> Heure livraison</Label>
+            <Label className="flex items-center gap-1"><Clock className="w-3 h-3" /> {t("Heure livraison")}</Label>
             <Input type="time" value={deliveryTime} onChange={e => setDeliveryTime(e.target.value)} />
           </div>
         </div>
 
         {/* Budget */}
         <div>
-          <Label>Budget cible (€, optionnel)</Label>
+          <Label>{t("Budget cible (€, optionnel)")}</Label>
           <Input
             type="number"
-            placeholder="Ex: 1500"
+            placeholder={t("Ex: 1500")}
             value={budgetTarget}
             onChange={e => setBudgetTarget(e.target.value)}
           />
@@ -725,7 +726,7 @@ export function LineMontageForm({
         {structureDailyCost > 0 && (
           <div className="p-3 rounded-lg bg-muted/30 text-sm">
             <p className="text-muted-foreground">
-              📊 Charges de structure détectées : <span className="font-semibold text-foreground">{formatCurrency(structureDailyCost)}/jour</span>
+              {t("📊 Charges de structure détectées :")} <span className="font-semibold text-foreground">{formatCurrency(structureDailyCost)}/jour</span>
               <span className="text-xs ml-1">({effectiveCharges.length} poste{effectiveCharges.length > 1 ? 's' : ''})</span>
             </p>
           </div>
@@ -738,11 +739,11 @@ export function LineMontageForm({
         >
           {loading ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin" /> Génération en cours…
+              <Loader2 className="w-4 h-4 animate-spin" /> {t("Génération en cours…")}
             </>
           ) : (
             <>
-              <Layers className="w-4 h-4" /> Générer le montage
+              <Layers className="w-4 h-4" /> {t("Générer le montage")}
             </>
           )}
         </Button>

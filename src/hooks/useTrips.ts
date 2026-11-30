@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 import type { LocalTrip } from '@/types/local';
 import type { Json } from '@/integrations/supabase/types';
 import type { RealtimeChannel } from '@supabase/supabase-js';
+import { t } from '@/lib/i18n';
 
 export function useTrips() {
   const { licenseId, authUserId, isLoading: contextLoading } = useLicenseContext();
@@ -74,7 +75,7 @@ export function useTrips() {
       tripsRef.current = mappedTrips;
     } catch (error) {
       console.error('Error fetching trips:', error);
-      toast.error('Erreur lors du chargement des trajets');
+      toast.error(t("Erreur lors du chargement des trajets"));
     } finally {
       setLoading(false);
       fetchInProgressRef.current = false;
@@ -89,7 +90,7 @@ export function useTrips() {
     try {
       if (!authUserId || !licenseId) {
         if (!contextLoading) {
-          toast.error('Session non initialisée. Veuillez recharger la page.');
+          toast.error(t("Session non initialisée. Veuillez recharger la page."));
         }
         return null;
       }
@@ -161,7 +162,7 @@ export function useTrips() {
 
       setTrips(prev => [newTrip, ...prev]);
       tripsRef.current = [newTrip, ...tripsRef.current];
-      toast.success('Trajet enregistré');
+      toast.success(t("Trajet enregistré"));
       return newTrip;
     } catch (error) {
       console.error('Error creating trip:', error);
@@ -186,11 +187,11 @@ export function useTrips() {
       setTrips(prev => prev.map(t => 
         t.id === id ? { ...t, ...updates, updated_at: new Date().toISOString() } : t
       ));
-      toast.success('Trajet mis à jour');
+      toast.success(t("Trajet mis à jour"));
       return true;
     } catch (error) {
       console.error('Error updating trip:', error);
-      toast.error('Erreur lors de la mise à jour');
+      toast.error(t("Erreur lors de la mise à jour"));
       return false;
     }
   }, []);
@@ -202,11 +203,11 @@ export function useTrips() {
       if (error) throw error;
 
       setTrips(prev => prev.filter(t => t.id !== id));
-      toast.success('Trajet supprimé');
+      toast.success(t("Trajet supprimé"));
       return true;
     } catch (error) {
       console.error('Error deleting trip:', error);
-      toast.error('Erreur lors de la suppression');
+      toast.error(t("Erreur lors de la suppression"));
       return false;
     }
   }, []);

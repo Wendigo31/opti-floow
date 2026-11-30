@@ -26,6 +26,7 @@ import {
   type LatLng,
   type TruckSpecs,
 } from '@/lib/truckGps';
+import { t } from '@/lib/i18n';
 
 const SEMI: TruckSpecs = { weight: 44000, height: 4, length: 16.5, width: 2.55, axles: 5 };
 
@@ -85,7 +86,7 @@ export function SendRouteDialog({ open, onOpenChange, title, stops, truck, drive
       if (!mapEl.current || map.current) return;
       const m = L.map(mapEl.current, { zoomControl: true, attributionControl: true }).setView([46.6, 2.4], 5);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">{t("OpenStreetMap")}</a>',
         maxZoom: 19,
       }).addTo(m);
       layer.current = L.layerGroup().addTo(m);
@@ -191,7 +192,7 @@ export function SendRouteDialog({ open, onOpenChange, title, stops, truck, drive
     const ok = await onSave(null);
     setBusy(null);
     if (ok) {
-      toast.success('Itinéraire retiré');
+      toast.success(t("Itinéraire retiré"));
       setPreview(null);
     }
   };
@@ -222,7 +223,7 @@ export function SendRouteDialog({ open, onOpenChange, title, stops, truck, drive
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2"><RouteIcon className="h-5 w-5" /> Itinéraire du conducteur{title ? ` — ${title}` : ''}</DialogTitle>
           <DialogDescription>
-            Trajet poids lourd calculé selon le gabarit du camion. Imposez des points de passage si besoin : le conducteur sera guidé sur ce tracé dans son application.
+            {t("Trajet poids lourd calculé selon le gabarit du camion. Imposez des points de passage si besoin : le conducteur sera guidé sur ce tracé dans son application.")}
           </DialogDescription>
         </DialogHeader>
 
@@ -233,7 +234,7 @@ export function SendRouteDialog({ open, onOpenChange, title, stops, truck, drive
               {current.sentBy ? ` par ${current.sentBy}` : ''} — {current.distanceKm.toLocaleString('fr-FR')} km
             </span>
             <Button size="sm" variant="ghost" className="gap-1 text-destructive" disabled={!!busy} onClick={() => void remove()}>
-              <Trash2 className="h-3.5 w-3.5" /> Retirer
+              <Trash2 className="h-3.5 w-3.5" /> {t("Retirer")}
             </Button>
           </div>
         )}
@@ -247,14 +248,14 @@ export function SendRouteDialog({ open, onOpenChange, title, stops, truck, drive
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs">Points de passage imposés (après le chargement, dans l'ordre)</Label>
+              <Label className="text-xs">{t("Points de passage imposés (après le chargement, dans l'ordre)")}</Label>
               {via.map((v, i) => (
                 <div key={i} className="flex gap-2">
-                  <Input value={v} placeholder="Ville, adresse ou sortie (ex. A62 sortie 9, Montauban)" onChange={(e) => { const n = [...via]; n[i] = e.target.value; setVia(n); changed(); }} />
-                  <Button size="icon" variant="ghost" aria-label="Retirer ce point" onClick={() => { setVia(via.filter((_, j) => j !== i)); changed(); }}><X className="h-4 w-4" /></Button>
+                  <Input value={v} placeholder={t("Ville, adresse ou sortie (ex. A62 sortie 9, Montauban)")} onChange={(e) => { const n = [...via]; n[i] = e.target.value; setVia(n); changed(); }} />
+                  <Button size="icon" variant="ghost" aria-label={t("Retirer ce point")} onClick={() => { setVia(via.filter((_, j) => j !== i)); changed(); }}><X className="h-4 w-4" /></Button>
                 </div>
               ))}
-              <Button size="sm" variant="outline" className="gap-1" onClick={() => setVia([...via, ''])}><Plus className="h-3.5 w-3.5" /> Ajouter un point de passage</Button>
+              <Button size="sm" variant="outline" className="gap-1" onClick={() => setVia([...via, ''])}><Plus className="h-3.5 w-3.5" /> {t("Ajouter un point de passage")}</Button>
             </div>
 
             <div className="grid grid-cols-3 gap-2">
@@ -266,13 +267,13 @@ export function SendRouteDialog({ open, onOpenChange, title, stops, truck, drive
             </div>
 
             <div className="flex flex-wrap gap-4 text-sm">
-              <label className="flex items-center gap-2"><Switch checked={avoidTolls} onCheckedChange={(v) => { setAvoidTolls(v); changed(); }} /> Éviter les péages</label>
-              <label className="flex items-center gap-2"><Switch checked={avoidHighways} onCheckedChange={(v) => { setAvoidHighways(v); changed(); }} /> Éviter les autoroutes</label>
+              <label className="flex items-center gap-2"><Switch checked={avoidTolls} onCheckedChange={(v) => { setAvoidTolls(v); changed(); }} /> {t("Éviter les péages")}</label>
+              <label className="flex items-center gap-2"><Switch checked={avoidHighways} onCheckedChange={(v) => { setAvoidHighways(v); changed(); }} /> {t("Éviter les autoroutes")}</label>
             </div>
 
             <div className="space-y-1">
-              <Label className="text-xs">Consigne pour le conducteur (facultatif)</Label>
-              <Textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ex. accès quai par la rue arrière, pas par le centre-ville" />
+              <Label className="text-xs">{t("Consigne pour le conducteur (facultatif)")}</Label>
+              <Textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t("Ex. accès quai par la rue arrière, pas par le centre-ville")} />
             </div>
           </div>
 

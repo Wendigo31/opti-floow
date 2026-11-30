@@ -7,6 +7,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { FileDown, Map, BarChart3, PieChart, TrendingUp, MessageSquare, Loader2 } from 'lucide-react';
 import { MapPreview } from '@/components/map/MapPreview';
 import { supabase } from '@/integrations/supabase/client';
+import { t } from '@/lib/i18n';
 
 interface PDFExportDialogProps {
   open: boolean;
@@ -104,7 +105,7 @@ export function PDFExportDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <FileDown className="w-5 h-5 text-primary" />
-            Options d'export PDF
+            {t("Options d'export PDF")}
           </DialogTitle>
         </DialogHeader>
 
@@ -113,10 +114,10 @@ export function PDFExportDialog({
           <div className="space-y-3">
             <Label className="flex items-center gap-2 text-base font-medium">
               <MessageSquare className="w-4 h-4 text-primary" />
-              Note personnalisée
+              {t("Note personnalisée")}
             </Label>
             <Textarea
-              placeholder="Ajoutez une note qui sera incluse dans le PDF..."
+              placeholder={t("Ajoutez une note qui sera incluse dans le PDF...")}
               value={note}
               onChange={(e) => setNote(e.target.value)}
               rows={3}
@@ -126,7 +127,7 @@ export function PDFExportDialog({
 
           {/* Chart selection */}
           <div className="space-y-3">
-            <Label className="text-base font-medium">Graphiques à inclure</Label>
+            <Label className="text-base font-medium">{t("Graphiques à inclure")}</Label>
             <div className="space-y-3">
               <div className="flex items-center space-x-3 p-3 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
                 <Checkbox
@@ -136,7 +137,7 @@ export function PDFExportDialog({
                 />
                 <label htmlFor="costChart" className="flex items-center gap-2 cursor-pointer flex-1">
                   <PieChart className="w-4 h-4 text-primary" />
-                  <span>Répartition des coûts</span>
+                  <span>{t("Répartition des coûts")}</span>
                 </label>
               </div>
 
@@ -148,7 +149,7 @@ export function PDFExportDialog({
                 />
                 <label htmlFor="forecastTable" className="flex items-center gap-2 cursor-pointer flex-1">
                   <BarChart3 className="w-4 h-4 text-warning" />
-                  <span>Tableau prévisionnel</span>
+                  <span>{t("Tableau prévisionnel")}</span>
                 </label>
               </div>
 
@@ -160,7 +161,7 @@ export function PDFExportDialog({
                 />
                 <label htmlFor="profitChart" className="flex items-center gap-2 cursor-pointer flex-1">
                   <TrendingUp className="w-4 h-4 text-success" />
-                  <span>Évolution des bénéfices</span>
+                  <span>{t("Évolution des bénéfices")}</span>
                 </label>
               </div>
             </div>
@@ -177,9 +178,9 @@ export function PDFExportDialog({
               />
               <label htmlFor="includeMap" className="flex items-center gap-2 cursor-pointer flex-1">
                 <Map className="w-4 h-4 text-primary" />
-                <span>Carte de l'itinéraire</span>
+                <span>{t("Carte de l'itinéraire")}</span>
                 {!hasRoute && (
-                  <span className="text-xs text-muted-foreground">(Aucun itinéraire calculé)</span>
+                  <span className="text-xs text-muted-foreground">{t("(Aucun itinéraire calculé)")}</span>
                 )}
               </label>
             </div>
@@ -199,7 +200,7 @@ export function PDFExportDialog({
 
         <DialogFooter>
           <Button variant="outline" onClick={onClose} disabled={exporting}>
-            Annuler
+            {t("Annuler")}
           </Button>
           <Button onClick={handleExport} className="gap-2" disabled={exporting}>
             {exporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileDown className="w-4 h-4" />}

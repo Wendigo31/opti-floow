@@ -13,6 +13,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { supabase } from '@/integrations/supabase/client';
 import type { ZipEntry } from '@/lib/zip';
+import { t } from '@/lib/i18n';
 
 interface Status { connected: boolean; label: string | null; connected_at: string | null; last_sent_at: string | null; last_error: string | null; sent_count: number }
 type Rpc = (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: { message: string } | null }>;
@@ -76,7 +77,7 @@ export function PennylaneCard({ licenseId, period, periodLabel, buildFiles, buil
 
   const disconnect = async () => {
     setBusy('off');
-    try { await call({ action: 'disconnect' }); toast.success('Pennylane déconnecté'); await load(); }
+    try { await call({ action: 'disconnect' }); toast.success(t("Pennylane déconnecté")); await load(); }
     catch (e) { toast.error((e as Error).message); } finally { setBusy(null); }
   };
 
@@ -113,16 +114,16 @@ export function PennylaneCard({ licenseId, period, periodLabel, buildFiles, buil
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-base"><Link2 className="h-4 w-4" /> Pennylane</CardTitle>
+        <CardTitle className="flex items-center gap-2 text-base"><Link2 className="h-4 w-4" /> {t("Pennylane")}</CardTitle>
         <CardDescription>Envoyez vos factures et avoirs (Factur-X){buildPurchases ? ', et les factures de vos transporteurs dont le PDF est joint,' : ''} directement dans votre Pennylane : votre expert-comptable n'a plus rien à ressaisir. Le FEC reste dans le dossier du mois : Pennylane tient sa propre comptabilité.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {missing ? (
-          <p className="text-sm text-muted-foreground">La connexion Pennylane arrive avec la prochaine mise à jour.</p>
+          <p className="text-sm text-muted-foreground">{t("La connexion Pennylane arrive avec la prochaine mise à jour.")}</p>
         ) : status?.connected ? (
           <>
             <div className="text-sm">
-              <p>Connecté à <b>{status.label}</b> depuis le {fr(status.connected_at)}.</p>
+              <p>{t("Connecté à")} <b>{status.label}</b> depuis le {fr(status.connected_at)}.</p>
               <p className="text-muted-foreground">{status.sent_count} document{status.sent_count > 1 ? 's' : ''} envoyé{status.sent_count > 1 ? 's' : ''} · dernier envoi : {fr(status.last_sent_at)}</p>
               {status.last_error && <p className="mt-1 text-destructive">Dernière erreur : {status.last_error}</p>}
             </div>
@@ -132,15 +133,15 @@ export function PennylaneCard({ licenseId, period, periodLabel, buildFiles, buil
                 Envoyer les factures de {periodLabel}{progress ? ` (${progress})` : ''}
               </Button>
               <Button variant="ghost" className="gap-2 text-destructive" disabled={!!busy} onClick={() => void disconnect()}>
-                <Unplug className="h-4 w-4" /> Déconnecter
+                <Unplug className="h-4 w-4" /> {t("Déconnecter")}
               </Button>
             </div>
           </>
         ) : (
           <div className="space-y-2">
-            <Label htmlFor="pl-token">Clé d'API Pennylane</Label>
+            <Label htmlFor="pl-token">{t("Clé d'API Pennylane")}</Label>
             <div className="flex flex-col gap-2 sm:flex-row">
-              <Input id="pl-token" type="password" autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} placeholder="Collez la clé générée dans Pennylane" />
+              <Input id="pl-token" type="password" autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} placeholder={t("Collez la clé générée dans Pennylane")} />
               <Button className="gap-2" disabled={!!busy || token.trim().length < 20} onClick={() => void connect()}>
                 {busy === 'connect' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Link2 className="h-4 w-4" />} Connecter
               </Button>

@@ -13,6 +13,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import { useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n';
 
 function eventIcon(type: string) {
   switch (type) {
@@ -50,7 +51,7 @@ export function NotificationCenter() {
           variant="outline"
           size="icon"
           className="rounded-full relative"
-          title="Notifications"
+          title={t("Notifications")}
         >
           <Bell className="h-4 w-4" />
           {unreadCount > 0 && (
@@ -67,7 +68,7 @@ export function NotificationCenter() {
         <div className="flex items-center justify-between p-3 border-b">
           <div className="flex items-center gap-2">
             <Bell className="h-4 w-4 text-primary" />
-            <span className="font-semibold text-sm">Notifications</span>
+            <span className="font-semibold text-sm">{t("Notifications")}</span>
             {unreadCount > 0 && (
               <Badge variant="secondary" className="text-[10px]">
                 {unreadCount} non lues
@@ -82,7 +83,7 @@ export function NotificationCenter() {
               onClick={markAllAsRead}
             >
               <CheckCheck className="h-3 w-3" />
-              Tout lire
+              {t("Tout lire")}
             </Button>
           )}
         </div>
@@ -91,7 +92,7 @@ export function NotificationCenter() {
           {notifications.length === 0 ? (
             <div className="p-8 text-center text-sm text-muted-foreground">
               <Bell className="h-8 w-8 mx-auto mb-2 opacity-30" />
-              Aucune notification
+              {t("Aucune notification")}
             </div>
           ) : (
             <div className="divide-y">

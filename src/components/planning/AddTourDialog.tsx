@@ -31,6 +31,7 @@ import {
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
 import { Plus, UserPlus, Save, FileText, ChevronDown, Loader2, AlertTriangle } from 'lucide-react';
+import { t } from '@/lib/i18n';
  import { dayLabels, fullDayLabels } from '@/types/planning';
  import type { TourInput } from '@/types/planning';
  import type { Vehicle } from '@/types/vehicle';
@@ -189,7 +190,7 @@ import { Plus, UserPlus, Save, FileText, ChevronDown, Loader2, AlertTriangle } f
          <DialogHeader>
            <DialogTitle className="flex items-center gap-2">
              <Plus className="h-5 w-5" />
-             Ajouter une tournée
+             {t("Ajouter une tournée")}
            </DialogTitle>
          </DialogHeader>
  
@@ -220,11 +221,11 @@ import { Plus, UserPlus, Save, FileText, ChevronDown, Loader2, AlertTriangle } f
                   {loadingSavedTours ? (
                     <div className="flex items-center justify-center py-4">
                       <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
-                      <span className="ml-2 text-sm text-muted-foreground">Chargement...</span>
+                      <span className="ml-2 text-sm text-muted-foreground">{t("Chargement...")}</span>
                     </div>
                   ) : savedTours.length === 0 ? (
                     <p className="text-sm text-muted-foreground text-center py-4">
-                      Aucune tournée enregistrée
+                      {t("Aucune tournée enregistrée")}
                     </p>
                   ) : (
                     <ScrollArea className="h-48">
@@ -262,28 +263,28 @@ import { Plus, UserPlus, Save, FileText, ChevronDown, Loader2, AlertTriangle } f
            {/* Tour name and Vehicle */}
            {/* Tour name */}
            <div className="space-y-2">
-             <Label htmlFor="tour_name">Nom de la tournée *</Label>
+             <Label htmlFor="tour_name">{t("Nom de la tournée *")}</Label>
              <Input
                id="tour_name"
                value={formData.tour_name}
                onChange={(e) => setFormData(prev => ({ ...prev, tour_name: e.target.value }))}
-               placeholder="Ex: Navette Paris-Lyon"
+               placeholder={t("Ex: Navette Paris-Lyon")}
                required
              />
            </div>
  
            {/* Link to a real saved tour, so this mission feeds the Prévisionnel */}
            <div className="space-y-2">
-             <Label>Tournée liée (pour le Prévisionnel)</Label>
+             <Label>{t("Tournée liée (pour le Prévisionnel)")}</Label>
              <Select
                value={formData.saved_tour_id || ''}
                onValueChange={(value) => setFormData(prev => ({ ...prev, saved_tour_id: value === 'none' ? null : (value || null) }))}
              >
                <SelectTrigger>
-                 <SelectValue placeholder="Aucune (mission non comptée dans le Prévisionnel)" />
+                 <SelectValue placeholder={t("Aucune (mission non comptée dans le Prévisionnel)")} />
                </SelectTrigger>
                <SelectContent>
-                 <SelectItem value="none">Aucune</SelectItem>
+                 <SelectItem value="none">{t("Aucune")}</SelectItem>
                  {savedTours.map((tour) => (
                    <SelectItem key={tour.id} value={tour.id}>
                      {tour.name} — {tour.revenue ? `${tour.revenue} €` : 'sans tarif'}
@@ -292,20 +293,20 @@ import { Plus, UserPlus, Save, FileText, ChevronDown, Loader2, AlertTriangle } f
                </SelectContent>
              </Select>
              <p className="text-xs text-muted-foreground">
-               Sans tournée liée, cette mission apparaît dans le Planning mais pas dans le Prévisionnel (Comptabilité/Direction).
+               {t("Sans tournée liée, cette mission apparaît dans le Planning mais pas dans le Prévisionnel (Comptabilité/Direction).")}
              </p>
            </div>
 
            {/* Days selection */}
            <div className="space-y-3">
              <div className="flex items-center justify-between">
-               <Label>Jours de circulation *</Label>
+               <Label>{t("Jours de circulation *")}</Label>
                <div className="flex gap-2">
                  <Button type="button" variant="outline" size="sm" onClick={selectAllWeekdays}>
-                   Lun-Ven
+                   {t("Lun-Ven")}
                  </Button>
                  <Button type="button" variant="outline" size="sm" onClick={selectAllDays}>
-                   Tous
+                   {t("Tous")}
                  </Button>
                </div>
              </div>
@@ -328,14 +329,14 @@ import { Plus, UserPlus, Save, FileText, ChevronDown, Loader2, AlertTriangle } f
                ))}
              </div>
              {formData.recurring_days.length === 0 && (
-               <p className="text-xs text-destructive">Sélectionnez au moins un jour</p>
+               <p className="text-xs text-destructive">{t("Sélectionnez au moins un jour")}</p>
              )}
            </div>
  
            {/* Time and Client/Driver */}
            <div className="grid grid-cols-4 gap-4">
              <div className="space-y-2">
-               <Label htmlFor="start_time">Heure début</Label>
+               <Label htmlFor="start_time">{t("Heure début")}</Label>
                <Input
                  id="start_time"
                  type="time"
@@ -344,7 +345,7 @@ import { Plus, UserPlus, Save, FileText, ChevronDown, Loader2, AlertTriangle } f
                />
              </div>
              <div className="space-y-2">
-               <Label htmlFor="end_time">Heure fin</Label>
+               <Label htmlFor="end_time">{t("Heure fin")}</Label>
                <Input
                  id="end_time"
                  type="time"
@@ -353,16 +354,16 @@ import { Plus, UserPlus, Save, FileText, ChevronDown, Loader2, AlertTriangle } f
                />
              </div>
              <div className="space-y-2">
-               <Label>Client</Label>
+               <Label>{t("Client")}</Label>
                <Select
                  value={formData.client_id || ''}
                   onValueChange={(value) => setFormData(prev => ({ ...prev, client_id: value === 'none' ? null : (value || null) }))}
                >
                  <SelectTrigger>
-                   <SelectValue placeholder="Client" />
+                   <SelectValue placeholder={t("Client")} />
                  </SelectTrigger>
                  <SelectContent>
-                    <SelectItem value="none">Aucun</SelectItem>
+                    <SelectItem value="none">{t("Aucun")}</SelectItem>
                    {clients.map((client) => (
                      <SelectItem key={client.id} value={client.id}>
                        {clientLabel(client)}
@@ -372,16 +373,16 @@ import { Plus, UserPlus, Save, FileText, ChevronDown, Loader2, AlertTriangle } f
                </Select>
              </div>
              <div className="space-y-2">
-               <Label>Conducteur</Label>
+               <Label>{t("Conducteur")}</Label>
                <Select
                  value={formData.driver_id || ''}
                   onValueChange={(value) => setFormData(prev => ({ ...prev, driver_id: value === 'none' ? null : (value || null) }))}
                >
                  <SelectTrigger>
-                   <SelectValue placeholder="Conducteur" />
+                   <SelectValue placeholder={t("Conducteur")} />
                  </SelectTrigger>
                  <SelectContent>
-                    <SelectItem value="none">Aucun</SelectItem>
+                    <SelectItem value="none">{t("Aucun")}</SelectItem>
                    {drivers.map((driver) => (
                      <SelectItem key={driver.id} value={driver.id}>
                        {driver.name}
@@ -391,7 +392,7 @@ import { Plus, UserPlus, Save, FileText, ChevronDown, Loader2, AlertTriangle } f
                </Select>
                {!formData.driver_id && (
                  <p className="text-xs text-muted-foreground mt-1">
-                   Sans conducteur, les jours apparaîtront en rouge dans le planning : un clic sur un jour permet d'en choisir un.
+                   {t("Sans conducteur, les jours apparaîtront en rouge dans le planning : un clic sur un jour permet d'en choisir un.")}
                  </p>
                )}
                {driverAbsenceConflicts.length > 0 && (
@@ -421,16 +422,16 @@ import { Plus, UserPlus, Save, FileText, ChevronDown, Loader2, AlertTriangle } f
              {showRelay && (
                <div className="grid grid-cols-3 gap-4 p-4 bg-muted/50 rounded-lg">
                  <div className="space-y-2">
-                   <Label>Conducteur relais</Label>
+                   <Label>{t("Conducteur relais")}</Label>
                    <Select
                      value={formData.relay_driver_id || ''}
                       onValueChange={(value) => setFormData(prev => ({ ...prev, relay_driver_id: value === 'none' ? null : (value || null) }))}
                    >
                      <SelectTrigger>
-                       <SelectValue placeholder="2ème conducteur" />
+                       <SelectValue placeholder={t("2ème conducteur")} />
                      </SelectTrigger>
                      <SelectContent>
-                        <SelectItem value="none">Aucun</SelectItem>
+                        <SelectItem value="none">{t("Aucun")}</SelectItem>
                        {drivers.filter(d => d.id !== formData.driver_id).map((driver) => (
                          <SelectItem key={driver.id} value={driver.id}>
                            {driver.name}
@@ -448,7 +449,7 @@ import { Plus, UserPlus, Save, FileText, ChevronDown, Loader2, AlertTriangle } f
                    )}
                  </div>
                  <div className="space-y-2">
-                   <Label htmlFor="relay_time">Heure de relais</Label>
+                   <Label htmlFor="relay_time">{t("Heure de relais")}</Label>
                    <Input
                      id="relay_time"
                      type="time"
@@ -457,12 +458,12 @@ import { Plus, UserPlus, Save, FileText, ChevronDown, Loader2, AlertTriangle } f
                    />
                  </div>
                  <div className="space-y-2">
-                   <Label htmlFor="relay_location">Lieu de relais</Label>
+                   <Label htmlFor="relay_location">{t("Lieu de relais")}</Label>
                    <Input
                      id="relay_location"
                      value={formData.relay_location || ''}
                      onChange={(e) => setFormData(prev => ({ ...prev, relay_location: e.target.value || null }))}
-                     placeholder="Ex: Aire de Mâcon"
+                     placeholder={t("Ex: Aire de Mâcon")}
                    />
                  </div>
                </div>
@@ -472,33 +473,33 @@ import { Plus, UserPlus, Save, FileText, ChevronDown, Loader2, AlertTriangle } f
            {/* Addresses */}
            <div className="grid grid-cols-2 gap-4">
              <div className="space-y-2">
-               <Label htmlFor="origin_address">Adresse départ</Label>
+               <Label htmlFor="origin_address">{t("Adresse départ")}</Label>
                <Input
                  id="origin_address"
                  value={formData.origin_address || ''}
                  onChange={(e) => setFormData(prev => ({ ...prev, origin_address: e.target.value || null }))}
-                 placeholder="Ex: Entrepôt Paris"
+                 placeholder={t("Ex: Entrepôt Paris")}
                />
              </div>
              <div className="space-y-2">
-               <Label htmlFor="destination_address">Adresse arrivée</Label>
+               <Label htmlFor="destination_address">{t("Adresse arrivée")}</Label>
                <Input
                  id="destination_address"
                  value={formData.destination_address || ''}
                  onChange={(e) => setFormData(prev => ({ ...prev, destination_address: e.target.value || null }))}
-                 placeholder="Ex: Entrepôt Lyon"
+                 placeholder={t("Ex: Entrepôt Lyon")}
                />
              </div>
            </div>
  
            {/* Mission Order */}
            <div className="space-y-2">
-             <Label htmlFor="mission_order">Ordre de mission</Label>
+             <Label htmlFor="mission_order">{t("Ordre de mission")}</Label>
              <Textarea
                id="mission_order"
                value={formData.mission_order || ''}
                onChange={(e) => setFormData(prev => ({ ...prev, mission_order: e.target.value || null }))}
-               placeholder="Instructions, références, contacts..."
+               placeholder={t("Instructions, références, contacts...")}
                rows={3}
              />
            </div>
@@ -506,7 +507,7 @@ import { Plus, UserPlus, Save, FileText, ChevronDown, Loader2, AlertTriangle } f
             </div>
             <DialogFooter className="pt-4 border-t flex-shrink-0">
               <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-                Annuler
+                {t("Annuler")}
               </Button>
               <Button 
                 type="submit" 

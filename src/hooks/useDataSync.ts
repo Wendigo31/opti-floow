@@ -4,6 +4,7 @@ import type { Vehicle } from '@/types/vehicle';
 import type { Trailer } from '@/types/trailer';
 import type { Driver, FixedCharge } from '@/types';
 import { toast } from 'sonner';
+import { t } from '@/lib/i18n';
 
 interface SyncStatus {
   isSyncing: boolean;
@@ -341,12 +342,12 @@ export function useDataSync() {
   ) => {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) {
-      toast.error('Vous devez être connecté pour synchroniser');
+      toast.error(t("Vous devez être connecté pour synchroniser"));
       return;
     }
 
     await syncAllData(vehicles, drivers, interimDrivers, charges, trailers);
-    toast.success('Données synchronisées avec le cloud');
+    toast.success(t("Données synchronisées avec le cloud"));
   }, [syncAllData]);
 
   // Load company-shared data from the cloud

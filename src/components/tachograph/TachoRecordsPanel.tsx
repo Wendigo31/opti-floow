@@ -15,6 +15,7 @@ import { driverKey, loadTachoMonth, matchDriver, rowToDay, saveTachoCard, type T
 import { isVehicleUnitFile, parseVehicleUnit, type VuDownload } from '@/lib/tachoVehicle';
 import { archiveTachoFile, saveVehicleDays } from '@/lib/tachoArchive';
 import { TachoVehiclesCard } from '@/components/tachograph/TachoVehiclesCard';
+import { t } from '@/lib/i18n';
 
 export interface TachoDriver { id: string; name: string; category: DriverCategory }
 
@@ -144,16 +145,16 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold"><Gauge className="h-6 w-6 text-primary" /> Relevés tachy</h1>
-          <p className="text-sm text-muted-foreground">Cartes conducteur et chronotachygraphes importés : synthèse du mois pour la paie, détail jour par jour, infractions au règlement 561/2006 et fichiers d'origine archivés.</p>
+          <h1 className="flex items-center gap-2 text-2xl font-bold"><Gauge className="h-6 w-6 text-primary" /> {t("Relevés tachy")}</h1>
+          <p className="text-sm text-muted-foreground">{t("Cartes conducteur et chronotachygraphes importés : synthèse du mois pour la paie, détail jour par jour, infractions au règlement 561/2006 et fichiers d'origine archivés.")}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <input ref={input} type="file" accept=".ddd,.DDD,.c1b,.C1B,.tgd,.TGD,.esm,.ESM,.v1b,.V1B" multiple className="sr-only"
             onChange={(e) => { void onFiles(e.target.files); e.target.value = ''; }} />
-          <Button variant="outline" className="gap-2" onClick={exportCsv} disabled={!months.length}><Download className="h-4 w-4" /> Export CSV du mois</Button>
+          <Button variant="outline" className="gap-2" onClick={exportCsv} disabled={!months.length}><Download className="h-4 w-4" /> {t("Export CSV du mois")}</Button>
           {canEdit
-            ? <Button className="gap-2" onClick={() => input.current?.click()}><FileUp className="h-4 w-4" /> Importer des fichiers (.ddd)</Button>
-            : <Badge variant="secondary" className="self-center">Consultation seule — import par la Direction ou les RH</Badge>}
+            ? <Button className="gap-2" onClick={() => input.current?.click()}><FileUp className="h-4 w-4" /> {t("Importer des fichiers (.ddd)")}</Button>
+            : <Badge variant="secondary" className="self-center">{t("Consultation seule — import par la Direction ou les RH")}</Badge>}
         </div>
       </div>
 
@@ -161,7 +162,7 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
         <Card className="border-primary/40">
           <CardHeader className="pb-2">
             <CardTitle className="text-base">{[pending.length ? `${pending.length} carte(s)` : '', pendingVu.length ? `${pendingVu.length} fichier(s) véhicule` : ''].filter(Boolean).join(' et ')} à enregistrer</CardTitle>
-            <CardDescription>Vérifiez le conducteur de chaque carte. Les journées déjà enregistrées sont mises à jour, pas dupliquées.</CardDescription>
+            <CardDescription>{t("Vérifiez le conducteur de chaque carte. Les journées déjà enregistrées sont mises à jour, pas dupliquées.")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-2">
             {pending.map((p, i) => (
@@ -171,7 +172,7 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
                 <Select value={p.driverId || 'none'} onValueChange={(v) => setPending((all) => all.map((x, j) => (j === i ? { ...x, driverId: v === 'none' ? '' : v } : x)))}>
                   <SelectTrigger className="h-8 w-56"><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="none">Conducteur non rattaché</SelectItem>
+                    <SelectItem value="none">{t("Conducteur non rattaché")}</SelectItem>
                     {drivers.map((d) => <SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>)}
                   </SelectContent>
                 </Select>
@@ -181,12 +182,12 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
               <div key={`vu-${p.file}-${i}`} className="flex flex-wrap items-center gap-3 rounded border p-2 text-sm">
                 <span className="min-w-48 font-medium">Véhicule {p.vu.registration || p.vu.vin || p.file}</span>
                 <span className="text-muted-foreground">{p.vu.days.length} jour(s) · tachygraphe {p.vu.generation === 2 ? 'intelligent' : '1re génération'}</span>
-                {p.vu.days.some((d) => d.drivingWithoutCardMin > 0) && <Badge variant="destructive">Conduite sans carte</Badge>}
+                {p.vu.days.some((d) => d.drivingWithoutCardMin > 0) && <Badge variant="destructive">{t("Conduite sans carte")}</Badge>}
               </div>
             ))}
-            <p className="text-xs text-muted-foreground">Les fichiers d'origine sont archivés 12 mois (obligation légale).</p>
+            <p className="text-xs text-muted-foreground">{t("Les fichiers d'origine sont archivés 12 mois (obligation légale).")}</p>
             <div className="flex justify-end gap-2 pt-1">
-              <Button variant="outline" onClick={() => { setPending([]); setPendingVu([]); }}>Annuler</Button>
+              <Button variant="outline" onClick={() => { setPending([]); setPendingVu([]); }}>{t("Annuler")}</Button>
               <Button onClick={saveAll} disabled={saving}>{saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Enregistrer</Button>
             </div>
           </CardContent>
@@ -194,22 +195,22 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
       )}
 
       <div className="flex items-center gap-2">
-        <Button size="icon" variant="outline" onClick={() => setMonth(addMonth(month, -1))} aria-label="Mois précédent"><ChevronLeft className="h-4 w-4" /></Button>
+        <Button size="icon" variant="outline" onClick={() => setMonth(addMonth(month, -1))} aria-label={t("Mois précédent")}><ChevronLeft className="h-4 w-4" /></Button>
         <span className="min-w-40 text-center font-semibold capitalize">{monthLabel(month)}</span>
-        <Button size="icon" variant="outline" onClick={() => setMonth(addMonth(month, 1))} aria-label="Mois suivant"><ChevronRight className="h-4 w-4" /></Button>
+        <Button size="icon" variant="outline" onClick={() => setMonth(addMonth(month, 1))} aria-label={t("Mois suivant")}><ChevronRight className="h-4 w-4" /></Button>
       </div>
 
       {error ? (
-        <p className="text-sm text-destructive">Relevés indisponibles (mise à jour de la base nécessaire).</p>
+        <p className="text-sm text-destructive">{t("Relevés indisponibles (mise à jour de la base nécessaire).")}</p>
       ) : isLoading ? (
-        <p className="flex items-center gap-2 text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> Chargement…</p>
+        <p className="flex items-center gap-2 text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> {t("Chargement…")}</p>
       ) : months.length === 0 ? (
-        <Card><CardContent className="p-8 text-center text-muted-foreground">Aucun relevé ce mois-ci. Téléchargez les cartes de vos conducteurs (lecteur de carte, au moins tous les 28 jours) et importez les fichiers .ddd.</CardContent></Card>
+        <Card><CardContent className="p-8 text-center text-muted-foreground">{t("Aucun relevé ce mois-ci. Téléchargez les cartes de vos conducteurs (lecteur de carte, au moins tous les 28 jours) et importez les fichiers .ddd.")}</CardContent></Card>
       ) : (
         <Tabs defaultValue="month">
           <TabsList>
-            <TabsTrigger value="month">Mensuel</TabsTrigger>
-            <TabsTrigger value="day">Journalier</TabsTrigger>
+            <TabsTrigger value="month">{t("Mensuel")}</TabsTrigger>
+            <TabsTrigger value="day">{t("Journalier")}</TabsTrigger>
             <TabsTrigger value="alerts">Infractions ({months.reduce((s, m) => s + m.alerts.filter((a) => a.level === 'infraction').length, 0)})</TabsTrigger>
           </TabsList>
 
@@ -219,20 +220,20 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Conducteur</TableHead>
-                      <TableHead className="text-right">Jours</TableHead>
-                      <TableHead className="text-right">Service</TableHead>
-                      <TableHead className="text-right">Conduite</TableHead>
-                      <TableHead className="text-right">Équiv. 25 %</TableHead>
-                      <TableHead className="text-right">Sup. 25 %</TableHead>
-                      <TableHead className="text-right">Sup. 50 %</TableHead>
-                      <TableHead className="text-right">Nuit</TableHead>
-                      <TableHead className="text-right">Dim./férié</TableHead>
-                      <TableHead className="text-right">Repas</TableHead>
-                      <TableHead className="text-right">Casse-croûte</TableHead>
-                      <TableHead className="text-right">Découchers</TableHead>
-                      <TableHead className="text-right">Km</TableHead>
-                      <TableHead className="text-right">Infractions</TableHead>
+                      <TableHead>{t("Conducteur")}</TableHead>
+                      <TableHead className="text-right">{t("Jours")}</TableHead>
+                      <TableHead className="text-right">{t("Service")}</TableHead>
+                      <TableHead className="text-right">{t("Conduite")}</TableHead>
+                      <TableHead className="text-right">{t("Équiv. 25 %")}</TableHead>
+                      <TableHead className="text-right">{t("Sup. 25 %")}</TableHead>
+                      <TableHead className="text-right">{t("Sup. 50 %")}</TableHead>
+                      <TableHead className="text-right">{t("Nuit")}</TableHead>
+                      <TableHead className="text-right">{t("Dim./férié")}</TableHead>
+                      <TableHead className="text-right">{t("Repas")}</TableHead>
+                      <TableHead className="text-right">{t("Casse-croûte")}</TableHead>
+                      <TableHead className="text-right">{t("Découchers")}</TableHead>
+                      <TableHead className="text-right">{t("Km")}</TableHead>
+                      <TableHead className="text-right">{t("Infractions")}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -264,7 +265,7 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
                 </Table>
               </CardContent>
             </Card>
-            <p className="mt-2 text-xs text-muted-foreground">Décompte mensuel selon la convention collective : équivalences jusqu'à 186,33 h (grand routier) ou 169 h (courte distance), puis heures sup. La pré-paie de chaque bulletin reprend ces chiffres (Fiches de paie › Préparer). Cliquez sur une ligne pour voir le détail du conducteur.</p>
+            <p className="mt-2 text-xs text-muted-foreground">{t("Décompte mensuel selon la convention collective : équivalences jusqu'à 186,33 h (grand routier) ou 169 h (courte distance), puis heures sup. La pré-paie de chaque bulletin reprend ces chiffres (Fiches de paie › Préparer). Cliquez sur une ligne pour voir le détail du conducteur.")}</p>
           </TabsContent>
 
           <TabsContent value="day" className="space-y-3">
@@ -278,15 +279,15 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead>Jour</TableHead>
-                        <TableHead>Prise / fin</TableHead>
-                        <TableHead className="text-right">Conduite</TableHead>
-                        <TableHead className="text-right">Travail</TableHead>
-                        <TableHead className="text-right">Dispo.</TableHead>
-                        <TableHead className="text-right">Service</TableHead>
-                        <TableHead className="text-right">Nuit</TableHead>
-                        <TableHead>Frais</TableHead>
-                        <TableHead>Contrôle</TableHead>
+                        <TableHead>{t("Jour")}</TableHead>
+                        <TableHead>{t("Prise / fin")}</TableHead>
+                        <TableHead className="text-right">{t("Conduite")}</TableHead>
+                        <TableHead className="text-right">{t("Travail")}</TableHead>
+                        <TableHead className="text-right">{t("Dispo.")}</TableHead>
+                        <TableHead className="text-right">{t("Service")}</TableHead>
+                        <TableHead className="text-right">{t("Nuit")}</TableHead>
+                        <TableHead>{t("Frais")}</TableHead>
+                        <TableHead>{t("Contrôle")}</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -303,10 +304,10 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
                             <TableCell className="text-right">{d.nightMin ? hm(d.nightMin) : '—'}</TableCell>
                             <TableCell className="text-xs">{[d.meals ? `${d.meals} repas` : '', d.nightMeal ? 'repas de nuit' : '', d.casseCroute ? 'casse-croûte' : '', current.category === 'longue_distance' && d.shortRestAfter ? 'découcher ?' : ''].filter(Boolean).join(' · ') || '—'}</TableCell>
                             <TableCell className="text-xs">
-                              {al.length === 0 ? <span className="text-muted-foreground">OK</span> : al.map((a, i) => (
+                              {al.length === 0 ? <span className="text-muted-foreground">{t("OK")}</span> : al.map((a, i) => (
                                 <p key={i} className={a.level === 'infraction' ? 'text-destructive' : 'text-warning'}>{a.message}</p>
                               ))}
-                              {d.serviceMin > 12 * 60 && <p className="text-destructive">Plus de 12 h de service</p>}
+                              {d.serviceMin > 12 * 60 && <p className="text-destructive">{t("Plus de 12 h de service")}</p>}
                             </TableCell>
                           </TableRow>
                         );
@@ -322,14 +323,14 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
             <Card>
               <CardContent className="space-y-2 p-4">
                 {months.every((m) => m.alerts.length === 0) ? (
-                  <p className="text-sm text-muted-foreground">Aucune infraction détectée ce mois-ci.</p>
+                  <p className="text-sm text-muted-foreground">{t("Aucune infraction détectée ce mois-ci.")}</p>
                 ) : months.flatMap((m) => m.alerts.map((a, i) => (
                   <div key={`${m.key}-${i}`} className="flex items-start gap-2 text-sm">
                     <AlertTriangle className={`mt-0.5 h-4 w-4 shrink-0 ${a.level === 'infraction' ? 'text-destructive' : 'text-warning'}`} />
                     <span><b>{m.name}</b> · {fr(a.date)} — {a.message}</span>
                   </div>
                 )))}
-                <p className="pt-2 text-xs text-muted-foreground">Contrôles du règlement (CE) 561/2006 : conduite journalière, continue, hebdomadaire et sur deux semaines, repos journalier. À vérifier sur le relevé officiel avant toute sanction.</p>
+                <p className="pt-2 text-xs text-muted-foreground">{t("Contrôles du règlement (CE) 561/2006 : conduite journalière, continue, hebdomadaire et sur deux semaines, repos journalier. À vérifier sur le relevé officiel avant toute sanction.")}</p>
               </CardContent>
             </Card>
           </TabsContent>

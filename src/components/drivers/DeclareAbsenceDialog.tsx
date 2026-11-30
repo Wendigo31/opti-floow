@@ -17,30 +17,31 @@ import { format, parseISO } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
+import { t } from '@/lib/i18n';
 
 export const ABSENCE_TYPES: Record<string, { label: string; emoji: string }> = {
-  conges_payes: { label: 'Congés payés', emoji: '🌴' },
-  conges_sans_solde: { label: 'Congé sans solde', emoji: '📅' },
-  conge_sabbatique: { label: 'Congé sabbatique', emoji: '🧘' },
-  conge_parental: { label: 'Congé de présence parentale', emoji: '👶' },
-  mariage_pacs: { label: 'Mariage ou PACS du salarié', emoji: '💍' },
-  naissance_adoption: { label: 'Naissance ou adoption', emoji: '🍼' },
-  deces_proche: { label: "Décès d'un proche", emoji: '🕊️' },
-  formation_pro: { label: 'Formation professionnelle', emoji: '📚' },
-  formation_syndicale: { label: 'Congé de formation économique, sociale et syndicale', emoji: '🎓' },
-  convocation_judiciaire: { label: 'Convocation judiciaire', emoji: '⚖️' },
-  retard_injustifie: { label: 'Retard ou absence injustifiée', emoji: '⚠️' },
-  greve: { label: 'Grève', emoji: '✊' },
-  demenagement: { label: 'Déménagement', emoji: '📦' },
-  rdv_medical: { label: 'Rendez-vous médicaux', emoji: '🏥' },
-  maladie: { label: 'Arrêt maladie', emoji: '🩺' },
-  accident_travail: { label: 'Accident du travail', emoji: '🦺' },
-  maladie_pro: { label: 'Maladie professionnelle', emoji: '🏭' },
-  conge_maternite: { label: 'Congé maternité', emoji: '🤰' },
-  conge_paternite: { label: "Congé paternité et d'accueil de l'enfant", emoji: '👨‍🍼' },
-  conge_adoption: { label: "Congé d'adoption", emoji: '🤱' },
-  conge_enfant_malade: { label: 'Congé pour enfant malade', emoji: '🧒' },
-  autre: { label: 'Autre', emoji: '❓' },
+  conges_payes: { label: t("Congés payés"), emoji: '🌴' },
+  conges_sans_solde: { label: t("Congé sans solde"), emoji: '📅' },
+  conge_sabbatique: { label: t("Congé sabbatique"), emoji: '🧘' },
+  conge_parental: { label: t("Congé de présence parentale"), emoji: '👶' },
+  mariage_pacs: { label: t("Mariage ou PACS du salarié"), emoji: '💍' },
+  naissance_adoption: { label: t("Naissance ou adoption"), emoji: '🍼' },
+  deces_proche: { label: t("Décès d'un proche"), emoji: '🕊️' },
+  formation_pro: { label: t("Formation professionnelle"), emoji: '📚' },
+  formation_syndicale: { label: t("Congé de formation économique, sociale et syndicale"), emoji: '🎓' },
+  convocation_judiciaire: { label: t("Convocation judiciaire"), emoji: '⚖️' },
+  retard_injustifie: { label: t("Retard ou absence injustifiée"), emoji: '⚠️' },
+  greve: { label: t("Grève"), emoji: '✊' },
+  demenagement: { label: t("Déménagement"), emoji: '📦' },
+  rdv_medical: { label: t("Rendez-vous médicaux"), emoji: '🏥' },
+  maladie: { label: t("Arrêt maladie"), emoji: '🩺' },
+  accident_travail: { label: t("Accident du travail"), emoji: '🦺' },
+  maladie_pro: { label: t("Maladie professionnelle"), emoji: '🏭' },
+  conge_maternite: { label: t("Congé maternité"), emoji: '🤰' },
+  conge_paternite: { label: t("Congé paternité et d'accueil de l'enfant"), emoji: '👨‍🍼' },
+  conge_adoption: { label: t("Congé d'adoption"), emoji: '🤱' },
+  conge_enfant_malade: { label: t("Congé pour enfant malade"), emoji: '🧒' },
+  autre: { label: t("Autre"), emoji: '❓' },
 };
 
 interface DeclareAbsenceDialogProps {
@@ -100,7 +101,7 @@ export function DeclareAbsenceDialog({ open, onOpenChange, allDrivers, initialDr
 
   const handleSave = async () => {
     if (!formData.driver_id || !formData.start_date) {
-      toast.error('Sélectionnez un conducteur et une date de début');
+      toast.error(t("Sélectionnez un conducteur et une date de début"));
       return;
     }
     setSaving(true);
@@ -183,27 +184,27 @@ export function DeclareAbsenceDialog({ open, onOpenChange, allDrivers, initialDr
   };
 
   const contractTypes: Array<{ value: typeof contractFilter; label: string }> = [
-    { value: 'all', label: 'Tous' },
-    { value: 'cdi', label: 'CDI' },
-    { value: 'cdd', label: 'CDD' },
-    { value: 'interim', label: 'Intérim' },
-    { value: 'joker', label: 'Joker' },
-    { value: 'autre', label: 'Autre' },
+    { value: 'all', label: t("Tous") },
+    { value: 'cdi', label: t("CDI") },
+    { value: 'cdd', label: t("CDD") },
+    { value: 'interim', label: t("Intérim") },
+    { value: 'joker', label: t("Joker") },
+    { value: 'autre', label: t("Autre") },
   ];
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Déclarer une absence</DialogTitle>
+          <DialogTitle>{t("Déclarer une absence")}</DialogTitle>
         </DialogHeader>
         <div className="space-y-4">
           <div className="space-y-2">
-            <Label>Conducteur</Label>
+            <Label>{t("Conducteur")}</Label>
             <div className="relative">
               <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
               <Input
-                placeholder="Rechercher un conducteur par nom..."
+                placeholder={t("Rechercher un conducteur par nom...")}
                 value={driverSearch}
                 onChange={e => setDriverSearch(e.target.value)}
                 className="pl-8 h-9"
@@ -228,7 +229,7 @@ export function DeclareAbsenceDialog({ open, onOpenChange, allDrivers, initialDr
             </div>
             <div className="max-h-48 overflow-y-auto rounded-md border bg-card">
               {filteredDrivers.length === 0 ? (
-                <p className="text-sm text-muted-foreground text-center py-4">Aucun conducteur trouvé</p>
+                <p className="text-sm text-muted-foreground text-center py-4">{t("Aucun conducteur trouvé")}</p>
               ) : (
                 filteredDrivers.map(d => {
                   const name = d.name || `${d.firstName || ''} ${d.lastName || ''}`.trim() || 'Sans nom';
@@ -255,7 +256,7 @@ export function DeclareAbsenceDialog({ open, onOpenChange, allDrivers, initialDr
           </div>
 
           <div className="space-y-2">
-            <Label>Type d'absence</Label>
+            <Label>{t("Type d'absence")}</Label>
             <Select value={formData.absence_type} onValueChange={v => setFormData({ ...formData, absence_type: v })}>
               <SelectTrigger>
                 <SelectValue />
@@ -272,7 +273,7 @@ export function DeclareAbsenceDialog({ open, onOpenChange, allDrivers, initialDr
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Date de début</Label>
+              <Label>{t("Date de début")}</Label>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button
@@ -286,7 +287,7 @@ export function DeclareAbsenceDialog({ open, onOpenChange, allDrivers, initialDr
                     <CalendarIcon className="mr-2 h-4 w-4" />
                     {formData.start_date
                       ? format(parseISO(formData.start_date), 'PPP', { locale: fr })
-                      : <span>Choisir une date</span>}
+                      : <span>{t("Choisir une date")}</span>}
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0" align="start">
@@ -302,7 +303,7 @@ export function DeclareAbsenceDialog({ open, onOpenChange, allDrivers, initialDr
               </Popover>
             </div>
             <div className="space-y-2">
-              <Label>Date de fin (optionnelle)</Label>
+              <Label>{t("Date de fin (optionnelle)")}</Label>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button
@@ -316,7 +317,7 @@ export function DeclareAbsenceDialog({ open, onOpenChange, allDrivers, initialDr
                     <CalendarIcon className="mr-2 h-4 w-4" />
                     {formData.end_date
                       ? format(parseISO(formData.end_date), 'PPP', { locale: fr })
-                      : <span>Choisir une date</span>}
+                      : <span>{t("Choisir une date")}</span>}
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0" align="start">
@@ -335,17 +336,17 @@ export function DeclareAbsenceDialog({ open, onOpenChange, allDrivers, initialDr
           </div>
 
           <div className="space-y-2">
-            <Label>Notes</Label>
+            <Label>{t("Notes")}</Label>
             <Textarea
               value={formData.notes}
               onChange={e => setFormData({ ...formData, notes: e.target.value })}
-              placeholder="Informations complémentaires..."
+              placeholder={t("Informations complémentaires...")}
               rows={3}
             />
           </div>
         </div>
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>Annuler</Button>
+          <Button variant="outline" onClick={() => onOpenChange(false)}>{t("Annuler")}</Button>
           <Button onClick={handleSave} disabled={saving || !formData.driver_id || !formData.start_date} className="gap-2">
             {saving && <Loader2 className="h-4 w-4 animate-spin" />}
             Enregistrer

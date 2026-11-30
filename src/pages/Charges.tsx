@@ -18,6 +18,7 @@ import { toast } from 'sonner';
 import { FeatureGate } from '@/components/license/FeatureGate';
 import { ChargePresetsDialog } from '@/components/charges/ChargePresetsDialog';
 import { useTeam } from '@/hooks/useTeam';
+import { t } from '@/lib/i18n';
 
 const categoryIcons = {
   insurance: Shield,
@@ -124,8 +125,8 @@ export default function Charges() {
     // Check limits before allowing add
     const canAdd = periodicity === 'daily' ? canAddDaily : periodicity === 'monthly' ? canAddMonthly : canAddYearly;
     if (!canAdd) {
-      toast.info('Limite atteinte pour votre forfait', {
-        description: 'Passez à un forfait supérieur pour ajouter plus de charges.',
+      toast.info(t("Limite atteinte pour votre forfait"), {
+        description: t("Passez à un forfait supérieur pour ajouter plus de charges."),
       });
       return;
     }
@@ -224,24 +225,24 @@ export default function Charges() {
     <div className="glass-card p-6 space-y-4 opacity-0 animate-scale-in" style={{ animationFillMode: 'forwards' }}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label htmlFor="name">Nom de la charge</Label>
+          <Label htmlFor="name">{t("Nom de la charge")}</Label>
           <Input
             id="name"
             value={formData.name || ''}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            placeholder="Ex: Assurance véhicule"
+            placeholder={t("Ex: Assurance véhicule")}
           />
         </div>
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <Label htmlFor="amount">Montant (€)</Label>
+            <Label htmlFor="amount">{t("Montant (€)")}</Label>
             <div className="flex items-center gap-2">
-              <span className={cn("text-xs", formData.isHT ? "text-muted-foreground" : "font-medium text-foreground")}>TTC</span>
+              <span className={cn("text-xs", formData.isHT ? "text-muted-foreground" : "font-medium text-foreground")}>{t("TTC")}</span>
               <Switch
                 checked={formData.isHT ?? false}
                 onCheckedChange={(checked) => setFormData({ ...formData, isHT: checked })}
               />
-              <span className={cn("text-xs", formData.isHT ? "font-medium text-foreground" : "text-muted-foreground")}>HT</span>
+              <span className={cn("text-xs", formData.isHT ? "font-medium text-foreground" : "text-muted-foreground")}>{t("HT")}</span>
             </div>
           </div>
           <Input
@@ -253,20 +254,20 @@ export default function Charges() {
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="category">Catégorie</Label>
+          <Label htmlFor="category">{t("Catégorie")}</Label>
           <Select
             value={formData.category}
             onValueChange={(value) => setFormData({ ...formData, category: value as FixedCharge['category'] })}
           >
             <SelectTrigger>
-              <SelectValue placeholder="Sélectionner" />
+              <SelectValue placeholder={t("Sélectionner")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="insurance">Assurance</SelectItem>
-              <SelectItem value="leasing">Crédit-bail</SelectItem>
-              <SelectItem value="administrative">Administratif</SelectItem>
-              <SelectItem value="maintenance">Entretien</SelectItem>
-              <SelectItem value="other">Autre</SelectItem>
+              <SelectItem value="insurance">{t("Assurance")}</SelectItem>
+              <SelectItem value="leasing">{t("Crédit-bail")}</SelectItem>
+              <SelectItem value="administrative">{t("Administratif")}</SelectItem>
+              <SelectItem value="maintenance">{t("Entretien")}</SelectItem>
+              <SelectItem value="other">{t("Autre")}</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -274,11 +275,11 @@ export default function Charges() {
       <div className="flex justify-end gap-3 pt-4">
         <Button variant="outline" onClick={handleCancel}>
           <X className="w-4 h-4 mr-2" />
-          Annuler
+          {t("Annuler")}
         </Button>
         <Button variant="gradient" onClick={handleSave}>
           <Check className="w-4 h-4 mr-2" />
-          Enregistrer
+          {t("Enregistrer")}
         </Button>
       </div>
     </div>
@@ -311,18 +312,18 @@ export default function Charges() {
                 </div>
               </div>
               {charge.system ? (
-                <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-1 text-[11px] text-muted-foreground" title="Votre forfait OptiGroup, compté d'office et mis à jour automatiquement">
-                  <Lock className="w-3 h-3" /> Inclus d'office
+                <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-1 text-[11px] text-muted-foreground" title={t("Votre forfait OptiGroup, compté d'office et mis à jour automatiquement")}>
+                  <Lock className="w-3 h-3" /> {t("Inclus d'office")}
                 </span>
               ) : (
               <div className="flex gap-1">
-                <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => handleDuplicate(charge)} title="Dupliquer">
+                <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => handleDuplicate(charge)} title={t("Dupliquer")}>
                   <Copy className="w-3.5 h-3.5" />
                 </Button>
-                <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => handleEdit(charge)} title="Modifier">
+                <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => handleEdit(charge)} title={t("Modifier")}>
                   <Edit2 className="w-3.5 h-3.5" />
                 </Button>
-                <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => handleDelete(charge.id)} title="Supprimer">
+                <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => handleDelete(charge.id)} title={t("Supprimer")}>
                   <Trash2 className="w-3.5 h-3.5 text-destructive" />
                 </Button>
               </div>
@@ -330,7 +331,7 @@ export default function Charges() {
             </div>
             <div className="space-y-2">
               <div className="flex justify-between items-center">
-                <span className="text-xs text-muted-foreground">Montant</span>
+                <span className="text-xs text-muted-foreground">{t("Montant")}</span>
                 <span className="font-medium text-foreground text-sm">
                   {formatCurrency(charge.amount)}
                   <span className="text-xs text-muted-foreground ml-1">
@@ -339,7 +340,7 @@ export default function Charges() {
                 </span>
               </div>
               <div className="flex justify-between items-center pt-2 border-t border-border/50">
-                <span className="text-xs text-muted-foreground">Coût journalier HT</span>
+                <span className="text-xs text-muted-foreground">{t("Coût journalier HT")}</span>
                 <span className="font-bold text-primary text-sm">
                   {formatCurrency(dailyAmountHT)}
                 </span>
@@ -382,12 +383,12 @@ export default function Charges() {
           {canAdd ? (
             <Button size="sm" variant="outline" onClick={() => handleAdd(periodicity)}>
               <Plus className="w-4 h-4 mr-1" />
-              Ajouter
+              {t("Ajouter")}
             </Button>
           ) : (
-            <Button size="sm" variant="outline" onClick={() => toast.info('Limite atteinte pour votre forfait', { description: 'Passez à un forfait supérieur pour ajouter plus de charges.' })} className="gap-1">
+            <Button size="sm" variant="outline" onClick={() => toast.info(t("Limite atteinte pour votre forfait"), { description: t("Passez à un forfait supérieur pour ajouter plus de charges.") })} className="gap-1">
               <Lock className="w-3 h-3" />
-              Limite atteinte
+              {t("Limite atteinte")}
             </Button>
           )}
         </div>
@@ -407,7 +408,7 @@ export default function Charges() {
         {chargesList.length > 0 && (
           <div className="flex justify-end">
             <div className="text-sm text-muted-foreground">
-              Impact journalier HT: <span className="font-medium text-foreground">{formatCurrency(dailyTotalHT)}</span>
+              {t("Impact journalier HT:")} <span className="font-medium text-foreground">{formatCurrency(dailyTotalHT)}</span>
             </div>
           </div>
         )}
@@ -421,8 +422,8 @@ export default function Charges() {
       <div className="space-y-8">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-foreground">Gestion des charges fixes</h1>
-            <p className="text-muted-foreground mt-1">Chargement...</p>
+            <h1 className="text-3xl font-bold text-foreground">{t("Gestion des charges fixes")}</h1>
+            <p className="text-muted-foreground mt-1">{t("Chargement...")}</p>
           </div>
         </div>
         <div className="glass-card p-12 flex items-center justify-center">
@@ -437,9 +438,9 @@ export default function Charges() {
       <div className="space-y-8">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-foreground">Gestion des charges fixes</h1>
+            <h1 className="text-3xl font-bold text-foreground">{t("Gestion des charges fixes")}</h1>
             <p className="text-muted-foreground mt-1">
-              Configurez vos charges récurrentes
+              {t("Configurez vos charges récurrentes")}
             </p>
           </div>
         </div>
@@ -448,10 +449,9 @@ export default function Charges() {
           <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mx-auto mb-4">
             <EyeOff className="w-8 h-8 text-muted-foreground" />
           </div>
-          <h3 className="text-xl font-semibold text-foreground mb-2">Accès restreint</h3>
+          <h3 className="text-xl font-semibold text-foreground mb-2">{t("Accès restreint")}</h3>
           <p className="text-muted-foreground max-w-md mx-auto">
-            Les charges fixes sont réservées aux utilisateurs avec le rôle <span className="font-medium text-foreground">Direction</span>.
-            Contactez la direction de votre entreprise si vous avez besoin d'accéder à ces informations.
+            {t("Les charges fixes sont réservées aux utilisateurs avec le rôle")} <span className="font-medium text-foreground">{t("Direction")}</span>{t(". Contactez la direction de votre entreprise si vous avez besoin d'accéder à ces informations.")}
           </p>
         </div>
       </div>
@@ -463,20 +463,20 @@ export default function Charges() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Gestion des charges fixes</h1>
+          <h1 className="text-3xl font-bold text-foreground">{t("Gestion des charges fixes")}</h1>
           <p className="text-muted-foreground mt-1">
-            Configurez vos charges récurrentes
+            {t("Configurez vos charges récurrentes")}
           </p>
         </div>
         {canModifyCharges && (
           <div className="flex gap-2">
             <Button variant="outline" onClick={() => setPresetsDialogOpen(true)} className="gap-2">
               <Package className="w-4 h-4" />
-              Presets
+              {t("Presets")}
             </Button>
             <Button variant="outline" onClick={() => setImportDialogOpen(true)} className="gap-2">
               <Upload className="w-4 h-4" />
-              Importer Excel
+              {t("Importer Excel")}
             </Button>
           </div>
         )}
@@ -490,7 +490,7 @@ export default function Charges() {
       <DataImportDialog
         open={importDialogOpen}
         onOpenChange={setImportDialogOpen}
-        title="Importer des charges"
+        title={t("Importer des charges")}
         fields={CHARGE_FIELDS}
         templateName="modele-charges-optiflow"
         templateExamples={CHARGE_TEMPLATE_EXAMPLES}
@@ -505,12 +505,12 @@ export default function Charges() {
               <Building2 className="w-6 h-6 text-destructive" />
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Coût de structure journalier HT</p>
+              <p className="text-sm text-muted-foreground">{t("Coût de structure journalier HT")}</p>
               <p className="text-2xl font-bold text-foreground">{formatCurrency(totalDailyCostHT)}</p>
             </div>
           </div>
           <div className="text-right">
-            <p className="text-sm text-muted-foreground">Mensuel estimé HT</p>
+            <p className="text-sm text-muted-foreground">{t("Mensuel estimé HT")}</p>
             <p className="text-lg font-medium text-muted-foreground">
               {formatCurrency(totalDailyCostHT * settings.workingDaysPerMonth)}
             </p>
@@ -554,9 +554,9 @@ export default function Charges() {
       {charges.length === 0 && !isAdding && canModifyCharges && (
         <div className="glass-card p-12 text-center">
           <Building2 className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-          <h3 className="text-lg font-medium text-foreground mb-2">Aucune charge fixe</h3>
+          <h3 className="text-lg font-medium text-foreground mb-2">{t("Aucune charge fixe")}</h3>
           <p className="text-muted-foreground mb-4">
-            Ajoutez vos frais de structure pour un calcul complet du coût de revient.
+            {t("Ajoutez vos frais de structure pour un calcul complet du coût de revient.")}
           </p>
         </div>
       )}

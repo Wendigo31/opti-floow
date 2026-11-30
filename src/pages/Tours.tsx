@@ -255,7 +255,7 @@ export default function Tours() {
       return true;
     } catch (e) {
       console.error('Merge tours error:', e);
-      toast.error('Erreur lors de la fusion');
+      toast.error(t("Erreur lors de la fusion"));
       return false;
     }
   };
@@ -487,10 +487,10 @@ export default function Tours() {
 
       // Save
       pdf.save(`tournee-${tour.name.replace(/[^a-z0-9]/gi, '_')}-${format(new Date(), 'yyyyMMdd')}.pdf`);
-      toast.success('PDF exporté avec succès');
+      toast.success(t("PDF exporté avec succès"));
     } catch (error) {
       console.error('Error exporting PDF:', error);
-      toast.error("Erreur lors de l'export PDF");
+      toast.error(t("Erreur lors de l'export PDF"));
     } finally {
       setExporting(false);
     }

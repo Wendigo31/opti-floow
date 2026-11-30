@@ -13,6 +13,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { hm } from '@/lib/tachograph';
 import { listTachoFiles, loadVehicleMonth, tachoFileUrl } from '@/lib/tachoArchive';
+import { t } from '@/lib/i18n';
 
 const frDate = (d: string | null) => (d ? d.slice(0, 10).split('-').reverse().join('/') : '—');
 const size = (n: number) => (n > 1_000_000 ? `${(n / 1_000_000).toFixed(1).replace('.', ',')} Mo` : `${Math.max(1, Math.round(n / 1000))} ko`);
@@ -44,23 +45,23 @@ export function TachoVehiclesCard({ licenseId, month }: { licenseId: string | nu
     <div className="space-y-4">
       <Card>
         <CardHeader className="pb-2">
-          <CardTitle className="flex items-center gap-2 text-base"><Truck className="h-4 w-4" /> Véhicules (chronotachygraphes)</CardTitle>
-          <CardDescription>Fichiers de l'unité embarquée importés : kilométrage, conducteurs dont la carte était insérée, et conduite sans carte (infraction).</CardDescription>
+          <CardTitle className="flex items-center gap-2 text-base"><Truck className="h-4 w-4" /> {t("Véhicules (chronotachygraphes)")}</CardTitle>
+          <CardDescription>{t("Fichiers de l'unité embarquée importés : kilométrage, conducteurs dont la carte était insérée, et conduite sans carte (infraction).")}</CardDescription>
         </CardHeader>
         <CardContent className="overflow-x-auto p-0">
           {unavailable ? (
-            <p className="p-4 text-sm text-muted-foreground">Les relevés véhicule arrivent avec la prochaine mise à jour de la base.</p>
+            <p className="p-4 text-sm text-muted-foreground">{t("Les relevés véhicule arrivent avec la prochaine mise à jour de la base.")}</p>
           ) : !vehicles.length ? (
-            <p className="p-4 text-sm text-muted-foreground">Aucun fichier véhicule ce mois-ci. Téléchargez la mémoire de chaque chronotachygraphe (au moins tous les 90 jours) et importez le fichier .ddd comme une carte.</p>
+            <p className="p-4 text-sm text-muted-foreground">{t("Aucun fichier véhicule ce mois-ci. Téléchargez la mémoire de chaque chronotachygraphe (au moins tous les 90 jours) et importez le fichier .ddd comme une carte.")}</p>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Véhicule</TableHead>
-                  <TableHead className="text-right">Jours</TableHead>
-                  <TableHead className="text-right">Km</TableHead>
-                  <TableHead>Conducteurs</TableHead>
-                  <TableHead>Conduite sans carte</TableHead>
+                  <TableHead>{t("Véhicule")}</TableHead>
+                  <TableHead className="text-right">{t("Jours")}</TableHead>
+                  <TableHead className="text-right">{t("Km")}</TableHead>
+                  <TableHead>{t("Conducteurs")}</TableHead>
+                  <TableHead>{t("Conduite sans carte")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -76,7 +77,7 @@ export function TachoVehiclesCard({ licenseId, month }: { licenseId: string | nu
                           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                           <span>{hm(v.noCard)} · {v.noCardDays.map(frDate).join(', ')}</span>
                         </span>
-                      ) : <span className="text-sm text-muted-foreground">Aucune</span>}
+                      ) : <span className="text-sm text-muted-foreground">{t("Aucune")}</span>}
                     </TableCell>
                   </TableRow>
                 ))}
@@ -88,20 +89,20 @@ export function TachoVehiclesCard({ licenseId, month }: { licenseId: string | nu
 
       <Card>
         <CardHeader className="pb-2">
-          <CardTitle className="flex items-center gap-2 text-base"><Archive className="h-4 w-4" /> Fichiers d'origine archivés</CardTitle>
-          <CardDescription>Chaque fichier importé est conservé tel quel, au moins 12 mois après sa dernière journée, comme l'exige la réglementation. Présentez-le en cas de contrôle.</CardDescription>
+          <CardTitle className="flex items-center gap-2 text-base"><Archive className="h-4 w-4" /> {t("Fichiers d'origine archivés")}</CardTitle>
+          <CardDescription>{t("Chaque fichier importé est conservé tel quel, au moins 12 mois après sa dernière journée, comme l'exige la réglementation. Présentez-le en cas de contrôle.")}</CardDescription>
         </CardHeader>
         <CardContent className="overflow-x-auto p-0">
           {unavailable ? null : !(files.data ?? []).length ? (
-            <p className="p-4 text-sm text-muted-foreground">Aucun fichier archivé pour le moment : les prochains imports seront conservés automatiquement.</p>
+            <p className="p-4 text-sm text-muted-foreground">{t("Aucun fichier archivé pour le moment : les prochains imports seront conservés automatiquement.")}</p>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Fichier</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Période</TableHead>
-                  <TableHead>Conservé jusqu'au</TableHead>
+                  <TableHead>{t("Fichier")}</TableHead>
+                  <TableHead>{t("Type")}</TableHead>
+                  <TableHead>{t("Période")}</TableHead>
+                  <TableHead>{t("Conservé jusqu'au")}</TableHead>
                   <TableHead />
                 </TableRow>
               </TableHeader>
@@ -112,7 +113,7 @@ export function TachoVehiclesCard({ licenseId, month }: { licenseId: string | nu
                     <TableCell><Badge variant="secondary">{f.kind === 'vehicle' ? 'Véhicule' : 'Carte'}</Badge></TableCell>
                     <TableCell className="whitespace-nowrap text-sm">{frDate(f.period_start)} → {frDate(f.period_end)}</TableCell>
                     <TableCell className="whitespace-nowrap text-sm">{frDate(f.keep_until)}</TableCell>
-                    <TableCell className="text-right"><Button size="icon" variant="ghost" aria-label="Télécharger le fichier d'origine" onClick={() => void open(f.path)}><Download className="h-4 w-4" /></Button></TableCell>
+                    <TableCell className="text-right"><Button size="icon" variant="ghost" aria-label={t("Télécharger le fichier d'origine")} onClick={() => void open(f.path)}><Download className="h-4 w-4" /></Button></TableCell>
                   </TableRow>
                 ))}
               </TableBody>

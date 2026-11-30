@@ -11,6 +11,7 @@ import { useSyncExternalStore } from 'react';
 import type { QueryClient } from '@tanstack/react-query';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { toast } from 'sonner';
+import { t } from '@/lib/i18n';
 
 export type CloudState = {
   online: boolean;
@@ -89,7 +90,7 @@ export function installCloudStatus(queryClient: QueryClient, supabase: SupabaseC
   window.addEventListener('online', () => {
     set({ online: true });
     const waiting = queryClient.getMutationCache().getAll().filter((m) => m.state.isPaused).length;
-    toast.success('Connexion rétablie', {
+    toast.success(t("Connexion rétablie"), {
       id: 'opti-cloud-online',
       description: waiting
         ? `Envoi de ${waiting} modification${waiting > 1 ? 's' : ''} restée${waiting > 1 ? 's' : ''} en attente…`
@@ -132,7 +133,7 @@ export function installCloudStatus(queryClient: QueryClient, supabase: SupabaseC
         }
         if (!shown) {
           const who = session.user.email ? session.user.email.split('@')[0] : '';
-          toast.success('Session restaurée', {
+          toast.success(t("Session restaurée"), {
             id: 'opti-session-restored',
             description: `Reconnecté automatiquement${who ? ` (${who})` : ''} : vos données arrivent depuis le cloud.`,
             duration: 3500,

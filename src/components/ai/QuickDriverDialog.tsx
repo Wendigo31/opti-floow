@@ -9,6 +9,7 @@ import { useCloudDrivers } from '@/hooks/useCloudDrivers';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, UserPlus, Clock, Sparkles } from 'lucide-react';
 import type { Driver } from '@/types';
+import { t } from '@/lib/i18n';
 
 interface QuickDriverDialogProps {
   open: boolean;
@@ -111,7 +112,7 @@ export function QuickDriverDialog({
 
   const handleCreate = async () => {
     if (!name.trim()) {
-      toast({ title: 'Nom requis', description: 'Entrez le nom du conducteur', variant: 'destructive' });
+      toast({ title: t("Nom requis"), description: t("Entrez le nom du conducteur"), variant: 'destructive' });
       return;
     }
 
@@ -142,7 +143,7 @@ export function QuickDriverDialog({
     try {
       const ok = await createDriver(driver, contractType);
       if (ok) {
-        toast({ title: 'Conducteur créé', description: `${name} ajouté avec forfait synchronisé` });
+        toast({ title: t("Conducteur créé"), description: `${name} ajouté avec forfait synchronisé` });
         onCreated?.(driver.id);
         // Reset
         setName('');
@@ -160,17 +161,17 @@ export function QuickDriverDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <UserPlus className="w-5 h-5 text-primary" />
-            Créer un conducteur rapide
+            {t("Créer un conducteur rapide")}
           </DialogTitle>
           <DialogDescription>
-            Forfait automatiquement synchronisé avec les heures de la traction
+            {t("Forfait automatiquement synchronisé avec les heures de la traction")}
           </DialogDescription>
         </DialogHeader>
 
         {/* Synced traction summary */}
         <div className="p-3 rounded-lg bg-primary/5 border border-primary/20 text-sm space-y-1">
           <div className="flex items-center gap-2 text-primary font-semibold">
-            <Sparkles className="w-3.5 h-3.5" /> Forfait synchronisé
+            <Sparkles className="w-3.5 h-3.5" /> {t("Forfait synchronisé")}
           </div>
           <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground">
             <div className="flex items-center gap-1">
@@ -184,24 +185,24 @@ export function QuickDriverDialog({
         <div className="space-y-3">
           {/* Contract type */}
           <div>
-            <Label>Type de contrat</Label>
+            <Label>{t("Type de contrat")}</Label>
             <Select value={contractType} onValueChange={(v: ContractType) => setContractType(v)}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="cdi">CDI — Contrat à durée indéterminée</SelectItem>
-                <SelectItem value="cdd">CDD — Contrat à durée déterminée</SelectItem>
-                <SelectItem value="interim">Intérim — Mission temporaire</SelectItem>
+                <SelectItem value="cdi">{t("CDI — Contrat à durée indéterminée")}</SelectItem>
+                <SelectItem value="cdd">{t("CDD — Contrat à durée déterminée")}</SelectItem>
+                <SelectItem value="interim">{t("Intérim — Mission temporaire")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           {/* Name */}
           <div>
-            <Label>Nom complet</Label>
+            <Label>{t("Nom complet")}</Label>
             <Input
               value={name}
               onChange={e => setName(e.target.value)}
-              placeholder="Ex: Jean Dupont"
+              placeholder={t("Ex: Jean Dupont")}
               autoFocus
             />
           </div>
@@ -211,7 +212,7 @@ export function QuickDriverDialog({
             <Label>
               Taux horaire brut (€/h)
               {contractType !== 'interim' && (
-                <span className="text-xs text-muted-foreground ml-1">— recalcule le forfait</span>
+                <span className="text-xs text-muted-foreground ml-1">{t("— recalcule le forfait")}</span>
               )}
             </Label>
             <Input
@@ -226,9 +227,9 @@ export function QuickDriverDialog({
             <>
               <div>
                 <Label className="flex items-center justify-between">
-                  <span>Forfait mensuel brut (€)</span>
+                  <span>{t("Forfait mensuel brut (€)")}</span>
                   <Badge variant="secondary" className="text-xs gap-1">
-                    <Sparkles className="w-2.5 h-2.5" /> Auto
+                    <Sparkles className="w-2.5 h-2.5" /> {t("Auto")}
                   </Badge>
                 </Label>
                 <Input
@@ -241,7 +242,7 @@ export function QuickDriverDialog({
                 </p>
               </div>
               <div>
-                <Label>Charges patronales (%)</Label>
+                <Label>{t("Charges patronales (%)")}</Label>
                 <Input
                   type="number"
                   value={patronalCharges}
@@ -252,15 +253,15 @@ export function QuickDriverDialog({
           ) : (
             <>
               <div>
-                <Label>Agence d'intérim</Label>
+                <Label>{t("Agence d'intérim")}</Label>
                 <Input
                   value={interimAgency}
                   onChange={e => setInterimAgency(e.target.value)}
-                  placeholder="Ex: Manpower"
+                  placeholder={t("Ex: Manpower")}
                 />
               </div>
               <div>
-                <Label>Coefficient agence</Label>
+                <Label>{t("Coefficient agence")}</Label>
                 <Input
                   type="number"
                   step="0.01"
@@ -276,7 +277,7 @@ export function QuickDriverDialog({
 
           {/* Daily cost preview */}
           <div className="p-3 rounded-lg bg-muted/40 text-sm">
-            <div className="text-muted-foreground text-xs">Coût employeur estimé / jour de traction</div>
+            <div className="text-muted-foreground text-xs">{t("Coût employeur estimé / jour de traction")}</div>
             <div className="text-lg font-semibold text-foreground">
               {new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(estimatedDailyCost)}
             </div>
@@ -285,7 +286,7 @@ export function QuickDriverDialog({
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)} disabled={saving}>
-            Annuler
+            {t("Annuler")}
           </Button>
           <Button onClick={handleCreate} disabled={saving || !name.trim()}>
             {saving ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <UserPlus className="w-4 h-4 mr-2" />}

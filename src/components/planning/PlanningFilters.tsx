@@ -4,6 +4,7 @@ import { SearchableSelect } from '@/components/ui/searchable-select';
 import { Button } from '@/components/ui/button';
 import { Filter, X } from 'lucide-react';
 import type { ClientWithCreator } from '@/hooks/useClients';
+import { t } from '@/lib/i18n';
 
 interface PlanningFiltersProps {
   sectorManagers: string[];
@@ -38,7 +39,7 @@ export function PlanningFilters({
         value={selectedSector || ''}
         onValueChange={v => onSectorChange(v || null)}
         options={sectorManagers.map(s => ({ value: s, label: s }))}
-        placeholder="Resp. secteur"
+        placeholder={t("Resp. secteur")}
         emptyLabel="Tous les resp."
         searchPlaceholder="Rechercher..."
         triggerClassName="w-[180px] h-8 text-xs"
@@ -48,7 +49,7 @@ export function PlanningFilters({
         value={selectedClient || ''}
         onValueChange={v => onClientChange(v || null)}
         options={clients.map(c => ({ value: c.id, label: clientLabel(c) }))}
-        placeholder="Client"
+        placeholder={t("Client")}
         emptyLabel="Tous les clients"
         searchPlaceholder="Rechercher un client..."
         triggerClassName="w-[180px] h-8 text-xs"
@@ -56,10 +57,10 @@ export function PlanningFilters({
 
       <Select value={selectedDay || '_all'} onValueChange={v => onDayChange(v === '_all' ? null : v)}>
         <SelectTrigger className="w-[160px] h-8 text-xs">
-          <SelectValue placeholder="Jour" />
+          <SelectValue placeholder={t("Jour")} />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="_all">Tous les jours</SelectItem>
+          <SelectItem value="_all">{t("Tous les jours")}</SelectItem>
           {days.map(d => (
             <SelectItem key={d} value={d}>{d}</SelectItem>
           ))}
@@ -68,7 +69,7 @@ export function PlanningFilters({
 
       {hasFilter && (
         <Button variant="ghost" size="sm" className="h-8 gap-1 text-xs" onClick={() => { onSectorChange(null); onClientChange(null); onDayChange(null); }}>
-          <X className="h-3 w-3" /> Réinitialiser
+          <X className="h-3 w-3" /> {t("Réinitialiser")}
         </Button>
       )}
     </div>

@@ -23,6 +23,7 @@ import { useSavedTours } from '@/hooks/useSavedTours';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import type { SavedTour } from '@/types/savedTour';
+import { t } from '@/lib/i18n';
 
 interface LoadTourDialogProps {
   open: boolean;
@@ -62,10 +63,10 @@ export function LoadTourDialog({ open, onOpenChange, onSelect }: LoadTourDialogP
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Upload className="w-5 h-5" />
-            Charger une tournée
+            {t("Charger une tournée")}
           </DialogTitle>
           <DialogDescription>
-            Sélectionnez une tournée sauvegardée pour l'analyser avec l'IA
+            {t("Sélectionnez une tournée sauvegardée pour l'analyser avec l'IA")}
           </DialogDescription>
         </DialogHeader>
 
@@ -76,7 +77,7 @@ export function LoadTourDialog({ open, onOpenChange, onSelect }: LoadTourDialogP
             <Input
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Rechercher une tournée..."
+              placeholder={t("Rechercher une tournée...")}
               className="pl-10"
             />
           </div>
@@ -91,7 +92,7 @@ export function LoadTourDialog({ open, onOpenChange, onSelect }: LoadTourDialogP
               ) : filteredTours.length === 0 ? (
                 <div className="text-center py-12 text-muted-foreground">
                   <Folder className="w-12 h-12 mx-auto mb-3 opacity-50" />
-                  <p>Aucune tournée trouvée</p>
+                  <p>{t("Aucune tournée trouvée")}</p>
                 </div>
               ) : (
                 filteredTours.map((tour) => (

@@ -16,6 +16,7 @@ import type { Driver } from '@/types';
 import type { ClientWithCreator } from '@/hooks/useClients';
 import { usePlanningImport } from '@/context/PlanningImportContext';
 import { useUncreatedDrivers } from '@/hooks/useUncreatedDrivers';
+import { t } from '@/lib/i18n';
  
  interface ImportPlanningDialogProps {
    open: boolean;
@@ -84,7 +85,7 @@ import { useUncreatedDrivers } from '@/hooks/useUncreatedDrivers';
  
    const handleImport = async () => {
       if (preview.length === 0) {
-        toast.error('Aucune donnée à importer');
+        toast.error(t("Aucune donnée à importer"));
        return;
      }
  
@@ -197,7 +198,7 @@ import { useUncreatedDrivers } from '@/hooks/useUncreatedDrivers';
          }));
 
       if (validInputs.length === 0) {
-        toast.error('Aucune tournée valide à importer');
+        toast.error(t("Aucune tournée valide à importer"));
         setImporting(false);
         return;
       }
@@ -214,7 +215,7 @@ import { useUncreatedDrivers } from '@/hooks/useUncreatedDrivers';
         },
         onComplete: (success) => {
           if (!success) {
-            toast.error("L'import a rencontré des erreurs");
+            toast.error(t("L'import a rencontré des erreurs"));
           }
         },
       });
@@ -248,10 +249,10 @@ import { useUncreatedDrivers } from '@/hooks/useUncreatedDrivers';
          <DialogHeader>
            <DialogTitle className="flex items-center gap-2">
              <FileSpreadsheet className="w-5 h-5 text-primary" />
-             Importer un planning depuis Excel
+             {t("Importer un planning depuis Excel")}
            </DialogTitle>
            <DialogDescription>
-             Importez vos tournées depuis un fichier Excel avec les colonnes: Client, Ligne, Titulaire, Commentaire/ODM
+             {t("Importez vos tournées depuis un fichier Excel avec les colonnes: Client, Ligne, Titulaire, Commentaire/ODM")}
            </DialogDescription>
          </DialogHeader>
  
@@ -265,7 +266,7 @@ import { useUncreatedDrivers } from '@/hooks/useUncreatedDrivers';
               className="gap-2"
             >
               <Download className="w-4 h-4" />
-              Télécharger le modèle Excel
+              {t("Télécharger le modèle Excel")}
             </Button>
           </div>
 
@@ -290,7 +291,7 @@ import { useUncreatedDrivers } from '@/hooks/useUncreatedDrivers';
                {file ? file.name : 'Cliquez pour sélectionner un fichier'}
              </p>
              <p className="text-xs text-muted-foreground mt-1">
-               Formats supportés: .xlsx, .xls, .csv
+               {t("Formats supportés: .xlsx, .xls, .csv")}
              </p>
            </div>
  
@@ -305,9 +306,9 @@ import { useUncreatedDrivers } from '@/hooks/useUncreatedDrivers';
            {/* Info banner */}
            {preview.length > 0 && (
               <div className="p-3 bg-muted/50 rounded-lg text-sm text-muted-foreground">
-                <p>Les missions seront importées dans <strong className="text-foreground">"Non assigné"</strong>.</p>
-                <p className="mt-1">📅 L'import couvre <strong className="text-foreground">la semaine en cours + les 4 semaines précédentes</strong> (1 mois).</p>
-                <p className="mt-1">Cliquez ensuite sur chaque mission pour définir le véhicule.</p>
+                <p>{t("Les missions seront importées dans")} <strong className="text-foreground">{t("\"Non assigné\"")}</strong>.</p>
+                <p className="mt-1">{t("📅 L'import couvre")} <strong className="text-foreground">{t("la semaine en cours + les 4 semaines précédentes")}</strong> {t("(1 mois).")}</p>
+                <p className="mt-1">{t("Cliquez ensuite sur chaque mission pour définir le véhicule.")}</p>
               </div>
            )}
  
@@ -320,18 +321,18 @@ import { useUncreatedDrivers } from '@/hooks/useUncreatedDrivers';
                  </p>
                  <Badge variant="secondary" className="bg-success/20 text-success">
                    <Check className="w-3 h-3 mr-1" />
-                   Fichier valide
+                   {t("Fichier valide")}
                  </Badge>
                </div>
                <ScrollArea className="flex-1 border rounded-lg">
                  <table className="w-full text-sm">
                    <thead className="bg-muted/50 sticky top-0">
                      <tr>
-                       <th className="text-left p-2">Client</th>
-                       <th className="text-left p-2">Ligne</th>
-                       <th className="text-left p-2">Conducteur</th>
-                       <th className="text-left p-2">Jours</th>
-                       <th className="text-left p-2">Horaires</th>
+                       <th className="text-left p-2">{t("Client")}</th>
+                       <th className="text-left p-2">{t("Ligne")}</th>
+                       <th className="text-left p-2">{t("Conducteur")}</th>
+                       <th className="text-left p-2">{t("Jours")}</th>
+                       <th className="text-left p-2">{t("Horaires")}</th>
                      </tr>
                    </thead>
                    <tbody>
@@ -389,7 +390,7 @@ import { useUncreatedDrivers } from '@/hooks/useUncreatedDrivers';
                <div className="p-3 bg-muted/30 rounded-lg space-y-2">
                  <div className="flex items-center gap-2 text-sm font-medium">
                    <FileText className="w-4 h-4" />
-                   Aperçu des ordres de mission
+                   {t("Aperçu des ordres de mission")}
                  </div>
                  <ScrollArea className="h-24">
                    <div className="space-y-1">
@@ -410,7 +411,7 @@ import { useUncreatedDrivers } from '@/hooks/useUncreatedDrivers';
  
          <DialogFooter>
            <Button variant="outline" onClick={handleClose}>
-             Annuler
+             {t("Annuler")}
            </Button>
            <Button 
              onClick={handleImport} 

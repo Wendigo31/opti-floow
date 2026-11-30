@@ -23,6 +23,7 @@ import { FeatureGate, LockedButton } from '@/components/license/FeatureGate';
 import { ExcelImportDialog } from '@/components/import/ExcelImportDialog';
 import { exportTourDetailedPDF, exportToursSummaryPDF } from '@/utils/tourPdfExport';
 import { useTourRealCosts } from '@/hooks/useTourRealCosts';
+import { t } from '@/lib/i18n';
 
 export default function TripHistory() {
   const { toast } = useToast();
@@ -86,7 +87,7 @@ export default function TripHistory() {
     if (!confirm('Supprimer cette tournée ?')) return;
     const success = await deleteTour(id);
     if (success) {
-      toast({ title: "Tournée supprimée" });
+      toast({ title: t("Tournée supprimée") });
     }
   };
 
@@ -135,7 +136,7 @@ export default function TripHistory() {
 
     if (success) {
       setEditingTour(null);
-      toast({ title: "Tournée modifiée" });
+      toast({ title: t("Tournée modifiée") });
     }
   };
 
@@ -171,14 +172,14 @@ export default function TripHistory() {
       <div className="space-y-6 animate-fade-in">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-foreground">Historique des trajets</h1>
-            <p className="text-muted-foreground">Consultez et gérez vos trajets enregistrés</p>
+            <h1 className="text-3xl font-bold text-foreground">{t("Historique des trajets")}</h1>
+            <p className="text-muted-foreground">{t("Consultez et gérez vos trajets enregistrés")}</p>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
             <FeatureGate feature="btn_export_excel" showLockedIndicator={false}>
               <Button variant="outline" onClick={() => setExcelImportOpen(true)}>
                 <FileSpreadsheet className="w-4 h-4 mr-2" />
-                Importer Excel
+                {t("Importer Excel")}
               </Button>
             </FeatureGate>
             <FeatureGate feature="btn_export_pdf" showLockedIndicator={false}>
@@ -187,13 +188,13 @@ export default function TripHistory() {
                 onClick={() => {
                   if (filteredTours.length > 0) {
                     exportToursSummaryPDF(filteredTours);
-                    toast({ title: "Synthèse PDF exportée" });
+                    toast({ title: t("Synthèse PDF exportée") });
                   }
                 }}
                 disabled={filteredTours.length === 0}
               >
                 <Download className="w-4 h-4 mr-2" />
-                Exporter synthèse
+                {t("Exporter synthèse")}
               </Button>
             </FeatureGate>
             {canCompare ? (
@@ -205,9 +206,9 @@ export default function TripHistory() {
                 {compareMode ? 'Quitter comparaison' : 'Comparer'}
               </Button>
             ) : (
-              <Button variant="outline" onClick={() => toast({ title: "Fonctionnalité PRO", description: "Contactez-nous pour accéder à la comparaison de tournées." })} className="gap-2">
+              <Button variant="outline" onClick={() => toast({ title: t("Fonctionnalité PRO"), description: t("Contactez-nous pour accéder à la comparaison de tournées.") })} className="gap-2">
                 <Lock className="w-4 h-4" />
-                Comparer (PRO)
+                {t("Comparer (PRO)")}
               </Button>
             )}
           </div>
@@ -217,7 +218,7 @@ export default function TripHistory() {
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input 
-              placeholder="Rechercher par nom ou adresse..."
+              placeholder={t("Rechercher par nom ou adresse...")}
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
               className="pl-10"
@@ -227,7 +228,7 @@ export default function TripHistory() {
             value={clientFilter === 'all' ? '' : clientFilter}
             onValueChange={(v) => setClientFilter(v || 'all')}
             options={clients.map(c => ({ value: c.id, label: clientLabel(c) }))}
-            placeholder="Filtrer par client"
+            placeholder={t("Filtrer par client")}
             emptyLabel="Tous les clients"
             searchPlaceholder="Rechercher un client..."
             triggerClassName="w-full sm:w-[200px]"
@@ -248,12 +249,12 @@ export default function TripHistory() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-border">
-                      <th className="text-left py-2 px-2">Tournée</th>
-                      <th className="text-right py-2 px-2">Distance</th>
-                      <th className="text-right py-2 px-2">Coût total</th>
-                      <th className="text-right py-2 px-2">€/km</th>
-                      <th className="text-right py-2 px-2">Revenu</th>
-                      <th className="text-right py-2 px-2">Marge</th>
+                      <th className="text-left py-2 px-2">{t("Tournée")}</th>
+                      <th className="text-right py-2 px-2">{t("Distance")}</th>
+                      <th className="text-right py-2 px-2">{t("Coût total")}</th>
+                      <th className="text-right py-2 px-2">{t("€/km")}</th>
+                      <th className="text-right py-2 px-2">{t("Revenu")}</th>
+                      <th className="text-right py-2 px-2">{t("Marge")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -286,7 +287,7 @@ export default function TripHistory() {
                   </tbody>
                   <tfoot>
                     <tr className="font-medium bg-muted/30">
-                      <td className="py-2 px-2">Moyenne</td>
+                      <td className="py-2 px-2">{t("Moyenne")}</td>
                       <td className="text-right py-2 px-2">
                         {(comparedTours.reduce((s, t) => s + t.distance_km, 0) / comparedTours.length).toFixed(0)} km
                       </td>
@@ -318,7 +319,7 @@ export default function TripHistory() {
           <Card>
             <CardContent className="py-12 text-center text-muted-foreground">
               <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2" />
-              Chargement...
+              {t("Chargement...")}
             </CardContent>
           </Card>
         ) : filteredTours.length === 0 ? (
@@ -326,7 +327,7 @@ export default function TripHistory() {
             <CardContent className="py-12 text-center text-muted-foreground">
               {searchTerm || clientFilter !== 'all' 
                 ? 'Aucune tournée trouvée' 
-                : (<>Aucune tournée enregistrée. <Link to="/itinerary" className="font-medium text-primary underline underline-offset-2">Sauvegardez vos calculs depuis l'Itinéraire</Link>.</>)}
+                : (<>Aucune tournée enregistrée. <Link to="/itinerary" className="font-medium text-primary underline underline-offset-2">{t("Sauvegardez vos calculs depuis l'Itinéraire")}</Link>.</>)}
             </CardContent>
           </Card>
         ) : (
@@ -400,9 +401,9 @@ export default function TripHistory() {
                               size="icon" 
                               onClick={() => {
                                 exportTourDetailedPDF(tour, { includeAIAnalysis: true, includeVehicleDetails: true, includeDriverDetails: true, realCost: realCosts.get(tour.id) });
-                                toast({ title: "PDF exporté avec succès" });
+                                toast({ title: t("PDF exporté avec succès") });
                               }}
-                              title="Exporter en PDF détaillé"
+                              title={t("Exporter en PDF détaillé")}
                             >
                               <FileText className="w-4 h-4 text-primary" />
                             </Button>
@@ -444,19 +445,19 @@ export default function TripHistory() {
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
                 <Edit2 className="w-5 h-5 text-primary" />
-                Modifier la tournée
+                {t("Modifier la tournée")}
               </DialogTitle>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div className="space-y-2">
-                <Label>Adresse de départ</Label>
+                <Label>{t("Adresse de départ")}</Label>
                 <Input
                   value={editForm.origin_address || ''}
                   onChange={(e) => setEditForm(prev => ({ ...prev, origin_address: e.target.value }))}
                 />
               </div>
               <div className="space-y-2">
-                <Label>Adresse d'arrivée</Label>
+                <Label>{t("Adresse d'arrivée")}</Label>
                 <Input
                   value={editForm.destination_address || ''}
                   onChange={(e) => setEditForm(prev => ({ ...prev, destination_address: e.target.value }))}
@@ -464,7 +465,7 @@ export default function TripHistory() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Distance (km)</Label>
+                  <Label>{t("Distance (km)")}</Label>
                   <Input
                     type="number"
                     value={editForm.distance_km ?? ''}
@@ -472,7 +473,7 @@ export default function TripHistory() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Coût total (€)</Label>
+                  <Label>{t("Coût total (€)")}</Label>
                   <Input
                     type="number"
                     step="0.01"
@@ -483,7 +484,7 @@ export default function TripHistory() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Revenu (€)</Label>
+                  <Label>{t("Revenu (€)")}</Label>
                   <Input
                     type="number"
                     step="0.01"
@@ -492,7 +493,7 @@ export default function TripHistory() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Carburant (€)</Label>
+                  <Label>{t("Carburant (€)")}</Label>
                   <Input
                     type="number"
                     step="0.01"
@@ -503,7 +504,7 @@ export default function TripHistory() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Péages (€)</Label>
+                  <Label>{t("Péages (€)")}</Label>
                   <Input
                     type="number"
                     step="0.01"
@@ -512,7 +513,7 @@ export default function TripHistory() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Conducteur (€)</Label>
+                  <Label>{t("Conducteur (€)")}</Label>
                   <Input
                     type="number"
                     step="0.01"
@@ -522,22 +523,22 @@ export default function TripHistory() {
                 </div>
               </div>
               <div className="space-y-2">
-                <Label>Notes</Label>
+                <Label>{t("Notes")}</Label>
                 <Input
                   value={editForm.notes || ''}
                   onChange={(e) => setEditForm(prev => ({ ...prev, notes: e.target.value }))}
-                  placeholder="Notes optionnelles..."
+                  placeholder={t("Notes optionnelles...")}
                 />
               </div>
             </div>
             <DialogFooter>
               <Button variant="outline" onClick={() => setEditingTour(null)}>
                 <X className="w-4 h-4 mr-2" />
-                Annuler
+                {t("Annuler")}
               </Button>
               <Button onClick={handleSaveEdit}>
                 <Check className="w-4 h-4 mr-2" />
-                Enregistrer
+                {t("Enregistrer")}
               </Button>
             </DialogFooter>
           </DialogContent>

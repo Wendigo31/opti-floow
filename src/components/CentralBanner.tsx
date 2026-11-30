@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Info, AlertTriangle, Wrench, X } from 'lucide-react';
 import { trackPageView, useCentralAnnouncements } from '@/lib/companyAccess';
+import { t } from '@/lib/i18n';
 
 /**
  * Bandeau des messages envoyés depuis OptiCentral (ex. « Mise à jour ce soir
@@ -88,7 +89,7 @@ export function CentralBanner({ licenseId }: { licenseId: string | null | undefi
             <span className="text-xs opacity-75 tabular-nums" aria-hidden>
               {left} s
             </span>
-            <button type="button" onClick={() => dismiss(a.id)} aria-label="Masquer ce message" className="rounded p-1 opacity-80 hover:opacity-100">
+            <button type="button" onClick={() => dismiss(a.id)} aria-label={t("Masquer ce message")} className="rounded p-1 opacity-80 hover:opacity-100">
               <X className="h-4 w-4" />
             </button>
             <span

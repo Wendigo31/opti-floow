@@ -36,6 +36,7 @@ import type { LocalClient } from '@/types/local';
 import type { TourStop } from '@/types/savedTour';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
+import { t } from '@/lib/i18n';
 
 interface RouteResult {
   distance: number;
@@ -203,7 +204,7 @@ export function SaveItineraryDialog({
   
   const handleSave = async () => {
     if (!route || !tourName.trim()) {
-      toast.error('Veuillez renseigner un nom pour la tournée');
+      toast.error(t("Veuillez renseigner un nom pour la tournée"));
       return;
     }
     
@@ -271,10 +272,10 @@ export function SaveItineraryDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Save className="w-5 h-5 text-primary" />
-            Sauvegarder l'itinéraire
+            {t("Sauvegarder l'itinéraire")}
           </DialogTitle>
           <DialogDescription>
-            Enregistrez cet itinéraire pour le retrouver et l'importer dans le calculateur
+            {t("Enregistrez cet itinéraire pour le retrouver et l'importer dans le calculateur")}
           </DialogDescription>
         </DialogHeader>
         
@@ -294,7 +295,7 @@ export function SaveItineraryDialog({
             <span className="text-sm font-medium truncate">{destinationAddress}</span>
           </div>
           <div className="flex items-center gap-4 mt-3 pt-3 border-t border-border text-sm">
-            <span><strong>{route.distance}</strong> km</span>
+            <span><strong>{route.distance}</strong> {t("km")}</span>
             <span><strong>{formatDuration(route.duration)}</strong></span>
             <span className="text-warning">{formatCurrency(route.tollCost)} péages</span>
             <span className="text-primary">{formatCurrency(route.fuelCost)} carburant</span>
@@ -304,25 +305,25 @@ export function SaveItineraryDialog({
         <div className="space-y-4">
           {/* Tour name */}
           <div className="space-y-2">
-            <Label htmlFor="tourName">Nom de la tournée *</Label>
+            <Label htmlFor="tourName">{t("Nom de la tournée *")}</Label>
             <Input
               id="tourName"
               value={tourName}
               onChange={(e) => setTourName(e.target.value)}
-              placeholder="Ex: Livraison Paris-Lyon"
+              placeholder={t("Ex: Livraison Paris-Lyon")}
             />
           </div>
           
           {/* Client selection */}
           {clients.length > 0 && (
             <div className="space-y-2">
-              <Label>Client (optionnel)</Label>
+              <Label>{t("Client (optionnel)")}</Label>
               <Select value={selectedClientId} onValueChange={setSelectedClientId}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Aucun client" />
+                  <SelectValue placeholder={t("Aucun client")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">Aucun client</SelectItem>
+                  <SelectItem value="">{t("Aucun client")}</SelectItem>
                   {clients.map(client => (
                     <SelectItem key={client.id} value={client.id}>
                       {clientLabel(client)}{clientSublabel(client) ? ` (${clientSublabel(client)})` : ''}
@@ -351,14 +352,14 @@ export function SaveItineraryDialog({
             <div className="space-y-2">
               <Label className="flex items-center gap-2">
                 <Container className="w-4 h-4" />
-                Remorque (optionnel)
+                {t("Remorque (optionnel)")}
               </Label>
               <Select value={selectedTrailerId} onValueChange={setSelectedTrailerId}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Aucune remorque" />
+                  <SelectValue placeholder={t("Aucune remorque")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">Aucune remorque</SelectItem>
+                  <SelectItem value="">{t("Aucune remorque")}</SelectItem>
                   {trailers.map(trailer => (
                     <SelectItem key={trailer.id} value={trailer.id}>
                       {trailer.name} - {trailer.licensePlate || 'Sans immat.'}
@@ -374,7 +375,7 @@ export function SaveItineraryDialog({
             <div className="space-y-2">
               <Label className="flex items-center gap-2">
                 <Users className="w-4 h-4" />
-                Chauffeurs
+                {t("Chauffeurs")}
               </Label>
               <div className="space-y-2 max-h-[100px] overflow-y-auto p-2 border border-border rounded-md">
                 {drivers.map(driver => (
@@ -398,12 +399,12 @@ export function SaveItineraryDialog({
           
           {/* Notes */}
           <div className="space-y-2">
-            <Label htmlFor="notes">Notes (optionnel)</Label>
+            <Label htmlFor="notes">{t("Notes (optionnel)")}</Label>
             <Textarea
               id="notes"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="Instructions particulières, contraintes..."
+              placeholder={t("Instructions particulières, contraintes...")}
               rows={2}
             />
           </div>
@@ -412,34 +413,34 @@ export function SaveItineraryDialog({
           <div className="bg-primary/10 rounded-lg p-4 space-y-2">
             <div className="flex items-center gap-2 mb-2">
               <Euro className="w-4 h-4 text-primary" />
-              <span className="font-medium">Estimation des coûts</span>
+              <span className="font-medium">{t("Estimation des coûts")}</span>
             </div>
             <div className="grid grid-cols-2 gap-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Péages + Carburant</span>
+                <span className="text-muted-foreground">{t("Péages + Carburant")}</span>
                 <span>{formatCurrency(route.tollCost + route.fuelCost)}</span>
               </div>
               {costs.adBlue > 0 && (
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">AdBlue</span>
+                  <span className="text-muted-foreground">{t("AdBlue")}</span>
                   <span>{formatCurrency(costs.adBlue)}</span>
                 </div>
               )}
               {costs.driverCost > 0 && (
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Chauffeur(s)</span>
+                  <span className="text-muted-foreground">{t("Chauffeur(s)")}</span>
                   <span>{formatCurrency(costs.driverCost)}</span>
                 </div>
               )}
               {vehicleCostForTrip > 0 && (
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Véhicule</span>
+                  <span className="text-muted-foreground">{t("Véhicule")}</span>
                   <span>{formatCurrency(vehicleCostForTrip)}</span>
                 </div>
               )}
             </div>
             <div className="flex justify-between pt-2 border-t border-border mt-2 font-bold">
-              <span>Coût total estimé</span>
+              <span>{t("Coût total estimé")}</span>
               <span className="text-primary">{formatCurrency(totalCost)}</span>
             </div>
           </div>
@@ -452,14 +453,14 @@ export function SaveItineraryDialog({
               onCheckedChange={(checked) => setGoToCalculator(!!checked)}
             />
             <label htmlFor="goToCalculator" className="text-sm cursor-pointer">
-              Ouvrir dans le calculateur après sauvegarde
+              {t("Ouvrir dans le calculateur après sauvegarde")}
             </label>
           </div>
         </div>
         
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Annuler
+            {t("Annuler")}
           </Button>
           <Button onClick={handleSave} disabled={saving || !tourName.trim()}>
             {saving ? (

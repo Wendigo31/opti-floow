@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { supabase } from '@/integrations/supabase/client';
 import { useLicense } from '@/hooks/useLicense';
 import optiflowLogo from '@/assets/optiflow-logo-full.svg';
+import { t } from '@/lib/i18n';
 
 /**
  * Page d'activation d'une invitation envoyée par invite-teammate (édge
@@ -117,14 +118,14 @@ export default function AcceptInvite() {
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-8">
-          <img src={optiflowLogo} alt="OptiFlow" className="h-12" />
+          <img src={optiflowLogo} alt={t("OptiFlow")} className="h-12" />
         </div>
 
         <div className="bg-card border border-border rounded-xl p-8 shadow-sm">
           {step === 'checking' && (
             <div className="flex flex-col items-center gap-3 py-8 text-center">
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
-              <p className="text-muted-foreground">Vérification de votre invitation...</p>
+              <p className="text-muted-foreground">{t("Vérification de votre invitation...")}</p>
             </div>
           )}
 
@@ -134,27 +135,27 @@ export default function AcceptInvite() {
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-3">
                   <Lock className="h-6 w-6 text-primary" />
                 </div>
-                <h1 className="text-xl font-semibold text-foreground">Choisissez votre mot de passe</h1>
+                <h1 className="text-xl font-semibold text-foreground">{t("Choisissez votre mot de passe")}</h1>
                 <p className="text-sm text-muted-foreground mt-1">
-                  Dernière étape pour accéder à OptiFlow.
+                  {t("Dernière étape pour accéder à OptiFlow.")}
                 </p>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="password">Mot de passe</Label>
+                <Label htmlFor="password">{t("Mot de passe")}</Label>
                 <Input
                   id="password"
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="8 caractères minimum"
+                  placeholder={t("8 caractères minimum")}
                   autoComplete="new-password"
                   required
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="confirmPassword">Confirmer le mot de passe</Label>
+                <Label htmlFor="confirmPassword">{t("Confirmer le mot de passe")}</Label>
                 <Input
                   id="confirmPassword"
                   type="password"
@@ -181,22 +182,22 @@ export default function AcceptInvite() {
           {step === 'activating' && (
             <div className="flex flex-col items-center gap-3 py-8 text-center">
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
-              <p className="text-muted-foreground">Activation de votre accès...</p>
+              <p className="text-muted-foreground">{t("Activation de votre accès...")}</p>
             </div>
           )}
 
           {step === 'done' && (
             <div className="flex flex-col items-center gap-3 py-8 text-center">
               <CheckCircle2 className="h-10 w-10 text-green-600" />
-              <p className="text-foreground font-medium">Votre accès est activé</p>
-              <p className="text-sm text-muted-foreground">Redirection vers OptiFlow...</p>
+              <p className="text-foreground font-medium">{t("Votre accès est activé")}</p>
+              <p className="text-sm text-muted-foreground">{t("Redirection vers OptiFlow...")}</p>
             </div>
           )}
 
           {step === 'error' && (
             <div className="flex flex-col items-center gap-3 py-8 text-center">
               <AlertCircle className="h-10 w-10 text-destructive" />
-              <p className="text-foreground font-medium">Lien d'invitation invalide</p>
+              <p className="text-foreground font-medium">{t("Lien d'invitation invalide")}</p>
               {errorMessage && <p className="text-sm text-muted-foreground">{errorMessage}</p>}
             </div>
           )}

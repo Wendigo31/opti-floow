@@ -32,6 +32,7 @@ import {
   generateTrailerId,
   trailerDepreciationMethods
 } from '@/types/trailer';
+import { t } from '@/lib/i18n';
 
 interface TrailerDialogProps {
   open: boolean;
@@ -169,37 +170,37 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
             {isEditing ? 'Modifier la remorque' : 'Ajouter une remorque'}
           </DialogTitle>
           <DialogDescription>
-            Gérez les informations de votre semi-remorque
+            {t("Gérez les informations de votre semi-remorque")}
           </DialogDescription>
         </DialogHeader>
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="grid grid-cols-3 w-full">
-            <TabsTrigger value="info">Informations</TabsTrigger>
-            <TabsTrigger value="maintenance">Entretiens</TabsTrigger>
-            <TabsTrigger value="tires">Pneus</TabsTrigger>
+            <TabsTrigger value="info">{t("Informations")}</TabsTrigger>
+            <TabsTrigger value="maintenance">{t("Entretiens")}</TabsTrigger>
+            <TabsTrigger value="tires">{t("Pneus")}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="info" className="space-y-4 mt-4">
             <div className="grid grid-cols-3 gap-4">
               <div className="space-y-2">
-                <Label>Nom</Label>
+                <Label>{t("Nom")}</Label>
                 <Input
                   value={formData.name || ''}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="Ex: Remorque 1"
+                  placeholder={t("Ex: Remorque 1")}
                 />
               </div>
               <div className="space-y-2">
-                <Label>Immatriculation</Label>
+                <Label>{t("Immatriculation")}</Label>
                 <Input
                   value={formData.licensePlate || ''}
                   onChange={(e) => setFormData({ ...formData, licensePlate: e.target.value.toUpperCase() })}
-                  placeholder="AA-123-BB"
+                  placeholder={t("AA-123-BB")}
                 />
               </div>
               <div className="space-y-2">
-                <Label>Type de remorque</Label>
+                <Label>{t("Type de remorque")}</Label>
                 <Select
                   value={formData.type || 'tautliner'}
                   onValueChange={(value: Trailer['type']) => setFormData({ ...formData, type: value })}
@@ -215,10 +216,10 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                 </Select>
                 {formData.type === 'other' && (
                   <Input
-                    placeholder="Ex. : semi porte-bateaux 4 essieux"
+                    placeholder={t("Ex. : semi porte-bateaux 4 essieux")}
                     value={formData.customType || ''}
                     onChange={(e) => setFormData({ ...formData, customType: e.target.value })}
-                    aria-label="Type de remorque sur mesure"
+                    aria-label={t("Type de remorque sur mesure")}
                   />
                 )}
               </div>
@@ -226,7 +227,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
 
             <div className="grid grid-cols-4 gap-4">
               <div className="space-y-2">
-                <Label>Marque</Label>
+                <Label>{t("Marque")}</Label>
                 <Select 
                   value={formData.brand || ''} 
                   onValueChange={(value) => {
@@ -234,25 +235,25 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                   }}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Sélectionner" />
+                    <SelectValue placeholder={t("Sélectionner")} />
                   </SelectTrigger>
                   <SelectContent>
                     {getTrailerBrands().map(brand => (
                       <SelectItem key={brand} value={brand}>{brand}</SelectItem>
                     ))}
-                    <SelectItem value="__other">Autre</SelectItem>
+                    <SelectItem value="__other">{t("Autre")}</SelectItem>
                   </SelectContent>
                 </Select>
                 {formData.brand === '__other' && (
                   <Input
                     onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
-                    placeholder="Saisir la marque"
+                    placeholder={t("Saisir la marque")}
                     className="mt-1"
                   />
                 )}
               </div>
               <div className="space-y-2">
-                <Label>Modèle</Label>
+                <Label>{t("Modèle")}</Label>
                 {formData.brand && formData.brand !== '__other' && getTrailerModels(formData.brand).length > 0 ? (
                   <Select 
                     value={formData.model || ''} 
@@ -279,7 +280,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                     }}
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder="Sélectionner" />
+                      <SelectValue placeholder={t("Sélectionner")} />
                     </SelectTrigger>
                     <SelectContent>
                       {getTrailerModels(formData.brand).map(model => (
@@ -293,12 +294,12 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                   <Input
                     value={formData.model || ''}
                     onChange={(e) => setFormData({ ...formData, model: e.target.value })}
-                    placeholder="Ex: Profi Liner"
+                    placeholder={t("Ex: Profi Liner")}
                   />
                 )}
               </div>
               <div className="space-y-2">
-                <Label>Année</Label>
+                <Label>{t("Année")}</Label>
                 <Input
                   type="number"
                   value={formData.year || ''}
@@ -306,7 +307,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                 />
               </div>
               <div className="space-y-2">
-                <Label>Kilométrage actuel</Label>
+                <Label>{t("Kilométrage actuel")}</Label>
                 <Input
                   type="number"
                   value={formData.currentKm || ''}
@@ -316,10 +317,10 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
             </div>
 
             <div className="border-t border-border pt-4">
-              <h3 className="text-sm font-medium text-muted-foreground mb-3">Dimensions & Poids</h3>
+              <h3 className="text-sm font-medium text-muted-foreground mb-3">{t("Dimensions & Poids")}</h3>
               <div className="grid grid-cols-4 gap-4">
                 <div className="space-y-2">
-                  <Label>Longueur (m)</Label>
+                  <Label>{t("Longueur (m)")}</Label>
                   <Input
                     type="number"
                     step="0.1"
@@ -328,7 +329,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Largeur (m)</Label>
+                  <Label>{t("Largeur (m)")}</Label>
                   <Input
                     type="number"
                     step="0.01"
@@ -337,7 +338,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Hauteur int. (m)</Label>
+                  <Label>{t("Hauteur int. (m)")}</Label>
                   <Input
                     type="number"
                     step="0.1"
@@ -346,7 +347,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Volume (m³)</Label>
+                  <Label>{t("Volume (m³)")}</Label>
                   <Input
                     type="number"
                     value={formData.volume || ''}
@@ -356,7 +357,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
               </div>
               <div className="grid grid-cols-3 gap-4 mt-4">
                 <div className="space-y-2">
-                  <Label>PTC (kg)</Label>
+                  <Label>{t("PTC (kg)")}</Label>
                   <Input
                     type="number"
                     value={formData.weight || ''}
@@ -364,7 +365,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Charge utile (kg)</Label>
+                  <Label>{t("Charge utile (kg)")}</Label>
                   <Input
                     type="number"
                     value={formData.payload || ''}
@@ -372,7 +373,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Essieux</Label>
+                  <Label>{t("Essieux")}</Label>
                   <Input
                     type="number"
                     value={formData.axles || ''}
@@ -383,10 +384,10 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
             </div>
 
             <div className="border-t border-border pt-4">
-              <h3 className="text-sm font-medium text-muted-foreground mb-3">Coûts</h3>
+              <h3 className="text-sm font-medium text-muted-foreground mb-3">{t("Coûts")}</h3>
               <div className="grid grid-cols-3 gap-4">
                 <div className="space-y-2">
-                  <Label>Prix d'achat (€)</Label>
+                  <Label>{t("Prix d'achat (€)")}</Label>
                   <Input
                     type="number"
                     value={formData.purchasePrice || ''}
@@ -394,7 +395,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Leasing mensuel (€)</Label>
+                  <Label>{t("Leasing mensuel (€)")}</Label>
                   <Input
                     type="number"
                     value={formData.monthlyLeasing || ''}
@@ -402,7 +403,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Assurance annuelle (€)</Label>
+                  <Label>{t("Assurance annuelle (€)")}</Label>
                   <Input
                     type="number"
                     value={formData.insuranceCost || ''}
@@ -414,10 +415,10 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
 
             {/* Section Amortissement */}
             <div className="border-t border-border pt-4">
-              <h3 className="text-sm font-medium text-muted-foreground mb-3">Amortissement</h3>
+              <h3 className="text-sm font-medium text-muted-foreground mb-3">{t("Amortissement")}</h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="space-y-2">
-                  <Label>Méthode</Label>
+                  <Label>{t("Méthode")}</Label>
                   <Select 
                     value={formData.depreciationMethod || 'linear'} 
                     onValueChange={(value: Trailer['depreciationMethod']) => setFormData({ ...formData, depreciationMethod: value })}
@@ -435,7 +436,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label>Durée (années)</Label>
+                  <Label>{t("Durée (années)")}</Label>
                   <Input
                     type="number"
                     min="1"
@@ -445,7 +446,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Valeur résiduelle (€)</Label>
+                  <Label>{t("Valeur résiduelle (€)")}</Label>
                   <Input
                     type="number"
                     value={formData.residualValue || 0}
@@ -453,7 +454,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Durée de vie (km)</Label>
+                  <Label>{t("Durée de vie (km)")}</Label>
                   <Input
                     type="number"
                     step="10000"
@@ -468,11 +469,11 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
             </div>
 
             <div className="space-y-2">
-              <Label>Notes</Label>
+              <Label>{t("Notes")}</Label>
               <Textarea
                 value={formData.notes || ''}
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                placeholder="Notes additionnelles..."
+                placeholder={t("Notes additionnelles...")}
                 rows={2}
               />
             </div>
@@ -480,10 +481,10 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
 
           <TabsContent value="maintenance" className="space-y-4 mt-4">
             <div className="flex justify-between items-center">
-              <h3 className="text-sm font-medium">Entretiens</h3>
+              <h3 className="text-sm font-medium">{t("Entretiens")}</h3>
               <Button variant="outline" size="sm" onClick={addMaintenance}>
                 <Plus className="w-4 h-4 mr-2" />
-                Ajouter
+                {t("Ajouter")}
               </Button>
             </div>
 
@@ -492,7 +493,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                 <div className="flex justify-between items-start">
                   <div className="flex-1 grid grid-cols-4 gap-3">
                     <div className="space-y-1">
-                      <Label className="text-xs">Type</Label>
+                      <Label className="text-xs">{t("Type")}</Label>
                       <Select
                         value={maintenance.type}
                         onValueChange={(v) => updateMaintenance(maintenance.id, { type: v as TrailerMaintenance['type'] })}
@@ -508,7 +509,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                       </Select>
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-xs">Intervalle (km)</Label>
+                      <Label className="text-xs">{t("Intervalle (km)")}</Label>
                       <Input
                         type="number"
                         className="h-8"
@@ -517,7 +518,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-xs">Dernier (km)</Label>
+                      <Label className="text-xs">{t("Dernier (km)")}</Label>
                       <Input
                         type="number"
                         className="h-8"
@@ -526,7 +527,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-xs">Coût (€)</Label>
+                      <Label className="text-xs">{t("Coût (€)")}</Label>
                       <Input
                         type="number"
                         className="h-8"
@@ -550,10 +551,10 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
 
           <TabsContent value="tires" className="space-y-4 mt-4">
             <div className="flex justify-between items-center">
-              <h3 className="text-sm font-medium">Pneus</h3>
+              <h3 className="text-sm font-medium">{t("Pneus")}</h3>
               <Button variant="outline" size="sm" onClick={addTire}>
                 <Plus className="w-4 h-4 mr-2" />
-                Ajouter
+                {t("Ajouter")}
               </Button>
             </div>
 
@@ -562,7 +563,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                 <div className="flex justify-between items-start">
                   <div className="flex-1 grid grid-cols-4 gap-3">
                     <div className="space-y-1">
-                      <Label className="text-xs">Position</Label>
+                      <Label className="text-xs">{t("Position")}</Label>
                       <Select
                         value={tire.position}
                         onValueChange={(v) => updateTire(index, { position: v as TrailerTire['position'] })}
@@ -578,7 +579,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                       </Select>
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-xs">Quantité</Label>
+                      <Label className="text-xs">{t("Quantité")}</Label>
                       <Input
                         type="number"
                         className="h-8"
@@ -587,7 +588,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-xs">Prix unitaire (€)</Label>
+                      <Label className="text-xs">{t("Prix unitaire (€)")}</Label>
                       <Input
                         type="number"
                         className="h-8"
@@ -596,7 +597,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-xs">Durabilité (km)</Label>
+                      <Label className="text-xs">{t("Durabilité (km)")}</Label>
                       <Input
                         type="number"
                         className="h-8"
@@ -621,7 +622,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Annuler
+            {t("Annuler")}
           </Button>
           <Button onClick={handleSave}>
             <Save className="w-4 h-4 mr-2" />

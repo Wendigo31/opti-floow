@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
 import optiflowLogo from '@/assets/optiflow-logo-full.svg';
+import { t } from '@/lib/i18n';
 
 const eur = (n: number | null | undefined) => (n == null || Number.isNaN(Number(n)) ? '—' : Number(n).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' }));
 const dateFr = (iso: string) => new Date(iso + (iso.length === 10 ? 'T00:00' : '')).toLocaleDateString('fr-FR');
@@ -116,21 +117,21 @@ export default function AcceptQuote() {
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <div className="w-full max-w-lg">
         <div className="flex justify-center mb-8">
-          <img src={optiflowLogo} alt="OptiFlow" className="h-12" />
+          <img src={optiflowLogo} alt={t("OptiFlow")} className="h-12" />
         </div>
 
         <div className="bg-card border border-border rounded-xl p-8 shadow-sm">
           {step === 'loading' && (
             <div className="flex flex-col items-center gap-3 py-8 text-center">
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
-              <p className="text-muted-foreground">Chargement du devis...</p>
+              <p className="text-muted-foreground">{t("Chargement du devis...")}</p>
             </div>
           )}
 
           {step === 'error' && (
             <div className="flex flex-col items-center gap-3 py-8 text-center">
               <AlertCircle className="h-10 w-10 text-destructive" />
-              <p className="text-foreground font-medium">Lien invalide</p>
+              <p className="text-foreground font-medium">{t("Lien invalide")}</p>
               {errorMessage && <p className="text-sm text-muted-foreground">{errorMessage}</p>}
             </div>
           )}
@@ -156,18 +157,18 @@ export default function AcceptQuote() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="signedName">Votre nom (vaut signature)</Label>
+                <Label htmlFor="signedName">{t("Votre nom (vaut signature)")}</Label>
                 <Input
                   id="signedName"
                   value={signedName}
                   onChange={(e) => setSignedName(e.target.value)}
-                  placeholder="Prénom et nom"
+                  placeholder={t("Prénom et nom")}
                   disabled={step === 'submitting'}
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="comment">Commentaire (optionnel, surtout en cas de refus)</Label>
+                <Label htmlFor="comment">{t("Commentaire (optionnel, surtout en cas de refus)")}</Label>
                 <Textarea
                   id="comment"
                   value={comment}
@@ -207,7 +208,7 @@ export default function AcceptQuote() {
           {(step === 'ready' || step === 'submitting') && data && data.expired && !data.alreadyResponded && (
             <div className="flex flex-col items-center gap-3 py-8 text-center">
               <Clock className="h-10 w-10 text-muted-foreground" />
-              <p className="text-foreground font-medium">Ce lien a expiré</p>
+              <p className="text-foreground font-medium">{t("Ce lien a expiré")}</p>
               <p className="text-sm text-muted-foreground">Contactez {data.companyName} pour obtenir un nouveau devis.</p>
             </div>
           )}
@@ -239,7 +240,7 @@ export default function AcceptQuote() {
               <p className="text-foreground font-medium">
                 {doneAction === 'accept' ? 'Devis accepté, merci !' : 'Devis refusé'}
               </p>
-              <p className="text-sm text-muted-foreground">Votre réponse a bien été enregistrée.</p>
+              <p className="text-sm text-muted-foreground">{t("Votre réponse a bien été enregistrée.")}</p>
             </div>
           )}
         </div>

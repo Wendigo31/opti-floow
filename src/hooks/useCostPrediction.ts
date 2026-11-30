@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { t } from '@/lib/i18n';
 
 export interface MonthPrediction {
   month: number;
@@ -68,7 +69,7 @@ export function useCostPrediction() {
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Erreur de prédiction';
       setError(message);
-      toast.error('Erreur de prédiction IA', {
+      toast.error(t("Erreur de prédiction IA"), {
         description: message,
       });
       return null;

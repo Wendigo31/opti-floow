@@ -34,6 +34,7 @@ import type { SaveTourInput } from '@/types/savedTour';
 import type { Driver } from '@/types/index';
 import type { Vehicle } from '@/types/vehicle';
 import type { Trailer } from '@/types/trailer';
+import { t } from '@/lib/i18n';
 
 interface Client {
   id: string;
@@ -176,10 +177,10 @@ export function SaveTourDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Save className="w-5 h-5 text-primary" />
-            Sauvegarder la tournée
+            {t("Sauvegarder la tournée")}
           </DialogTitle>
           <DialogDescription>
-            Enregistrez ce calcul pour le retrouver plus tard
+            {t("Enregistrez ce calcul pour le retrouver plus tard")}
           </DialogDescription>
         </DialogHeader>
 
@@ -207,24 +208,24 @@ export function SaveTourDialog({
 
             {/* Name */}
             <div className="space-y-2">
-              <Label htmlFor="tour-name">Nom de la tournée *</Label>
+              <Label htmlFor="tour-name">{t("Nom de la tournée *")}</Label>
               <Input
                 id="tour-name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Ex: Paris-Lyon Client X"
+                placeholder={t("Ex: Paris-Lyon Client X")}
               />
             </div>
 
             {needsAddresses && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-2">
-                  <Label htmlFor="tour-origin">Départ (facultatif)</Label>
-                  <Input id="tour-origin" value={origin} onChange={(e) => setOrigin(e.target.value)} placeholder="Ex : Toulouse" />
+                  <Label htmlFor="tour-origin">{t("Départ (facultatif)")}</Label>
+                  <Input id="tour-origin" value={origin} onChange={(e) => setOrigin(e.target.value)} placeholder={t("Ex : Toulouse")} />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="tour-destination">Arrivée (facultatif)</Label>
-                  <Input id="tour-destination" value={destination} onChange={(e) => setDestination(e.target.value)} placeholder="Ex : Lyon" />
+                  <Label htmlFor="tour-destination">{t("Arrivée (facultatif)")}</Label>
+                  <Input id="tour-destination" value={destination} onChange={(e) => setDestination(e.target.value)} placeholder={t("Ex : Lyon")} />
                 </div>
               </div>
             )}
@@ -233,7 +234,7 @@ export function SaveTourDialog({
             <div className="space-y-2">
               <Label htmlFor="tour-client" className="flex items-center gap-2">
                 <Building2 className="w-4 h-4" />
-                Client associé
+                {t("Client associé")}
               </Label>
               <SearchableSelect
                 value={clientId || ''}
@@ -243,7 +244,7 @@ export function SaveTourDialog({
                   label: clientLabel(client),
                   sublabel: clientSublabel(client),
                 }))}
-                placeholder="Sélectionnez un client (optionnel)"
+                placeholder={t("Sélectionnez un client (optionnel)")}
                 emptyLabel="Aucun client"
                 searchPlaceholder="Rechercher un client..."
               />
@@ -253,10 +254,10 @@ export function SaveTourDialog({
             <div className="space-y-2">
               <Label className="flex items-center gap-2">
                 <Truck className="w-4 h-4" />
-                Véhicule(s) — multi-relais
+                {t("Véhicule(s) — multi-relais")}
               </Label>
               {vehicles.length === 0 ? (
-                <p className="text-sm text-muted-foreground">Aucun véhicule configuré</p>
+                <p className="text-sm text-muted-foreground">{t("Aucun véhicule configuré")}</p>
               ) : (
                 <div className="border rounded-lg p-2 space-y-1 max-h-32 overflow-y-auto">
                   {vehicles.map((vehicle) => (
@@ -302,7 +303,7 @@ export function SaveTourDialog({
             <div className="space-y-2">
               <Label className="flex items-center gap-2">
                 <Container className="w-4 h-4" />
-                Remorque assignée
+                {t("Remorque assignée")}
               </Label>
               <SearchableSelect
                 value={trailerId || ''}
@@ -312,7 +313,7 @@ export function SaveTourDialog({
                   label: trailer.name,
                   sublabel: trailer.licensePlate || undefined,
                 }))}
-                placeholder="Sélectionnez une remorque (optionnel)"
+                placeholder={t("Sélectionnez une remorque (optionnel)")}
                 emptyLabel="Aucune remorque"
                 searchPlaceholder="Rechercher une remorque..."
               />
@@ -322,11 +323,11 @@ export function SaveTourDialog({
             <div className="space-y-2">
               <Label className="flex items-center gap-2">
                 <Users className="w-4 h-4" />
-                Conducteur(s) assigné(s)
+                {t("Conducteur(s) assigné(s)")}
               </Label>
               
               {drivers.length === 0 ? (
-                <p className="text-sm text-muted-foreground">Aucun conducteur configuré</p>
+                <p className="text-sm text-muted-foreground">{t("Aucun conducteur configuré")}</p>
               ) : (
                 <div className="border rounded-lg p-2 space-y-1 max-h-32 overflow-y-auto">
                   {drivers.map((driver) => {
@@ -384,13 +385,13 @@ export function SaveTourDialog({
             <div className="space-y-2">
               <Label className="flex items-center gap-2">
                 <Tag className="w-4 h-4" />
-                Tags
+                {t("Tags")}
               </Label>
               <div className="flex gap-2">
                 <Input
                   value={tagInput}
                   onChange={(e) => setTagInput(e.target.value)}
-                  placeholder="Ajouter un tag..."
+                  placeholder={t("Ajouter un tag...")}
                   onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddTag())}
                 />
                 <Button type="button" variant="outline" onClick={handleAddTag}>
@@ -413,13 +414,13 @@ export function SaveTourDialog({
             <div className="space-y-2">
               <Label htmlFor="tour-notes" className="flex items-center gap-2">
                 <FileText className="w-4 h-4" />
-                Notes
+                {t("Notes")}
               </Label>
               <Textarea
                 id="tour-notes"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="Notes additionnelles..."
+                placeholder={t("Notes additionnelles...")}
                 rows={2}
               />
             </div>
@@ -428,7 +429,7 @@ export function SaveTourDialog({
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Annuler
+            {t("Annuler")}
           </Button>
           <Button variant="gradient" onClick={handleSave} disabled={!name.trim() || saving}>
             {saving ? 'Sauvegarde...' : 'Sauvegarder'}

@@ -3,6 +3,7 @@ import { AlertTriangle, Camera, CheckCircle2, Clock, FileText, Loader2, X } from
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { t } from '@/lib/i18n';
 
 /**
  * Documents obligatoires de la société : Kbis (valable 3 mois) et licence de transport (3 ans).
@@ -185,13 +186,13 @@ function DocRow({
             </p>
           ) : (
             <>
-              <p className="font-medium">Document reçu, mais à vérifier :</p>
+              <p className="font-medium">{t("Document reçu, mais à vérifier :")}</p>
               <ul className="mt-1 list-disc space-y-0.5 pl-4 text-amber-700 dark:text-amber-300">
                 {result.issues.map((i) => (
                   <li key={i}>{i}</li>
                 ))}
               </ul>
-              <p className="mt-1 text-muted-foreground">Si c’est une erreur de document, renvoyez le bon.</p>
+              <p className="mt-1 text-muted-foreground">{t("Si c’est une erreur de document, renvoyez le bon.")}</p>
             </>
           )}
         </div>
@@ -219,7 +220,7 @@ function DocRow({
       ) : (
         urgent && (
           <p className="mt-2 text-xs text-muted-foreground">
-            À envoyer par votre Direction ou votre Exploitation.
+            {t("À envoyer par votre Direction ou votre Exploitation.")}
           </p>
         )
       )}
@@ -242,9 +243,9 @@ export function CompanyDocumentsDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Documents de la société</DialogTitle>
+          <DialogTitle>{t("Documents de la société")}</DialogTitle>
           <DialogDescription>
-            Une photo nette du document entier suffit. Il est lu automatiquement puis contrôlé par OptiGroup.
+            {t("Une photo nette du document entier suffit. Il est lu automatiquement puis contrôlé par OptiGroup.")}
           </DialogDescription>
         </DialogHeader>
         {!status ? (
@@ -332,7 +333,7 @@ export function CompanyDocumentsBanner({ licenseId }: { licenseId: string | null
           </Button>
           <button
             type="button"
-            aria-label="Masquer jusqu’à la prochaine ouverture"
+            aria-label={t("Masquer jusqu’à la prochaine ouverture")}
             onClick={() => {
               setDismissed(true);
               try {

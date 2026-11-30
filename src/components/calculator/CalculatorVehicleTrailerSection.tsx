@@ -6,6 +6,7 @@ import { useCloudTrailers } from '@/hooks/useCloudTrailers';
 import { formatCostPerKm, type VehicleCostBreakdown, type TrailerCostBreakdown } from '@/hooks/useVehicleCost';
 import type { Vehicle } from '@/types/vehicle';
 import type { Trailer } from '@/types/trailer';
+import { t } from '@/lib/i18n';
 
 interface CalculatorVehicleTrailerSectionProps {
   selectedVehicleId: string | null;
@@ -46,8 +47,8 @@ export function CalculatorVehicleTrailerSection({
             <Truck className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <h2 className="text-lg font-semibold text-foreground">Véhicule</h2>
-            <p className="text-xs text-muted-foreground">Sélectionnez le véhicule pour ce calcul</p>
+            <h2 className="text-lg font-semibold text-foreground">{t("Véhicule")}</h2>
+            <p className="text-xs text-muted-foreground">{t("Sélectionnez le véhicule pour ce calcul")}</p>
           </div>
         </div>
 
@@ -55,17 +56,17 @@ export function CalculatorVehicleTrailerSection({
           <div className="p-4 bg-warning/10 border border-warning/30 rounded-lg">
             <div className="flex items-center gap-2 text-warning mb-2">
               <AlertTriangle className="w-5 h-5" />
-              <span className="font-medium">Aucun véhicule configuré</span>
+              <span className="font-medium">{t("Aucun véhicule configuré")}</span>
             </div>
             <p className="text-sm text-muted-foreground mb-3">
-              Vous devez créer au moins un véhicule pour utiliser le calculateur avec tous les coûts.
+              {t("Vous devez créer au moins un véhicule pour utiliser le calculateur avec tous les coûts.")}
             </p>
             <Link
               to="/vehicles"
               className="inline-flex items-center gap-2 text-sm text-primary hover:underline"
             >
               <Truck className="w-4 h-4" />
-              Ajouter un véhicule
+              {t("Ajouter un véhicule")}
             </Link>
           </div>
         ) : (
@@ -77,7 +78,7 @@ export function CalculatorVehicleTrailerSection({
               label: `${v.name} (${v.licensePlate})`,
               sublabel: `${v.fuelConsumption}L/100km`,
             }))}
-            placeholder="Sélectionnez un véhicule..."
+            placeholder={t("Sélectionnez un véhicule...")}
             emptyLabel="-- Aucun véhicule --"
             searchPlaceholder="Rechercher un véhicule..."
           />
@@ -94,23 +95,23 @@ export function CalculatorVehicleTrailerSection({
             </div>
             <div className="grid grid-cols-5 gap-1 text-xs">
               <div className="text-center">
-                <p className="text-muted-foreground">Carburant</p>
+                <p className="text-muted-foreground">{t("Carburant")}</p>
                 <p>{formatCostPerKm(vehicleCostBreakdown.fuelCostPerKm)}</p>
               </div>
               <div className="text-center">
-                <p className="text-muted-foreground">AdBlue</p>
+                <p className="text-muted-foreground">{t("AdBlue")}</p>
                 <p>{formatCostPerKm(vehicleCostBreakdown.adBlueCostPerKm)}</p>
               </div>
               <div className="text-center">
-                <p className="text-muted-foreground">Entretien</p>
+                <p className="text-muted-foreground">{t("Entretien")}</p>
                 <p>{formatCostPerKm(vehicleCostBreakdown.maintenanceCostPerKm)}</p>
               </div>
               <div className="text-center">
-                <p className="text-muted-foreground">Pneus</p>
+                <p className="text-muted-foreground">{t("Pneus")}</p>
                 <p>{formatCostPerKm(vehicleCostBreakdown.tireCostPerKm)}</p>
               </div>
               <div className="text-center">
-                <p className="text-muted-foreground">Fixes</p>
+                <p className="text-muted-foreground">{t("Fixes")}</p>
                 <p>{formatCostPerKm(vehicleCostBreakdown.fixedCostPerKm)}</p>
               </div>
             </div>
@@ -126,20 +127,20 @@ export function CalculatorVehicleTrailerSection({
               <Container className="w-5 h-5 text-purple-400" />
             </div>
             <div>
-              <h2 className="text-lg font-semibold text-foreground">Semi-remorque</h2>
-              <p className="text-xs text-muted-foreground">Sélectionnez la remorque associée</p>
+              <h2 className="text-lg font-semibold text-foreground">{t("Semi-remorque")}</h2>
+              <p className="text-xs text-muted-foreground">{t("Sélectionnez la remorque associée")}</p>
             </div>
           </div>
 
           {trailers.length === 0 ? (
             <div className="p-4 bg-muted/50 border border-border rounded-lg">
-              <p className="text-sm text-muted-foreground mb-2">Aucune semi-remorque configurée</p>
+              <p className="text-sm text-muted-foreground mb-2">{t("Aucune semi-remorque configurée")}</p>
               <Link
                 to="/vehicles"
                 className="inline-flex items-center gap-2 text-sm text-primary hover:underline"
               >
                 <Container className="w-4 h-4" />
-                Ajouter une remorque
+                {t("Ajouter une remorque")}
               </Link>
             </div>
           ) : (
@@ -151,7 +152,7 @@ export function CalculatorVehicleTrailerSection({
                 label: `${t.name} (${t.licensePlate})`,
                 sublabel: t.type,
               }))}
-              placeholder="Sélectionnez une remorque..."
+              placeholder={t("Sélectionnez une remorque...")}
               emptyLabel="-- Sans remorque --"
               searchPlaceholder="Rechercher une remorque..."
             />
@@ -168,15 +169,15 @@ export function CalculatorVehicleTrailerSection({
               </div>
               <div className="grid grid-cols-3 gap-1 text-xs">
                 <div className="text-center">
-                  <p className="text-muted-foreground">Entretien</p>
+                  <p className="text-muted-foreground">{t("Entretien")}</p>
                   <p>{formatCostPerKm(trailerCostBreakdown.maintenanceCostPerKm)}</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-muted-foreground">Pneus</p>
+                  <p className="text-muted-foreground">{t("Pneus")}</p>
                   <p>{formatCostPerKm(trailerCostBreakdown.tireCostPerKm)}</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-muted-foreground">Fixes</p>
+                  <p className="text-muted-foreground">{t("Fixes")}</p>
                   <p>{formatCostPerKm(trailerCostBreakdown.fixedCostPerKm)}</p>
                 </div>
               </div>

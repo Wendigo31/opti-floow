@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { supabase } from '@/integrations/supabase/client';
 import { normPlate, parseFuelCsv, vehicleFuelStats, type FuelRow } from '@/lib/fuelImport';
+import { t } from '@/lib/i18n';
 
 const db = () => supabase;
 const eur = (n: number | null | undefined) => (n == null ? '—' : n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' }));
@@ -74,7 +75,7 @@ export function FuelCardsView({ licenseId, vehicles, fleetLabel = 'Véhicules', 
     let text = new TextDecoder('utf-8').decode(buf);
     if (text.includes('�')) text = new TextDecoder('windows-1252').decode(buf);
     const res = parseFuelCsv(text);
-    if (!res.rows.length) toast.error('Aucune transaction reconnue : vérifiez que le fichier est un export CSV de votre carte carburant');
+    if (!res.rows.length) toast.error(t("Aucune transaction reconnue : vérifiez que le fichier est un export CSV de votre carte carburant"));
     else setPreview({ rows: res.rows, errors: res.errors, file: file.name });
     if (input.current) input.current.value = '';
   };
@@ -98,12 +99,12 @@ export function FuelCardsView({ licenseId, vehicles, fleetLabel = 'Véhicules', 
       <div className="space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           {showTitle ? <div>
-            <h1 className="flex items-center gap-2 text-3xl font-bold gradient-text"><Fuel className="h-7 w-7 text-primary" /> Carburant</h1>
-            <p className="text-muted-foreground">Importez les relevés de vos cartes carburant (AS24, DKV, Total, Shell, UTA…) : consommation et coût réels de chaque véhicule.</p>
-          </div> : <p className="text-sm text-muted-foreground">Importez les relevés de vos cartes carburant (AS24, DKV, Total, Shell, UTA…) : consommation et coût réels de chaque véhicule.</p>}
+            <h1 className="flex items-center gap-2 text-3xl font-bold gradient-text"><Fuel className="h-7 w-7 text-primary" /> {t("Carburant")}</h1>
+            <p className="text-muted-foreground">{t("Importez les relevés de vos cartes carburant (AS24, DKV, Total, Shell, UTA…) : consommation et coût réels de chaque véhicule.")}</p>
+          </div> : <p className="text-sm text-muted-foreground">{t("Importez les relevés de vos cartes carburant (AS24, DKV, Total, Shell, UTA…) : consommation et coût réels de chaque véhicule.")}</p>}
           <div className="flex gap-2">
             <input ref={input} type="file" accept=".csv,.txt,text/csv" className="hidden" onChange={(e) => onFile(e.target.files?.[0])} />
-            <Button onClick={() => input.current?.click()}><Upload className="mr-2 h-4 w-4" /> Importer un relevé (CSV)</Button>
+            <Button onClick={() => input.current?.click()}><Upload className="mr-2 h-4 w-4" /> {t("Importer un relevé (CSV)")}</Button>
           </div>
         </div>
 
@@ -119,7 +120,7 @@ export function FuelCardsView({ licenseId, vehicles, fleetLabel = 'Véhicules', 
             <CardContent className="space-y-3">
               <div className="max-h-64 overflow-auto rounded border">
                 <Table>
-                  <TableHeader><TableRow><TableHead>Date</TableHead><TableHead>Immat.</TableHead><TableHead>Station</TableHead><TableHead className="text-right">Litres</TableHead><TableHead className="text-right">HT</TableHead><TableHead className="text-right">Km</TableHead></TableRow></TableHeader>
+                  <TableHeader><TableRow><TableHead>{t("Date")}</TableHead><TableHead>{t("Immat.")}</TableHead><TableHead>{t("Station")}</TableHead><TableHead className="text-right">{t("Litres")}</TableHead><TableHead className="text-right">{t("HT")}</TableHead><TableHead className="text-right">{t("Km")}</TableHead></TableRow></TableHeader>
                   <TableBody>
                     {preview.rows.slice(0, 50).map((r) => (
                       <TableRow key={r.import_key}>
@@ -135,7 +136,7 @@ export function FuelCardsView({ licenseId, vehicles, fleetLabel = 'Véhicules', 
                 </Table>
               </div>
               <div className="flex justify-end gap-2">
-                <Button variant="outline" onClick={() => setPreview(null)}>Annuler</Button>
+                <Button variant="outline" onClick={() => setPreview(null)}>{t("Annuler")}</Button>
                 <Button onClick={() => importRows.mutate(preview.rows)} disabled={importRows.isPending}>
                   {importRows.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Importer
                 </Button>
@@ -150,11 +151,11 @@ export function FuelCardsView({ licenseId, vehicles, fleetLabel = 'Véhicules', 
         </div>
 
         {error ? (
-          <p className="text-sm text-destructive">Données carburant indisponibles (mise à jour de la base nécessaire).</p>
+          <p className="text-sm text-destructive">{t("Données carburant indisponibles (mise à jour de la base nécessaire).")}</p>
         ) : isLoading ? (
-          <p className="flex items-center gap-2 text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> Chargement…</p>
+          <p className="flex items-center gap-2 text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> {t("Chargement…")}</p>
         ) : stats.length === 0 ? (
-          <Card><CardContent className="p-8 text-center text-muted-foreground">Aucune transaction sur la période. Exportez le relevé de votre carte (espace client AS24, DKV…) au format CSV puis importez-le ici.</CardContent></Card>
+          <Card><CardContent className="p-8 text-center text-muted-foreground">{t("Aucune transaction sur la période. Exportez le relevé de votre carte (espace client AS24, DKV…) au format CSV puis importez-le ici.")}</CardContent></Card>
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
             {stats.map((s) => {
@@ -164,12 +165,12 @@ export function FuelCardsView({ licenseId, vehicles, fleetLabel = 'Véhicules', 
                   <CardContent className="space-y-3 p-5">
                     <p className="flex items-center gap-2 font-semibold"><Truck className="h-4 w-4" /> {s.name}</p>
                     <div className="grid grid-cols-3 gap-3 text-sm">
-                      <div><p className="text-xs text-muted-foreground">Gazole</p><p className="font-medium">{num(s.liters, 0)} L</p></div>
-                      <div><p className="text-xs text-muted-foreground">Dépense HT</p><p className="font-medium">{eur(s.amountHt)}</p></div>
-                      <div><p className="text-xs text-muted-foreground">Prix moyen</p><p className="font-medium">{s.pricePerLiter ? `${s.pricePerLiter.toFixed(3)} €/L` : '—'}</p></div>
-                      <div><p className="text-xs text-muted-foreground">Km parcourus</p><p className="font-medium">{num(s.km, 0)}</p></div>
-                      <div><p className="text-xs text-muted-foreground">Conso réelle</p><p className={`font-medium ${over ? 'text-destructive' : ''}`}>{s.litersPer100 ? `${s.litersPer100.toFixed(1)} L/100` : '—'}</p></div>
-                      <div><p className="text-xs text-muted-foreground">Gazole au km</p><p className="font-medium">{s.costPerKm ? `${s.costPerKm.toFixed(3)} €` : '—'}</p></div>
+                      <div><p className="text-xs text-muted-foreground">{t("Gazole")}</p><p className="font-medium">{num(s.liters, 0)} L</p></div>
+                      <div><p className="text-xs text-muted-foreground">{t("Dépense HT")}</p><p className="font-medium">{eur(s.amountHt)}</p></div>
+                      <div><p className="text-xs text-muted-foreground">{t("Prix moyen")}</p><p className="font-medium">{s.pricePerLiter ? `${s.pricePerLiter.toFixed(3)} €/L` : '—'}</p></div>
+                      <div><p className="text-xs text-muted-foreground">{t("Km parcourus")}</p><p className="font-medium">{num(s.km, 0)}</p></div>
+                      <div><p className="text-xs text-muted-foreground">{t("Conso réelle")}</p><p className={`font-medium ${over ? 'text-destructive' : ''}`}>{s.litersPer100 ? `${s.litersPer100.toFixed(1)} L/100` : '—'}</p></div>
+                      <div><p className="text-xs text-muted-foreground">{t("Gazole au km")}</p><p className="font-medium">{s.costPerKm ? `${s.costPerKm.toFixed(3)} €` : '—'}</p></div>
                     </div>
                     {s.planned && s.litersPer100 ? (
                       <p className={`flex items-center gap-1 text-xs ${over ? 'text-destructive' : 'text-muted-foreground'}`}>

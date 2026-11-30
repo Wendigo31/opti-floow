@@ -8,6 +8,7 @@ import { DriverSearchSelect } from '@/components/planning/DriverSearchSelect';
 import type { Driver } from '@/types';
 import { useUncreatedDrivers } from '@/hooks/useUncreatedDrivers';
 import { toast } from 'sonner';
+import { t } from '@/lib/i18n';
 
 interface UncreatedDriversBannerProps {
   drivers: Driver[];
@@ -88,7 +89,7 @@ export function UncreatedDriversBanner({ drivers, onCreateDriver }: UncreatedDri
         </span>
         <Button variant="outline" size="sm" onClick={() => setIsOpen(true)} className="gap-1.5">
           <UserPlus className="h-3.5 w-3.5" />
-          Gérer
+          {t("Gérer")}
         </Button>
         <Button variant="ghost" size="icon" className="h-7 w-7" onClick={clearAll}>
           <X className="h-3.5 w-3.5" />
@@ -120,10 +121,10 @@ export function UncreatedDriversBanner({ drivers, onCreateDriver }: UncreatedDri
                           drivers={drivers}
                           value={selectedDriverId}
                           onChange={setSelectedDriverId}
-                          placeholder="Fusionner avec..."
+                          placeholder={t("Fusionner avec...")}
                         />
                       </div>
-                      <Button size="sm" disabled={!selectedDriverId} onClick={confirmLink}>OK</Button>
+                      <Button size="sm" disabled={!selectedDriverId} onClick={confirmLink}>{t("OK")}</Button>
                       <Button variant="ghost" size="sm" onClick={() => setLinking(null)}>
                         <X className="h-3.5 w-3.5" />
                       </Button>
@@ -137,9 +138,9 @@ export function UncreatedDriversBanner({ drivers, onCreateDriver }: UncreatedDri
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
-                              <SelectItem value="cdi">CDI</SelectItem>
-                              <SelectItem value="cdd">CDD</SelectItem>
-                              <SelectItem value="interim">Intérim</SelectItem>
+                              <SelectItem value="cdi">{t("CDI")}</SelectItem>
+                              <SelectItem value="cdd">{t("CDD")}</SelectItem>
+                              <SelectItem value="interim">{t("Intérim")}</SelectItem>
                             </SelectContent>
                           </Select>
                           <Button
@@ -150,7 +151,7 @@ export function UncreatedDriversBanner({ drivers, onCreateDriver }: UncreatedDri
                             onClick={() => handleCreate(d.name)}
                           >
                             <UserPlus className="h-3 w-3" />
-                            Créer
+                            {t("Créer")}
                           </Button>
                         </>
                       )}
@@ -162,7 +163,7 @@ export function UncreatedDriversBanner({ drivers, onCreateDriver }: UncreatedDri
                         onClick={() => handleLink(d.name)}
                       >
                         <Link2 className="h-3 w-3" />
-                        Fusionner
+                        {t("Fusionner")}
                       </Button>
                       <Button
                         variant="ghost"
@@ -188,9 +189,9 @@ export function UncreatedDriversBanner({ drivers, onCreateDriver }: UncreatedDri
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="cdi">CDI</SelectItem>
-                    <SelectItem value="cdd">CDD</SelectItem>
-                    <SelectItem value="interim">Intérim</SelectItem>
+                    <SelectItem value="cdi">{t("CDI")}</SelectItem>
+                    <SelectItem value="cdd">{t("CDD")}</SelectItem>
+                    <SelectItem value="interim">{t("Intérim")}</SelectItem>
                   </SelectContent>
                 </Select>
                 <Button size="sm" disabled={isBusy} onClick={handleCreateAll}>
@@ -200,10 +201,10 @@ export function UncreatedDriversBanner({ drivers, onCreateDriver }: UncreatedDri
             )}
             <div className="flex items-center gap-2">
               <Button variant="outline" size="sm" onClick={clearAll} disabled={isBusy}>
-                Tout ignorer
+                {t("Tout ignorer")}
               </Button>
               <Button variant="outline" onClick={() => setIsOpen(false)}>
-                Fermer
+                {t("Fermer")}
               </Button>
             </div>
           </DialogFooter>

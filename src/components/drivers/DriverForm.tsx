@@ -15,6 +15,7 @@ import {
   formatExpiryStatus,
   generateDriverDocumentId,
 } from '@/utils/driverDocumentStatus';
+import { t } from '@/lib/i18n';
 
 interface DriverFormProps {
   formData: Partial<ExtendedDriver>;
@@ -68,19 +69,19 @@ export function DriverForm({
     <div className="glass-card p-6 space-y-4 opacity-0 animate-scale-in" style={{ animationFillMode: 'forwards' }}>
       {/* Informations de base */}
       <div>
-        <h3 className="text-sm font-medium text-muted-foreground mb-3">Informations</h3>
+        <h3 className="text-sm font-medium text-muted-foreground mb-3">{t("Informations")}</h3>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div className="space-y-2">
-            <Label htmlFor="name">Nom du conducteur</Label>
+            <Label htmlFor="name">{t("Nom du conducteur")}</Label>
             <Input
               id="name"
               value={formData.name || ''}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              placeholder="Nom complet"
+              placeholder={t("Nom complet")}
             />
           </div>
           <div className="space-y-2">
-            <Label>Type de contrat</Label>
+            <Label>{t("Type de contrat")}</Label>
             <Select value={formContractType} onValueChange={(v) => {
               const val = v as DriverContractType;
               setFormContractType(val);
@@ -90,16 +91,16 @@ export function DriverForm({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="cdi">CDI</SelectItem>
-                <SelectItem value="cdd">CDD</SelectItem>
-                <SelectItem value="interim">Intérim</SelectItem>
-                <SelectItem value="joker">Joker / Polyvalent</SelectItem>
-                <SelectItem value="autre">Autre</SelectItem>
+                <SelectItem value="cdi">{t("CDI")}</SelectItem>
+                <SelectItem value="cdd">{t("CDD")}</SelectItem>
+                <SelectItem value="interim">{t("Intérim")}</SelectItem>
+                <SelectItem value="joker">{t("Joker / Polyvalent")}</SelectItem>
+                <SelectItem value="autre">{t("Autre")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="workingDaysPerMonth">Jours travaillés/mois</Label>
+            <Label htmlFor="workingDaysPerMonth">{t("Jours travaillés/mois")}</Label>
             <Input
               id="workingDaysPerMonth"
               type="number"
@@ -108,7 +109,7 @@ export function DriverForm({
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="hoursPerDay">Heures/jour</Label>
+            <Label htmlFor="hoursPerDay">{t("Heures/jour")}</Label>
             <Input
               id="hoursPerDay"
               type="number"
@@ -124,11 +125,11 @@ export function DriverForm({
       <div className="border-t border-border pt-4">
         <h3 className="text-sm font-medium text-muted-foreground mb-3 flex items-center gap-2">
           <Clock className="w-4 h-4" />
-          Régime horaire
+          {t("Régime horaire")}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div className="space-y-2">
-            <Label>Type d'horaire</Label>
+            <Label>{t("Type d'horaire")}</Label>
             <div className="flex gap-2">
               <Button
                 type="button"
@@ -159,7 +160,7 @@ export function DriverForm({
           {(formData.scheduleType === 'night' || formData.scheduleType === 'mixed') && (
             <>
               <div className="space-y-2">
-                <Label htmlFor="nightStartHour">Début de nuit (h)</Label>
+                <Label htmlFor="nightStartHour">{t("Début de nuit (h)")}</Label>
                 <Input
                   id="nightStartHour"
                   type="number"
@@ -170,7 +171,7 @@ export function DriverForm({
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="nightEndHour">Fin de nuit (h)</Label>
+                <Label htmlFor="nightEndHour">{t("Fin de nuit (h)")}</Label>
                 <Input
                   id="nightEndHour"
                   type="number"
@@ -181,7 +182,7 @@ export function DriverForm({
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="nightBonusPercent">Majoration nuit (%)</Label>
+                <Label htmlFor="nightBonusPercent">{t("Majoration nuit (%)")}</Label>
                 <Input
                   id="nightBonusPercent"
                   type="number"
@@ -200,22 +201,22 @@ export function DriverForm({
         <div className="border-t border-border pt-4">
           <h3 className="text-sm font-medium text-muted-foreground mb-3 flex items-center gap-2">
             <Users2 className="w-4 h-4" />
-            Intérim
+            {t("Intérim")}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="interimAgency">Agence d'intérim</Label>
+              <Label htmlFor="interimAgency">{t("Agence d'intérim")}</Label>
               <Input
                 id="interimAgency"
                 value={formData.interimAgency || ''}
                 onChange={(e) => setFormData({ ...formData, interimAgency: e.target.value })}
-                placeholder="Nom de l'agence"
+                placeholder={t("Nom de l'agence")}
               />
             </div>
             {canViewFinancialData && (
               <>
                 <div className="space-y-2">
-                  <Label htmlFor="interimHourlyRate">Taux horaire intérim (€/h)</Label>
+                  <Label htmlFor="interimHourlyRate">{t("Taux horaire intérim (€/h)")}</Label>
                   <Input
                     id="interimHourlyRate"
                     type="number"
@@ -225,7 +226,7 @@ export function DriverForm({
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="interimCoefficient">Coefficient agence</Label>
+                  <Label htmlFor="interimCoefficient">{t("Coefficient agence")}</Label>
                   <Input
                     id="interimCoefficient"
                     type="number"
@@ -244,7 +245,7 @@ export function DriverForm({
       {/* Rémunération - Seulement pour CDI/CDD */}
       {!isInterim && !isAutre && canViewFinancialData && (
         <div className="border-t border-border pt-4">
-          <h3 className="text-sm font-medium text-muted-foreground mb-3">Rémunération</h3>
+          <h3 className="text-sm font-medium text-muted-foreground mb-3">{t("Rémunération")}</h3>
           <div className="mb-4">
             <ContractPresetPicker onApply={(p, hireDate) => {
               const days = formData.workingDaysPerMonth || 22;
@@ -264,7 +265,7 @@ export function DriverForm({
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="baseSalary">Salaire brut mensuel (€)</Label>
+              <Label htmlFor="baseSalary">{t("Salaire brut mensuel (€)")}</Label>
               <Input
                 id="baseSalary"
                 type="number"
@@ -274,7 +275,7 @@ export function DriverForm({
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="hourlyRate">Taux horaire brut (€/h)</Label>
+              <Label htmlFor="hourlyRate">{t("Taux horaire brut (€/h)")}</Label>
               <Input
                 id="hourlyRate"
                 type="number"
@@ -284,7 +285,7 @@ export function DriverForm({
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="patronalCharges">Charges patronales (%)</Label>
+              <Label htmlFor="patronalCharges">{t("Charges patronales (%)")}</Label>
               <Input
                 id="patronalCharges"
                 type="number"
@@ -300,10 +301,10 @@ export function DriverForm({
       {/* Charges & Primes - Seulement pour CDI/CDD */}
       {!isInterim && !isAutre && canViewFinancialData && (
         <div className="border-t border-border pt-4">
-          <h3 className="text-sm font-medium text-muted-foreground mb-3">Primes</h3>
+          <h3 className="text-sm font-medium text-muted-foreground mb-3">{t("Primes")}</h3>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="sundayBonus">Prime dimanche (€)</Label>
+              <Label htmlFor="sundayBonus">{t("Prime dimanche (€)")}</Label>
               <Input
                 id="sundayBonus"
                 type="number"
@@ -313,7 +314,7 @@ export function DriverForm({
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="nightBonus">Prime nuit fixe (€)</Label>
+              <Label htmlFor="nightBonus">{t("Prime nuit fixe (€)")}</Label>
               <Input
                 id="nightBonus"
                 type="number"
@@ -323,7 +324,7 @@ export function DriverForm({
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="seniorityBonus">Prime ancienneté (€)</Label>
+              <Label htmlFor="seniorityBonus">{t("Prime ancienneté (€)")}</Label>
               <Input
                 id="seniorityBonus"
                 type="number"
@@ -333,7 +334,7 @@ export function DriverForm({
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="unloadingBonus">Prime décaissage (€)</Label>
+              <Label htmlFor="unloadingBonus">{t("Prime décaissage (€)")}</Label>
               <Input
                 id="unloadingBonus"
                 type="number"
@@ -349,10 +350,10 @@ export function DriverForm({
       {/* Indemnités */}
       {canViewFinancialData && (
         <div className="border-t border-border pt-4">
-          <h3 className="text-sm font-medium text-muted-foreground mb-3">Indemnités</h3>
+          <h3 className="text-sm font-medium text-muted-foreground mb-3">{t("Indemnités")}</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="mealAllowance">Indemnité repas (€)</Label>
+              <Label htmlFor="mealAllowance">{t("Indemnité repas (€)")}</Label>
               <Input
                 id="mealAllowance"
                 type="number"
@@ -362,7 +363,7 @@ export function DriverForm({
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="overnightAllowance">Indemnité découcher (€)</Label>
+              <Label htmlFor="overnightAllowance">{t("Indemnité découcher (€)")}</Label>
               <Input
                 id="overnightAllowance"
                 type="number"
@@ -378,8 +379,7 @@ export function DriverForm({
       {!canViewFinancialData && (
         <div className="border-t border-border pt-4">
           <p className="text-sm text-muted-foreground">
-            Les éléments de rémunération sont réservés à la Direction. Ils sont conservés
-            automatiquement lorsque vous enregistrez cette fiche.
+            {t("Les éléments de rémunération sont réservés à la Direction. Ils sont conservés automatiquement lorsque vous enregistrez cette fiche.")}
           </p>
         </div>
       )}
@@ -388,7 +388,7 @@ export function DriverForm({
       <div className="border-t border-border pt-4">
         <h3 className="text-sm font-medium text-muted-foreground mb-3 flex items-center gap-2">
           <FileWarning className="w-4 h-4" />
-          Échéances documentaires
+          {t("Échéances documentaires")}
         </h3>
         {documents.length > 0 && (
           <div className="space-y-2 mb-3">
@@ -421,7 +421,7 @@ export function DriverForm({
         )}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
           <div className="space-y-2">
-            <Label>Type de document</Label>
+            <Label>{t("Type de document")}</Label>
             <Select value={newDocType} onValueChange={(v) => setNewDocType(v as DriverDocumentType)}>
               <SelectTrigger>
                 <SelectValue />
@@ -434,7 +434,7 @@ export function DriverForm({
             </Select>
           </div>
           <div className="space-y-2">
-            <Label>Date d'échéance</Label>
+            <Label>{t("Date d'échéance")}</Label>
             <Input
               type="date"
               value={newDocExpiry}
@@ -443,7 +443,7 @@ export function DriverForm({
           </div>
           <Button type="button" variant="outline" onClick={addDocument} disabled={!newDocExpiry} className="gap-2">
             <Plus className="w-4 h-4" />
-            Ajouter
+            {t("Ajouter")}
           </Button>
         </div>
       </div>
@@ -451,11 +451,11 @@ export function DriverForm({
       <div className="flex justify-end gap-3 pt-4">
         <Button variant="outline" onClick={onCancel}>
           <X className="w-4 h-4 mr-2" />
-          Annuler
+          {t("Annuler")}
         </Button>
         <Button variant="gradient" onClick={onSave}>
           <Check className="w-4 h-4 mr-2" />
-          Enregistrer
+          {t("Enregistrer")}
         </Button>
       </div>
     </div>

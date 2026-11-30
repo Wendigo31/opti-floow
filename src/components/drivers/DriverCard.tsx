@@ -10,6 +10,7 @@ import { SharedDataBadge } from '@/components/shared/SharedDataBadge';
 import { cn } from '@/lib/utils';
 import type { DriverContractType, ExtendedDriver } from '@/types/driver';
 import { getDocumentsNeedingAttention } from '@/utils/driverDocumentStatus';
+import { t } from '@/lib/i18n';
 
 interface SharedDriverInfo {
   licenseId?: string;
@@ -105,10 +106,10 @@ export function DriverCard({
                     }
                   </h3>
                   {driver.scheduleType === 'night' && (
-                    <span className="text-xs bg-indigo-500/20 text-indigo-400 px-2 py-0.5 rounded-full">Nuit</span>
+                    <span className="text-xs bg-indigo-500/20 text-indigo-400 px-2 py-0.5 rounded-full">{t("Nuit")}</span>
                   )}
                   {driver.scheduleType === 'mixed' && (
-                    <span className="text-xs bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded-full">Mixte</span>
+                    <span className="text-xs bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded-full">{t("Mixte")}</span>
                   )}
                   {documentsNeedingAttention.length > 0 && (
                     <Badge variant="destructive" className="gap-1" title={documentsNeedingAttention.map(d => d.label).join(', ')}>
@@ -150,7 +151,7 @@ export function DriverCard({
               </div>
             </div>
             <div className="flex gap-2">
-              <Button size="icon" variant="ghost" title="Application conducteur" aria-label={`Application conducteur de ${driver.name}`} onClick={(e) => { e.stopPropagation(); setLinkOpen(true); }}>
+              <Button size="icon" variant="ghost" title={t("Application conducteur")} aria-label={`Application conducteur de ${driver.name}`} onClick={(e) => { e.stopPropagation(); setLinkOpen(true); }}>
                 <Smartphone className="w-4 h-4" />
               </Button>
               {/* Les clics dans la fenêtre (portail React) ne doivent pas sélectionner la carte. */}
@@ -169,45 +170,45 @@ export function DriverCard({
             {isInterim ? (
               <>
                 <div>
-                  <p className="text-muted-foreground">Taux horaire</p>
+                  <p className="text-muted-foreground">{t("Taux horaire")}</p>
                   <p className="font-medium text-foreground">{formatCurrency(driver.interimHourlyRate || 0)}/h</p>
                 </div>
                 <div>
-                  <p className="text-muted-foreground">Coefficient</p>
+                  <p className="text-muted-foreground">{t("Coefficient")}</p>
                   <p className="font-medium text-foreground">{driver.interimCoefficient || 1.85}</p>
                 </div>
                 <div>
-                  <p className="text-muted-foreground">Heures/jour</p>
+                  <p className="text-muted-foreground">{t("Heures/jour")}</p>
                   <p className="font-medium text-foreground">{driver.hoursPerDay || 10}h</p>
                 </div>
               </>
             ) : (
               <>
                 <div>
-                  <p className="text-muted-foreground">Taux horaire</p>
+                  <p className="text-muted-foreground">{t("Taux horaire")}</p>
                   <p className="font-medium text-foreground">{formatCurrency(driver.hourlyRate || 0)}/h</p>
                 </div>
                 <div>
-                  <p className="text-muted-foreground">Heures/jour</p>
+                  <p className="text-muted-foreground">{t("Heures/jour")}</p>
                   <p className="font-medium text-foreground">{driver.hoursPerDay || 10}h</p>
                 </div>
                 <div>
-                  <p className="text-muted-foreground">Jours/mois</p>
+                  <p className="text-muted-foreground">{t("Jours/mois")}</p>
                   <p className="font-medium text-foreground">{driver.workingDaysPerMonth}</p>
                 </div>
               </>
             )}
             <div>
-              <p className="text-muted-foreground">Indemnité repas</p>
+              <p className="text-muted-foreground">{t("Indemnité repas")}</p>
               <p className="font-medium text-foreground">{formatCurrency(driver.mealAllowance)}</p>
             </div>
             <div>
-              <p className="text-muted-foreground">Indemnité découcher</p>
+              <p className="text-muted-foreground">{t("Indemnité découcher")}</p>
               <p className="font-medium text-foreground">{formatCurrency(driver.overnightAllowance)}</p>
             </div>
             {!isInterim && (
               <div>
-                <p className="text-muted-foreground">Charges patronales</p>
+                <p className="text-muted-foreground">{t("Charges patronales")}</p>
                 <p className="font-medium text-foreground">{driver.patronalCharges}%</p>
               </div>
             )}
@@ -216,19 +217,19 @@ export function DriverCard({
             <div className="grid grid-cols-3 gap-4 text-sm mt-3 pt-3 border-t border-border/30">
               {driver.sundayBonus > 0 && (
                 <div>
-                  <p className="text-muted-foreground">Prime dimanche</p>
+                  <p className="text-muted-foreground">{t("Prime dimanche")}</p>
                   <p className="font-medium text-success">{formatCurrency(driver.sundayBonus)}</p>
                 </div>
               )}
               {driver.nightBonus > 0 && (
                 <div>
-                  <p className="text-muted-foreground">Prime nuit</p>
+                  <p className="text-muted-foreground">{t("Prime nuit")}</p>
                   <p className="font-medium text-success">{formatCurrency(driver.nightBonus)}</p>
                 </div>
               )}
               {driver.seniorityBonus > 0 && (
                 <div>
-                  <p className="text-muted-foreground">Prime ancienneté</p>
+                  <p className="text-muted-foreground">{t("Prime ancienneté")}</p>
                   <p className="font-medium text-success">{formatCurrency(driver.seniorityBonus)}</p>
                 </div>
               )}

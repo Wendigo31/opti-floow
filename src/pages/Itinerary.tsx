@@ -47,6 +47,7 @@ import { ItineraryRouteForm } from '@/components/itinerary/ItineraryRouteForm';
 import { ItineraryRouteResults } from '@/components/itinerary/ItineraryRouteResults';
 import { ItineraryMapPanel } from '@/components/itinerary/ItineraryMapPanel';
 import type { Position, RouteResult, Waypoint } from '@/types/itinerary';
+import { t } from '@/lib/i18n';
 
 export default function Itinerary() {
   const { vehicle, trip, setTrip, setVehicle, selectedDriverIds, setSelectedDriverIds, settings } = useApp();
@@ -217,7 +218,7 @@ export default function Itinerary() {
     if (entry.vehicleId) setSelectedVehicleId(entry.vehicleId);
     if (entry.clientId) setSelectedClientId(entry.clientId);
     clearResults();
-    toast({ title: "Recherche chargée" });
+    toast({ title: t("Recherche chargée") });
   }, [setOriginAddress, setOriginPosition, setDestinationAddress, setDestinationPosition, setStops, setSelectedVehicleId, setSelectedClientId, toast]);
 
   const handleLoadSavedTour = (tour: SavedTour) => {
@@ -248,7 +249,7 @@ export default function Itinerary() {
       tollCost: tour.toll_cost,
     }));
     clearResults();
-    toast({ title: "Tournée chargée", description: `"${tour.name}"` });
+    toast({ title: t("Tournée chargée"), description: `"${tour.name}"` });
   };
   
   const handleOpenSaveItinerary = (route: RouteResult) => {
@@ -284,7 +285,7 @@ export default function Itinerary() {
         Math.abs(f.lon - position.lon) < 0.0001
       );
       if (fav) removeFavorite(fav.id);
-      toast({ title: "Retiré des favoris" });
+      toast({ title: t("Retiré des favoris") });
     } else {
       addFavorite({
         name: address.split(',')[0] || address,
@@ -292,7 +293,7 @@ export default function Itinerary() {
         lat: position.lat,
         lon: position.lon,
       });
-      toast({ title: "Ajouté aux favoris" });
+      toast({ title: t("Ajouté aux favoris") });
     }
   };
 
@@ -726,8 +727,8 @@ export default function Itinerary() {
               <Navigation className="w-5 h-5 text-primary-foreground" />
             </div>
             <div>
-              <h1 className="text-lg lg:text-xl font-bold text-foreground">Itinéraire</h1>
-              <p className="text-xs text-muted-foreground">Entrez vos adresses de départ et d'arrivée pour visualiser l'itinéraire</p>
+              <h1 className="text-lg lg:text-xl font-bold text-foreground">{t("Itinéraire")}</h1>
+              <p className="text-xs text-muted-foreground">{t("Entrez vos adresses de départ et d'arrivée pour visualiser l'itinéraire")}</p>
             </div>
           </div>
           <div className="flex items-center gap-1.5">
@@ -828,8 +829,8 @@ export default function Itinerary() {
       <Dialog open={saveDialogOpen} onOpenChange={setSaveDialogOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Sauvegarder la tournée</DialogTitle>
-            <DialogDescription>Enregistrez cet itinéraire</DialogDescription>
+            <DialogTitle>{t("Sauvegarder la tournée")}</DialogTitle>
+            <DialogDescription>{t("Enregistrez cet itinéraire")}</DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             {routeToSave && (
@@ -839,29 +840,29 @@ export default function Itinerary() {
               </div>
             )}
             <div className="space-y-2">
-              <Label>Nom</Label>
-              <Input value={saveFormData.title} onChange={(e) => setSaveFormData(prev => ({ ...prev, title: e.target.value }))} placeholder="Ex: Livraison Paris-Lyon" />
+              <Label>{t("Nom")}</Label>
+              <Input value={saveFormData.title} onChange={(e) => setSaveFormData(prev => ({ ...prev, title: e.target.value }))} placeholder={t("Ex: Livraison Paris-Lyon")} />
             </div>
             <div className="space-y-2">
-              <Label>Client</Label>
+              <Label>{t("Client")}</Label>
               <SearchableSelect
                 value={saveFormData.selectedClientId}
                 onValueChange={(v) => setSaveFormData(prev => ({ ...prev, selectedClientId: v }))}
                 options={clients.map(c => ({ value: c.id, label: clientLabel(c) }))}
-                placeholder="Sélectionner un client"
+                placeholder={t("Sélectionner un client")}
                 searchPlaceholder="Rechercher un client..."
               />
             </div>
             <div className="flex items-center justify-between p-3 bg-muted/30 rounded-lg">
-              <Label>Inclure les charges</Label>
+              <Label>{t("Inclure les charges")}</Label>
               <Switch checked={saveFormData.includeCharges} onCheckedChange={(c) => setSaveFormData(prev => ({ ...prev, includeCharges: c }))} />
             </div>
             <div className="space-y-2">
-              <Label>Recette HT</Label>
-              <Input type="number" min="0" value={saveFormData.revenue || ''} onChange={(e) => setSaveFormData(prev => ({ ...prev, revenue: parseFloat(e.target.value) || 0 }))} placeholder="Montant facturé" />
+              <Label>{t("Recette HT")}</Label>
+              <Input type="number" min="0" value={saveFormData.revenue || ''} onChange={(e) => setSaveFormData(prev => ({ ...prev, revenue: parseFloat(e.target.value) || 0 }))} placeholder={t("Montant facturé")} />
             </div>
             <Button className="w-full" variant="gradient" onClick={handleSaveToClient} disabled={!saveFormData.selectedClientId || !saveFormData.title}>
-              <Save className="w-4 h-4 mr-2" /> Sauvegarder
+              <Save className="w-4 h-4 mr-2" /> {t("Sauvegarder")}
             </Button>
           </div>
         </DialogContent>

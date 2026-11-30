@@ -19,6 +19,7 @@ import {
   getVehicleAvailabilityStatus,
 } from '@/types/vehicle';
 import { getVehicleBrands, getVehicleModels } from '@/data/vehicleDefaults';
+import { t } from '@/lib/i18n';
 
 export type VehicleFormTab = 'info' | 'consumption' | 'maintenance' | 'tires';
 
@@ -70,7 +71,7 @@ export function VehicleForm({
           <AlertDescription className="text-amber-700 dark:text-amber-400">
             Les fonctionnalités avancées (amortissement, entretien, pneus, consommation) ne sont pas ouvertes pour votre société.{' '}
             <Button variant="link" className="p-0 h-auto text-amber-600" onClick={() => navigate('/settings')}>
-              Voir votre forfait →
+              {t("Voir votre forfait →")}
             </Button>
           </AlertDescription>
         </Alert>
@@ -85,7 +86,7 @@ export function VehicleForm({
         setActiveFormTab(tab as VehicleFormTab);
       }}>
         <TabsList className="grid grid-cols-4 w-full">
-          <TabsTrigger value="info">Infos générales</TabsTrigger>
+          <TabsTrigger value="info">{t("Infos générales")}</TabsTrigger>
           <TabsTrigger value="consumption" disabled={!hasFleetManagement} className={!hasFleetManagement ? 'opacity-50' : ''}>
             {!hasFleetManagement && <Lock className="w-3 h-3 mr-1" />}
             Consommation
@@ -103,23 +104,23 @@ export function VehicleForm({
         <TabsContent value="info" className="space-y-4 mt-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="space-y-2">
-              <Label>Nom du véhicule</Label>
+              <Label>{t("Nom du véhicule")}</Label>
               <Input
                 value={formData.name || ''}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder="Ex: Tracteur 1"
+                placeholder={t("Ex: Tracteur 1")}
               />
             </div>
             <div className="space-y-2">
-              <Label>Immatriculation</Label>
+              <Label>{t("Immatriculation")}</Label>
               <Input
                 value={formData.licensePlate || ''}
                 onChange={(e) => setFormData({ ...formData, licensePlate: e.target.value.toUpperCase() })}
-                placeholder="AA-123-BB"
+                placeholder={t("AA-123-BB")}
               />
             </div>
             <div className="space-y-2">
-              <Label>Type de véhicule</Label>
+              <Label>{t("Type de véhicule")}</Label>
               <Select
                 value={formData.type || 'semi-remorque'}
                 onValueChange={(value: Vehicle['type']) => setFormData({ ...formData, type: value })}
@@ -135,10 +136,10 @@ export function VehicleForm({
               </Select>
               {formData.type === 'other' && (
                 <Input
-                  placeholder="Ex. : tracteur 4x4 forestier"
+                  placeholder={t("Ex. : tracteur 4x4 forestier")}
                   value={formData.customType || ''}
                   onChange={(e) => setFormData({ ...formData, customType: e.target.value })}
-                  aria-label="Type de véhicule sur mesure"
+                  aria-label={t("Type de véhicule sur mesure")}
                 />
               )}
             </div>
@@ -146,7 +147,7 @@ export function VehicleForm({
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="space-y-2">
-              <Label>Marque</Label>
+              <Label>{t("Marque")}</Label>
               <Select
                 value={formData.brand || ''}
                 onValueChange={(value) => {
@@ -154,26 +155,26 @@ export function VehicleForm({
                 }}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Sélectionner une marque" />
+                  <SelectValue placeholder={t("Sélectionner une marque")} />
                 </SelectTrigger>
                 <SelectContent>
                   {getVehicleBrands().map(brand => (
                     <SelectItem key={brand} value={brand}>{brand}</SelectItem>
                   ))}
-                  <SelectItem value="__other">Autre</SelectItem>
+                  <SelectItem value="__other">{t("Autre")}</SelectItem>
                 </SelectContent>
               </Select>
               {formData.brand === '__other' && (
                 <Input
                   value={formData.brand === '__other' ? '' : formData.brand || ''}
                   onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
-                  placeholder="Saisir la marque"
+                  placeholder={t("Saisir la marque")}
                   className="mt-1"
                 />
               )}
             </div>
             <div className="space-y-2">
-              <Label>Modèle</Label>
+              <Label>{t("Modèle")}</Label>
               {formData.brand && formData.brand !== '__other' && getVehicleModels(formData.brand).length > 0 ? (
                 <Select
                   value={formData.model || ''}
@@ -200,7 +201,7 @@ export function VehicleForm({
                   }}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Sélectionner un modèle" />
+                    <SelectValue placeholder={t("Sélectionner un modèle")} />
                   </SelectTrigger>
                   <SelectContent>
                     {getVehicleModels(formData.brand).map(model => (
@@ -214,12 +215,12 @@ export function VehicleForm({
                 <Input
                   value={formData.model || ''}
                   onChange={(e) => setFormData({ ...formData, model: e.target.value })}
-                  placeholder="Ex: T480"
+                  placeholder={t("Ex: T480")}
                 />
               )}
             </div>
             <div className="space-y-2">
-              <Label>Année</Label>
+              <Label>{t("Année")}</Label>
               <Input
                 type="number"
                 value={formData.year || ''}
@@ -227,7 +228,7 @@ export function VehicleForm({
               />
             </div>
             <div className="space-y-2">
-              <Label>Kilométrage actuel</Label>
+              <Label>{t("Kilométrage actuel")}</Label>
               <Input
                 type="number"
                 value={formData.currentKm || ''}
@@ -237,10 +238,10 @@ export function VehicleForm({
           </div>
 
           <div className="border-t border-border pt-4">
-            <h3 className="text-sm font-medium text-muted-foreground mb-3">Disponibilité</h3>
+            <h3 className="text-sm font-medium text-muted-foreground mb-3">{t("Disponibilité")}</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Statut</Label>
+                <Label>{t("Statut")}</Label>
                 <Select
                   value={getVehicleAvailabilityStatus(formData)}
                   onValueChange={(value: Vehicle['availabilityStatus']) => setFormData({ ...formData, availabilityStatus: value })}
@@ -256,21 +257,21 @@ export function VehicleForm({
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label>Détail (optionnel)</Label>
+                <Label>{t("Détail (optionnel)")}</Label>
                 <Input
                   value={formData.availabilityNote || ''}
                   onChange={(e) => setFormData({ ...formData, availabilityNote: e.target.value })}
-                  placeholder="Ex: retour d'entretien prévu le 28/10"
+                  placeholder={t("Ex: retour d'entretien prévu le 28/10")}
                 />
               </div>
             </div>
           </div>
 
           <div className="border-t border-border pt-4">
-            <h3 className="text-sm font-medium text-muted-foreground mb-3">Dimensions & Poids</h3>
+            <h3 className="text-sm font-medium text-muted-foreground mb-3">{t("Dimensions & Poids")}</h3>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
               <div className="space-y-2">
-                <Label>Longueur (m)</Label>
+                <Label>{t("Longueur (m)")}</Label>
                 <Input
                   type="number"
                   step="0.1"
@@ -279,7 +280,7 @@ export function VehicleForm({
                 />
               </div>
               <div className="space-y-2">
-                <Label>Largeur (m)</Label>
+                <Label>{t("Largeur (m)")}</Label>
                 <Input
                   type="number"
                   step="0.01"
@@ -288,7 +289,7 @@ export function VehicleForm({
                 />
               </div>
               <div className="space-y-2">
-                <Label>Hauteur (m)</Label>
+                <Label>{t("Hauteur (m)")}</Label>
                 <Input
                   type="number"
                   step="0.1"
@@ -297,7 +298,7 @@ export function VehicleForm({
                 />
               </div>
               <div className="space-y-2">
-                <Label>PTAC (kg)</Label>
+                <Label>{t("PTAC (kg)")}</Label>
                 <Input
                   type="number"
                   value={formData.weight || ''}
@@ -305,7 +306,7 @@ export function VehicleForm({
                 />
               </div>
               <div className="space-y-2">
-                <Label>Essieux</Label>
+                <Label>{t("Essieux")}</Label>
                 <Input
                   type="number"
                   value={formData.axles || ''}
@@ -316,10 +317,10 @@ export function VehicleForm({
           </div>
 
           <div className="border-t border-border pt-4">
-            <h3 className="text-sm font-medium text-muted-foreground mb-3">Coûts</h3>
+            <h3 className="text-sm font-medium text-muted-foreground mb-3">{t("Coûts")}</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="space-y-2">
-                <Label>Prix d'achat (€)</Label>
+                <Label>{t("Prix d'achat (€)")}</Label>
                 <Input
                   type="number"
                   value={formData.purchasePrice || ''}
@@ -327,7 +328,7 @@ export function VehicleForm({
                 />
               </div>
               <div className="space-y-2">
-                <Label>Leasing mensuel (€)</Label>
+                <Label>{t("Leasing mensuel (€)")}</Label>
                 <Input
                   type="number"
                   value={formData.monthlyLeasing || ''}
@@ -335,7 +336,7 @@ export function VehicleForm({
                 />
               </div>
               <div className="space-y-2">
-                <Label>Assurance annuelle (€)</Label>
+                <Label>{t("Assurance annuelle (€)")}</Label>
                 <Input
                   type="number"
                   value={formData.insuranceCost || ''}
@@ -343,7 +344,7 @@ export function VehicleForm({
                 />
               </div>
               <div className="space-y-2">
-                <Label>Charge sinistre annuelle (€)</Label>
+                <Label>{t("Charge sinistre annuelle (€)")}</Label>
                 <Input
                   type="number"
                   value={formData.sinisterCharge || ''}
@@ -356,10 +357,10 @@ export function VehicleForm({
           {/* Section Amortissement - Locked for Start users */}
           {hasFleetManagement ? (
             <div className="border-t border-border pt-4">
-              <h3 className="text-sm font-medium text-muted-foreground mb-3">Amortissement</h3>
+              <h3 className="text-sm font-medium text-muted-foreground mb-3">{t("Amortissement")}</h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="space-y-2">
-                  <Label>Méthode d'amortissement</Label>
+                  <Label>{t("Méthode d'amortissement")}</Label>
                   <Select
                     value={formData.depreciationMethod || 'linear'}
                     onValueChange={(value: Vehicle['depreciationMethod']) => setFormData({ ...formData, depreciationMethod: value })}
@@ -377,7 +378,7 @@ export function VehicleForm({
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label>Durée (années)</Label>
+                  <Label>{t("Durée (années)")}</Label>
                   <Input
                     type="number"
                     min="1"
@@ -387,7 +388,7 @@ export function VehicleForm({
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Valeur résiduelle (€)</Label>
+                  <Label>{t("Valeur résiduelle (€)")}</Label>
                   <Input
                     type="number"
                     value={formData.residualValue || 0}
@@ -395,7 +396,7 @@ export function VehicleForm({
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Durée de vie (km)</Label>
+                  <Label>{t("Durée de vie (km)")}</Label>
                   <Input
                     type="number"
                     step="10000"
@@ -413,33 +414,33 @@ export function VehicleForm({
               <div className="absolute inset-0 bg-background/80 backdrop-blur-[2px] flex items-center justify-center z-10 rounded-lg">
                 <div className="text-center space-y-2 p-4">
                   <Lock className="w-8 h-8 text-muted-foreground mx-auto" />
-                  <p className="text-sm font-medium">Amortissement</p>
-                  <p className="text-xs text-muted-foreground">Add-on Gestion flotte avancée requis</p>
+                  <p className="text-sm font-medium">{t("Amortissement")}</p>
+                  <p className="text-xs text-muted-foreground">{t("Add-on Gestion flotte avancée requis")}</p>
                   <Button variant="outline" size="sm" onClick={() => navigate('/settings')}>
                     <Sparkles className="w-3 h-3 mr-1" />
-                    Débloquer
+                    {t("Débloquer")}
                   </Button>
                 </div>
               </div>
-              <h3 className="text-sm font-medium text-muted-foreground mb-3 opacity-30">Amortissement</h3>
+              <h3 className="text-sm font-medium text-muted-foreground mb-3 opacity-30">{t("Amortissement")}</h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 opacity-30 pointer-events-none">
                 <div className="space-y-2">
-                  <Label>Méthode d'amortissement</Label>
+                  <Label>{t("Méthode d'amortissement")}</Label>
                   <Select value="linear" disabled>
-                    <SelectTrigger><SelectValue placeholder="Linéaire" /></SelectTrigger>
-                    <SelectContent><SelectItem value="linear">Linéaire</SelectItem></SelectContent>
+                    <SelectTrigger><SelectValue placeholder={t("Linéaire")} /></SelectTrigger>
+                    <SelectContent><SelectItem value="linear">{t("Linéaire")}</SelectItem></SelectContent>
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label>Durée (années)</Label>
+                  <Label>{t("Durée (années)")}</Label>
                   <Input type="number" value={5} disabled />
                 </div>
                 <div className="space-y-2">
-                  <Label>Valeur résiduelle (€)</Label>
+                  <Label>{t("Valeur résiduelle (€)")}</Label>
                   <Input type="number" value={0} disabled />
                 </div>
                 <div className="space-y-2">
-                  <Label>Durée de vie (km)</Label>
+                  <Label>{t("Durée de vie (km)")}</Label>
                   <Input type="number" value={600000} disabled />
                 </div>
               </div>
@@ -447,11 +448,11 @@ export function VehicleForm({
           )}
 
           <div className="space-y-2">
-            <Label>Notes</Label>
+            <Label>{t("Notes")}</Label>
             <Textarea
               value={formData.notes || ''}
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-              placeholder="Notes additionnelles..."
+              placeholder={t("Notes additionnelles...")}
               rows={2}
             />
           </div>
@@ -460,7 +461,7 @@ export function VehicleForm({
         <TabsContent value="consumption" className="space-y-4 mt-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="space-y-2">
-              <Label>Type de carburant</Label>
+              <Label>{t("Type de carburant")}</Label>
               <Select
                 value={formData.fuelType || 'diesel'}
                 onValueChange={(value: Vehicle['fuelType']) => setFormData({ ...formData, fuelType: value })}
@@ -476,7 +477,7 @@ export function VehicleForm({
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Consommation carburant (L/100km)</Label>
+              <Label>{t("Consommation carburant (L/100km)")}</Label>
               <Input
                 type="number"
                 step="0.1"
@@ -485,7 +486,7 @@ export function VehicleForm({
               />
             </div>
             <div className="space-y-2">
-              <Label>Consommation AdBlue (L/100km)</Label>
+              <Label>{t("Consommation AdBlue (L/100km)")}</Label>
               <Input
                 type="number"
                 step="0.1"
@@ -498,10 +499,10 @@ export function VehicleForm({
 
         <TabsContent value="maintenance" className="space-y-4 mt-4">
           <div className="flex justify-between items-center">
-            <h3 className="text-sm font-medium">Entretiens kilométriques</h3>
+            <h3 className="text-sm font-medium">{t("Entretiens kilométriques")}</h3>
             <Button variant="outline" size="sm" onClick={addMaintenance}>
               <Plus className="w-4 h-4 mr-2" />
-              Ajouter un entretien
+              {t("Ajouter un entretien")}
             </Button>
           </div>
 
@@ -511,7 +512,7 @@ export function VehicleForm({
                 <div className="flex justify-between items-start">
                   <div className="flex-1 grid grid-cols-1 md:grid-cols-4 gap-3">
                     <div className="space-y-1">
-                      <Label className="text-xs">Type</Label>
+                      <Label className="text-xs">{t("Type")}</Label>
                       <Select
                         value={maintenance.type}
                         onValueChange={(value: VehicleMaintenance['type']) => updateMaintenance(maintenance.id, { type: value })}
@@ -527,16 +528,16 @@ export function VehicleForm({
                       </Select>
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-xs">Nom</Label>
+                      <Label className="text-xs">{t("Nom")}</Label>
                       <Input
                         className="h-9"
                         value={maintenance.name}
                         onChange={(e) => updateMaintenance(maintenance.id, { name: e.target.value })}
-                        placeholder="Nom de l'entretien"
+                        placeholder={t("Nom de l'entretien")}
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-xs">Intervalle (km)</Label>
+                      <Label className="text-xs">{t("Intervalle (km)")}</Label>
                       <Input
                         className="h-9"
                         type="number"
@@ -545,7 +546,7 @@ export function VehicleForm({
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-xs">Coût moyen (€)</Label>
+                      <Label className="text-xs">{t("Coût moyen (€)")}</Label>
                       <Input
                         className="h-9"
                         type="number"
@@ -565,7 +566,7 @@ export function VehicleForm({
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <Label className="text-xs">Dernier km effectué</Label>
+                    <Label className="text-xs">{t("Dernier km effectué")}</Label>
                     <Input
                       className="h-9"
                       type="number"
@@ -574,7 +575,7 @@ export function VehicleForm({
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-xs">Date du dernier entretien</Label>
+                    <Label className="text-xs">{t("Date du dernier entretien")}</Label>
                     <Input
                       className="h-9"
                       type="date"
@@ -590,10 +591,10 @@ export function VehicleForm({
 
         <TabsContent value="tires" className="space-y-4 mt-4">
           <div className="flex justify-between items-center">
-            <h3 className="text-sm font-medium">Gestion des pneumatiques</h3>
+            <h3 className="text-sm font-medium">{t("Gestion des pneumatiques")}</h3>
             <Button variant="outline" size="sm" onClick={addTire}>
               <Plus className="w-4 h-4 mr-2" />
-              Ajouter des pneus
+              {t("Ajouter des pneus")}
             </Button>
           </div>
 
@@ -603,16 +604,16 @@ export function VehicleForm({
                 <div className="flex justify-between items-start">
                   <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-3">
                     <div className="space-y-1">
-                      <Label className="text-xs">Marque</Label>
+                      <Label className="text-xs">{t("Marque")}</Label>
                       <Input
                         className="h-9"
                         value={tire.brand}
                         onChange={(e) => updateTire(index, { brand: e.target.value })}
-                        placeholder="Michelin, Continental..."
+                        placeholder={t("Michelin, Continental...")}
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-xs">Modèle</Label>
+                      <Label className="text-xs">{t("Modèle")}</Label>
                       <Input
                         className="h-9"
                         value={tire.model}
@@ -620,7 +621,7 @@ export function VehicleForm({
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-xs">Dimension</Label>
+                      <Label className="text-xs">{t("Dimension")}</Label>
                       <Input
                         className="h-9"
                         value={tire.size}
@@ -629,7 +630,7 @@ export function VehicleForm({
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-xs">Position</Label>
+                      <Label className="text-xs">{t("Position")}</Label>
                       <Select
                         value={tire.position}
                         onValueChange={(value: VehicleTire['position']) => updateTire(index, { position: value })}
@@ -656,7 +657,7 @@ export function VehicleForm({
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                   <div className="space-y-1">
-                    <Label className="text-xs">Prix unitaire (€)</Label>
+                    <Label className="text-xs">{t("Prix unitaire (€)")}</Label>
                     <Input
                       className="h-9"
                       type="number"
@@ -665,7 +666,7 @@ export function VehicleForm({
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-xs">Quantité</Label>
+                    <Label className="text-xs">{t("Quantité")}</Label>
                     <Input
                       className="h-9"
                       type="number"
@@ -674,7 +675,7 @@ export function VehicleForm({
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-xs">Durabilité (km)</Label>
+                    <Label className="text-xs">{t("Durabilité (km)")}</Label>
                     <Input
                       className="h-9"
                       type="number"
@@ -683,7 +684,7 @@ export function VehicleForm({
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-xs">Dernier changement (km)</Label>
+                    <Label className="text-xs">{t("Dernier changement (km)")}</Label>
                     <Input
                       className="h-9"
                       type="number"
@@ -701,11 +702,11 @@ export function VehicleForm({
       <div className="flex justify-end gap-3 pt-4 border-t border-border">
         <Button variant="outline" onClick={onCancel}>
           <X className="w-4 h-4 mr-2" />
-          Annuler
+          {t("Annuler")}
         </Button>
         <Button variant="gradient" onClick={onSave}>
           <Check className="w-4 h-4 mr-2" />
-          Enregistrer
+          {t("Enregistrer")}
         </Button>
       </div>
     </div>

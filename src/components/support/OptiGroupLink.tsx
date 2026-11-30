@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 /**
  * Logo carré OptiGroup qui ouvre opti-group.fr — identique dans les 3 logiciels, à côté du
  * bouton Support (volet d'onglets et page de connexion).
@@ -8,8 +9,8 @@ export function OptiGroupLink({ className = 'h-8 w-8' }: { className?: string })
       href="https://opti-group.fr"
       target="_blank"
       rel="noopener noreferrer"
-      title="OptiGroup — opti-group.fr"
-      aria-label="OptiGroup : ouvrir le site opti-group.fr"
+      title={t("OptiGroup — opti-group.fr")}
+      aria-label={t("OptiGroup : ouvrir le site opti-group.fr")}
       className={`inline-flex shrink-0 rounded-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${className}`}
     >
       <svg viewBox="0 0 1024 1024" className="h-full w-full" aria-hidden="true">

@@ -42,6 +42,7 @@ import type { Driver } from '@/types/index';
 import type { Vehicle } from '@/types/vehicle';
 import type { Trailer } from '@/types/trailer';
 import { calculateTourCosts } from '@/utils/tourCostCalculation';
+import { t } from '@/lib/i18n';
 
 interface Client {
   id: string;
@@ -227,10 +228,10 @@ export function EditTourDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Pencil className="w-5 h-5 text-primary" />
-            Modifier la tournée
+            {t("Modifier la tournée")}
           </DialogTitle>
           <DialogDescription>
-            Les coûts sont recalculés automatiquement selon les véhicules et conducteurs sélectionnés
+            {t("Les coûts sont recalculés automatiquement selon les véhicules et conducteurs sélectionnés")}
           </DialogDescription>
         </DialogHeader>
 
@@ -240,12 +241,12 @@ export function EditTourDialog({
             <div className="space-y-4">
               {/* Name */}
               <div className="space-y-2">
-                <Label htmlFor="edit-tour-name">Nom de la tournée *</Label>
+                <Label htmlFor="edit-tour-name">{t("Nom de la tournée *")}</Label>
                 <Input
                   id="edit-tour-name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Ex: Paris-Lyon Client X"
+                  placeholder={t("Ex: Paris-Lyon Client X")}
                 />
               </div>
 
@@ -254,7 +255,7 @@ export function EditTourDialog({
                 <div className="space-y-2">
                   <Label className="flex items-center gap-2">
                     <MapPin className="w-4 h-4" />
-                    Départ
+                    {t("Départ")}
                   </Label>
                   <Input
                     value={originAddress}
@@ -264,7 +265,7 @@ export function EditTourDialog({
                 <div className="space-y-2">
                   <Label className="flex items-center gap-2">
                     <MapPin className="w-4 h-4" />
-                    Arrivée
+                    {t("Arrivée")}
                   </Label>
                   <Input
                     value={destinationAddress}
@@ -277,7 +278,7 @@ export function EditTourDialog({
               <div className="space-y-2">
                 <Label className="flex items-center gap-2">
                   <Building2 className="w-4 h-4" />
-                  Client associé
+                  {t("Client associé")}
                 </Label>
                 <SearchableSelect
                   value={clientId || ''}
@@ -287,7 +288,7 @@ export function EditTourDialog({
                     label: clientLabel(client),
                     sublabel: clientSublabel(client),
                   }))}
-                  placeholder="Sélectionnez un client"
+                  placeholder={t("Sélectionnez un client")}
                   emptyLabel="Aucun client"
                   searchPlaceholder="Rechercher un client..."
                 />
@@ -297,10 +298,10 @@ export function EditTourDialog({
               <div className="space-y-2">
                 <Label className="flex items-center gap-2">
                   <Truck className="w-4 h-4" />
-                  Véhicule(s) — multi-relais
+                  {t("Véhicule(s) — multi-relais")}
                 </Label>
                 {vehicles.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">Aucun véhicule configuré</p>
+                  <p className="text-sm text-muted-foreground">{t("Aucun véhicule configuré")}</p>
                 ) : (
                   <div className="border rounded-lg p-2 space-y-1 max-h-40 overflow-y-auto">
                     {vehicles.map((vehicle) => (
@@ -349,7 +350,7 @@ export function EditTourDialog({
               <div className="space-y-2">
                 <Label className="flex items-center gap-2">
                   <Container className="w-4 h-4" />
-                  Remorque
+                  {t("Remorque")}
                 </Label>
                 <SearchableSelect
                   value={trailerId || ''}
@@ -358,7 +359,7 @@ export function EditTourDialog({
                     value: trailer.id,
                     label: `${trailer.name} (${trailer.licensePlate})`,
                   }))}
-                  placeholder="Sélectionnez une remorque"
+                  placeholder={t("Sélectionnez une remorque")}
                   emptyLabel="Aucune remorque"
                   searchPlaceholder="Rechercher une remorque..."
                 />
@@ -368,10 +369,10 @@ export function EditTourDialog({
               <div className="space-y-2">
                 <Label className="flex items-center gap-2">
                   <Users className="w-4 h-4" />
-                  Conducteur(s)
+                  {t("Conducteur(s)")}
                 </Label>
                 {drivers.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">Aucun conducteur configuré</p>
+                  <p className="text-sm text-muted-foreground">{t("Aucun conducteur configuré")}</p>
                 ) : (
                   <div className="border rounded-lg p-2 space-y-1 max-h-40 overflow-y-auto">
                     {drivers.map((driver) => {
@@ -418,13 +419,13 @@ export function EditTourDialog({
               <div className="space-y-2">
                 <Label className="flex items-center gap-2">
                   <Tag className="w-4 h-4" />
-                  Tags
+                  {t("Tags")}
                 </Label>
                 <div className="flex gap-2">
                   <Input
                     value={tagInput}
                     onChange={(e) => setTagInput(e.target.value)}
-                    placeholder="Ajouter un tag..."
+                    placeholder={t("Ajouter un tag...")}
                     onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddTag())}
                   />
                   <Button type="button" variant="outline" onClick={handleAddTag} size="icon">
@@ -447,12 +448,12 @@ export function EditTourDialog({
               <div className="space-y-2">
                 <Label className="flex items-center gap-2">
                   <FileText className="w-4 h-4" />
-                  Notes
+                  {t("Notes")}
                 </Label>
                 <Textarea
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Notes additionnelles..."
+                  placeholder={t("Notes additionnelles...")}
                   rows={2}
                 />
               </div>
@@ -461,16 +462,16 @@ export function EditTourDialog({
               <div className="space-y-2">
                 <Label className="flex items-center gap-2">
                   <FileText className="w-4 h-4 text-primary" />
-                  Ordre de mission
+                  {t("Ordre de mission")}
                 </Label>
                 <Textarea
                   value={missionOrder}
                   onChange={(e) => setMissionOrder(e.target.value)}
-                  placeholder="Détails complets de la mission : instructions, références, contacts, consignes spécifiques..."
+                  placeholder={t("Détails complets de la mission : instructions, références, contacts, consignes spécifiques...")}
                   rows={6}
                 />
                 <p className="text-[10px] text-muted-foreground">
-                  L'ordre de mission est désormais rattaché à la tournée. Il sera accessible depuis le planning en cliquant sur la traction.
+                  {t("L'ordre de mission est désormais rattaché à la tournée. Il sera accessible depuis le planning en cliquant sur la traction.")}
                 </p>
               </div>
             </div>
@@ -482,12 +483,12 @@ export function EditTourDialog({
                 <div className="flex items-center justify-between">
                   <h3 className="font-semibold flex items-center gap-2">
                     <Calculator className="w-4 h-4 text-primary" />
-                    Coûts calculés
+                    {t("Coûts calculés")}
                   </h3>
                   {costChanged && (
                     <Badge variant="outline" className="text-xs flex items-center gap-1 border-amber-500/50 text-amber-600">
                       <RefreshCw className="w-3 h-3" />
-                      Mis à jour
+                      {t("Mis à jour")}
                     </Badge>
                   )}
                 </div>
@@ -497,57 +498,57 @@ export function EditTourDialog({
 
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   <div className="flex justify-between p-2 bg-background rounded">
-                    <span className="text-muted-foreground">Carburant</span>
+                    <span className="text-muted-foreground">{t("Carburant")}</span>
                     <span className="font-medium">{formatCurrency(calculatedCosts.fuelCost)}</span>
                   </div>
                   <div className="flex justify-between p-2 bg-background rounded">
-                    <span className="text-muted-foreground">AdBlue</span>
+                    <span className="text-muted-foreground">{t("AdBlue")}</span>
                     <span className="font-medium">{formatCurrency(calculatedCosts.adBlueCost)}</span>
                   </div>
                   <div className="flex justify-between p-2 bg-background rounded">
-                    <span className="text-muted-foreground">Conducteur(s)</span>
+                    <span className="text-muted-foreground">{t("Conducteur(s)")}</span>
                     <span className="font-medium">{formatCurrency(calculatedCosts.driverCost)}</span>
                   </div>
                   <div className="flex justify-between p-2 bg-background rounded">
                     <span className="text-muted-foreground flex items-center gap-1">
                       <Moon className="w-3 h-3" />
-                      Primes
+                      {t("Primes")}
                     </span>
                     <span className="font-medium">{formatCurrency(calculatedCosts.driverBonuses)}</span>
                   </div>
                   <div className="flex justify-between p-2 bg-background rounded">
                     <span className="text-muted-foreground flex items-center gap-1">
                       <Utensils className="w-3 h-3" />
-                      Indemnités
+                      {t("Indemnités")}
                     </span>
                     <span className="font-medium">{formatCurrency(calculatedCosts.driverAllowances)}</span>
                   </div>
                   <div className="flex justify-between p-2 bg-background rounded">
-                    <span className="text-muted-foreground">Structure</span>
+                    <span className="text-muted-foreground">{t("Structure")}</span>
                     <span className="font-medium">{formatCurrency(calculatedCosts.structureCost)}</span>
                   </div>
                   <div className="flex justify-between p-2 bg-background rounded">
                     <span className="text-muted-foreground flex items-center gap-1">
                       <Wrench className="w-3 h-3" />
-                      Véhicule(s)
+                      {t("Véhicule(s)")}
                     </span>
                     <span className="font-medium">{formatCurrency(calculatedCosts.vehicleCost)}</span>
                   </div>
                   <div className="flex justify-between p-2 bg-background rounded">
                     <span className="text-muted-foreground flex items-center gap-1">
                       <Container className="w-3 h-3" />
-                      Remorque
+                      {t("Remorque")}
                     </span>
                     <span className="font-medium">{formatCurrency(calculatedCosts.trailerCost)}</span>
                   </div>
                   <div className="flex justify-between p-2 bg-background rounded col-span-2">
-                    <span className="text-muted-foreground">Péages</span>
+                    <span className="text-muted-foreground">{t("Péages")}</span>
                     <span className="font-medium">{formatCurrency(calculatedCosts.tollCost)}</span>
                   </div>
                 </div>
 
                 <div className="flex justify-between items-center p-3 bg-primary/10 rounded-lg font-semibold">
-                  <span>Coût total</span>
+                  <span>{t("Coût total")}</span>
                   <span className="text-lg">{formatCurrency(calculatedCosts.totalCost)}</span>
                 </div>
               </div>
@@ -556,11 +557,11 @@ export function EditTourDialog({
               <div className="p-4 rounded-lg border space-y-3">
                 <h3 className="font-semibold flex items-center gap-2">
                   <Euro className="w-4 h-4 text-primary" />
-                  Tarification
+                  {t("Tarification")}
                 </h3>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-2">
-                    <Label>Recette (€ HT)</Label>
+                    <Label>{t("Recette (€ HT)")}</Label>
                     <Input
                       type="number"
                       value={revenue}
@@ -569,7 +570,7 @@ export function EditTourDialog({
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Marge cible (%)</Label>
+                    <Label>{t("Marge cible (%)")}</Label>
                     <Input
                       type="number"
                       value={targetMargin}
@@ -585,22 +586,22 @@ export function EditTourDialog({
                 profit >= 0 ? 'bg-green-500/5 border-green-500/20' : 'bg-destructive/5 border-destructive/20'
               }`}>
                 <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Recette</span>
+                  <span className="text-muted-foreground">{t("Recette")}</span>
                   <span className="font-medium">{formatCurrency(revenue)}</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Coût total</span>
+                  <span className="text-muted-foreground">{t("Coût total")}</span>
                   <span className="font-medium">- {formatCurrency(calculatedCosts.totalCost)}</span>
                 </div>
                 <hr className="border-border" />
                 <div className="flex justify-between items-center">
-                  <span className="font-semibold">Bénéfice</span>
+                  <span className="font-semibold">{t("Bénéfice")}</span>
                   <span className={`text-lg font-bold ${profit >= 0 ? 'text-green-600' : 'text-destructive'}`}>
                     {formatCurrency(profit)}
                   </span>
                 </div>
                 <div className="flex justify-between items-center text-sm">
-                  <span className="text-muted-foreground">Marge effective</span>
+                  <span className="text-muted-foreground">{t("Marge effective")}</span>
                   <Badge variant={profitMargin >= targetMargin ? 'default' : 'destructive'}>
                     {profitMargin.toFixed(1)}%
                   </Badge>
@@ -612,7 +613,7 @@ export function EditTourDialog({
 
         <DialogFooter className="pt-4 border-t flex-shrink-0">
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Annuler
+            {t("Annuler")}
           </Button>
           <Button onClick={handleSave} disabled={!name.trim() || saving}>
             {saving ? 'Enregistrement...' : 'Enregistrer les modifications'}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Circle, Rocket, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { t } from '@/lib/i18n';
 
 /**
  * « Pour démarrer » : premières étapes d'une société vide, cochées toutes seules.
@@ -59,18 +60,18 @@ export function GettingStarted({ licenseId, steps }: { licenseId: string | null 
   const count = steps.filter((s) => done[s.key]).length;
 
   return (
-    <section aria-label="Pour démarrer" className="w-full max-w-xl rounded-2xl border bg-card p-4 text-left shadow-sm sm:p-5">
+    <section aria-label={t("Pour démarrer")} className="w-full max-w-xl rounded-2xl border bg-card p-4 text-left shadow-sm sm:p-5">
       <div className="mb-3 flex items-start gap-3">
         <Rocket className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
         <div className="min-w-0 flex-1">
-          <h2 className="font-semibold">Pour démarrer</h2>
+          <h2 className="font-semibold">{t("Pour démarrer")}</h2>
           <p className="text-xs text-muted-foreground">{count} / {steps.length} étapes faites — tout le logiciel se remplit à partir de là.</p>
         </div>
         <button
           type="button"
           onClick={() => { write(hiddenKey(licenseId), '1'); setHidden(true); }}
-          aria-label="Masquer « Pour démarrer »"
-          title="Masquer"
+          aria-label={t("Masquer « Pour démarrer »")}
+          title={t("Masquer")}
           className="rounded-md p-1 text-muted-foreground hover:bg-muted"
         >
           <X className="h-4 w-4" />

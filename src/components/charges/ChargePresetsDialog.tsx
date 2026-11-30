@@ -28,6 +28,7 @@ import type { FixedCharge } from '@/types';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n';
 
 interface ChargePresetsDialogProps {
   open: boolean;
@@ -178,10 +179,10 @@ export function ChargePresetsDialog({ open, onOpenChange }: ChargePresetsDialogP
             )}
           </div>
           <div className="flex gap-1 shrink-0">
-            <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => handleEditClick(preset)} title="Modifier">
+            <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => handleEditClick(preset)} title={t("Modifier")}>
               <Edit2 className="w-3.5 h-3.5" />
             </Button>
-            <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => duplicatePreset(preset)} title="Dupliquer">
+            <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => duplicatePreset(preset)} title={t("Dupliquer")}>
               <Copy className="w-3.5 h-3.5" />
             </Button>
             <Button
@@ -192,7 +193,7 @@ export function ChargePresetsDialog({ open, onOpenChange }: ChargePresetsDialogP
                 if (!window.confirm(`Supprimer le modèle "${preset.name}" ?`)) return;
                 deletePreset(preset.id);
               }}
-              title="Supprimer"
+              title={t("Supprimer")}
             >
               <Trash2 className="w-3.5 h-3.5 text-destructive" />
             </Button>
@@ -238,7 +239,7 @@ export function ChargePresetsDialog({ open, onOpenChange }: ChargePresetsDialogP
             onClick={() => handleApplyPreset(preset)}
           >
             <Download className="w-3 h-3 mr-1" />
-            Fusionner
+            {t("Fusionner")}
           </Button>
           <Button 
             size="sm" 
@@ -247,7 +248,7 @@ export function ChargePresetsDialog({ open, onOpenChange }: ChargePresetsDialogP
             onClick={() => handleReplaceWithPreset(preset)}
           >
             <Check className="w-3 h-3 mr-1" />
-            Remplacer
+            {t("Remplacer")}
           </Button>
           <Button 
             size="sm" 
@@ -255,7 +256,7 @@ export function ChargePresetsDialog({ open, onOpenChange }: ChargePresetsDialogP
             className="text-xs h-8"
             onClick={() => handleSaveCurrentAsUpdate(preset)}
             disabled={saving}
-            title="Mettre à jour avec les charges actuelles"
+            title={t("Mettre à jour avec les charges actuelles")}
           >
             {saving ? <Loader2 className="w-3 h-3 animate-spin" /> : <Save className="w-3 h-3" />}
           </Button>
@@ -272,21 +273,21 @@ export function ChargePresetsDialog({ open, onOpenChange }: ChargePresetsDialogP
       <div className="space-y-4">
         <div className="space-y-3">
           <div className="space-y-2">
-            <Label htmlFor="preset-name">Nom du preset</Label>
+            <Label htmlFor="preset-name">{t("Nom du preset")}</Label>
             <Input
               id="preset-name"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              placeholder="Ex: Charges hiver 2024"
+              placeholder={t("Ex: Charges hiver 2024")}
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="preset-desc">Description (optionnel)</Label>
+            <Label htmlFor="preset-desc">{t("Description (optionnel)")}</Label>
             <Textarea
               id="preset-desc"
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              placeholder="Notes sur ce preset..."
+              placeholder={t("Notes sur ce preset...")}
               rows={2}
             />
           </div>
@@ -294,7 +295,7 @@ export function ChargePresetsDialog({ open, onOpenChange }: ChargePresetsDialogP
         
         {!isEdit && (
           <div className="glass-card p-3 bg-muted/50">
-            <p className="text-xs text-muted-foreground mb-2">Ce preset contiendra :</p>
+            <p className="text-xs text-muted-foreground mb-2">{t("Ce preset contiendra :")}</p>
             <div className="flex flex-wrap gap-1.5">
               <Badge variant="secondary" className="text-xs">{charges.length} charge(s)</Badge>
               {currentStats.daily > 0 && <Badge variant="outline" className="text-xs">{currentStats.daily} journalière(s)</Badge>}
@@ -307,7 +308,7 @@ export function ChargePresetsDialog({ open, onOpenChange }: ChargePresetsDialogP
         <div className="flex gap-2 pt-2">
           <Button variant="outline" onClick={handleCancelEdit} className="flex-1">
             <X className="w-4 h-4 mr-2" />
-            Annuler
+            {t("Annuler")}
           </Button>
           <Button 
             variant="gradient" 
@@ -333,10 +334,10 @@ export function ChargePresetsDialog({ open, onOpenChange }: ChargePresetsDialogP
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Package className="w-5 h-5" />
-            Presets de charges
+            {t("Presets de charges")}
           </DialogTitle>
           <DialogDescription>
-            Sauvegardez et réappliquez des configurations de charges
+            {t("Sauvegardez et réappliquez des configurations de charges")}
           </DialogDescription>
         </DialogHeader>
         
@@ -352,7 +353,7 @@ export function ChargePresetsDialog({ open, onOpenChange }: ChargePresetsDialogP
               disabled={charges.length === 0}
             >
               <Plus className="w-4 h-4" />
-              Créer un preset avec les charges actuelles
+              {t("Créer un preset avec les charges actuelles")}
             </Button>
             
             {loading ? (
@@ -362,9 +363,9 @@ export function ChargePresetsDialog({ open, onOpenChange }: ChargePresetsDialogP
             ) : presets.length === 0 ? (
               <div className="text-center py-8">
                 <Package className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
-                <p className="text-muted-foreground text-sm">Aucun preset sauvegardé</p>
+                <p className="text-muted-foreground text-sm">{t("Aucun preset sauvegardé")}</p>
                 <p className="text-muted-foreground text-xs mt-1">
-                  Créez des presets pour sauvegarder vos configurations de charges
+                  {t("Créez des presets pour sauvegarder vos configurations de charges")}
                 </p>
               </div>
             ) : (

@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
 import { LOCK_TEXT, type LockReason } from '@/config/appNavigation';
+import { t } from '@/lib/i18n';
 
 const rpc = (fn: string, args: Record<string, unknown>) =>
   (supabase.rpc as unknown as (f: string, a: Record<string, unknown>) => Promise<{ error: { message: string } | null }>)(fn, args);
@@ -49,14 +50,14 @@ export function LockedPage({ reason, label, path }: { reason: LockReason; label?
 
         {canAsk && state === 'sent' && (
           <p className="flex items-center justify-center gap-2 text-sm text-emerald-600 dark:text-emerald-400">
-            <Check className="h-4 w-4" /> Demande envoyée. La réponse apparaîtra dans Paramètres.
+            <Check className="h-4 w-4" /> {t("Demande envoyée. La réponse apparaîtra dans Paramètres.")}
           </p>
         )}
         {canAsk && state !== 'sent' && open && (
           <div className="space-y-2 text-left">
             <Textarea
               rows={2}
-              placeholder="Pourquoi en avez-vous besoin ? (facultatif)"
+              placeholder={t("Pourquoi en avez-vous besoin ? (facultatif)")}
               value={message}
               maxLength={1000}
               onChange={(e) => setMessage(e.target.value)}
@@ -67,7 +68,7 @@ export function LockedPage({ reason, label, path }: { reason: LockReason; label?
 
         <div className="flex flex-col-reverse justify-center gap-2 sm:flex-row">
           <Button asChild variant="outline">
-            <Link to="/">Retour à l'accueil</Link>
+            <Link to="/">{t("Retour à l'accueil")}</Link>
           </Button>
           {canAsk && state !== 'sent' && (
             <Button onClick={() => (open ? void send() : setOpen(true))} disabled={state === 'busy'}>

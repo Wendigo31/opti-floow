@@ -15,6 +15,7 @@ import { useClients } from '@/hooks/useClients';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
+import { t } from '@/lib/i18n';
 
 interface AddressSelectorDialogProps {
   open: boolean;
@@ -37,19 +38,19 @@ const categoryIcons: Record<string, any> = {
 
 // French regions with their department prefixes
 const FRENCH_REGIONS: Record<string, { label: string; departments: string[] }> = {
-  'idf': { label: 'Île-de-France', departments: ['75', '77', '78', '91', '92', '93', '94', '95'] },
-  'aura': { label: 'Auvergne-Rhône-Alpes', departments: ['01', '03', '07', '15', '26', '38', '42', '43', '63', '69', '73', '74'] },
+  'idf': { label: t("Île-de-France"), departments: ['75', '77', '78', '91', '92', '93', '94', '95'] },
+  'aura': { label: t("Auvergne-Rhône-Alpes"), departments: ['01', '03', '07', '15', '26', '38', '42', '43', '63', '69', '73', '74'] },
   'paca': { label: 'Provence-Alpes-Côte d\'Azur', departments: ['04', '05', '06', '13', '83', '84'] },
-  'occitanie': { label: 'Occitanie', departments: ['09', '11', '12', '30', '31', '32', '34', '46', '48', '65', '66', '81', '82'] },
-  'nouvelle-aquitaine': { label: 'Nouvelle-Aquitaine', departments: ['16', '17', '19', '23', '24', '33', '40', '47', '64', '79', '86', '87'] },
-  'bretagne': { label: 'Bretagne', departments: ['22', '29', '35', '56'] },
-  'pays-loire': { label: 'Pays de la Loire', departments: ['44', '49', '53', '72', '85'] },
-  'normandie': { label: 'Normandie', departments: ['14', '27', '50', '61', '76'] },
-  'hauts-france': { label: 'Hauts-de-France', departments: ['02', '59', '60', '62', '80'] },
-  'grand-est': { label: 'Grand Est', departments: ['08', '10', '51', '52', '54', '55', '57', '67', '68', '88'] },
-  'bourgogne': { label: 'Bourgogne-Franche-Comté', departments: ['21', '25', '39', '58', '70', '71', '89', '90'] },
-  'centre': { label: 'Centre-Val de Loire', departments: ['18', '28', '36', '37', '41', '45'] },
-  'corse': { label: 'Corse', departments: ['2A', '2B', '20'] },
+  'occitanie': { label: t("Occitanie"), departments: ['09', '11', '12', '30', '31', '32', '34', '46', '48', '65', '66', '81', '82'] },
+  'nouvelle-aquitaine': { label: t("Nouvelle-Aquitaine"), departments: ['16', '17', '19', '23', '24', '33', '40', '47', '64', '79', '86', '87'] },
+  'bretagne': { label: t("Bretagne"), departments: ['22', '29', '35', '56'] },
+  'pays-loire': { label: t("Pays de la Loire"), departments: ['44', '49', '53', '72', '85'] },
+  'normandie': { label: t("Normandie"), departments: ['14', '27', '50', '61', '76'] },
+  'hauts-france': { label: t("Hauts-de-France"), departments: ['02', '59', '60', '62', '80'] },
+  'grand-est': { label: t("Grand Est"), departments: ['08', '10', '51', '52', '54', '55', '57', '67', '68', '88'] },
+  'bourgogne': { label: t("Bourgogne-Franche-Comté"), departments: ['21', '25', '39', '58', '70', '71', '89', '90'] },
+  'centre': { label: t("Centre-Val de Loire"), departments: ['18', '28', '36', '37', '41', '45'] },
+  'corse': { label: t("Corse"), departments: ['2A', '2B', '20'] },
 };
 
 // Get region from postal code
@@ -188,7 +189,7 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
 
   const handleSaveCustomAddress = async () => {
     if (!customName || !customAddress) {
-      toast({ title: "Veuillez remplir le nom et l'adresse", variant: "destructive" });
+      toast({ title: t("Veuillez remplir le nom et l'adresse"), variant: "destructive" });
       return;
     }
 
@@ -205,7 +206,7 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
       });
 
       if (searchError || !searchData?.items?.length) {
-        toast({ title: "Impossible de géolocaliser l'adresse", variant: "destructive" });
+        toast({ title: t("Impossible de géolocaliser l'adresse"), variant: "destructive" });
         return;
       }
 
@@ -213,7 +214,7 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
       const details = await getPlaceDetails(firstPlaceId);
       
       if (!details) {
-        toast({ title: "Impossible de géolocaliser l'adresse", variant: "destructive" });
+        toast({ title: t("Impossible de géolocaliser l'adresse"), variant: "destructive" });
         return;
       }
 
@@ -234,7 +235,7 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
       setActiveTab('favorites');
     } catch (error) {
       console.error('Error saving custom address:', error);
-      toast({ title: "Erreur lors de l'enregistrement", variant: "destructive" });
+      toast({ title: t("Erreur lors de l'enregistrement"), variant: "destructive" });
     }
   };
 
@@ -244,22 +245,22 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <MapPin className="w-5 h-5 text-primary" />
-            Sélectionner une adresse
+            {t("Sélectionner une adresse")}
           </DialogTitle>
-          <DialogDescription>Recherchez parmi les transporteurs, dépôts clients, vos favoris ou ajoutez une adresse personnalisée.</DialogDescription>
+          <DialogDescription>{t("Recherchez parmi les transporteurs, dépôts clients, vos favoris ou ajoutez une adresse personnalisée.")}</DialogDescription>
         </DialogHeader>
 
         <div className="relative mb-4">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
-            placeholder="Rechercher par nom, ville ou code postal..."
+            placeholder={t("Rechercher par nom, ville ou code postal...")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="pl-9"
           />
           {isPostalCodeSearch && (
             <Badge variant="secondary" className="absolute right-3 top-1/2 -translate-y-1/2 text-xs">
-              Code postal
+              {t("Code postal")}
             </Badge>
           )}
         </div>
@@ -268,22 +269,22 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
           <TabsList className="grid grid-cols-4 w-full">
             <TabsTrigger value="companies" className="gap-2">
               <Building2 className="w-4 h-4" />
-              <span className="hidden sm:inline text-xs">Transporteurs</span>
+              <span className="hidden sm:inline text-xs">{t("Transporteurs")}</span>
               <span className="sm:hidden text-xs">({filteredCompanies.length})</span>
             </TabsTrigger>
             <TabsTrigger value="clients" className="gap-2">
               <Users className="w-4 h-4" />
-              <span className="hidden sm:inline text-xs">Dépôts</span>
+              <span className="hidden sm:inline text-xs">{t("Dépôts")}</span>
               <span className="sm:hidden text-xs">({filteredClients.length})</span>
             </TabsTrigger>
             <TabsTrigger value="favorites" className="gap-2">
               <Star className="w-4 h-4" />
-              <span className="hidden sm:inline text-xs">Favoris</span>
+              <span className="hidden sm:inline text-xs">{t("Favoris")}</span>
               <span className="sm:hidden text-xs">({filteredFavorites.length})</span>
             </TabsTrigger>
             <TabsTrigger value="custom" className="gap-2">
               <Plus className="w-4 h-4" />
-              <span className="hidden sm:inline text-xs">Ajouter</span>
+              <span className="hidden sm:inline text-xs">{t("Ajouter")}</span>
               <span className="sm:hidden">+</span>
             </TabsTrigger>
           </TabsList>
@@ -293,7 +294,7 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
             <div className="mb-3">
               <div className="flex items-center gap-2 mb-2">
                 <MapPinned className="w-4 h-4 text-muted-foreground" />
-                <span className="text-sm text-muted-foreground">Filtrer par régions :</span>
+                <span className="text-sm text-muted-foreground">{t("Filtrer par régions :")}</span>
                 {selectedRegions.length > 0 && (
                   <Button
                     variant="ghost"
@@ -333,7 +334,7 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
               </div>
               {selectedRegions.length > 0 && (
                 <div className="flex flex-wrap gap-1 mt-2">
-                  <span className="text-xs text-muted-foreground">Sélection :</span>
+                  <span className="text-xs text-muted-foreground">{t("Sélection :")}</span>
                   {selectedRegions.map(key => (
                     <Badge key={key} variant="secondary" className="text-xs gap-1">
                       {FRENCH_REGIONS[key].label}
@@ -456,7 +457,7 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
                         ))
                       ) : (
                         <div className="text-center py-8 text-muted-foreground">
-                          <p>Aucun client trouvé</p>
+                          <p>{t("Aucun client trouvé")}</p>
                         </div>
                       )}
                     </div>
@@ -491,7 +492,7 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
                                     <span className="font-medium text-foreground">{addr.label}</span>
                                     {addr.is_default && (
                                       <Badge variant="secondary" className="text-xs">
-                                        Par défaut
+                                        {t("Par défaut")}
                                       </Badge>
                                     )}
                                   </div>
@@ -509,7 +510,7 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
                         </div>
                       ) : (
                         <div className="text-center py-8 text-muted-foreground">
-                          <p>Aucune adresse enregistrée pour ce client</p>
+                          <p>{t("Aucune adresse enregistrée pour ce client")}</p>
                         </div>
                       )}
                     </ScrollArea>
@@ -530,7 +531,7 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
                   {filteredFavorites.length > 0 && (
                     <div className="flex items-center gap-2 mb-3 text-xs text-muted-foreground">
                       <Users className="w-3.5 h-3.5" />
-                      <span>Adresses partagées avec toute l'équipe</span>
+                      <span>{t("Adresses partagées avec toute l'équipe")}</span>
                     </div>
                   )}
                   {filteredFavorites.map((favorite) => (
@@ -576,9 +577,9 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
                   {filteredFavorites.length === 0 && (
                     <div className="text-center py-8 text-muted-foreground">
                       <Star className="w-12 h-12 mx-auto mb-3 opacity-30" />
-                      <p className="font-medium">Aucune adresse favorite</p>
+                      <p className="font-medium">{t("Aucune adresse favorite")}</p>
                       <p className="text-sm mt-1">
-                        Ajoutez des adresses via l'onglet "Ajouter"
+                        {t("Ajoutez des adresses via l'onglet \"Ajouter\"")}
                       </p>
                     </div>
                   )}
@@ -591,15 +592,15 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
             <div className="space-y-4 p-4 border border-border/50 rounded-lg bg-muted/20">
               <div className="flex items-center gap-2 mb-2">
                 <Plus className="w-5 h-5 text-primary" />
-                <h3 className="font-medium">Ajouter une adresse personnalisée</h3>
+                <h3 className="font-medium">{t("Ajouter une adresse personnalisée")}</h3>
               </div>
               
               <div className="space-y-3">
                 <div className="space-y-1">
-                  <Label htmlFor="customName">Nom / Libellé *</Label>
+                  <Label htmlFor="customName">{t("Nom / Libellé *")}</Label>
                   <Input
                     id="customName"
-                    placeholder="Ex: Dépôt Lyon, Client ABC..."
+                    placeholder={t("Ex: Dépôt Lyon, Client ABC...")}
                     value={customName}
                     onChange={(e) => setCustomName(e.target.value)}
                   />
@@ -607,19 +608,19 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
                 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <Label htmlFor="customPostalCode">Code postal</Label>
+                    <Label htmlFor="customPostalCode">{t("Code postal")}</Label>
                     <Input
                       id="customPostalCode"
-                      placeholder="Ex: 69000"
+                      placeholder={t("Ex: 69000")}
                       value={customPostalCode}
                       onChange={(e) => setCustomPostalCode(e.target.value)}
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label htmlFor="customCity">Ville</Label>
+                    <Label htmlFor="customCity">{t("Ville")}</Label>
                     <Input
                       id="customCity"
-                      placeholder="Ex: Lyon"
+                      placeholder={t("Ex: Lyon")}
                       value={customCity}
                       onChange={(e) => setCustomCity(e.target.value)}
                     />
@@ -627,10 +628,10 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
                 </div>
                 
                 <div className="space-y-1 relative">
-                  <Label htmlFor="customAddress">Adresse complète *</Label>
+                  <Label htmlFor="customAddress">{t("Adresse complète *")}</Label>
                   <Input
                     id="customAddress"
-                    placeholder="Ex: 15 rue de la République"
+                    placeholder={t("Ex: 15 rue de la République")}
                     value={customAddress}
                     onChange={(e) => handleAddressSearch(e.target.value)}
                   />
@@ -652,7 +653,7 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
               
               <Button variant="gradient" onClick={handleSaveCustomAddress} className="w-full gap-2">
                 <Star className="w-4 h-4" />
-                Enregistrer dans les favoris
+                {t("Enregistrer dans les favoris")}
               </Button>
             </div>
           </TabsContent>

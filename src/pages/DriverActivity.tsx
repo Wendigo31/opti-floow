@@ -13,6 +13,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toCsv } from '@/lib/accountingDossier';
 import { computeDayHours, fmtMinutes, type ClockEntry } from '@/lib/driverHours';
 import { downloadBytes } from '@/lib/facturx';
+import { t } from '@/lib/i18n';
 
 /**
  * RH › Remontées conducteurs : ce que les conducteurs saisissent dans l'appli
@@ -99,7 +100,7 @@ export default function DriverActivity() {
 
   const openFile = async (path: string) => {
     const { data, error } = await supabase.storage.from('driver-docs').createSignedUrl(path, 300);
-    if (error || !data) toast.error('Fichier indisponible');
+    if (error || !data) toast.error(t("Fichier indisponible"));
     else window.open(data.signedUrl, '_blank');
   };
   const setStatus = async (id: string, status: string) => {
@@ -116,19 +117,19 @@ export default function DriverActivity() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Remontées conducteurs</h1>
-          <p className="text-sm text-muted-foreground">Ce que vos conducteurs saisissent dans l'appli OptiFlow Conducteur <Smartphone className="inline h-4 w-4" /></p>
+          <h1 className="text-2xl font-bold">{t("Remontées conducteurs")}</h1>
+          <p className="text-sm text-muted-foreground">{t("Ce que vos conducteurs saisissent dans l'appli OptiFlow Conducteur")} <Smartphone className="inline h-4 w-4" /></p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center rounded-lg border">
-            <Button variant="ghost" size="icon" onClick={() => move(-1)} aria-label="Mois précédent"><ChevronLeft className="h-4 w-4" /></Button>
+            <Button variant="ghost" size="icon" onClick={() => move(-1)} aria-label={t("Mois précédent")}><ChevronLeft className="h-4 w-4" /></Button>
             <span className="min-w-32 text-center text-sm font-medium capitalize">{new Date(`${month}-15`).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}</span>
-            <Button variant="ghost" size="icon" onClick={() => move(1)} aria-label="Mois suivant"><ChevronRight className="h-4 w-4" /></Button>
+            <Button variant="ghost" size="icon" onClick={() => move(1)} aria-label={t("Mois suivant")}><ChevronRight className="h-4 w-4" /></Button>
           </div>
           <Select value={driver} onValueChange={setDriver}>
             <SelectTrigger className="w-52"><SelectValue /></SelectTrigger>
             <SelectContent>
-              <SelectItem value={ALL}>Tous les conducteurs</SelectItem>
+              <SelectItem value={ALL}>{t("Tous les conducteurs")}</SelectItem>
               {drivers.map((d) => <SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>)}
             </SelectContent>
           </Select>
@@ -147,28 +148,28 @@ export default function DriverActivity() {
         })}
       </div>
 
-      {loading ? <p className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> Chargement…</p> : (
+      {loading ? <p className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> {t("Chargement…")}</p> : (
         <Tabs defaultValue="hours">
           <TabsList className="flex h-auto flex-wrap">
-            <TabsTrigger value="hours" className="gap-1.5"><Clock className="h-4 w-4" /> Heures</TabsTrigger>
-            <TabsTrigger value="money" className="gap-1.5"><Fuel className="h-4 w-4" /> Pleins et frais</TabsTrigger>
+            <TabsTrigger value="hours" className="gap-1.5"><Clock className="h-4 w-4" /> {t("Heures")}</TabsTrigger>
+            <TabsTrigger value="money" className="gap-1.5"><Fuel className="h-4 w-4" /> {t("Pleins et frais")}</TabsTrigger>
             <TabsTrigger value="checks" className="gap-1.5"><ClipboardCheck className="h-4 w-4" /> Contrôles et pannes{openIssues ? ` (${openIssues})` : ''}</TabsTrigger>
-            <TabsTrigger value="docs" className="gap-1.5"><FileText className="h-4 w-4" /> Documents</TabsTrigger>
+            <TabsTrigger value="docs" className="gap-1.5"><FileText className="h-4 w-4" /> {t("Documents")}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="hours" className="space-y-3">
-            <div className="flex justify-end"><Button size="sm" variant="outline" className="gap-1.5" onClick={exportHours} disabled={!days.length}><Download className="h-4 w-4" /> Exporter (tableur)</Button></div>
+            <div className="flex justify-end"><Button size="sm" variant="outline" className="gap-1.5" onClick={exportHours} disabled={!days.length}><Download className="h-4 w-4" /> {t("Exporter (tableur)")}</Button></div>
             {!days.length ? <Empty /> : (
               <div className="overflow-x-auto rounded-lg border">
                 <Table>
-                  <TableHeader><TableRow><TableHead>Date</TableHead><TableHead>Conducteur</TableHead><TableHead>Début</TableHead><TableHead>Fin</TableHead><TableHead>Travail</TableHead><TableHead>Coupures</TableHead><TableHead>Nuit</TableHead><TableHead>Repas</TableHead><TableHead>Découcher</TableHead><TableHead>Km</TableHead></TableRow></TableHeader>
+                  <TableHeader><TableRow><TableHead>{t("Date")}</TableHead><TableHead>{t("Conducteur")}</TableHead><TableHead>{t("Début")}</TableHead><TableHead>{t("Fin")}</TableHead><TableHead>{t("Travail")}</TableHead><TableHead>{t("Coupures")}</TableHead><TableHead>{t("Nuit")}</TableHead><TableHead>{t("Repas")}</TableHead><TableHead>{t("Découcher")}</TableHead><TableHead>{t("Km")}</TableHead></TableRow></TableHeader>
                   <TableBody>
                     {days.map((d) => (
                       <TableRow key={`${d.driverId}|${d.date}`}>
                         <TableCell className="capitalize">{fr(d.date)}</TableCell>
                         <TableCell>{name(d.driverId)}{d.report?.notes ? <p className="text-xs text-muted-foreground">{d.report.notes}</p> : null}</TableCell>
                         <TableCell>{hhmm(d.h.firstStart)}</TableCell>
-                        <TableCell>{d.h.open ? <Badge variant="outline">en service</Badge> : hhmm(d.h.lastEnd)}</TableCell>
+                        <TableCell>{d.h.open ? <Badge variant="outline">{t("en service")}</Badge> : hhmm(d.h.lastEnd)}</TableCell>
                         <TableCell className="font-medium">{fmtMinutes(d.h.work)}</TableCell>
                         <TableCell>{fmtMinutes(d.h.breaks)}</TableCell>
                         <TableCell>{d.h.night ? fmtMinutes(d.h.night) : '—'}</TableCell>
@@ -193,7 +194,7 @@ export default function DriverActivity() {
                       <p className="text-xs text-muted-foreground">{[l.liters ? `${l.liters} L` : '', l.odometer ? `${l.odometer} km` : '', l.data.comment ? String(l.data.comment) : ''].filter(Boolean).join(' · ')}</p>
                     </div>
                     <span className="font-semibold">{eur(l.amount)}</span>
-                    {l.doc_path && <Button size="sm" variant="ghost" onClick={() => void openFile(l.doc_path!)}>Ticket</Button>}
+                    {l.doc_path && <Button size="sm" variant="ghost" onClick={() => void openFile(l.doc_path!)}>{t("Ticket")}</Button>}
                   </li>
                 ))}
               </ul>
@@ -215,10 +216,10 @@ export default function DriverActivity() {
                           {l.kind === 'checklist' && l.data.comment ? ` — ${String(l.data.comment)}` : ''}
                         </p>
                       </div>
-                      {l.doc_path && <Button size="sm" variant="ghost" onClick={() => void openFile(l.doc_path!)}>Photo</Button>}
+                      {l.doc_path && <Button size="sm" variant="ghost" onClick={() => void openFile(l.doc_path!)}>{t("Photo")}</Button>}
                       {issue && (l.status === 'done'
-                        ? <Badge variant="outline" className="gap-1"><CheckCircle2 className="h-3 w-3" /> Traité</Badge>
-                        : <Button size="sm" variant="outline" onClick={() => void setStatus(l.id, 'done')}>Marquer traité</Button>)}
+                        ? <Badge variant="outline" className="gap-1"><CheckCircle2 className="h-3 w-3" /> {t("Traité")}</Badge>
+                        : <Button size="sm" variant="outline" onClick={() => void setStatus(l.id, 'done')}>{t("Marquer traité")}</Button>)}
                     </li>
                   );
                 })}
@@ -235,7 +236,7 @@ export default function DriverActivity() {
                       <p className="font-medium">{fr(d.work_date)} · {name(d.driver_id)} · {DOC[d.kind] ?? d.kind}</p>
                       <p className="text-xs text-muted-foreground">{[d.entry_id ? lines.get(d.entry_id) ?? 'Ligne' : '', d.note ?? ''].filter(Boolean).join(' · ')}</p>
                     </div>
-                    {d.path && <Button size="sm" variant="outline" onClick={() => void openFile(d.path!)}>Ouvrir</Button>}
+                    {d.path && <Button size="sm" variant="outline" onClick={() => void openFile(d.path!)}>{t("Ouvrir")}</Button>}
                   </li>
                 ))}
               </ul>
@@ -248,5 +249,5 @@ export default function DriverActivity() {
 }
 
 function Empty() {
-  return <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">Rien pour ce mois. Envoyez à vos conducteurs le lien de l'appli (fiche conducteur › Application).</p>;
+  return <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">{t("Rien pour ce mois. Envoyez à vos conducteurs le lien de l'appli (fiche conducteur › Application).")}</p>;
 }

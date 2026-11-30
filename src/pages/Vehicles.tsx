@@ -1141,7 +1141,7 @@ export default function Vehicles() {
       if (vehiclesImported > 0 || trailersImported > 0) {
         toast.success(`Import réussi : ${vehiclesImported} véhicule(s), ${trailersImported} remorque(s)`);
       } else {
-        toast.error('Aucune donnée valide trouvée. Vérifiez que les colonnes obligatoires (*) sont remplies.');
+        toast.error(t("Aucune donnée valide trouvée. Vérifiez que les colonnes obligatoires (*) sont remplies."));
       }
     } catch (error) {
       toast.error('Erreur lors de l\'import du fichier');

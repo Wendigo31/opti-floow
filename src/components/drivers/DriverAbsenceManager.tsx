@@ -29,6 +29,7 @@ import {
 } from '@/components/ui/select';
 import { useDriverAbsences, type DriverAbsence } from '@/hooks/useDriverAbsences';
 import { useNotifications } from '@/hooks/useNotifications';
+import { t } from '@/lib/i18n';
 
 const ABSENCE_LABELS: Record<DriverAbsence['absence_type'], string> = {
   maladie: 'Maladie',
@@ -103,7 +104,7 @@ export function DriverAbsenceManager({
             Absences — {driverName}
           </DialogTitle>
           <DialogDescription>
-            Toute absence créée déclenche une notification à toute l'équipe et marquera ce conducteur comme indisponible sur le planning.
+            {t("Toute absence créée déclenche une notification à toute l'équipe et marquera ce conducteur comme indisponible sur le planning.")}
           </DialogDescription>
         </DialogHeader>
 
@@ -112,13 +113,13 @@ export function DriverAbsenceManager({
           {!showForm ? (
             <Button onClick={() => setShowForm(true)} className="w-full gap-2" variant="outline">
               <Plus className="h-4 w-4" />
-              Déclarer une absence
+              {t("Déclarer une absence")}
             </Button>
           ) : (
             <div className="border rounded-lg p-4 space-y-3 bg-muted/30">
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Type</Label>
+                  <Label className="text-xs">{t("Type")}</Label>
                   <Select value={type} onValueChange={(v) => setType(v as DriverAbsence['absence_type'])}>
                     <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent>
@@ -129,27 +130,27 @@ export function DriverAbsenceManager({
                   </Select>
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Date de début *</Label>
+                  <Label className="text-xs">{t("Date de début *")}</Label>
                   <Input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Date de fin (optionnel)</Label>
+                  <Label className="text-xs">{t("Date de fin (optionnel)")}</Label>
                   <Input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
                 </div>
               </div>
               <div className="space-y-1.5">
-                <Label className="text-xs">Notes</Label>
+                <Label className="text-xs">{t("Notes")}</Label>
                 <Textarea
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Justificatif, certificat, remplaçant prévu..."
+                  placeholder={t("Justificatif, certificat, remplaçant prévu...")}
                   rows={2}
                 />
               </div>
               <div className="flex justify-end gap-2">
-                <Button variant="ghost" onClick={() => setShowForm(false)}>Annuler</Button>
+                <Button variant="ghost" onClick={() => setShowForm(false)}>{t("Annuler")}</Button>
                 <Button onClick={handleSave} disabled={saving || !startDate}>
-                  Enregistrer
+                  {t("Enregistrer")}
                 </Button>
               </div>
             </div>
@@ -163,7 +164,7 @@ export function DriverAbsenceManager({
             </Label>
             {driverAbsences.length === 0 ? (
               <p className="text-sm text-muted-foreground text-center py-4">
-                Aucune absence enregistrée
+                {t("Aucune absence enregistrée")}
               </p>
             ) : (
               <div className="space-y-2 max-h-64 overflow-y-auto">
@@ -210,7 +211,7 @@ export function DriverAbsenceManager({
           <div className="flex items-start gap-2 p-3 rounded-md bg-amber-500/10 border border-amber-500/30">
             <AlertCircle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
             <p className="text-xs text-amber-700">
-              Sur la page Planning, ce conducteur sera signalé en cas de mission planifiée durant son absence si aucun remplaçant n'est défini.
+              {t("Sur la page Planning, ce conducteur sera signalé en cas de mission planifiée durant son absence si aucun remplaçant n'est défini.")}
             </p>
           </div>
         </div>

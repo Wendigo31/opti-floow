@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
+import { t } from '@/lib/i18n';
 
 export interface OrderPlace {
   company: string | null; address: string | null; postal_code: string | null; city: string | null; country: string | null;
@@ -63,8 +64,8 @@ export function PurchaseOrderImportDialog({ open, onOpenChange, licenseId, onRea
 
   const pick = async (f: File | undefined) => {
     if (!f) return;
-    if (!licenseId) return toast.error('Société inconnue');
-    if (f.size > 5_500_000) return toast.error('Fichier trop lourd (5 Mo maximum).');
+    if (!licenseId) return toast.error(t("Société inconnue"));
+    if (f.size > 5_500_000) return toast.error(t("Fichier trop lourd (5 Mo maximum)."));
     setBusy(true);
     try {
       const data_url = await readFile(f);
@@ -91,7 +92,7 @@ export function PurchaseOrderImportDialog({ open, onOpenChange, licenseId, onRea
     <Dialog open={open} onOpenChange={(o) => !busy && onOpenChange(o)}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary" /> Depuis un bon de commande</DialogTitle>
+          <DialogTitle className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary" /> {t("Depuis un bon de commande")}</DialogTitle>
           <DialogDescription>Déposez le bon de commande reçu du client (PDF ou photo). Il est lu automatiquement et {target} s'ouvre prérempli : vous vérifiez, puis vous enregistrez.</DialogDescription>
         </DialogHeader>
         <button
@@ -106,8 +107,8 @@ export function PurchaseOrderImportDialog({ open, onOpenChange, licenseId, onRea
           {busy ? 'Lecture en cours (quelques secondes)…' : 'Cliquez ou déposez le fichier ici'}
         </button>
         <input ref={input} type="file" accept="application/pdf,image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => void pick(e.target.files?.[0])} />
-        <p className="text-[11px] text-muted-foreground">Rien n'est enregistré sans votre validation. Un champ illisible reste vide.</p>
-        <div className="flex justify-end"><Button variant="ghost" disabled={busy} onClick={() => onOpenChange(false)}>Annuler</Button></div>
+        <p className="text-[11px] text-muted-foreground">{t("Rien n'est enregistré sans votre validation. Un champ illisible reste vide.")}</p>
+        <div className="flex justify-end"><Button variant="ghost" disabled={busy} onClick={() => onOpenChange(false)}>{t("Annuler")}</Button></div>
       </DialogContent>
     </Dialog>
   );

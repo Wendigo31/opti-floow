@@ -4,6 +4,7 @@ import { setVisibleInterval } from '@/lib/visibleInterval';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import type { VehicleParams, TripCalculation, AppSettings } from '@/types';
+import { t } from '@/lib/i18n';
 
 // Auto-save interval: 60 seconds
 const AUTO_SAVE_INTERVAL = 60_000;
@@ -214,9 +215,9 @@ export function useCloudSession({
   const forceSave = useCallback(async () => {
     const success = await saveSession();
     if (success) {
-      toast.success('Session sauvegardée');
+      toast.success(t("Session sauvegardée"));
     } else {
-      toast.error('Erreur de sauvegarde');
+      toast.error(t("Erreur de sauvegarde"));
     }
     return success;
   }, [saveSession]);

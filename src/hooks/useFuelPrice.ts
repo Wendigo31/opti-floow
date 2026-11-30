@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import { toast } from 'sonner';
+import { t } from '@/lib/i18n';
 
 interface GovFuelRecord {
   gazole_prix: number | null;
@@ -84,7 +85,7 @@ export function useFuelPrice() {
       throw new Error('Données invalides');
     } catch (error) {
       console.error('Fuel price fetch error:', error);
-      toast.error('Impossible de récupérer le prix du gazole');
+      toast.error(t("Impossible de récupérer le prix du gazole"));
       return null;
     } finally {
       setLoading(prev => ({ ...prev, diesel: false }));
@@ -119,7 +120,7 @@ export function useFuelPrice() {
       return averagePrice;
     } catch (error) {
       console.error('B100 price fetch error:', error);
-      toast.error('Impossible de récupérer le prix du B100');
+      toast.error(t("Impossible de récupérer le prix du B100"));
       return null;
     } finally {
       setLoading(prev => ({ ...prev, b100: false }));
@@ -136,7 +137,7 @@ export function useFuelPrice() {
       return averagePrice;
     } catch (error) {
       console.error('GNV price fetch error:', error);
-      toast.error('Impossible de récupérer le prix du GNV');
+      toast.error(t("Impossible de récupérer le prix du GNV"));
       return null;
     } finally {
       setLoading(prev => ({ ...prev, gnv: false }));

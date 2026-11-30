@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { useAccountantAccess } from '@/hooks/useAccountantAccess';
 import { makeZip, type ZipEntry } from '@/lib/zip';
 import { PennylaneCard, type PurchaseDoc } from '@/components/accounting/PennylaneCard';
+import { t } from '@/lib/i18n';
 
 /**
  * Comptabilité › Expert-comptable : dossier comptable du mois (ZIP déposé et
@@ -67,7 +68,7 @@ export function AccountantSpace({
       a.download = `dossier-comptable-${period}.zip`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      toast.success(`Dossier de ${monthLabel(period)} prêt`, { description: 'Votre expert-comptable le retrouve dans son espace.' });
+      toast.success(`Dossier de ${monthLabel(period)} prêt`, { description: t("Votre expert-comptable le retrouve dans son espace.") });
     } catch (e) {
       toast.error(e instanceof Error ? e.message : String(e));
     } finally {
@@ -93,13 +94,13 @@ export function AccountantSpace({
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base"><FolderArchive className="h-4 w-4" /> Dossier comptable du mois</CardTitle>
-          <CardDescription>Factures et avoirs au format Factur-X, FEC des ventes, fiches de paie validées, pénalités et récapitulatifs en tableur, dans un seul fichier.</CardDescription>
+          <CardTitle className="flex items-center gap-2 text-base"><FolderArchive className="h-4 w-4" /> {t("Dossier comptable du mois")}</CardTitle>
+          <CardDescription>{t("Factures et avoirs au format Factur-X, FEC des ventes, fiches de paie validées, pénalités et récapitulatifs en tableur, dans un seul fichier.")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex flex-wrap items-end gap-3">
             <div className="space-y-1.5">
-              <Label htmlFor="acc-period">Mois</Label>
+              <Label htmlFor="acc-period">{t("Mois")}</Label>
               <Input id="acc-period" type="month" className="w-44" value={period} onChange={(e) => setPeriod(e.target.value)} />
             </div>
             <Button className="gap-2" onClick={() => void prepare()} disabled={building || !/^\d{4}-\d{2}$/.test(period)}>
@@ -119,7 +120,7 @@ export function AccountantSpace({
                     </p>
                   </div>
                   <Button size="sm" variant="outline" className="gap-1.5" onClick={() => void acc.downloadUrl(e.path).then((u) => window.open(u, '_blank')).catch((err) => toast.error(String(err?.message ?? err)))}>
-                    <Download className="h-4 w-4" /> Télécharger
+                    <Download className="h-4 w-4" /> {t("Télécharger")}
                   </Button>
                 </li>
               ))}
@@ -132,7 +133,7 @@ export function AccountantSpace({
 
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base"><KeyRound className="h-4 w-4" /> Accès de votre expert-comptable</CardTitle>
+          <CardTitle className="flex items-center gap-2 text-base"><KeyRound className="h-4 w-4" /> {t("Accès de votre expert-comptable")}</CardTitle>
           <CardDescription>
             Un lien personnel, en lecture seule : le cabinet voit et télécharge vos dossiers mensuels, sans compte et sans accès au reste de {appName}.
             Valable 12 mois, révocable à tout moment.
@@ -141,26 +142,26 @@ export function AccountantSpace({
         <CardContent className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
             <div className="space-y-1.5">
-              <Label htmlFor="acc-label">Cabinet</Label>
-              <Input id="acc-label" value={label} onChange={(e) => setLabel(e.target.value)} placeholder="Cabinet Martin & associés" />
+              <Label htmlFor="acc-label">{t("Cabinet")}</Label>
+              <Input id="acc-label" value={label} onChange={(e) => setLabel(e.target.value)} placeholder={t("Cabinet Martin & associés")} />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="acc-email">Email du cabinet (facultatif)</Label>
-              <Input id="acc-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="compta@cabinet.fr" />
+              <Label htmlFor="acc-email">{t("Email du cabinet (facultatif)")}</Label>
+              <Input id="acc-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t("compta@cabinet.fr")} />
             </div>
-            <Button onClick={() => void create()} className="gap-2"><KeyRound className="h-4 w-4" /> Créer le lien</Button>
+            <Button onClick={() => void create()} className="gap-2"><KeyRound className="h-4 w-4" /> {t("Créer le lien")}</Button>
           </div>
 
           {newLink && (
             <div className="space-y-2 rounded-lg border border-primary/40 bg-primary/5 p-3">
-              <p className="text-sm font-medium">Lien créé : copiez-le maintenant, il ne sera plus affiché.</p>
+              <p className="text-sm font-medium">{t("Lien créé : copiez-le maintenant, il ne sera plus affiché.")}</p>
               <div className="flex flex-wrap gap-2">
                 <Input readOnly value={newLink} className="min-w-0 flex-1 font-mono text-xs" onFocus={(e) => e.currentTarget.select()} />
                 <Button variant="outline" className="gap-1.5" onClick={() => void navigator.clipboard.writeText(newLink).then(() => setCopied(true))}>
                   {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} {copied ? 'Copié' : 'Copier'}
                 </Button>
                 <Button variant="outline" className="gap-1.5" asChild>
-                  <a href={mailto(newLink)}><Mail className="h-4 w-4" /> Envoyer par email</a>
+                  <a href={mailto(newLink)}><Mail className="h-4 w-4" /> {t("Envoyer par email")}</a>
                 </Button>
               </div>
             </div>
@@ -180,8 +181,8 @@ export function AccountantSpace({
                       </p>
                     </div>
                     {l.revoked_at ? <Badge variant="outline">Révoqué</Badge> : expired ? <Badge variant="outline">Expiré</Badge> : (
-                      <Button size="sm" variant="ghost" className="gap-1.5 text-destructive" onClick={() => void acc.revokeLink(l.id).then(() => toast.success('Accès révoqué'))}>
-                        <ShieldOff className="h-4 w-4" /> Révoquer
+                      <Button size="sm" variant="ghost" className="gap-1.5 text-destructive" onClick={() => void acc.revokeLink(l.id).then(() => toast.success(t("Accès révoqué")))}>
+                        <ShieldOff className="h-4 w-4" /> {t("Révoquer")}
                       </Button>
                     )}
                   </li>
@@ -190,7 +191,7 @@ export function AccountantSpace({
             </ul>
           )}
           <p className="text-xs text-muted-foreground">
-            Réforme de la facturation électronique : vos factures sont déjà en Factur-X. L'envoi par une plateforme agréée (obligatoire pour l'émission à partir du 1er septembre 2027 pour les TPE et PME) viendra par un partenariat.
+            {t("Réforme de la facturation électronique : vos factures sont déjà en Factur-X. L'envoi par une plateforme agréée (obligatoire pour l'émission à partir du 1er septembre 2027 pour les TPE et PME) viendra par un partenariat.")}
           </p>
         </CardContent>
       </Card>

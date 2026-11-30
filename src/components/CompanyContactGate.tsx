@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { completeCompanyContact, useRefreshCompanyAccess } from '@/lib/companyAccess';
+import { t } from '@/lib/i18n';
 
 interface Props {
   licenseId: string;
@@ -55,7 +56,7 @@ export function CompanyContactGate({ licenseId, companyName, isDirection, code, 
             <Building2 className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-lg font-semibold">Fiche société à compléter</h1>
+            <h1 className="text-lg font-semibold">{t("Fiche société à compléter")}</h1>
             {companyName && <p className="text-sm text-muted-foreground">{companyName}</p>}
           </div>
         </div>
@@ -63,16 +64,15 @@ export function CompanyContactGate({ licenseId, companyName, isDirection, code, 
         {isDirection ? (
           <form onSubmit={submit} className="space-y-4">
             <p className="text-sm text-muted-foreground">
-              Avant d'utiliser l'application, indiquez le téléphone et l'email de contact de la société.
-              Les autres informations ont été remplies depuis l'annuaire officiel des entreprises.
+              {t("Avant d'utiliser l'application, indiquez le téléphone et l'email de contact de la société. Les autres informations ont été remplies depuis l'annuaire officiel des entreprises.")}
             </p>
             <div className="space-y-1.5">
-              <Label htmlFor="company-phone">Téléphone de la société</Label>
+              <Label htmlFor="company-phone">{t("Téléphone de la société")}</Label>
               <Input id="company-phone" type="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="05 61 00 00 00" required />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="company-email">Email de la société</Label>
-              <Input id="company-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="contact@societe.fr" required />
+              <Label htmlFor="company-email">{t("Email de la société")}</Label>
+              <Input id="company-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t("contact@societe.fr")} required />
             </div>
             {error && <p className="text-sm text-destructive">{error}</p>}
             <Button type="submit" className="w-full" disabled={busy}>
@@ -82,14 +82,13 @@ export function CompanyContactGate({ licenseId, companyName, isDirection, code, 
           </form>
         ) : (
           <p className="text-sm text-muted-foreground">
-            La Direction de votre société doit d'abord compléter la fiche société (téléphone et email).
-            L'application sera accessible dès que ce sera fait.
+            {t("La Direction de votre société doit d'abord compléter la fiche société (téléphone et email). L'application sera accessible dès que ce sera fait.")}
           </p>
         )}
 
         <Button variant="ghost" size="sm" className="mt-4 w-full" onClick={onLogout}>
           <LogOut className="mr-2 h-4 w-4" />
-          Se déconnecter
+          {t("Se déconnecter")}
         </Button>
       </div>
     </div>

@@ -8,6 +8,7 @@ import { parseExcelFile, parseChargesFromExcel, parseToursFromExcel, generateExc
 import type { FixedCharge } from '@/types';
 import type { SavedTour } from '@/types/savedTour';
 import { toast } from 'sonner';
+import { t } from '@/lib/i18n';
 
 interface ExcelImportDialogProps {
   open: boolean;
@@ -58,7 +59,7 @@ export function ExcelImportDialog({ open, onOpenChange, type, onImport, tourLook
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    toast.success('Modèle téléchargé');
+    toast.success(t("Modèle téléchargé"));
   };
 
   const handleImport = () => {
@@ -81,7 +82,7 @@ export function ExcelImportDialog({ open, onOpenChange, type, onImport, tourLook
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <FileSpreadsheet className="w-5 h-5 text-primary" />
-            Importer depuis Excel
+            {t("Importer depuis Excel")}
           </DialogTitle>
           <DialogDescription>
             Importez vos {type === 'charges' ? 'charges fixes' : 'tournées'} depuis un fichier Excel (.xlsx, .xls, .csv)
@@ -110,21 +111,21 @@ export function ExcelImportDialog({ open, onOpenChange, type, onImport, tourLook
               {file ? file.name : 'Cliquez pour sélectionner un fichier'}
             </p>
             <p className="text-xs text-muted-foreground mt-1">
-              ou glissez-déposez votre fichier ici
+              {t("ou glissez-déposez votre fichier ici")}
             </p>
           </div>
 
           {/* Template download */}
           <div className="flex items-center justify-between p-3 bg-muted/30 rounded-lg">
             <div>
-              <p className="text-sm font-medium">Besoin d'un modèle ?</p>
+              <p className="text-sm font-medium">{t("Besoin d'un modèle ?")}</p>
               <p className="text-xs text-muted-foreground">
-                Téléchargez notre modèle Excel pré-formaté
+                {t("Téléchargez notre modèle Excel pré-formaté")}
               </p>
             </div>
             <Button variant="outline" size="sm" onClick={handleDownloadTemplate}>
               <Download className="w-4 h-4 mr-1" />
-              Modèle
+              {t("Modèle")}
             </Button>
           </div>
 
@@ -145,7 +146,7 @@ export function ExcelImportDialog({ open, onOpenChange, type, onImport, tourLook
                 </p>
                 <Badge variant="secondary" className="bg-success/20 text-success">
                   <Check className="w-3 h-3 mr-1" />
-                  Fichier valide
+                  {t("Fichier valide")}
                 </Badge>
               </div>
               <ScrollArea className="h-48 border rounded-lg">
@@ -154,17 +155,17 @@ export function ExcelImportDialog({ open, onOpenChange, type, onImport, tourLook
                     <tr>
                       {type === 'charges' ? (
                         <>
-                          <th className="text-left p-2">Nom</th>
-                          <th className="text-right p-2">Montant</th>
-                          <th className="text-left p-2">Périodicité</th>
-                          <th className="text-left p-2">Catégorie</th>
+                          <th className="text-left p-2">{t("Nom")}</th>
+                          <th className="text-right p-2">{t("Montant")}</th>
+                          <th className="text-left p-2">{t("Périodicité")}</th>
+                          <th className="text-left p-2">{t("Catégorie")}</th>
                         </>
                       ) : (
                         <>
-                          <th className="text-left p-2">Nom</th>
-                          <th className="text-left p-2">Origine</th>
-                          <th className="text-left p-2">Destination</th>
-                          <th className="text-right p-2">Distance</th>
+                          <th className="text-left p-2">{t("Nom")}</th>
+                          <th className="text-left p-2">{t("Origine")}</th>
+                          <th className="text-left p-2">{t("Destination")}</th>
+                          <th className="text-right p-2">{t("Distance")}</th>
                         </>
                       )}
                     </tr>
@@ -203,7 +204,7 @@ export function ExcelImportDialog({ open, onOpenChange, type, onImport, tourLook
 
         <DialogFooter>
           <Button variant="outline" onClick={handleClose}>
-            Annuler
+            {t("Annuler")}
           </Button>
           <Button onClick={handleImport} disabled={preview.length === 0}>
             <Upload className="w-4 h-4 mr-1" />

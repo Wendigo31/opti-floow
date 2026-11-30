@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
  import { useState, useEffect } from 'react';
  import { Building2, MapPin, Route, Check, X, Users2 } from 'lucide-react';
  import {
@@ -104,23 +105,23 @@
            <TabsList className="grid w-full grid-cols-3">
              <TabsTrigger value="client" className="gap-2">
                <Building2 className="w-4 h-4" />
-               Client
+               {t("Client")}
              </TabsTrigger>
              <TabsTrigger value="city" className="gap-2">
                <MapPin className="w-4 h-4" />
-               Ville
+               {t("Ville")}
              </TabsTrigger>
              <TabsTrigger value="tour" className="gap-2">
                <Route className="w-4 h-4" />
-               Tournée
+               {t("Tournée")}
              </TabsTrigger>
            </TabsList>
  
            <TabsContent value="client" className="mt-4 space-y-4">
              <div className="space-y-2">
-               <Label>Rechercher un client</Label>
+               <Label>{t("Rechercher un client")}</Label>
                <Input
-                 placeholder="Nom ou société..."
+                 placeholder={t("Nom ou société...")}
                  value={searchTerm}
                  onChange={(e) => setSearchTerm(e.target.value)}
                />
@@ -128,7 +129,7 @@
              <ScrollArea className="h-64 border rounded-md">
                {filteredClients.length === 0 ? (
                  <div className="p-4 text-center text-muted-foreground text-sm">
-                   Aucun client trouvé
+                   {t("Aucun client trouvé")}
                  </div>
                ) : (
                  <div className="p-2 space-y-1">
@@ -161,24 +162,24 @@
  
            <TabsContent value="city" className="mt-4 space-y-4">
              <div className="space-y-2">
-               <Label htmlFor="city">Ville de prise de poste</Label>
+               <Label htmlFor="city">{t("Ville de prise de poste")}</Label>
                <Input
                  id="city"
-                 placeholder="Ex: Lyon, Paris, Marseille..."
+                 placeholder={t("Ex: Lyon, Paris, Marseille...")}
                  value={city}
                  onChange={(e) => setCity(e.target.value)}
                />
                <p className="text-xs text-muted-foreground">
-                 Les conducteurs sélectionnés seront assignés à cette ville comme point de départ habituel.
+                 {t("Les conducteurs sélectionnés seront assignés à cette ville comme point de départ habituel.")}
                </p>
              </div>
            </TabsContent>
  
            <TabsContent value="tour" className="mt-4 space-y-4">
              <div className="space-y-2">
-               <Label>Rechercher une tournée</Label>
+               <Label>{t("Rechercher une tournée")}</Label>
                <Input
-                 placeholder="Nom de la tournée..."
+                 placeholder={t("Nom de la tournée...")}
                  value={searchTerm}
                  onChange={(e) => setSearchTerm(e.target.value)}
                />
@@ -186,7 +187,7 @@
              <ScrollArea className="h-64 border rounded-md">
                {filteredTours.length === 0 ? (
                  <div className="p-4 text-center text-muted-foreground text-sm">
-                   Aucune tournée trouvée
+                   {t("Aucune tournée trouvée")}
                  </div>
                ) : (
                  <div className="p-2 space-y-1">
@@ -238,11 +239,11 @@
  
          <DialogFooter>
            <Button variant="outline" onClick={() => onOpenChange(false)}>
-             Annuler
+             {t("Annuler")}
            </Button>
            <Button onClick={handleSubmit} disabled={!canSubmit || isSubmitting}>
              <Check className="w-4 h-4 mr-2" />
-             Assigner
+             {t("Assigner")}
            </Button>
          </DialogFooter>
        </DialogContent>

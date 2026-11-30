@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Eraser } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { t } from '@/lib/i18n';
 
 /** Zone de signature au doigt ; `onChange` reçoit le PNG (ou null si vide). */
 export function SignaturePad({ onChange }: { onChange: (png: Blob | null) => void }) {
@@ -42,11 +43,11 @@ export function SignaturePad({ onChange }: { onChange: (png: Blob | null) => voi
         onPointerMove={(e) => { if (!drawing.current) return; const p = pos(e); const ctx = ref.current?.getContext('2d'); ctx?.lineTo(p.x, p.y); ctx?.stroke(); setEmpty(false); }}
         onPointerUp={done}
         onPointerLeave={() => drawing.current && done()}
-        aria-label="Zone de signature"
+        aria-label={t("Zone de signature")}
       />
       <div className="flex items-center justify-between text-xs text-muted-foreground">
         <span>{empty ? 'Faites signer le destinataire avec le doigt' : 'Signature enregistrée'}</span>
-        <Button type="button" size="sm" variant="ghost" className="gap-1" onClick={clear}><Eraser className="h-3.5 w-3.5" /> Effacer</Button>
+        <Button type="button" size="sm" variant="ghost" className="gap-1" onClick={clear}><Eraser className="h-3.5 w-3.5" /> {t("Effacer")}</Button>
       </div>
     </div>
   );

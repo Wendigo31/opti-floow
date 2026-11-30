@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { supabase } from '@/integrations/supabase/client';
+import { t } from '@/lib/i18n';
 
 const rpc = (fn: string, args: Record<string, unknown>) =>
   (supabase as unknown as { rpc: (f: string, a: Record<string, unknown>) => Promise<{ data: unknown; error: { message: string } | null }> }).rpc(fn, args);
@@ -38,7 +39,7 @@ export function DriverLinkDialog({ driverId, driverName, phone, open, onOpenChan
     // Code pour l'appli OptiGroup Conducteur (stores) : même accès que le lien.
     const p = await rpc('driver_access_pin', { p_driver_id: driverId });
     setPin(!p.error && p.data ? `FL-${p.data as string}` : '');
-    if (reset) toast.success('Nouveau lien et nouveau code créés : les anciens ne fonctionnent plus');
+    if (reset) toast.success(t("Nouveau lien et nouveau code créés : les anciens ne fonctionnent plus"));
   };
 
   useEffect(() => {
@@ -49,7 +50,7 @@ export function DriverLinkDialog({ driverId, driverName, phone, open, onOpenChan
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(link);
-      toast.success('Lien copié');
+      toast.success(t("Lien copié"));
     } catch {
       window.prompt('Lien de l\'application conducteur :', link);
     }
@@ -62,28 +63,28 @@ export function DriverLinkDialog({ driverId, driverName, phone, open, onOpenChan
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2"><Smartphone className="h-5 w-5" /> Application de {driverName}</DialogTitle>
           <DialogDescription>
-            Le conducteur installe l'appli « OptiGroup Conducteur » (App Store / Google Play) et saisit son code, ou ouvre ce lien une fois puis « Ajouter à l'écran d'accueil ». Il retrouve : lignes de la semaine, pointage et heures, documents (CMR, bons, photos, signature), pleins, frais, check-list et pannes. Tout remonte dans RH › Remontées conducteurs.
+            {t("Le conducteur installe l'appli « OptiGroup Conducteur » (App Store / Google Play) et saisit son code, ou ouvre ce lien une fois puis « Ajouter à l'écran d'accueil ». Il retrouve : lignes de la semaine, pointage et heures, documents (CMR, bons, photos, signature), pleins, frais, check-list et pannes. Tout remonte dans RH › Remontées conducteurs.")}
           </DialogDescription>
         </DialogHeader>
         {busy && !link ? (
-          <p className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> Préparation du lien…</p>
+          <p className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> {t("Préparation du lien…")}</p>
         ) : link ? (
           <div className="space-y-3">
             {pin && (
               <div className="rounded-lg border bg-muted/40 p-3 text-center">
-                <p className="text-xs text-muted-foreground">Code dans l'appli OptiGroup Conducteur</p>
+                <p className="text-xs text-muted-foreground">{t("Code dans l'appli OptiGroup Conducteur")}</p>
                 <p className="font-mono text-2xl font-bold tracking-widest">{pin}</p>
               </div>
             )}
-            <Input readOnly value={link} onFocus={(e) => e.target.select()} aria-label="Lien de l'application conducteur" />
+            <Input readOnly value={link} onFocus={(e) => e.target.select()} aria-label={t("Lien de l'application conducteur")} />
             <div className="flex flex-wrap gap-2">
-              <Button className="gap-2" onClick={() => void copy()}><Copy className="h-4 w-4" /> Copier</Button>
-              {phone && <Button asChild variant="outline" className="gap-2"><a href={sms}><MessageSquare className="h-4 w-4" /> Envoyer par SMS</a></Button>}
+              <Button className="gap-2" onClick={() => void copy()}><Copy className="h-4 w-4" /> {t("Copier")}</Button>
+              {phone && <Button asChild variant="outline" className="gap-2"><a href={sms}><MessageSquare className="h-4 w-4" /> {t("Envoyer par SMS")}</a></Button>}
               <Button variant="ghost" className="gap-2" onClick={() => window.confirm("Créer un nouveau lien ? L'ancien ne fonctionnera plus.") && void load(true)} disabled={busy}>
-                <RefreshCw className="h-4 w-4" /> Nouveau lien
+                <RefreshCw className="h-4 w-4" /> {t("Nouveau lien")}
               </Button>
             </div>
-            <p className="text-xs text-muted-foreground">Lien ou code perdu, téléphone changé : créez un nouveau lien. L'ancien lien et l'ancien code sont aussitôt désactivés.</p>
+            <p className="text-xs text-muted-foreground">{t("Lien ou code perdu, téléphone changé : créez un nouveau lien. L'ancien lien et l'ancien code sont aussitôt désactivés.")}</p>
           </div>
         ) : null}
       </DialogContent>

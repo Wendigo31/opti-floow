@@ -10,6 +10,7 @@ import { format, addDays, addWeeks, parseISO, getDay, startOfWeek, endOfWeek, is
 import { getLicenseId } from '@/context/LicenseContext';
 import type { Json } from '@/integrations/supabase/types';
 import { parseOdmAddresses } from '@/utils/odmAddressParser';
+import { t } from '@/lib/i18n';
 
 function withTimeout<T>(work: () => Promise<T>, ms: number, label: string): Promise<T> {
   return new Promise<T>((resolve, reject) => {
@@ -195,7 +196,7 @@ export function usePlanning() {
        entriesRef.current = mappedEntries;
       } catch (error) {
         console.error('Error fetching planning entries:', error);
-        toast.error('Erreur lors du chargement du planning');
+        toast.error(t("Erreur lors du chargement du planning"));
       } finally {
         setLoading(false);
         fetchInProgressRef.current = false;
@@ -282,7 +283,7 @@ export function usePlanning() {
       }
       
       if (!uid || !lid) {
-        toast.error('Veuillez vous reconnecter');
+        toast.error(t("Veuillez vous reconnecter"));
          return null;
        }
  
@@ -357,11 +358,11 @@ export function usePlanning() {
          (a.start_time || '').localeCompare(b.start_time || '')
        ));
  
-       toast.success('Entrée ajoutée au planning');
+       toast.success(t("Entrée ajoutée au planning"));
        return newEntry;
      } catch (error) {
        console.error('Error creating planning entry:', error);
-       toast.error('Erreur lors de la création');
+       toast.error(t("Erreur lors de la création"));
        return null;
      }
     }, [authUserId, licenseId]);
@@ -387,11 +388,11 @@ export function usePlanning() {
          e.id === id ? { ...e, ...updates, updated_at: new Date().toISOString() } : e
        ));
  
-       toast.success('Planning mis à jour');
+       toast.success(t("Planning mis à jour"));
        return true;
      } catch (error) {
        console.error('Error updating planning entry:', error);
-       toast.error('Erreur lors de la mise à jour');
+       toast.error(t("Erreur lors de la mise à jour"));
        return false;
      }
    }, []);
@@ -406,11 +407,11 @@ export function usePlanning() {
        if (error) throw error;
  
        setEntries(prev => prev.filter(e => e.id !== id));
-       toast.success('Entrée supprimée');
+       toast.success(t("Entrée supprimée"));
        return true;
      } catch (error) {
        console.error('Error deleting planning entry:', error);
-       toast.error('Erreur lors de la suppression');
+       toast.error(t("Erreur lors de la suppression"));
        return false;
      }
    }, []);
@@ -430,7 +431,7 @@ export function usePlanning() {
      try {
       if (!authUserId || !licenseId) {
         if (!contextLoading) {
-          toast.error('Session non initialisée. Veuillez recharger la page.');
+          toast.error(t("Session non initialisée. Veuillez recharger la page."));
         }
          return false;
        }
@@ -453,7 +454,7 @@ export function usePlanning() {
        }
        
        if (datesToCreate.length === 0) {
-         toast.error('Aucune date ne correspond aux jours sélectionnés');
+         toast.error(t("Aucune date ne correspond aux jours sélectionnés"));
          return false;
        }
        
@@ -493,7 +494,7 @@ export function usePlanning() {
        return true;
      } catch (error) {
        console.error('Error creating tour:', error);
-       toast.error('Erreur lors de la création de la tournée');
+       toast.error(t("Erreur lors de la création de la tournée"));
        return false;
      }
     }, [authUserId, licenseId, contextLoading]);
@@ -640,7 +641,7 @@ export function usePlanning() {
 
           if (!uid || !lid) {
             console.error('[Planning] Import failed: no auth after refresh', { uid: !!uid, lid: !!lid });
-            toast.error('Session non initialisée. Veuillez vous reconnecter.');
+            toast.error(t("Session non initialisée. Veuillez vous reconnecter."));
             return false;
           }
 
@@ -703,7 +704,7 @@ export function usePlanning() {
 
           const rows = allRows;
           if (rows.length === 0) {
-            toast.error('Aucune mission à importer (jours non cochés ?)');
+            toast.error(t("Aucune mission à importer (jours non cochés ?)"));
             return false;
           }
 
@@ -772,7 +773,7 @@ export function usePlanning() {
       try {
         if (!licenseId) {
           if (!contextLoading) {
-            toast.error('Session non initialisée. Veuillez recharger la page.');
+            toast.error(t("Session non initialisée. Veuillez recharger la page."));
           }
           return false;
         }
@@ -800,7 +801,7 @@ export function usePlanning() {
         return true;
       } catch (e) {
         console.error('Error deleting tour in week:', e);
-        toast.error('Erreur lors de la suppression de la traction');
+        toast.error(t("Erreur lors de la suppression de la traction"));
         return false;
       }
     }, [licenseId, contextLoading]);
@@ -810,7 +811,7 @@ export function usePlanning() {
      try {
       if (!authUserId || !licenseId) {
         if (!contextLoading) {
-          toast.error('Session non initialisée. Veuillez recharger la page.');
+          toast.error(t("Session non initialisée. Veuillez recharger la page."));
         }
          return false;
        }
@@ -819,7 +820,7 @@ export function usePlanning() {
        const entriesToDuplicate = entries.filter(e => entryIds.includes(e.id));
        
        if (entriesToDuplicate.length === 0) {
-         toast.error('Aucune entrée à dupliquer');
+         toast.error(t("Aucune entrée à dupliquer"));
          return false;
        }
        
@@ -865,7 +866,7 @@ export function usePlanning() {
        return true;
      } catch (error) {
        console.error('Error duplicating entries:', error);
-       toast.error('Erreur lors de la duplication');
+       toast.error(t("Erreur lors de la duplication"));
        return false;
      }
    }, [authUserId, entries, licenseId, contextLoading]);
@@ -888,7 +889,7 @@ export function usePlanning() {
       try {
         if (!licenseId) {
           if (!contextLoading) {
-            toast.error('Session non initialisée. Veuillez recharger la page.');
+            toast.error(t("Session non initialisée. Veuillez recharger la page."));
           }
           return false;
         }

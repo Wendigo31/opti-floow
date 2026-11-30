@@ -14,6 +14,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { call, clockTime, forgetToken, hm, isoDay, position, readToken, rpc, uploadFile, type Day, type Tour, type WeekDay } from '@/driver/api';
 import { SignaturePad } from '@/driver/SignaturePad';
 import { computeDayHours, fmtMinutes } from '@/lib/driverHours';
+import { t } from '@/lib/i18n';
 
 /**
  * Appli conducteur OptiFlow (/conducteur) — installable sur le téléphone, sans compte :
@@ -24,18 +25,18 @@ import { computeDayHours, fmtMinutes } from '@/lib/driverHours';
  */
 type Tab = 'today' | 'week' | 'vehicle' | 'day';
 const STATUS: Record<Tour['status'], { label: string; cls: string }> = {
-  planned: { label: 'À faire', cls: 'bg-muted text-muted-foreground' },
-  in_progress: { label: 'En cours', cls: 'bg-sky-500/15 text-sky-700' },
-  completed: { label: 'Terminée', cls: 'bg-emerald-500/15 text-emerald-700' },
+  planned: { label: t("À faire"), cls: 'bg-muted text-muted-foreground' },
+  in_progress: { label: t("En cours"), cls: 'bg-sky-500/15 text-sky-700' },
+  completed: { label: t("Terminée"), cls: 'bg-emerald-500/15 text-emerald-700' },
 };
 const DOC_KINDS: { value: string; label: string; mode: 'file' | 'signature' | 'note' }[] = [
-  { value: 'cmr', label: 'CMR / lettre de voiture signée', mode: 'file' },
-  { value: 'delivery_note', label: 'Bon de livraison', mode: 'file' },
-  { value: 'signature', label: 'Signature du destinataire', mode: 'signature' },
-  { value: 'photo', label: 'Photo (chargement, marchandise…)', mode: 'file' },
-  { value: 'reserve', label: 'Réserve / litige', mode: 'note' },
-  { value: 'weighing', label: 'Ticket de pesée', mode: 'file' },
-  { value: 'site_note', label: 'Bon de chantier', mode: 'file' },
+  { value: 'cmr', label: t("CMR / lettre de voiture signée"), mode: 'file' },
+  { value: 'delivery_note', label: t("Bon de livraison"), mode: 'file' },
+  { value: 'signature', label: t("Signature du destinataire"), mode: 'signature' },
+  { value: 'photo', label: t("Photo (chargement, marchandise…)"), mode: 'file' },
+  { value: 'reserve', label: t("Réserve / litige"), mode: 'note' },
+  { value: 'weighing', label: t("Ticket de pesée"), mode: 'file' },
+  { value: 'site_note', label: t("Bon de chantier"), mode: 'file' },
 ];
 const CHECKS = ['Pneus et roues', 'Feux et clignotants', 'Freins', 'Niveaux (huile, AdBlue, lave-glace)', 'Rétroviseurs et pare-brise', 'Attelage / sellette', 'Arrimage (sangles, barres)', 'Documents de bord', 'Propreté de la cabine'];
 const LOG_LABEL: Record<string, string> = { fuel: 'Plein gazole', adblue: 'AdBlue', toll: 'Péage', expense: 'Frais', checklist: 'Check-list départ', breakdown: 'Panne signalée' };
@@ -71,8 +72,8 @@ export default function DriverApp() {
 
   useEffect(() => {
     void load();
-    const t = setInterval(load, 120_000);
-    return () => clearInterval(t);
+    const tt = setInterval(load, 120_000);
+    return () => clearInterval(tt);
   }, [load]);
 
   const run = async (fn: () => Promise<unknown>, ok?: string) => {
@@ -96,9 +97,9 @@ export default function DriverApp() {
       <div className="flex min-h-dvh items-center justify-center bg-muted/30 p-4">
         <div className="max-w-sm rounded-2xl border bg-card p-6 text-center">
           <XCircle className="mx-auto h-8 w-8 text-muted-foreground" />
-          <h1 className="mt-3 font-semibold">Lien conducteur invalide</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Ouvrez le lien personnel envoyé par votre exploitation. S'il a été remplacé, demandez-en un nouveau.</p>
-          {token && <Button variant="ghost" className="mt-3" onClick={() => { forgetToken(); window.location.reload(); }}>Oublier ce téléphone</Button>}
+          <h1 className="mt-3 font-semibold">{t("Lien conducteur invalide")}</h1>
+          <p className="mt-1 text-sm text-muted-foreground">{t("Ouvrez le lien personnel envoyé par votre exploitation. S'il a été remplacé, demandez-en un nouveau.")}</p>
+          {token && <Button variant="ghost" className="mt-3" onClick={() => { forgetToken(); window.location.reload(); }}>{t("Oublier ce téléphone")}</Button>}
         </div>
       </div>
     );
@@ -112,7 +113,7 @@ export default function DriverApp() {
             <p className="truncate font-semibold">{day.driver || 'Conducteur'}</p>
             <p className="truncate text-xs text-muted-foreground">{day.company} · OptiFlow Conducteur</p>
           </div>
-          <Button size="icon" variant="ghost" onClick={() => void load()} aria-label="Actualiser"><RefreshCw className="h-4 w-4" /></Button>
+          <Button size="icon" variant="ghost" onClick={() => void load()} aria-label={t("Actualiser")}><RefreshCw className="h-4 w-4" /></Button>
         </div>
       </header>
 
@@ -163,25 +164,25 @@ function TodayTab({ token, day, date, setDate, today, busy, run }: { token: stri
       await call('driver_clock', { p_token: token, p_kind: kind, p_odometer: odometer, p_lat: p?.lat ?? null, p_lng: p?.lng ?? null });
     }, { start: 'Service commencé', break_start: 'Bonne coupure', break_end: 'Reprise enregistrée', end: 'Fin de service enregistrée' }[kind]);
 
-  const updateTour = (t: Tour, status: 'in_progress' | 'completed', extra: { note?: string; given?: number; returned?: number } = {}) =>
-    run(() => call('driver_update_tour', { p_token: token, p_entry: t.id, p_status: status, p_note: extra.note ?? null, p_pallets_given: extra.given ?? 0, p_pallets_returned: extra.returned ?? 0 }),
+  const updateTour = (tt: Tour, status: 'in_progress' | 'completed', extra: { note?: string; given?: number; returned?: number } = {}) =>
+    run(() => call('driver_update_tour', { p_token: token, p_entry: tt.id, p_status: status, p_note: extra.note ?? null, p_pallets_given: extra.given ?? 0, p_pallets_returned: extra.returned ?? 0 }),
       status === 'completed' ? 'Ligne terminée, merci !' : 'Ligne démarrée');
 
   return (
     <>
       <div className="flex items-center justify-between rounded-xl border bg-card p-2">
-        <Button size="icon" variant="ghost" onClick={() => shift(-1)} aria-label="Jour précédent"><ChevronLeft className="h-5 w-5" /></Button>
+        <Button size="icon" variant="ghost" onClick={() => shift(-1)} aria-label={t("Jour précédent")}><ChevronLeft className="h-5 w-5" /></Button>
         <div className="text-center">
           <p className="font-medium capitalize">{label}</p>
-          {!isToday && <button type="button" className="text-xs text-primary" onClick={() => setDate(today)}>Revenir à aujourd'hui</button>}
+          {!isToday && <button type="button" className="text-xs text-primary" onClick={() => setDate(today)}>{t("Revenir à aujourd'hui")}</button>}
         </div>
-        <Button size="icon" variant="ghost" onClick={() => shift(1)} aria-label="Jour suivant"><ChevronRight className="h-5 w-5" /></Button>
+        <Button size="icon" variant="ghost" onClick={() => shift(1)} aria-label={t("Jour suivant")}><ChevronRight className="h-5 w-5" /></Button>
       </div>
 
       {isToday && (
         <section className="space-y-3 rounded-2xl border bg-card p-4">
           <div className="flex items-center justify-between">
-            <p className="flex items-center gap-2 font-semibold"><Clock className="h-4 w-4" /> Pointage</p>
+            <p className="flex items-center gap-2 font-semibold"><Clock className="h-4 w-4" /> {t("Pointage")}</p>
             <span className={`rounded-full px-2 py-0.5 text-xs ${hours.open ? (hours.onBreak ? 'bg-amber-500/15 text-amber-700' : 'bg-emerald-500/15 text-emerald-700') : 'bg-muted text-muted-foreground'}`}>
               {hours.open ? (hours.onBreak ? 'En coupure' : 'En service') : day.time.length ? 'Service terminé' : 'Pas commencé'}
             </span>
@@ -189,38 +190,38 @@ function TodayTab({ token, day, date, setDate, today, busy, run }: { token: stri
           {day.time.length > 0 && (
             <p className="text-sm text-muted-foreground">
               Travail {fmtMinutes(hours.work)} · coupures {fmtMinutes(hours.breaks)}{hours.night ? ` · nuit ${fmtMinutes(hours.night)}` : ''}
-              <br />{day.time.map((t) => `${{ start: 'Début', break_start: 'Coupure', break_end: 'Reprise', end: 'Fin' }[t.kind]} ${clockTime(t.at)}`).join(' · ')}
+              <br />{day.time.map((tt) => `${{ start: 'Début', break_start: 'Coupure', break_end: 'Reprise', end: 'Fin' }[tt.kind]} ${clockTime(tt.at)}`).join(' · ')}
             </p>
           )}
           <div className="grid grid-cols-2 gap-2">
-            {!hours.open && <Button className="col-span-2 gap-2" disabled={busy} onClick={() => { setOdo({ kind: 'start' }); setOdoValue(''); }}><Play className="h-4 w-4" /> Prendre mon service</Button>}
-            {hours.open && !hours.onBreak && <Button variant="outline" className="gap-2" disabled={busy} onClick={() => void clock('break_start')}><Coffee className="h-4 w-4" /> Coupure</Button>}
-            {hours.onBreak && <Button variant="outline" className="gap-2" disabled={busy} onClick={() => void clock('break_end')}><Play className="h-4 w-4" /> Reprendre</Button>}
-            {hours.open && <Button className="gap-2 bg-slate-800 hover:bg-slate-900" disabled={busy} onClick={() => { setOdo({ kind: 'end' }); setOdoValue(''); }}><Square className="h-4 w-4" /> Fin de service</Button>}
+            {!hours.open && <Button className="col-span-2 gap-2" disabled={busy} onClick={() => { setOdo({ kind: 'start' }); setOdoValue(''); }}><Play className="h-4 w-4" /> {t("Prendre mon service")}</Button>}
+            {hours.open && !hours.onBreak && <Button variant="outline" className="gap-2" disabled={busy} onClick={() => void clock('break_start')}><Coffee className="h-4 w-4" /> {t("Coupure")}</Button>}
+            {hours.onBreak && <Button variant="outline" className="gap-2" disabled={busy} onClick={() => void clock('break_end')}><Play className="h-4 w-4" /> {t("Reprendre")}</Button>}
+            {hours.open && <Button className="gap-2 bg-slate-800 hover:bg-slate-900" disabled={busy} onClick={() => { setOdo({ kind: 'end' }); setOdoValue(''); }}><Square className="h-4 w-4" /> {t("Fin de service")}</Button>}
           </div>
         </section>
       )}
 
-      {!day.tours.length && <p className="rounded-xl border bg-card p-6 text-center text-sm text-muted-foreground">Aucune ligne prévue ce jour-là.</p>}
+      {!day.tours.length && <p className="rounded-xl border bg-card p-6 text-center text-sm text-muted-foreground">{t("Aucune ligne prévue ce jour-là.")}</p>}
 
-      {day.tours.map((t) => {
-        const route = [t.origin, ...t.stops.map((s) => s.address), t.destination].filter(Boolean) as string[];
+      {day.tours.map((tt) => {
+        const route = [tt.origin, ...tt.stops.map((s) => s.address), tt.destination].filter(Boolean) as string[];
         const maps = route.length >= 2
           ? `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(route[0])}&destination=${encodeURIComponent(route[route.length - 1])}${route.length > 2 ? `&waypoints=${encodeURIComponent(route.slice(1, -1).join('|'))}` : ''}&travelmode=driving`
           : null;
         const waze = route.length ? `https://waze.com/ul?q=${encodeURIComponent(route[route.length - 1])}&navigate=yes` : null;
-        const docs = day.documents.filter((d) => d.entry_id === t.id);
+        const docs = day.documents.filter((d) => d.entry_id === tt.id);
         return (
-          <article key={t.id} className="space-y-3 rounded-2xl border bg-card p-4 shadow-sm">
+          <article key={tt.id} className="space-y-3 rounded-2xl border bg-card p-4 shadow-sm">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <h2 className="font-semibold">{t.name}</h2>
-                {t.client && <p className="text-sm text-muted-foreground">{t.client}</p>}
+                <h2 className="font-semibold">{tt.name}</h2>
+                {tt.client && <p className="text-sm text-muted-foreground">{tt.client}</p>}
               </div>
-              <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${STATUS[t.status]?.cls ?? ''}`}>{STATUS[t.status]?.label ?? t.status}</span>
+              <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${STATUS[tt.status]?.cls ?? ''}`}>{STATUS[tt.status]?.label ?? tt.status}</span>
             </div>
-            {(t.start || t.end) && <p className="flex items-center gap-2 text-sm"><Clock className="h-4 w-4 text-muted-foreground" /> {hm(t.start)}{t.end ? ` – ${hm(t.end)}` : ''}</p>}
-            {t.relay && <p className="rounded-lg bg-amber-500/10 p-2 text-sm">Relais{t.relay_location ? ` à ${t.relay_location}` : ''}{t.relay_time ? ` vers ${hm(t.relay_time)}` : ''}</p>}
+            {(tt.start || tt.end) && <p className="flex items-center gap-2 text-sm"><Clock className="h-4 w-4 text-muted-foreground" /> {hm(tt.start)}{tt.end ? ` – ${hm(tt.end)}` : ''}</p>}
+            {tt.relay && <p className="rounded-lg bg-amber-500/10 p-2 text-sm">Relais{tt.relay_location ? ` à ${tt.relay_location}` : ''}{tt.relay_time ? ` vers ${hm(tt.relay_time)}` : ''}</p>}
             {route.length > 0 && (
               <ol className="space-y-1 text-sm">
                 {route.map((a, i) => (
@@ -228,32 +229,32 @@ function TodayTab({ token, day, date, setDate, today, busy, run }: { token: stri
                 ))}
               </ol>
             )}
-            {t.mission_order && <p className="rounded-lg bg-muted/60 p-2 text-sm"><span className="font-medium">Ordre de mission : </span>{t.mission_order}</p>}
-            {t.notes && <p className="text-sm text-muted-foreground">{t.notes}</p>}
+            {tt.mission_order && <p className="rounded-lg bg-muted/60 p-2 text-sm"><span className="font-medium">{t("Ordre de mission :")} </span>{tt.mission_order}</p>}
+            {tt.notes && <p className="text-sm text-muted-foreground">{tt.notes}</p>}
             <div className="flex flex-wrap gap-2">
-              {maps && <Button asChild variant="outline" size="sm" className="gap-1.5"><a href={maps} target="_blank" rel="noreferrer"><Navigation className="h-4 w-4" /> Maps</a></Button>}
-              {waze && <Button asChild variant="outline" size="sm" className="gap-1.5"><a href={waze} target="_blank" rel="noreferrer"><Navigation className="h-4 w-4" /> Waze</a></Button>}
-              {isToday && <Button variant="outline" size="sm" className="gap-1.5" onClick={() => setDocFor(t)}><FileText className="h-4 w-4" /> Documents{docs.length ? ` (${docs.length})` : ''}</Button>}
-              {isToday && t.status === 'planned' && <Button size="sm" className="gap-1.5" onClick={() => void updateTour(t, 'in_progress')} disabled={busy}><Play className="h-4 w-4" /> Démarrer</Button>}
-              {isToday && t.status !== 'completed' && (
-                <Button size="sm" className="gap-1.5 bg-emerald-600 hover:bg-emerald-700" onClick={() => { setFinishing(t); setNote(''); setGiven(''); setReturned(''); }} disabled={busy}>
-                  <CheckCircle2 className="h-4 w-4" /> Terminer
+              {maps && <Button asChild variant="outline" size="sm" className="gap-1.5"><a href={maps} target="_blank" rel="noreferrer"><Navigation className="h-4 w-4" /> {t("Maps")}</a></Button>}
+              {waze && <Button asChild variant="outline" size="sm" className="gap-1.5"><a href={waze} target="_blank" rel="noreferrer"><Navigation className="h-4 w-4" /> {t("Waze")}</a></Button>}
+              {isToday && <Button variant="outline" size="sm" className="gap-1.5" onClick={() => setDocFor(tt)}><FileText className="h-4 w-4" /> Documents{docs.length ? ` (${docs.length})` : ''}</Button>}
+              {isToday && tt.status === 'planned' && <Button size="sm" className="gap-1.5" onClick={() => void updateTour(tt, 'in_progress')} disabled={busy}><Play className="h-4 w-4" /> {t("Démarrer")}</Button>}
+              {isToday && tt.status !== 'completed' && (
+                <Button size="sm" className="gap-1.5 bg-emerald-600 hover:bg-emerald-700" onClick={() => { setFinishing(tt); setNote(''); setGiven(''); setReturned(''); }} disabled={busy}>
+                  <CheckCircle2 className="h-4 w-4" /> {t("Terminer")}
                 </Button>
               )}
             </div>
-            {finishing?.id === t.id && (
+            {finishing?.id === tt.id && (
               <div className="space-y-3 rounded-xl border p-3">
-                {t.client_id && (
+                {tt.client_id && (
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="space-y-1"><Label className="text-xs">Palettes laissées</Label><Input inputMode="numeric" value={given} onChange={(e) => setGiven(e.target.value.replace(/\D/g, ''))} placeholder="0" /></div>
-                    <div className="space-y-1"><Label className="text-xs">Palettes récupérées</Label><Input inputMode="numeric" value={returned} onChange={(e) => setReturned(e.target.value.replace(/\D/g, ''))} placeholder="0" /></div>
+                    <div className="space-y-1"><Label className="text-xs">{t("Palettes laissées")}</Label><Input inputMode="numeric" value={given} onChange={(e) => setGiven(e.target.value.replace(/\D/g, ''))} placeholder="0" /></div>
+                    <div className="space-y-1"><Label className="text-xs">{t("Palettes récupérées")}</Label><Input inputMode="numeric" value={returned} onChange={(e) => setReturned(e.target.value.replace(/\D/g, ''))} placeholder="0" /></div>
                   </div>
                 )}
-                <div className="space-y-1"><Label className="text-xs">Remarque (retard, incident…)</Label><Textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} /></div>
+                <div className="space-y-1"><Label className="text-xs">{t("Remarque (retard, incident…)")}</Label><Textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} /></div>
                 <div className="flex justify-end gap-2">
-                  <Button variant="ghost" onClick={() => setFinishing(null)}>Annuler</Button>
-                  <Button className="bg-emerald-600 hover:bg-emerald-700" disabled={busy} onClick={() => void updateTour(t, 'completed', { note, given: Number(given) || 0, returned: Number(returned) || 0 }).then((ok) => ok && setFinishing(null))}>
-                    Valider la fin
+                  <Button variant="ghost" onClick={() => setFinishing(null)}>{t("Annuler")}</Button>
+                  <Button className="bg-emerald-600 hover:bg-emerald-700" disabled={busy} onClick={() => void updateTour(tt, 'completed', { note, given: Number(given) || 0, returned: Number(returned) || 0 }).then((ok) => ok && setFinishing(null))}>
+                    {t("Valider la fin")}
                   </Button>
                 </div>
               </div>
@@ -268,9 +269,9 @@ function TodayTab({ token, day, date, setDate, today, busy, run }: { token: stri
             <DialogTitle>{odo?.kind === 'start' ? 'Prise de service' : 'Fin de service'}</DialogTitle>
             <DialogDescription>Kilométrage au compteur{day.vehicle ? ` de ${day.vehicle.name ?? ''} ${day.vehicle.plate ?? ''}` : ''} (facultatif).</DialogDescription>
           </DialogHeader>
-          <Input inputMode="numeric" value={odoValue} onChange={(e) => setOdoValue(e.target.value.replace(/\D/g, ''))} placeholder="Ex. 245318" />
+          <Input inputMode="numeric" value={odoValue} onChange={(e) => setOdoValue(e.target.value.replace(/\D/g, ''))} placeholder={t("Ex. 245318")} />
           <DialogFooter>
-            <Button disabled={busy} onClick={() => { const k = odo!.kind; setOdo(null); void clock(k, odoValue ? Number(odoValue) : null); }}>Valider</Button>
+            <Button disabled={busy} onClick={() => { const k = odo!.kind; setOdo(null); void clock(k, odoValue ? Number(odoValue) : null); }}>{t("Valider")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -298,7 +299,7 @@ function DocDialog({ token, tour, onClose, run }: { token: string; tour: Tour | 
       <DialogContent className="max-h-[90dvh] max-w-sm overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Documents — {tour?.name}</DialogTitle>
-          <DialogDescription>Envoyés tout de suite au bureau, rattachés à cette ligne.</DialogDescription>
+          <DialogDescription>{t("Envoyés tout de suite au bureau, rattachés à cette ligne.")}</DialogDescription>
         </DialogHeader>
         <div className="space-y-3">
           <Select value={kind} onValueChange={(v) => { setKind(v); setFile(null); setSig(null); }}>
@@ -317,7 +318,7 @@ function DocDialog({ token, tour, onClose, run }: { token: string; tour: Tour | 
             <Textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} maxLength={2000} />
           </div>
         </div>
-        <DialogFooter><Button disabled={!ready} onClick={() => void save()}>Envoyer</Button></DialogFooter>
+        <DialogFooter><Button disabled={!ready} onClick={() => void save()}>{t("Envoyer")}</Button></DialogFooter>
       </DialogContent>
     </Dialog>
   );
@@ -336,9 +337,9 @@ function WeekTab({ token, onPick }: { token: string; onPick: (d: string) => void
   return (
     <>
       <div className="flex items-center justify-between rounded-xl border bg-card p-2">
-        <Button size="icon" variant="ghost" onClick={() => move(-1)} aria-label="Semaine précédente"><ChevronLeft className="h-5 w-5" /></Button>
+        <Button size="icon" variant="ghost" onClick={() => move(-1)} aria-label={t("Semaine précédente")}><ChevronLeft className="h-5 w-5" /></Button>
         <p className="font-medium">Semaine du {new Date(`${from}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}</p>
-        <Button size="icon" variant="ghost" onClick={() => move(1)} aria-label="Semaine suivante"><ChevronRight className="h-5 w-5" /></Button>
+        <Button size="icon" variant="ghost" onClick={() => move(1)} aria-label={t("Semaine suivante")}><ChevronRight className="h-5 w-5" /></Button>
       </div>
       {!days ? <Loader2 className="mx-auto h-5 w-5 animate-spin text-muted-foreground" /> : (
         <ul className="divide-y rounded-2xl border bg-card">
@@ -388,17 +389,17 @@ function VehicleTab({ token, day, busy, run, isToday }: { token: string; day: Da
     <>
       <section className="rounded-2xl border bg-card p-4">
         <p className="flex items-center gap-2 font-semibold"><Truck className="h-4 w-4" /> {day.vehicle ? `${day.vehicle.name ?? 'Véhicule'} ${day.vehicle.plate ?? ''}` : 'Aucun véhicule prévu aujourd\'hui'}</p>
-        {!day.vehicle && <p className="mt-1 text-sm text-muted-foreground">Les saisies restent enregistrées à votre nom.</p>}
+        {!day.vehicle && <p className="mt-1 text-sm text-muted-foreground">{t("Les saisies restent enregistrées à votre nom.")}</p>}
       </section>
       {isToday ? (
         <div className="grid grid-cols-2 gap-2">
-          <Button variant="outline" className="h-16 flex-col gap-1" onClick={() => open('checklist')}><ClipboardCheck className="h-5 w-5" /> Check-list départ</Button>
-          <Button variant="outline" className="h-16 flex-col gap-1" onClick={() => open('fuel')}><Fuel className="h-5 w-5" /> Plein gazole</Button>
-          <Button variant="outline" className="h-16 flex-col gap-1" onClick={() => open('adblue')}><Fuel className="h-5 w-5" /> AdBlue</Button>
-          <Button variant="outline" className="h-16 flex-col gap-1" onClick={() => open('toll')}><Receipt className="h-5 w-5" /> Péage / frais</Button>
-          <Button variant="outline" className="col-span-2 h-14 gap-2 border-destructive/40 text-destructive" onClick={() => open('breakdown')}><AlertTriangle className="h-5 w-5" /> Signaler une panne</Button>
+          <Button variant="outline" className="h-16 flex-col gap-1" onClick={() => open('checklist')}><ClipboardCheck className="h-5 w-5" /> {t("Check-list départ")}</Button>
+          <Button variant="outline" className="h-16 flex-col gap-1" onClick={() => open('fuel')}><Fuel className="h-5 w-5" /> {t("Plein gazole")}</Button>
+          <Button variant="outline" className="h-16 flex-col gap-1" onClick={() => open('adblue')}><Fuel className="h-5 w-5" /> {t("AdBlue")}</Button>
+          <Button variant="outline" className="h-16 flex-col gap-1" onClick={() => open('toll')}><Receipt className="h-5 w-5" /> {t("Péage / frais")}</Button>
+          <Button variant="outline" className="col-span-2 h-14 gap-2 border-destructive/40 text-destructive" onClick={() => open('breakdown')}><AlertTriangle className="h-5 w-5" /> {t("Signaler une panne")}</Button>
         </div>
-      ) : <p className="text-sm text-muted-foreground">Les saisies se font le jour même : revenez sur aujourd'hui.</p>}
+      ) : <p className="text-sm text-muted-foreground">{t("Les saisies se font le jour même : revenez sur aujourd'hui.")}</p>}
 
       {day.logs.length > 0 && (
         <ul className="divide-y rounded-2xl border bg-card text-sm">
@@ -432,14 +433,14 @@ function VehicleTab({ token, day, busy, run, isToday }: { token: string; day: Da
             )}
             {(form === 'fuel' || form === 'adblue') && (
               <div className="grid grid-cols-2 gap-2">
-                <div className="space-y-1"><Label className="text-xs">Litres</Label><Input inputMode="decimal" value={liters} onChange={(e) => setLiters(e.target.value)} /></div>
-                <div className="space-y-1"><Label className="text-xs">Montant (€ TTC)</Label><Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} /></div>
+                <div className="space-y-1"><Label className="text-xs">{t("Litres")}</Label><Input inputMode="decimal" value={liters} onChange={(e) => setLiters(e.target.value)} /></div>
+                <div className="space-y-1"><Label className="text-xs">{t("Montant (€ TTC)")}</Label><Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} /></div>
               </div>
             )}
-            {form === 'toll' && <div className="space-y-1"><Label className="text-xs">Montant (€ TTC)</Label><Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} /></div>}
-            {form !== 'toll' && <div className="space-y-1"><Label className="text-xs">Kilométrage (facultatif)</Label><Input inputMode="numeric" value={odo} onChange={(e) => setOdo(e.target.value.replace(/\D/g, ''))} /></div>}
+            {form === 'toll' && <div className="space-y-1"><Label className="text-xs">{t("Montant (€ TTC)")}</Label><Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} /></div>}
+            {form !== 'toll' && <div className="space-y-1"><Label className="text-xs">{t("Kilométrage (facultatif)")}</Label><Input inputMode="numeric" value={odo} onChange={(e) => setOdo(e.target.value.replace(/\D/g, ''))} /></div>}
             {form === 'breakdown' && (
-              <label className="flex items-center justify-between text-sm">Véhicule immobilisé<Switch checked={immobilized} onCheckedChange={setImmobilized} aria-label="Véhicule immobilisé" /></label>
+              <label className="flex items-center justify-between text-sm">{t("Véhicule immobilisé")}<Switch checked={immobilized} onCheckedChange={setImmobilized} aria-label={t("Véhicule immobilisé")} /></label>
             )}
             <div className="space-y-1">
               <Label className="text-xs">{form === 'breakdown' ? 'Que se passe-t-il ?' : form === 'checklist' ? (defects ? 'Précisez les défauts' : 'Commentaire (facultatif)') : 'Commentaire (facultatif)'}</Label>
@@ -450,7 +451,7 @@ function VehicleTab({ token, day, busy, run, isToday }: { token: string; day: Da
               <input type="file" accept="image/*,application/pdf" capture="environment" className="hidden" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
             </label>
           </div>
-          <DialogFooter><Button disabled={busy || !valid} onClick={() => void save()}>Enregistrer</Button></DialogFooter>
+          <DialogFooter><Button disabled={busy || !valid} onClick={() => void save()}>{t("Enregistrer")}</Button></DialogFooter>
         </DialogContent>
       </Dialog>
     </>
@@ -484,17 +485,17 @@ function DayTab({ token, day, date, busy, run }: { token: string; day: Day; date
       </section>
       <section className="space-y-3 rounded-2xl border bg-card p-4">
         <div className="flex items-center justify-between">
-          <span className="flex items-center gap-2 text-sm"><Utensils className="h-4 w-4" /> Repas pris en déplacement</span>
+          <span className="flex items-center gap-2 text-sm"><Utensils className="h-4 w-4" /> {t("Repas pris en déplacement")}</span>
           <div className="flex items-center gap-2">
-            <Button size="icon" variant="outline" onClick={() => setMeals((m) => Math.max(0, m - 1))} aria-label="Un repas de moins">−</Button>
+            <Button size="icon" variant="outline" onClick={() => setMeals((m) => Math.max(0, m - 1))} aria-label={t("Un repas de moins")}>−</Button>
             <span className="w-4 text-center font-semibold">{meals}</span>
-            <Button size="icon" variant="outline" onClick={() => setMeals((m) => Math.min(3, m + 1))} aria-label="Un repas de plus">+</Button>
+            <Button size="icon" variant="outline" onClick={() => setMeals((m) => Math.min(3, m + 1))} aria-label={t("Un repas de plus")}>+</Button>
           </div>
         </div>
-        <label className="flex items-center justify-between text-sm"><span className="flex items-center gap-2"><Moon className="h-4 w-4" /> Découcher (nuit hors domicile)</span><Switch checked={overnight} onCheckedChange={setOvernight} aria-label="Découcher" /></label>
-        <div className="space-y-1"><Label className="text-xs">Remarque pour le bureau</Label><Textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={1000} /></div>
-        <Button className="w-full" disabled={busy} onClick={() => void run(() => call('driver_save_day', { p_token: token, p_date: date, p_meals: meals, p_overnight: overnight, p_notes: notes }), 'Journée enregistrée')}>Enregistrer ma journée</Button>
-        <p className="text-xs text-muted-foreground">Ces informations servent à préparer votre fiche de paie. Vous pouvez corriger les 7 derniers jours.</p>
+        <label className="flex items-center justify-between text-sm"><span className="flex items-center gap-2"><Moon className="h-4 w-4" /> {t("Découcher (nuit hors domicile)")}</span><Switch checked={overnight} onCheckedChange={setOvernight} aria-label={t("Découcher")} /></label>
+        <div className="space-y-1"><Label className="text-xs">{t("Remarque pour le bureau")}</Label><Textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={1000} /></div>
+        <Button className="w-full" disabled={busy} onClick={() => void run(() => call('driver_save_day', { p_token: token, p_date: date, p_meals: meals, p_overnight: overnight, p_notes: notes }), 'Journée enregistrée')}>{t("Enregistrer ma journée")}</Button>
+        <p className="text-xs text-muted-foreground">{t("Ces informations servent à préparer votre fiche de paie. Vous pouvez corriger les 7 derniers jours.")}</p>
       </section>
     </>
   );

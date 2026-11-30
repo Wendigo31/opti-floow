@@ -9,6 +9,7 @@ import { useLicense } from '@/hooks/useLicense';
 import { toast } from 'sonner';
 import { PlansOverview } from '@/components/plans/PlansOverview';
 import { PLAN_INFO, asPlanKey, includedText, optionsFor, type PlanOption } from '@/lib/planCatalog';
+import { t } from '@/lib/i18n';
 
 const eur = (n: number) => n.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
 
@@ -42,7 +43,7 @@ export function AddonMarketplace() {
       if (error) throw new Error(error.message);
       setCart([]);
       setSent(true);
-      toast.success("Demande envoyée : OptiGroup active les options et les ajoute à votre prochain prélèvement.");
+      toast.success(t("Demande envoyée : OptiGroup active les options et les ajoute à votre prochain prélèvement."));
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Erreur lors de l'envoi de la demande");
     } finally {
@@ -64,10 +65,10 @@ export function AddonMarketplace() {
           <>
             <Separator />
             <div>
-              <h4 className="font-semibold text-sm flex items-center gap-2"><Sparkles className="w-4 h-4 text-primary" /> Options à ajouter à votre forfait</h4>
-              <p className="text-xs text-muted-foreground">Prix hors taxes, ajoutés à votre prélèvement mensuel.</p>
+              <h4 className="font-semibold text-sm flex items-center gap-2"><Sparkles className="w-4 h-4 text-primary" /> {t("Options à ajouter à votre forfait")}</h4>
+              <p className="text-xs text-muted-foreground">{t("Prix hors taxes, ajoutés à votre prélèvement mensuel.")}</p>
             </div>
-            {sent && <p className="text-sm rounded-lg border border-primary/20 bg-primary/5 p-3">Demande envoyée à OptiGroup. Dès qu'elle est validée, rechargez la page pour accéder aux nouvelles fonctions.</p>}
+            {sent && <p className="text-sm rounded-lg border border-primary/20 bg-primary/5 p-3">{t("Demande envoyée à OptiGroup. Dès qu'elle est validée, rechargez la page pour accéder aux nouvelles fonctions.")}</p>}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {options.map((o) => {
                 const owned = isActive(o);
@@ -82,11 +83,11 @@ export function AddonMarketplace() {
                   >
                     <div className="flex items-center gap-2">
                       <h5 className="font-semibold text-sm">{o.label}</h5>
-                      {owned && <Badge className="bg-primary/10 text-primary text-[10px]">Actif</Badge>}
+                      {owned && <Badge className="bg-primary/10 text-primary text-[10px]">{t("Actif")}</Badge>}
                     </div>
                     <p className="text-xs text-muted-foreground mt-0.5">{o.description}</p>
                     <div className="mt-2 flex items-center justify-between text-sm">
-                      <span className="font-bold">{eur(o.monthly)} € <span className="text-muted-foreground font-normal text-xs">HT/mois</span></span>
+                      <span className="font-bold">{eur(o.monthly)} € <span className="text-muted-foreground font-normal text-xs">{t("HT/mois")}</span></span>
                       {!owned && <span className={`text-xs ${inCart ? 'text-primary font-medium' : 'text-muted-foreground'}`}>{inCart ? '✓ Sélectionnée' : 'Ajouter'}</span>}
                     </div>
                   </button>

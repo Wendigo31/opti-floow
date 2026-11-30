@@ -51,6 +51,7 @@ import {
   AreaChart,
   Area
 } from 'recharts';
+import { t } from '@/lib/i18n';
 
 interface VehicleStats {
   vehicle: Vehicle;
@@ -328,14 +329,14 @@ export default function VehicleReports() {
     return (
       <div className="space-y-6">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Rapports Véhicules</h1>
-          <p className="text-muted-foreground mt-1">Analyse de rentabilité de votre flotte</p>
+          <h1 className="text-3xl font-bold text-foreground">{t("Rapports Véhicules")}</h1>
+          <p className="text-muted-foreground mt-1">{t("Analyse de rentabilité de votre flotte")}</p>
         </div>
         <div className="glass-card p-12 text-center">
           <Truck className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-          <h3 className="font-semibold text-foreground mb-2">Aucun véhicule</h3>
+          <h3 className="font-semibold text-foreground mb-2">{t("Aucun véhicule")}</h3>
           <p className="text-muted-foreground">
-            Ajoutez des véhicules pour voir les rapports de rentabilité.
+            {t("Ajoutez des véhicules pour voir les rapports de rentabilité.")}
           </p>
         </div>
       </div>
@@ -349,16 +350,16 @@ export default function VehicleReports() {
         <div>
           <h1 className="text-3xl font-bold text-foreground flex items-center gap-3">
             <BarChart3 className="w-8 h-8 text-primary" />
-            Rapports Véhicules
+            {t("Rapports Véhicules")}
           </h1>
-          <p className="text-muted-foreground mt-1">Analyse de rentabilité et comparaison de votre flotte</p>
+          <p className="text-muted-foreground mt-1">{t("Analyse de rentabilité et comparaison de votre flotte")}</p>
         </div>
         <Select value={selectedVehicleId} onValueChange={setSelectedVehicleId}>
           <SelectTrigger className="w-[200px]">
-            <SelectValue placeholder="Tous les véhicules" />
+            <SelectValue placeholder={t("Tous les véhicules")} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Tous les véhicules</SelectItem>
+            <SelectItem value="all">{t("Tous les véhicules")}</SelectItem>
             {vehicles.map(v => (
               <SelectItem key={v.id} value={v.id}>{v.name}</SelectItem>
             ))}
@@ -373,10 +374,10 @@ export default function VehicleReports() {
             <CardContent className="p-4">
               <div className="flex items-center gap-2 mb-2">
                 <Truck className="w-4 h-4 text-primary" />
-                <span className="text-xs text-muted-foreground">Flotte</span>
+                <span className="text-xs text-muted-foreground">{t("Flotte")}</span>
               </div>
               <p className="text-2xl font-bold text-foreground">{globalStats.vehicleCount}</p>
-              <p className="text-xs text-muted-foreground">véhicules</p>
+              <p className="text-xs text-muted-foreground">{t("véhicules")}</p>
             </CardContent>
           </Card>
           
@@ -384,10 +385,10 @@ export default function VehicleReports() {
             <CardContent className="p-4">
               <div className="flex items-center gap-2 mb-2">
                 <Route className="w-4 h-4 text-success" />
-                <span className="text-xs text-muted-foreground">Distance totale</span>
+                <span className="text-xs text-muted-foreground">{t("Distance totale")}</span>
               </div>
               <p className="text-2xl font-bold text-foreground">{formatNumber(globalStats.totalDistance)}</p>
-              <p className="text-xs text-muted-foreground">km</p>
+              <p className="text-xs text-muted-foreground">{t("km")}</p>
             </CardContent>
           </Card>
           
@@ -395,7 +396,7 @@ export default function VehicleReports() {
             <CardContent className="p-4">
               <div className="flex items-center gap-2 mb-2">
                 <Euro className="w-4 h-4 text-warning" />
-                <span className="text-xs text-muted-foreground">CA Total</span>
+                <span className="text-xs text-muted-foreground">{t("CA Total")}</span>
               </div>
               <p className="text-2xl font-bold text-foreground">{formatCurrency(globalStats.totalRevenue)}</p>
             </CardContent>
@@ -405,7 +406,7 @@ export default function VehicleReports() {
             <CardContent className="p-4">
               <div className="flex items-center gap-2 mb-2">
                 <TrendingUp className="w-4 h-4 text-success" />
-                <span className="text-xs text-muted-foreground">Profit Total</span>
+                <span className="text-xs text-muted-foreground">{t("Profit Total")}</span>
               </div>
               <p className={cn(
                 "text-2xl font-bold",
@@ -420,7 +421,7 @@ export default function VehicleReports() {
             <CardContent className="p-4">
               <div className="flex items-center gap-2 mb-2">
                 <Target className="w-4 h-4 text-primary" />
-                <span className="text-xs text-muted-foreground">Marge moyenne</span>
+                <span className="text-xs text-muted-foreground">{t("Marge moyenne")}</span>
               </div>
               <p className={cn(
                 "text-2xl font-bold",
@@ -436,7 +437,7 @@ export default function VehicleReports() {
             <CardContent className="p-4">
               <div className="flex items-center gap-2 mb-2">
                 <CircleDollarSign className="w-4 h-4 text-purple-500" />
-                <span className="text-xs text-muted-foreground">Coût/km moyen</span>
+                <span className="text-xs text-muted-foreground">{t("Coût/km moyen")}</span>
               </div>
               <p className="text-2xl font-bold text-foreground">{formatCostPerKm(globalStats.avgCostPerKm)}</p>
             </CardContent>
@@ -450,7 +451,7 @@ export default function VehicleReports() {
           <CardHeader className="pb-2">
             <CardTitle className="flex items-center gap-2 text-warning">
               <AlertTriangle className="w-5 h-5" />
-              Alertes amortissement
+              {t("Alertes amortissement")}
               <Badge variant="outline" className="ml-2 border-warning text-warning">
                 {depreciationAlerts.length}
               </Badge>
@@ -489,11 +490,11 @@ export default function VehicleReports() {
                   
                   <div className="flex items-center gap-4">
                     <div className="text-right">
-                      <p className="text-xs text-muted-foreground">Valeur comptable</p>
+                      <p className="text-xs text-muted-foreground">{t("Valeur comptable")}</p>
                       <p className="font-medium">{formatCurrency(alert.bookValue)}</p>
                     </div>
                     <div className="text-right min-w-[80px]">
-                      <p className="text-xs text-muted-foreground">Amorti</p>
+                      <p className="text-xs text-muted-foreground">{t("Amorti")}</p>
                       <p className={cn(
                         "text-lg font-bold",
                         alert.isFullyDepreciated ? "text-destructive" : "text-warning"
@@ -503,7 +504,7 @@ export default function VehicleReports() {
                     </div>
                     {alert.isFullyDepreciated && (
                       <Badge variant="destructive" className="text-xs">
-                        Entièrement amorti
+                        {t("Entièrement amorti")}
                       </Badge>
                     )}
                   </div>
@@ -511,7 +512,7 @@ export default function VehicleReports() {
               ))}
             </div>
             <p className="text-xs text-muted-foreground mt-3">
-              💡 Les véhicules et remorques proches de leur amortissement total peuvent nécessiter un renouvellement ou une revalorisation.
+              {t("💡 Les véhicules et remorques proches de leur amortissement total peuvent nécessiter un renouvellement ou une revalorisation.")}
             </p>
           </CardContent>
         </Card>
@@ -523,7 +524,7 @@ export default function VehicleReports() {
           <CardHeader className="pb-2">
             <CardTitle className="flex items-center gap-2">
               <Award className="w-5 h-5 text-warning" />
-              Classement Rentabilité
+              {t("Classement Rentabilité")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -550,7 +551,7 @@ export default function VehicleReports() {
                     
                     <div className="grid grid-cols-2 gap-2 text-sm">
                       <div>
-                        <p className="text-muted-foreground">Profit</p>
+                        <p className="text-muted-foreground">{t("Profit")}</p>
                         <p className={cn(
                           "font-bold",
                           stat.totalProfit >= 0 ? "text-success" : "text-destructive"
@@ -559,7 +560,7 @@ export default function VehicleReports() {
                         </p>
                       </div>
                       <div>
-                        <p className="text-muted-foreground">Marge</p>
+                        <p className="text-muted-foreground">{t("Marge")}</p>
                         <p className={cn(
                           "font-bold",
                           stat.profitMargin >= currentTargetMargin() ? "text-success" : 
@@ -569,11 +570,11 @@ export default function VehicleReports() {
                         </p>
                       </div>
                       <div>
-                        <p className="text-muted-foreground">Tournées</p>
+                        <p className="text-muted-foreground">{t("Tournées")}</p>
                         <p className="font-bold text-foreground">{stat.tourCount}</p>
                       </div>
                       <div>
-                        <p className="text-muted-foreground">Distance</p>
+                        <p className="text-muted-foreground">{t("Distance")}</p>
                         <p className="font-bold text-foreground">{formatNumber(stat.totalDistance)} km</p>
                       </div>
                     </div>
@@ -588,9 +589,9 @@ export default function VehicleReports() {
       {/* Tabs for different views */}
       <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as any)}>
         <TabsList className="grid w-full max-w-md grid-cols-3">
-          <TabsTrigger value="overview">Vue d'ensemble</TabsTrigger>
-          <TabsTrigger value="monthly">Évolution mensuelle</TabsTrigger>
-          <TabsTrigger value="comparison">Comparaison</TabsTrigger>
+          <TabsTrigger value="overview">{t("Vue d'ensemble")}</TabsTrigger>
+          <TabsTrigger value="monthly">{t("Évolution mensuelle")}</TabsTrigger>
+          <TabsTrigger value="comparison">{t("Comparaison")}</TabsTrigger>
         </TabsList>
 
         {/* Overview Tab */}
@@ -599,7 +600,7 @@ export default function VehicleReports() {
             {/* Cost per KM Comparison */}
             <Card className="glass-card">
               <CardHeader className="pb-2">
-                <CardTitle className="text-lg">Coût/km par véhicule</CardTitle>
+                <CardTitle className="text-lg">{t("Coût/km par véhicule")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="h-[300px]">
@@ -631,7 +632,7 @@ export default function VehicleReports() {
             {/* Cost Distribution Pie */}
             <Card className="glass-card">
               <CardHeader className="pb-2">
-                <CardTitle className="text-lg">Répartition moyenne des coûts</CardTitle>
+                <CardTitle className="text-lg">{t("Répartition moyenne des coûts")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="h-[300px]">
@@ -669,7 +670,7 @@ export default function VehicleReports() {
           {/* Profit by Vehicle Chart */}
           <Card className="glass-card">
             <CardHeader className="pb-2">
-              <CardTitle className="text-lg">Profit par véhicule</CardTitle>
+              <CardTitle className="text-lg">{t("Profit par véhicule")}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="h-[300px]">
@@ -710,7 +711,7 @@ export default function VehicleReports() {
             <CardHeader className="pb-2">
               <CardTitle className="text-lg flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-primary" />
-                Évolution mensuelle du profit total
+                {t("Évolution mensuelle du profit total")}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -752,7 +753,7 @@ export default function VehicleReports() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <Card className="glass-card">
               <CardHeader className="pb-2">
-                <CardTitle className="text-lg">Distance mensuelle</CardTitle>
+                <CardTitle className="text-lg">{t("Distance mensuelle")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="h-[250px]">
@@ -778,7 +779,7 @@ export default function VehicleReports() {
 
             <Card className="glass-card">
               <CardHeader className="pb-2">
-                <CardTitle className="text-lg">Chiffre d'affaires mensuel</CardTitle>
+                <CardTitle className="text-lg">{t("Chiffre d'affaires mensuel")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="h-[250px]">
@@ -818,7 +819,7 @@ export default function VehicleReports() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Truck className="w-5 h-5 text-primary" />
-                Comparaison détaillée
+                {t("Comparaison détaillée")}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -826,14 +827,14 @@ export default function VehicleReports() {
                 <table className="w-full">
                   <thead>
                     <tr className="border-b border-border">
-                      <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">Véhicule</th>
-                      <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">Tournées</th>
-                      <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">Distance</th>
-                      <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">CA</th>
-                      <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">Coûts</th>
-                      <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">Profit</th>
-                      <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">Marge</th>
-                      <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">Coût/km</th>
+                      <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">{t("Véhicule")}</th>
+                      <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">{t("Tournées")}</th>
+                      <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">{t("Distance")}</th>
+                      <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">{t("CA")}</th>
+                      <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">{t("Coûts")}</th>
+                      <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">{t("Profit")}</th>
+                      <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">{t("Marge")}</th>
+                      <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">{t("Coût/km")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -909,7 +910,7 @@ export default function VehicleReports() {
           {/* Expandable Vehicle Details */}
           <Card className="glass-card">
             <CardHeader>
-              <CardTitle>Détails techniques par véhicule</CardTitle>
+              <CardTitle>{t("Détails techniques par véhicule")}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
@@ -953,38 +954,38 @@ export default function VehicleReports() {
                           <div className="p-4 pt-0 border-t border-border">
                             <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4">
                               <div className="p-2 bg-secondary/50 rounded text-center">
-                                <p className="text-xs text-muted-foreground">Carburant</p>
+                                <p className="text-xs text-muted-foreground">{t("Carburant")}</p>
                                 <p className="font-medium">{formatCostPerKm(costs.fuelCostPerKm)}</p>
                               </div>
                               <div className="p-2 bg-secondary/50 rounded text-center">
-                                <p className="text-xs text-muted-foreground">AdBlue</p>
+                                <p className="text-xs text-muted-foreground">{t("AdBlue")}</p>
                                 <p className="font-medium">{formatCostPerKm(costs.adBlueCostPerKm)}</p>
                               </div>
                               <div className="p-2 bg-secondary/50 rounded text-center">
-                                <p className="text-xs text-muted-foreground">Entretien</p>
+                                <p className="text-xs text-muted-foreground">{t("Entretien")}</p>
                                 <p className="font-medium">{formatCostPerKm(costs.maintenanceCostPerKm)}</p>
                               </div>
                               <div className="p-2 bg-secondary/50 rounded text-center">
-                                <p className="text-xs text-muted-foreground">Pneus</p>
+                                <p className="text-xs text-muted-foreground">{t("Pneus")}</p>
                                 <p className="font-medium">{formatCostPerKm(costs.tireCostPerKm)}</p>
                               </div>
                               <div className="p-2 bg-secondary/50 rounded text-center">
-                                <p className="text-xs text-muted-foreground">Fixes</p>
+                                <p className="text-xs text-muted-foreground">{t("Fixes")}</p>
                                 <p className="font-medium">{formatCostPerKm(costs.fixedCostPerKm)}</p>
                               </div>
                             </div>
                             
                             <div className="grid grid-cols-3 gap-4 text-sm">
                               <div>
-                                <p className="text-muted-foreground">Kilométrage</p>
+                                <p className="text-muted-foreground">{t("Kilométrage")}</p>
                                 <p className="font-medium">{formatNumber(v.currentKm)} km</p>
                               </div>
                               <div>
-                                <p className="text-muted-foreground">Consommation</p>
+                                <p className="text-muted-foreground">{t("Consommation")}</p>
                                 <p className="font-medium">{v.fuelConsumption} L/100km</p>
                               </div>
                               <div>
-                                <p className="text-muted-foreground">Coûts annuels fixes</p>
+                                <p className="text-muted-foreground">{t("Coûts annuels fixes")}</p>
                                 <p className="font-medium">{formatCurrency(costs.totalAnnualFixedCost)}</p>
                               </div>
                             </div>

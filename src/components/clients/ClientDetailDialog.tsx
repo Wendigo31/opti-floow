@@ -33,6 +33,7 @@ import { fr } from 'date-fns/locale';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { FeatureGate } from '@/components/license/FeatureGate';
+import { t } from '@/lib/i18n';
 
 interface ClientDetailDialogProps {
   client: LocalClient | null;
@@ -124,7 +125,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
           })
           .eq('id', editingContact.id);
         if (error) throw error;
-        toast({ title: 'Contact mis à jour' });
+        toast({ title: t("Contact mis à jour") });
       } else {
         const { error } = await supabase
           .from('client_contacts')
@@ -139,13 +140,13 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
             notes: contactForm.notes || null,
           });
         if (error) throw error;
-        toast({ title: 'Contact ajouté' });
+        toast({ title: t("Contact ajouté") });
       }
       resetContactForm();
       fetchContacts();
     } catch (e) {
       console.error('Error saving contact:', e);
-      toast({ title: 'Erreur', description: 'Impossible de sauvegarder le contact', variant: 'destructive' });
+      toast({ title: t("Erreur"), description: t("Impossible de sauvegarder le contact"), variant: 'destructive' });
     }
   };
 
@@ -155,7 +156,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
       const { error } = await supabase.from('client_contacts').delete().eq('id', contactId);
       if (error) throw error;
       setContacts(prev => prev.filter(c => c.id !== contactId));
-      toast({ title: 'Contact supprimé' });
+      toast({ title: t("Contact supprimé") });
     } catch (e) {
       console.error('Error deleting contact:', e);
     }
@@ -206,7 +207,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
   // Recalculate costs using current vehicle parameters
   const handleRecalculateCosts = (report: LocalClientReport) => {
     if (!report.data.distance_km) {
-      toast({ title: "Impossible de recalculer", description: "Distance non définie", variant: "destructive" });
+      toast({ title: t("Impossible de recalculer"), description: t("Distance non définie"), variant: "destructive" });
       return;
     }
 
@@ -282,7 +283,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
     ));
 
     toast({ 
-      title: "Coûts recalculés", 
+      title: t("Coûts recalculés"), 
       description: `Nouveau total: ${new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(totalCost)}` 
     });
   };
@@ -426,7 +427,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
     // Save
     const fileName = `tournees_${client.name.replace(/\s+/g, '_')}_${format(new Date(), 'yyyy-MM-dd')}.pdf`;
     doc.save(fileName);
-    toast({ title: 'PDF exporté avec succès' });
+    toast({ title: t("PDF exporté avec succès") });
   };
 
   // Edit handlers
@@ -467,7 +468,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
     
     setEditDialogOpen(false);
     setEditingReport(null);
-    toast({ title: 'Tournée mise à jour' });
+    toast({ title: t("Tournée mise à jour") });
   };
 
   const toggleDriverEdit = (driverId: string) => {
@@ -526,7 +527,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
                 <FeatureGate feature="btn_export_pdf" showLockedIndicator={false}>
                   <Button variant="outline" size="sm" onClick={handleExportPDF}>
                     <FileDown className="w-4 h-4 mr-2" />
-                    Export PDF
+                    {t("Export PDF")}
                   </Button>
                 </FeatureGate>
               )}
@@ -581,7 +582,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
                 <div className="flex justify-end">
                   <Button size="sm" onClick={() => { resetContactForm(); setContactFormOpen(true); }}>
                     <Plus className="w-4 h-4 mr-1" />
-                    Ajouter un contact
+                    {t("Ajouter un contact")}
                   </Button>
                 </div>
 
@@ -590,34 +591,34 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
                     <CardContent className="p-4 space-y-3">
                       <div className="grid grid-cols-3 gap-3">
                         <div className="space-y-1">
-                          <Label className="text-xs">Rôle</Label>
-                          <Input placeholder="Ex: Responsable transport" value={contactForm.role} onChange={e => setContactForm(f => ({ ...f, role: e.target.value }))} />
+                          <Label className="text-xs">{t("Rôle")}</Label>
+                          <Input placeholder={t("Ex: Responsable transport")} value={contactForm.role} onChange={e => setContactForm(f => ({ ...f, role: e.target.value }))} />
                         </div>
                         <div className="space-y-1">
-                          <Label className="text-xs">Prénom *</Label>
+                          <Label className="text-xs">{t("Prénom *")}</Label>
                           <Input value={contactForm.first_name} onChange={e => setContactForm(f => ({ ...f, first_name: e.target.value }))} />
                         </div>
                         <div className="space-y-1">
-                          <Label className="text-xs">Nom</Label>
+                          <Label className="text-xs">{t("Nom")}</Label>
                           <Input value={contactForm.last_name} onChange={e => setContactForm(f => ({ ...f, last_name: e.target.value }))} />
                         </div>
                       </div>
                       <div className="grid grid-cols-3 gap-3">
                         <div className="space-y-1">
-                          <Label className="text-xs">Email</Label>
+                          <Label className="text-xs">{t("Email")}</Label>
                           <Input type="email" value={contactForm.email} onChange={e => setContactForm(f => ({ ...f, email: e.target.value }))} />
                         </div>
                         <div className="space-y-1">
-                          <Label className="text-xs">Téléphone</Label>
+                          <Label className="text-xs">{t("Téléphone")}</Label>
                           <Input value={contactForm.phone} onChange={e => setContactForm(f => ({ ...f, phone: e.target.value }))} />
                         </div>
                         <div className="space-y-1">
-                          <Label className="text-xs">Ville du site</Label>
+                          <Label className="text-xs">{t("Ville du site")}</Label>
                           <Input value={contactForm.site_city} onChange={e => setContactForm(f => ({ ...f, site_city: e.target.value }))} />
                         </div>
                       </div>
                       <div className="flex justify-end gap-2">
-                        <Button variant="outline" size="sm" onClick={resetContactForm}>Annuler</Button>
+                        <Button variant="outline" size="sm" onClick={resetContactForm}>{t("Annuler")}</Button>
                         <Button size="sm" onClick={handleSaveContact} disabled={!contactForm.first_name.trim()}>
                           {editingContact ? 'Mettre à jour' : 'Ajouter'}
                         </Button>
@@ -629,8 +630,8 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
                 {contacts.length === 0 && !contactFormOpen ? (
                   <div className="text-center py-8 text-muted-foreground">
                     <Contact className="w-12 h-12 mx-auto mb-2 opacity-30" />
-                    <p>Aucun contact enregistré</p>
-                    <p className="text-xs mt-1">Ajoutez des contacts pour ce client</p>
+                    <p>{t("Aucun contact enregistré")}</p>
+                    <p className="text-xs mt-1">{t("Ajoutez des contacts pour ce client")}</p>
                   </div>
                 ) : (
                   contacts.map(contact => (
@@ -681,8 +682,8 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
                 {itineraryReports.length === 0 ? (
                   <div className="text-center py-8 text-muted-foreground">
                     <Route className="w-12 h-12 mx-auto mb-2 opacity-30" />
-                    <p>Aucune tournée sauvegardée</p>
-                    <p className="text-xs mt-1">Calculez un itinéraire et associez-le à ce client</p>
+                    <p>{t("Aucune tournée sauvegardée")}</p>
+                    <p className="text-xs mt-1">{t("Calculez un itinéraire et associez-le à ce client")}</p>
                   </div>
                 ) : (
                   itineraryReports.map(report => {
@@ -752,7 +753,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
                               {driverNames && (
                                 <div className="mt-2 flex items-center gap-1.5 text-sm">
                                   <Users className="w-3 h-3 text-primary" />
-                                  <span className="text-muted-foreground">Chauffeur(s):</span>
+                                  <span className="text-muted-foreground">{t("Chauffeur(s):")}</span>
                                   <span className="font-medium">{driverNames}</span>
                                 </div>
                               )}
@@ -795,16 +796,16 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
                             <div className="flex flex-col items-end gap-2">
                               <span className="text-xs text-muted-foreground">{formatDate(report.created_at)}</span>
                               <div className="flex gap-1">
-                                <Button variant="ghost" size="icon" onClick={() => handleRecalculateCosts(report)} title="Recalculer les coûts">
+                                <Button variant="ghost" size="icon" onClick={() => handleRecalculateCosts(report)} title={t("Recalculer les coûts")}>
                                   <RefreshCw className="w-4 h-4 text-primary" />
                                 </Button>
-                                <Button variant="ghost" size="icon" onClick={() => handleOpenEdit(report)} title="Modifier">
+                                <Button variant="ghost" size="icon" onClick={() => handleOpenEdit(report)} title={t("Modifier")}>
                                   <Edit3 className="w-4 h-4" />
                                 </Button>
-                                <Button variant="ghost" size="icon" onClick={() => handleOpenDuplicate(report)} title="Dupliquer">
+                                <Button variant="ghost" size="icon" onClick={() => handleOpenDuplicate(report)} title={t("Dupliquer")}>
                                   <Copy className="w-4 h-4" />
                                 </Button>
-                                <Button variant="ghost" size="icon" onClick={() => handleDeleteReport(report.id)} title="Supprimer">
+                                <Button variant="ghost" size="icon" onClick={() => handleDeleteReport(report.id)} title={t("Supprimer")}>
                                   <Trash2 className="w-4 h-4 text-destructive" />
                                 </Button>
                               </div>
@@ -822,7 +823,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
                 {costAnalysisReports.length === 0 ? (
                   <div className="text-center py-8 text-muted-foreground">
                     <Calculator className="w-12 h-12 mx-auto mb-2 opacity-30" />
-                    <p>Aucune analyse de coûts sauvegardée</p>
+                    <p>{t("Aucune analyse de coûts sauvegardée")}</p>
                   </div>
                 ) : (
                   costAnalysisReports.map(report => (
@@ -833,19 +834,19 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
                             <h4 className="font-medium mb-2">{report.title}</h4>
                             <div className="grid grid-cols-4 gap-4 text-sm">
                               <div>
-                                <p className="text-muted-foreground text-xs">Coût total</p>
+                                <p className="text-muted-foreground text-xs">{t("Coût total")}</p>
                                 <p className="font-medium">{report.data.total_cost && formatCurrency(report.data.total_cost)}</p>
                               </div>
                               <div>
-                                <p className="text-muted-foreground text-xs">Prix HT</p>
+                                <p className="text-muted-foreground text-xs">{t("Prix HT")}</p>
                                 <p className="font-medium">{report.data.price_ht && formatCurrency(report.data.price_ht)}</p>
                               </div>
                               <div>
-                                <p className="text-muted-foreground text-xs">Marge</p>
+                                <p className="text-muted-foreground text-xs">{t("Marge")}</p>
                                 <p className="font-medium text-success">{report.data.margin_percent}%</p>
                               </div>
                               <div>
-                                <p className="text-muted-foreground text-xs">Profit</p>
+                                <p className="text-muted-foreground text-xs">{t("Profit")}</p>
                                 <p className="font-medium text-success">{report.data.profit && formatCurrency(report.data.profit)}</p>
                               </div>
                             </div>
@@ -868,7 +869,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
                 {clientTrips.length === 0 ? (
                   <div className="text-center py-8 text-muted-foreground">
                     <History className="w-12 h-12 mx-auto mb-2 opacity-30" />
-                    <p>Aucun trajet enregistré pour ce client</p>
+                    <p>{t("Aucun trajet enregistré pour ce client")}</p>
                   </div>
                 ) : (
                   clientTrips.map(trip => (
@@ -912,7 +913,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
                 {clientQuotes.length === 0 ? (
                   <div className="text-center py-8 text-muted-foreground">
                     <Receipt className="w-12 h-12 mx-auto mb-2 opacity-30" />
-                    <p>Aucun devis pour ce client</p>
+                    <p>{t("Aucun devis pour ce client")}</p>
                   </div>
                 ) : (
                   clientQuotes.map(quote => (
@@ -958,24 +959,24 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Edit3 className="w-5 h-5 text-primary" />
-              Modifier la tournée
+              {t("Modifier la tournée")}
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>Nom de la tournée</Label>
+              <Label>{t("Nom de la tournée")}</Label>
               <Input
                 value={editFormData.title}
                 onChange={(e) => setEditFormData(prev => ({ ...prev, title: e.target.value }))}
-                placeholder="Nom de la tournée"
+                placeholder={t("Nom de la tournée")}
               />
             </div>
 
             <div className="space-y-2">
-              <Label>Chauffeurs affectés</Label>
+              <Label>{t("Chauffeurs affectés")}</Label>
               <div className="space-y-2 max-h-[150px] overflow-y-auto p-2 border border-border rounded-md">
                 {drivers.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">Aucun chauffeur configuré</p>
+                  <p className="text-sm text-muted-foreground">{t("Aucun chauffeur configuré")}</p>
                 ) : (
                   drivers.map(driver => (
                     <div key={driver.id} className="flex items-center gap-2">
@@ -999,7 +1000,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
             <div className="space-y-2">
               <Label className="flex items-center gap-2">
                 <Euro className="w-3.5 h-3.5" />
-                Recette HT
+                {t("Recette HT")}
               </Label>
               <Input
                 type="number"
@@ -1007,7 +1008,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
                 step="0.01"
                 value={editFormData.revenue || ''}
                 onChange={(e) => setEditFormData(prev => ({ ...prev, revenue: parseFloat(e.target.value) || 0 }))}
-                placeholder="Montant facturé au client"
+                placeholder={t("Montant facturé au client")}
               />
               {editFormData.revenue > 0 && editingReport?.data.total_cost && (
                 <p className={`text-sm ${(editFormData.revenue - editingReport.data.total_cost) >= 0 ? 'text-success' : 'text-destructive'}`}>
@@ -1018,10 +1019,10 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
 
             <div className="flex gap-2">
               <Button variant="outline" className="flex-1" onClick={() => setEditDialogOpen(false)}>
-                Annuler
+                {t("Annuler")}
               </Button>
               <Button className="flex-1" onClick={handleSaveEdit} disabled={!editFormData.title}>
-                Enregistrer
+                {t("Enregistrer")}
               </Button>
             </div>
           </div>
@@ -1034,7 +1035,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Copy className="w-5 h-5 text-primary" />
-              Dupliquer la tournée
+              {t("Dupliquer la tournée")}
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
@@ -1048,7 +1049,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
             )}
 
             <div className="space-y-2">
-              <Label>Sélectionner le client cible</Label>
+              <Label>{t("Sélectionner le client cible")}</Label>
               <SearchableSelect
                 value={duplicateTargetClientId}
                 onValueChange={setDuplicateTargetClientId}
@@ -1057,7 +1058,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
                   label: clientLabel(c),
                   sublabel: clientSublabel(c),
                 }))}
-                placeholder="Choisir un client"
+                placeholder={t("Choisir un client")}
                 emptyLabel="Aucun"
                 searchPlaceholder="Rechercher un client..."
                 allowClear={false}
@@ -1066,11 +1067,11 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
 
             <div className="flex gap-2">
               <Button variant="outline" className="flex-1" onClick={() => setDuplicateDialogOpen(false)}>
-                Annuler
+                {t("Annuler")}
               </Button>
               <Button className="flex-1" onClick={handleConfirmDuplicate} disabled={!duplicateTargetClientId}>
                 <Copy className="w-4 h-4 mr-2" />
-                Dupliquer
+                {t("Dupliquer")}
               </Button>
             </div>
           </div>

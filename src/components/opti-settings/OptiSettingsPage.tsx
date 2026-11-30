@@ -132,7 +132,7 @@ function VatCard({ s, onSaved }: { s: OptiSettings; onSaved: (rate: number) => v
   useEffect(() => setValue(String(s.vat_rate).replace('.', ',')), [s.vat_rate]);
   const save = async () => {
     const rate = Number(value.replace(',', '.'));
-    if (!Number.isFinite(rate)) return toast.error('Saisissez un taux, par exemple 20 ou 5,5.');
+    if (!Number.isFinite(rate)) return toast.error(t("Saisissez un taux, par exemple 20 ou 5,5."));
     setBusy(true);
     try {
       const saved = await setVatRate(rate);

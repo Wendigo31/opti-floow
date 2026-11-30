@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
  import { useState, useCallback } from 'react';
  import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
  import { Button } from '@/components/ui/button';
@@ -125,10 +126,10 @@
          <DialogHeader>
            <DialogTitle className="flex items-center gap-2">
              <FileSpreadsheet className="w-5 h-5" />
-             Importer des clients depuis Excel
+             {t("Importer des clients depuis Excel")}
            </DialogTitle>
            <DialogDescription>
-             Importez votre base clients depuis un fichier Excel (.xlsx, .xls)
+             {t("Importez votre base clients depuis un fichier Excel (.xlsx, .xls)")}
            </DialogDescription>
          </DialogHeader>
  
@@ -136,18 +137,18 @@
            {/* Download template */}
            <div className="flex items-center justify-between p-3 bg-muted/30 rounded-lg">
              <div>
-               <p className="font-medium text-sm">Modèle Excel</p>
-               <p className="text-xs text-muted-foreground">Téléchargez le modèle pour faciliter l'import</p>
+               <p className="font-medium text-sm">{t("Modèle Excel")}</p>
+               <p className="text-xs text-muted-foreground">{t("Téléchargez le modèle pour faciliter l'import")}</p>
              </div>
              <Button variant="outline" size="sm" onClick={downloadClientsTemplate}>
                <Download className="w-4 h-4 mr-2" />
-               Télécharger le modèle
+               {t("Télécharger le modèle")}
              </Button>
            </div>
  
            {/* File input */}
            <div className="space-y-2">
-             <Label>Fichier Excel</Label>
+             <Label>{t("Fichier Excel")}</Label>
              <Input
                type="file"
                accept=".xlsx,.xls"
@@ -175,10 +176,10 @@
                  <table className="w-full text-sm">
                    <thead className="bg-muted/50 sticky top-0">
                      <tr>
-                       <th className="text-left p-2">Nom</th>
-                       <th className="text-left p-2">Société</th>
-                       <th className="text-left p-2">Email</th>
-                       <th className="text-left p-2">Ville</th>
+                       <th className="text-left p-2">{t("Nom")}</th>
+                       <th className="text-left p-2">{t("Société")}</th>
+                       <th className="text-left p-2">{t("Email")}</th>
+                       <th className="text-left p-2">{t("Ville")}</th>
                      </tr>
                    </thead>
                    <tbody>
@@ -199,7 +200,7 @@
            {/* Actions */}
            <div className="flex justify-end gap-2 pt-4">
              <Button variant="outline" onClick={() => handleClose(false)}>
-               Annuler
+               {t("Annuler")}
              </Button>
              <Button 
                onClick={handleImport} 

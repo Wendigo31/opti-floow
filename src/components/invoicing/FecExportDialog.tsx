@@ -8,6 +8,7 @@ import { buildFec, DEFAULT_FEC_ACCOUNTS, fecFileName, type FecAccounts } from "@
 import { downloadBytes } from "@/lib/facturx";
 import { fecRows } from "@/lib/invoiceFacturX";
 import type { Invoice } from "@/lib/invoices";
+import { t } from '@/lib/i18n';
 
 const ACCOUNT_KEY = "optiflow-fec-accounts";
 function loadAccounts(): Required<FecAccounts> {
@@ -29,11 +30,11 @@ export function FecExportDialog({ open, onOpenChange, invoices, siren }: { open:
   const exportFile = () => {
     try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(accounts)); } catch { /* rien */ }
     if (!preview.lines) {
-      toast.info("Aucune facture émise sur cette période");
+      toast.info(t("Aucune facture émise sur cette période"));
       return;
     }
     downloadBytes(preview.text, fecFileName(siren, to), "text/plain;charset=utf-8");
-    toast.success("FEC téléchargé : à transmettre à votre expert-comptable");
+    toast.success(t("FEC téléchargé : à transmettre à votre expert-comptable"));
   };
 
   const field = (key: keyof Required<FecAccounts>, label: string) => (
@@ -47,14 +48,14 @@ export function FecExportDialog({ open, onOpenChange, invoices, siren }: { open:
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Export comptable (FEC)</DialogTitle>
+          <DialogTitle>{t("Export comptable (FEC)")}</DialogTitle>
           <DialogDescription>
-            Fichier des écritures comptables des ventes au format légal : une écriture par facture ou avoir (journal VE) et par règlement (journal BQ). Les brouillons ne sont pas exportés.
+            {t("Fichier des écritures comptables des ventes au format légal : une écriture par facture ou avoir (journal VE) et par règlement (journal BQ). Les brouillons ne sont pas exportés.")}
           </DialogDescription>
         </DialogHeader>
         <div className="grid grid-cols-2 gap-3">
-          <label className="block space-y-1 text-sm"><span>Du</span><Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
-          <label className="block space-y-1 text-sm"><span>Au</span><Input type="date" value={to} onChange={(e) => setTo(e.target.value)} /></label>
+          <label className="block space-y-1 text-sm"><span>{t("Du")}</span><Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
+          <label className="block space-y-1 text-sm"><span>{t("Au")}</span><Input type="date" value={to} onChange={(e) => setTo(e.target.value)} /></label>
         </div>
         <div className="grid grid-cols-3 gap-2">
           {field("client", "Clients (411)")}
@@ -67,8 +68,8 @@ export function FecExportDialog({ open, onOpenChange, invoices, siren }: { open:
           {preview.lines} ligne(s) d'écriture · total facturé {preview.total.toLocaleString("fr-FR", { style: "currency", currency: "EUR" })} TTC
         </p>
         <div className="flex justify-end gap-2">
-          <Button variant="outline" onClick={() => onOpenChange(false)}>Fermer</Button>
-          <Button onClick={exportFile}><FileDown className="mr-2 h-4 w-4" /> Télécharger le FEC</Button>
+          <Button variant="outline" onClick={() => onOpenChange(false)}>{t("Fermer")}</Button>
+          <Button onClick={exportFile}><FileDown className="mr-2 h-4 w-4" /> {t("Télécharger le FEC")}</Button>
         </div>
       </DialogContent>
     </Dialog>

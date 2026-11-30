@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { DEFAULT_PAYROLL_RATES, type PayrollRates, type PayslipInput, type PayslipResult } from '@/lib/payslipCalc';
+import { t } from '@/lib/i18n';
 
 export interface PayslipRow {
   id: string;
@@ -84,9 +85,9 @@ export function useDeletePayslip() {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['payslips'] });
-      toast.success('Brouillon supprimé');
+      toast.success(t("Brouillon supprimé"));
     },
-    onError: () => toast.error('Suppression impossible (une fiche validée ne se supprime pas)'),
+    onError: () => toast.error(t("Suppression impossible (une fiche validée ne se supprime pas)")),
   });
 }
 
@@ -113,7 +114,7 @@ export function useSavePayrollRates(licenseId: string | null | undefined) {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['payroll-settings'] });
-      toast.success('Paramètres de paie enregistrés');
+      toast.success(t("Paramètres de paie enregistrés"));
     },
     onError: (e: Error) => toast.error(e.message),
   });

@@ -261,7 +261,7 @@ export default function Invoices() {
         defaultTerms={inv.issuer.paymentTermsDays || 30}
         onSave={async (d) => {
           await inv.saveDraft(d);
-          toast.success('Brouillon enregistré');
+          toast.success(t("Brouillon enregistré"));
         }}
       />
       {creditFor && (

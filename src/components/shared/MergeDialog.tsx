@@ -14,6 +14,7 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Merge, Search, AlertTriangle } from 'lucide-react';
+import { t } from '@/lib/i18n';
 
 interface MergeItem {
   id: string;
@@ -108,7 +109,7 @@ export function MergeDialog({
           <div className="space-y-4">
             <p className="text-sm text-muted-foreground flex items-center gap-1">
               <AlertTriangle className="h-4 w-4 text-yellow-500" />
-              Les entrées fusionnées seront supprimées. Leurs données seront réassignées.
+              {t("Les entrées fusionnées seront supprimées. Leurs données seront réassignées.")}
             </p>
             <RadioGroup value={keepId} onValueChange={setKeepId}>
               {items.map(item => (
@@ -117,19 +118,18 @@ export function MergeDialog({
                   <Label htmlFor={item.id} className="flex-1 cursor-pointer">
                     <span className="font-medium">{item.name}</span>
                     {item.extra && <span className="text-xs text-muted-foreground ml-2">{item.extra}</span>}
-                    {item.id === keepId && <Badge className="ml-2 text-[10px]">Conservé</Badge>}
+                    {item.id === keepId && <Badge className="ml-2 text-[10px]">{t("Conservé")}</Badge>}
                   </Label>
                 </div>
               ))}
             </RadioGroup>
           </div>
-        ) : (
-          /* Auto-detect mode */
+        ) : ( /* Auto-detect mode */
           <div className="space-y-3">
             <div className="relative">
               <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="Rechercher des doublons..."
+                placeholder={t("Rechercher des doublons...")}
                 value={autoSearch}
                 onChange={e => setAutoSearch(e.target.value)}
                 className="pl-9"
@@ -138,7 +138,7 @@ export function MergeDialog({
             <ScrollArea className="max-h-[50vh]">
               {filteredDuplicates.length === 0 ? (
                 <p className="text-sm text-muted-foreground text-center py-6">
-                  Aucun doublon détecté
+                  {t("Aucun doublon détecté")}
                 </p>
               ) : (
                 <div className="space-y-2">
@@ -158,7 +158,7 @@ export function MergeDialog({
                         disabled={merging}
                         className="gap-1 mt-1"
                       >
-                        <Merge className="h-3 w-3" /> Fusionner (garder le premier)
+                        <Merge className="h-3 w-3" /> {t("Fusionner (garder le premier)")}
                       </Button>
                     </div>
                   ))}
@@ -169,10 +169,10 @@ export function MergeDialog({
         )}
 
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>Annuler</Button>
+          <Button variant="outline" onClick={() => onOpenChange(false)}>{t("Annuler")}</Button>
           {items.length >= 2 && (
             <Button onClick={handleMerge} disabled={merging} className="gap-1">
-              <Merge className="h-4 w-4" /> Fusionner
+              <Merge className="h-4 w-4" /> {t("Fusionner")}
             </Button>
           )}
         </DialogFooter>

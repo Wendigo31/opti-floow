@@ -48,6 +48,7 @@ import {
 } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
+import { t } from '@/lib/i18n';
 
 // Feature categories with their features
 const FEATURE_CATEGORIES = [
@@ -55,80 +56,80 @@ const FEATURE_CATEGORIES = [
     name: 'Calculs & Itinéraires',
     icon: Calculator,
     features: [
-      { key: 'basic_calculator', label: 'Calculateur de coûts', description: 'Calcul des coûts de transport', plans: ['optiflow'] },
-      { key: 'itinerary_planning', label: 'Planification itinéraire', description: 'Création d\'itinéraires avec arrêts', plans: ['optiflow'] },
-      { key: 'saved_tours', label: 'Tournées sauvegardées', description: 'Enregistrement des tournées', plans: ['optiflow'] },
-      { key: 'auto_pricing_basic', label: 'Tarification automatique', description: 'Calcul automatique des prix', plans: ['optiflow'] },
-      { key: 'auto_pricing', label: 'Tarification avancée', description: 'Marges dynamiques et prix clients', plans: ['optiflow'] },
+      { key: 'basic_calculator', label: t("Calculateur de coûts"), description: t("Calcul des coûts de transport"), plans: ['optiflow'] },
+      { key: 'itinerary_planning', label: t("Planification itinéraire"), description: 'Création d\'itinéraires avec arrêts', plans: ['optiflow'] },
+      { key: 'saved_tours', label: t("Tournées sauvegardées"), description: t("Enregistrement des tournées"), plans: ['optiflow'] },
+      { key: 'auto_pricing_basic', label: t("Tarification automatique"), description: t("Calcul automatique des prix"), plans: ['optiflow'] },
+      { key: 'auto_pricing', label: t("Tarification avancée"), description: t("Marges dynamiques et prix clients"), plans: ['optiflow'] },
     ],
   },
   {
     name: 'Dashboard & Analytics',
     icon: BarChart3,
     features: [
-      { key: 'dashboard_basic', label: 'Dashboard basique', description: 'Vue d\'ensemble des activités', plans: ['optiflow'] },
-      { key: 'dashboard_analytics', label: 'Analytics avancés', description: 'Graphiques et statistiques détaillés', plans: ['optiflow'] },
-      { key: 'dynamic_charts', label: 'Graphiques dynamiques', description: 'Visualisations interactives', plans: ['optiflow'] },
-      { key: 'forecast', label: 'Prévisionnel', description: 'Projections et tendances', plans: ['optiflow'] },
-      { key: 'trip_history', label: 'Historique trajets', description: 'Suivi des trajets passés', plans: ['optiflow'] },
-      { key: 'monthly_tracking', label: 'Suivi mensuel', description: 'Rapports mensuels', plans: ['optiflow'] },
+      { key: 'dashboard_basic', label: t("Dashboard basique"), description: 'Vue d\'ensemble des activités', plans: ['optiflow'] },
+      { key: 'dashboard_analytics', label: t("Analytics avancés"), description: t("Graphiques et statistiques détaillés"), plans: ['optiflow'] },
+      { key: 'dynamic_charts', label: t("Graphiques dynamiques"), description: t("Visualisations interactives"), plans: ['optiflow'] },
+      { key: 'forecast', label: t("Prévisionnel"), description: t("Projections et tendances"), plans: ['optiflow'] },
+      { key: 'trip_history', label: t("Historique trajets"), description: t("Suivi des trajets passés"), plans: ['optiflow'] },
+      { key: 'monthly_tracking', label: t("Suivi mensuel"), description: t("Rapports mensuels"), plans: ['optiflow'] },
     ],
   },
   {
     name: 'Analyse des coûts',
     icon: TrendingUp,
     features: [
-      { key: 'cost_analysis_basic', label: 'Analyse coûts basique', description: 'Répartition des coûts', plans: ['optiflow'] },
-      { key: 'cost_analysis', label: 'Analyse coûts avancée', description: 'Analyse détaillée et comparaisons', plans: ['optiflow'] },
-      { key: 'margin_alerts', label: 'Alertes marges', description: 'Notifications sur marges faibles', plans: ['optiflow'] },
+      { key: 'cost_analysis_basic', label: t("Analyse coûts basique"), description: t("Répartition des coûts"), plans: ['optiflow'] },
+      { key: 'cost_analysis', label: t("Analyse coûts avancée"), description: t("Analyse détaillée et comparaisons"), plans: ['optiflow'] },
+      { key: 'margin_alerts', label: t("Alertes marges"), description: t("Notifications sur marges faibles"), plans: ['optiflow'] },
     ],
   },
   {
     name: 'Clients & Devis',
     icon: Users2,
     features: [
-      { key: 'client_analysis_basic', label: 'Gestion clients', description: 'Liste et fiches clients', plans: ['optiflow'] },
-      { key: 'client_analysis', label: 'Analyse clients avancée', description: 'Rentabilité par client', plans: ['optiflow'] },
-      { key: 'smart_quotes', label: 'Devis intelligents', description: 'Génération automatique de devis', plans: ['optiflow'] },
+      { key: 'client_analysis_basic', label: t("Gestion clients"), description: t("Liste et fiches clients"), plans: ['optiflow'] },
+      { key: 'client_analysis', label: t("Analyse clients avancée"), description: t("Rentabilité par client"), plans: ['optiflow'] },
+      { key: 'smart_quotes', label: t("Devis intelligents"), description: t("Génération automatique de devis"), plans: ['optiflow'] },
     ],
   },
   {
     name: 'Flotte & Conducteurs',
     icon: Truck,
     features: [
-      { key: 'fleet_basic', label: 'Gestion flotte basique', description: 'Liste des véhicules', plans: ['optiflow'] },
-      { key: 'fleet_management', label: 'Gestion flotte avancée', description: 'Suivi kilométrique et coûts', plans: ['optiflow'] },
-      { key: 'multi_drivers', label: 'Multi-conducteurs', description: 'Gestion de plusieurs conducteurs', plans: ['optiflow'] },
-      { key: 'unlimited_vehicles', label: 'Véhicules illimités', description: 'Pas de limite de véhicules', plans: ['optiflow'] },
+      { key: 'fleet_basic', label: t("Gestion flotte basique"), description: t("Liste des véhicules"), plans: ['optiflow'] },
+      { key: 'fleet_management', label: t("Gestion flotte avancée"), description: t("Suivi kilométrique et coûts"), plans: ['optiflow'] },
+      { key: 'multi_drivers', label: t("Multi-conducteurs"), description: t("Gestion de plusieurs conducteurs"), plans: ['optiflow'] },
+      { key: 'unlimited_vehicles', label: t("Véhicules illimités"), description: t("Pas de limite de véhicules"), plans: ['optiflow'] },
     ],
   },
   {
     name: 'Exports',
     icon: FileText,
     features: [
-      { key: 'pdf_export_basic', label: 'Export PDF basique', description: 'Export simple en PDF', plans: ['optiflow'] },
-      { key: 'pdf_export_pro', label: 'Export PDF Pro', description: 'PDF personnalisés avec logo', plans: ['optiflow'] },
-      { key: 'excel_export', label: 'Export Excel', description: 'Export des données en Excel', plans: ['optiflow'] },
+      { key: 'pdf_export_basic', label: t("Export PDF basique"), description: t("Export simple en PDF"), plans: ['optiflow'] },
+      { key: 'pdf_export_pro', label: t("Export PDF Pro"), description: t("PDF personnalisés avec logo"), plans: ['optiflow'] },
+      { key: 'excel_export', label: t("Export Excel"), description: t("Export des données en Excel"), plans: ['optiflow'] },
     ],
   },
   {
     name: 'Intelligence Artificielle',
     icon: Brain,
     features: [
-      { key: 'ai_optimization', label: 'Optimisation IA', description: 'Optimisation des trajets par IA', plans: ['optiflow'] },
-      { key: 'ai_pdf_analysis', label: 'Analyse PDF IA', description: 'Extraction de données depuis PDF', plans: ['optiflow'] },
+      { key: 'ai_optimization', label: t("Optimisation IA"), description: t("Optimisation des trajets par IA"), plans: ['optiflow'] },
+      { key: 'ai_pdf_analysis', label: t("Analyse PDF IA"), description: t("Extraction de données depuis PDF"), plans: ['optiflow'] },
     ],
   },
   {
     name: 'Équipe & Entreprise',
     icon: Building2,
     features: [
-      { key: 'multi_users', label: 'Multi-utilisateurs', description: 'Plusieurs comptes utilisateurs', plans: ['optiflow'] },
-      { key: 'multi_agency', label: 'Multi-agences', description: 'Gestion de plusieurs agences', plans: ['optiflow'] },
-      { key: 'company_invite_members', label: 'Inviter des membres', description: 'Ajouter des collaborateurs', plans: ['optiflow'] },
-      { key: 'company_data_sharing', label: 'Partage de données', description: 'Données partagées entre membres', plans: ['optiflow'] },
-      { key: 'realtime_notifications', label: 'Notifications temps réel', description: 'Alertes instantanées', plans: ['optiflow'] },
-      { key: 'tms_erp_integration', label: 'Intégration TMS/ERP', description: 'Connexion aux systèmes externes', plans: ['optiflow'] },
+      { key: 'multi_users', label: t("Multi-utilisateurs"), description: t("Plusieurs comptes utilisateurs"), plans: ['optiflow'] },
+      { key: 'multi_agency', label: t("Multi-agences"), description: t("Gestion de plusieurs agences"), plans: ['optiflow'] },
+      { key: 'company_invite_members', label: t("Inviter des membres"), description: t("Ajouter des collaborateurs"), plans: ['optiflow'] },
+      { key: 'company_data_sharing', label: t("Partage de données"), description: t("Données partagées entre membres"), plans: ['optiflow'] },
+      { key: 'realtime_notifications', label: t("Notifications temps réel"), description: t("Alertes instantanées"), plans: ['optiflow'] },
+      { key: 'tms_erp_integration', label: t("Intégration TMS/ERP"), description: t("Connexion aux systèmes externes"), plans: ['optiflow'] },
     ],
   },
 ] as const;
@@ -152,8 +153,8 @@ export function LicenseSyncSettings() {
   const handleSyncLicense = async () => {
     if (isOffline) {
       toast({
-        title: "Mode hors-ligne",
-        description: "Synchronisation impossible sans connexion internet",
+        title: t("Mode hors-ligne"),
+        description: t("Synchronisation impossible sans connexion internet"),
         variant: "destructive",
       });
       return;
@@ -170,14 +171,14 @@ export function LicenseSyncSettings() {
       setLastSync(new Date());
       
       toast({
-        title: "Licence synchronisée",
-        description: "Vos fonctionnalités ont été mises à jour",
+        title: t("Licence synchronisée"),
+        description: t("Vos fonctionnalités ont été mises à jour"),
       });
     } catch (error) {
       console.error('Sync error:', error);
       toast({
-        title: "Erreur de synchronisation",
-        description: "Impossible de synchroniser la licence",
+        title: t("Erreur de synchronisation"),
+        description: t("Impossible de synchroniser la licence"),
         variant: "destructive",
       });
     } finally {
@@ -188,8 +189,8 @@ export function LicenseSyncSettings() {
   const handleSyncAllCompanyUsers = async () => {
     if (isOffline) {
       toast({
-        title: "Mode hors-ligne",
-        description: "Synchronisation impossible sans connexion internet",
+        title: t("Mode hors-ligne"),
+        description: t("Synchronisation impossible sans connexion internet"),
         variant: "destructive",
       });
       return;
@@ -211,14 +212,14 @@ export function LicenseSyncSettings() {
       setLastSync(new Date());
       
       toast({
-        title: "Synchronisation entreprise",
+        title: t("Synchronisation entreprise"),
         description: `${data?.syncedCount || 0} utilisateurs notifiés de la mise à jour`,
       });
     } catch (error) {
       console.error('Company sync error:', error);
       toast({
-        title: "Erreur de synchronisation",
-        description: "Impossible de synchroniser l'entreprise",
+        title: t("Erreur de synchronisation"),
+        description: t("Impossible de synchroniser l'entreprise"),
         variant: "destructive",
       });
     } finally {
@@ -253,8 +254,8 @@ export function LicenseSyncSettings() {
       if (error) throw error;
 
       toast({
-        title: "Demande envoyée",
-        description: "Votre administrateur a été notifié de votre demande.",
+        title: t("Demande envoyée"),
+        description: t("Votre administrateur a été notifié de votre demande."),
       });
       
       setRequestDialogOpen(false);
@@ -263,7 +264,7 @@ export function LicenseSyncSettings() {
     } catch (err: any) {
       console.error('Error sending request:', err);
       toast({
-        title: "Erreur",
+        title: t("Erreur"),
         description: err.message || "Impossible d'envoyer la demande",
         variant: "destructive",
       });
@@ -272,7 +273,7 @@ export function LicenseSyncSettings() {
     }
   };
 
-  const getPlanBadge = () => <Badge className="bg-primary text-primary-foreground">OptiFlow</Badge>;
+  const getPlanBadge = () => <Badge className="bg-primary text-primary-foreground">{t("OptiFlow")}</Badge>;
 
   const isFeatureAvailable = (featurePlans: readonly string[]) => {
     return featurePlans.includes(planType);
@@ -304,8 +305,8 @@ export function LicenseSyncSettings() {
                 <Shield className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <CardTitle className="text-lg">Licence & Fonctionnalités</CardTitle>
-                <CardDescription>Synchronisez votre licence pour mettre à jour vos fonctionnalités</CardDescription>
+                <CardTitle className="text-lg">{t("Licence & Fonctionnalités")}</CardTitle>
+                <CardDescription>{t("Synchronisez votre licence pour mettre à jour vos fonctionnalités")}</CardDescription>
               </div>
             </div>
             {getPlanBadge()}
@@ -315,19 +316,19 @@ export function LicenseSyncSettings() {
           {/* License Info */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 bg-secondary/30 rounded-lg">
             <div>
-              <p className="text-xs text-muted-foreground">Email</p>
+              <p className="text-xs text-muted-foreground">{t("Email")}</p>
               <p className="font-medium truncate">{licenseData?.email || '-'}</p>
             </div>
             <div>
-              <p className="text-xs text-muted-foreground">Entreprise</p>
+              <p className="text-xs text-muted-foreground">{t("Entreprise")}</p>
               <p className="font-medium truncate">{licenseData?.companyName || '-'}</p>
             </div>
             <div>
-              <p className="text-xs text-muted-foreground">Forfait</p>
+              <p className="text-xs text-muted-foreground">{t("Forfait")}</p>
               <p className="font-medium capitalize">{planType}</p>
             </div>
             <div>
-              <p className="text-xs text-muted-foreground">Fonctionnalités</p>
+              <p className="text-xs text-muted-foreground">{t("Fonctionnalités")}</p>
               <p className="font-medium">{enabledFeatures} / {totalFeatures}</p>
             </div>
           </div>
@@ -336,7 +337,7 @@ export function LicenseSyncSettings() {
           {isOffline && (
             <div className="flex items-center gap-2 p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-amber-600">
               <AlertTriangle className="w-4 h-4" />
-              <span className="text-sm">Mode hors-ligne - Synchronisation impossible</span>
+              <span className="text-sm">{t("Mode hors-ligne - Synchronisation impossible")}</span>
             </div>
           )}
 
@@ -390,9 +391,9 @@ export function LicenseSyncSettings() {
               <Sparkles className="w-5 h-5 text-primary" />
             </div>
             <div>
-              <CardTitle className="text-lg">Liste des fonctionnalités</CardTitle>
+              <CardTitle className="text-lg">{t("Liste des fonctionnalités")}</CardTitle>
               <CardDescription>
-                Toutes les fonctionnalités disponibles selon votre forfait
+                {t("Toutes les fonctionnalités disponibles selon votre forfait")}
               </CardDescription>
             </div>
           </div>
@@ -402,15 +403,15 @@ export function LicenseSyncSettings() {
           <div className="flex flex-wrap gap-4 p-3 bg-secondary/30 rounded-lg text-xs">
             <div className="flex items-center gap-1.5">
               <Check className="w-3.5 h-3.5 text-success" />
-              <span>Activé</span>
+              <span>{t("Activé")}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <Lock className="w-3.5 h-3.5 text-amber-500" />
-              <span>Désactivé par admin</span>
+              <span>{t("Désactivé par admin")}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <X className="w-3.5 h-3.5 text-muted-foreground" />
-              <span>Non inclus dans le forfait</span>
+              <span>{t("Non inclus dans le forfait")}</span>
             </div>
           </div>
 
@@ -461,12 +462,12 @@ export function LicenseSyncSettings() {
                                 <span className="font-medium text-sm">{feature.label}</span>
                                 {false && (
                                   <Badge className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-[10px] px-1.5 py-0">
-                                    Entreprise
+                                    {t("Entreprise")}
                                   </Badge>
                                 )}
                                 {false && (
                                   <Badge variant="outline" className="text-[10px] px-1.5 py-0">
-                                    Pro+
+                                    {t("Pro+")}
                                   </Badge>
                                 )}
                               </div>
@@ -493,7 +494,7 @@ export function LicenseSyncSettings() {
                                     }}
                                   >
                                     <Send className="w-3 h-3" />
-                                    Demander
+                                    {t("Demander")}
                                   </Button>
                                   <Lock className="w-4 h-4 text-amber-500" />
                                 </div>
@@ -522,10 +523,10 @@ export function LicenseSyncSettings() {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Send className="w-5 h-5 text-primary" />
-              Demander l'accès
+              {t("Demander l'accès")}
             </DialogTitle>
             <DialogDescription>
-              Envoyez une demande à votre administrateur pour activer cette fonctionnalité.
+              {t("Envoyez une demande à votre administrateur pour activer cette fonctionnalité.")}
             </DialogDescription>
           </DialogHeader>
           
@@ -533,7 +534,7 @@ export function LicenseSyncSettings() {
             {selectedFeatureForRequest && (
               <div className="p-3 rounded-lg bg-primary/5 border border-primary/20">
                 <p className="text-sm font-medium text-primary">
-                  Fonctionnalité demandée
+                  {t("Fonctionnalité demandée")}
                 </p>
                 <p className="text-sm text-foreground mt-1">
                   {selectedFeatureForRequest.label}
@@ -542,10 +543,10 @@ export function LicenseSyncSettings() {
             )}
             
             <div className="space-y-2">
-              <Label htmlFor="request-message">Message (optionnel)</Label>
+              <Label htmlFor="request-message">{t("Message (optionnel)")}</Label>
               <Textarea
                 id="request-message"
-                placeholder="Expliquez pourquoi vous avez besoin de cette fonctionnalité..."
+                placeholder={t("Expliquez pourquoi vous avez besoin de cette fonctionnalité...")}
                 value={requestMessage}
                 onChange={(e) => setRequestMessage(e.target.value)}
                 rows={3}
@@ -569,12 +570,12 @@ export function LicenseSyncSettings() {
               {sendingRequest ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  Envoi...
+                  {t("Envoi...")}
                 </>
               ) : (
                 <>
                   <Send className="w-4 h-4" />
-                  Envoyer la demande
+                  {t("Envoyer la demande")}
                 </>
               )}
             </Button>

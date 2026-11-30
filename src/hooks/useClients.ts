@@ -7,6 +7,7 @@ import type { LocalClient, LocalClientAddress } from '@/types/local';
 import { generateId } from '@/types/local';
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import { useLicenseContext, getLicenseId } from '@/context/LicenseContext';
+import { t } from '@/lib/i18n';
 
 // Extended client with creator info
 export interface ClientWithCreator extends LocalClient {
@@ -123,7 +124,7 @@ export function useClients() {
       }
     } catch (error) {
       console.error('Error fetching clients:', error);
-      toast.error('Erreur lors du chargement des clients');
+      toast.error(t("Erreur lors du chargement des clients"));
     } finally {
       setLoading(false);
     }
@@ -163,7 +164,7 @@ export function useClients() {
       
       if (!uid || !lid) {
         if (!options?.silent) {
-          toast.error('Veuillez vous reconnecter');
+          toast.error(t("Veuillez vous reconnecter"));
         }
         console.error('[useClients] createClient: no authUserId or licenseId');
         return null;
@@ -218,13 +219,13 @@ export function useClients() {
       setClients(prev => [newClient, ...prev]);
       clientsRef.current = [newClient, ...clientsRef.current];
       if (!options?.silent) {
-        toast.success('Client ajouté');
+        toast.success(t("Client ajouté"));
       }
       return newClient;
     } catch (error) {
       console.error('Error creating client:', error);
       if (!options?.silent) {
-        toast.error('Erreur lors de la création');
+        toast.error(t("Erreur lors de la création"));
       }
       return null;
     }
@@ -245,11 +246,11 @@ export function useClients() {
       setClients(prev => prev.map(c => 
         c.id === id ? { ...c, ...updates, updated_at: new Date().toISOString() } : c
       ));
-      toast.success('Client mis à jour');
+      toast.success(t("Client mis à jour"));
       return true;
     } catch (error) {
       console.error('Error updating client:', error);
-      toast.error('Erreur lors de la mise à jour');
+      toast.error(t("Erreur lors de la mise à jour"));
       return false;
     }
   }, []);
@@ -265,11 +266,11 @@ export function useClients() {
 
       setClients(prev => prev.filter(c => c.id !== id));
       setAddresses(prev => prev.filter(a => a.client_id !== id));
-      toast.success('Client supprimé');
+      toast.success(t("Client supprimé"));
       return true;
     } catch (error) {
       console.error('Error deleting client:', error);
-      toast.error('Erreur lors de la suppression');
+      toast.error(t("Erreur lors de la suppression"));
       return false;
     }
   }, []);

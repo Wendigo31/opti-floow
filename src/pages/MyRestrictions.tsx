@@ -18,41 +18,42 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { useLicense } from '@/hooks/useLicense';
 import { toast } from 'sonner';
+import { t } from '@/lib/i18n';
 
 // Feature labels for display
 const FEATURE_LABELS: Record<string, { label: string; description: string; category: string }> = {
   // Navigation
-  page_dashboard: { label: 'Tableau de bord', description: 'Accès à la page tableau de bord analytique', category: 'Navigation' },
-  page_calculator: { label: 'Calculateur', description: 'Accès au calculateur de rentabilité', category: 'Navigation' },
-  page_itinerary: { label: 'Itinéraire', description: 'Accès à la planification d\'itinéraire', category: 'Navigation' },
-  page_tours: { label: 'Tournées', description: 'Accès à la gestion des tournées', category: 'Navigation' },
-  page_clients: { label: 'Clients', description: 'Accès à la gestion des clients', category: 'Navigation' },
-  page_vehicles: { label: 'Véhicules', description: 'Accès à la gestion de la flotte', category: 'Navigation' },
-  page_drivers: { label: 'Conducteurs', description: 'Accès à la gestion des conducteurs', category: 'Navigation' },
-  page_charges: { label: 'Charges', description: 'Accès à la gestion des charges', category: 'Navigation' },
-  page_forecast: { label: 'Prévisionnel', description: 'Accès aux prévisions financières', category: 'Navigation' },
-  page_ai_analysis: { label: 'Analyse IA', description: 'Accès à l\'analyse par intelligence artificielle', category: 'Navigation' },
-  page_settings: { label: 'Paramètres', description: 'Accès aux paramètres de l\'application', category: 'Navigation' },
+  page_dashboard: { label: t("Tableau de bord"), description: t("Accès à la page tableau de bord analytique"), category: 'Navigation' },
+  page_calculator: { label: t("Calculateur"), description: t("Accès au calculateur de rentabilité"), category: 'Navigation' },
+  page_itinerary: { label: t("Itinéraire"), description: 'Accès à la planification d\'itinéraire', category: 'Navigation' },
+  page_tours: { label: t("Tournées"), description: t("Accès à la gestion des tournées"), category: 'Navigation' },
+  page_clients: { label: t("Clients"), description: t("Accès à la gestion des clients"), category: 'Navigation' },
+  page_vehicles: { label: t("Véhicules"), description: t("Accès à la gestion de la flotte"), category: 'Navigation' },
+  page_drivers: { label: t("Conducteurs"), description: t("Accès à la gestion des conducteurs"), category: 'Navigation' },
+  page_charges: { label: t("Charges"), description: t("Accès à la gestion des charges"), category: 'Navigation' },
+  page_forecast: { label: t("Prévisionnel"), description: t("Accès aux prévisions financières"), category: 'Navigation' },
+  page_ai_analysis: { label: t("Analyse IA"), description: 'Accès à l\'analyse par intelligence artificielle', category: 'Navigation' },
+  page_settings: { label: t("Paramètres"), description: 'Accès aux paramètres de l\'application', category: 'Navigation' },
   
   // Fonctionnalités IA
-  ai_optimization: { label: 'Optimisation IA', description: 'Optimisation des trajets par IA', category: 'Intelligence Artificielle' },
-  ai_pdf_analysis: { label: 'Analyse PDF IA', description: 'Analyse de documents par IA', category: 'Intelligence Artificielle' },
+  ai_optimization: { label: t("Optimisation IA"), description: t("Optimisation des trajets par IA"), category: 'Intelligence Artificielle' },
+  ai_pdf_analysis: { label: t("Analyse PDF IA"), description: t("Analyse de documents par IA"), category: 'Intelligence Artificielle' },
   
   // Export
-  btn_export_pdf: { label: 'Export PDF', description: 'Exporter les données en PDF', category: 'Export' },
-  btn_export_excel: { label: 'Export Excel', description: 'Exporter les données en Excel', category: 'Export' },
+  btn_export_pdf: { label: t("Export PDF"), description: t("Exporter les données en PDF"), category: 'Export' },
+  btn_export_excel: { label: t("Export Excel"), description: t("Exporter les données en Excel"), category: 'Export' },
   
   // Autres fonctionnalités
-  multi_drivers: { label: 'Multi-conducteurs', description: 'Gérer plusieurs conducteurs', category: 'Fonctionnalités' },
-  multi_users: { label: 'Multi-utilisateurs', description: 'Plusieurs utilisateurs par société', category: 'Fonctionnalités' },
-  saved_tours: { label: 'Tournées sauvegardées', description: 'Sauvegarder et réutiliser des tournées', category: 'Fonctionnalités' },
-  client_analysis: { label: 'Analyse clients', description: 'Analyser la rentabilité par client', category: 'Fonctionnalités' },
-  forecast: { label: 'Prévisionnel', description: 'Prévisions financières détaillées', category: 'Fonctionnalités' },
+  multi_drivers: { label: t("Multi-conducteurs"), description: t("Gérer plusieurs conducteurs"), category: 'Fonctionnalités' },
+  multi_users: { label: t("Multi-utilisateurs"), description: t("Plusieurs utilisateurs par société"), category: 'Fonctionnalités' },
+  saved_tours: { label: t("Tournées sauvegardées"), description: t("Sauvegarder et réutiliser des tournées"), category: 'Fonctionnalités' },
+  client_analysis: { label: t("Analyse clients"), description: t("Analyser la rentabilité par client"), category: 'Fonctionnalités' },
+  forecast: { label: t("Prévisionnel"), description: t("Prévisions financières détaillées"), category: 'Fonctionnalités' },
   
   // Gestion société
-  company_invite_members: { label: 'Inviter des membres', description: 'Inviter de nouveaux membres', category: 'Gestion d\'équipe' },
-  company_remove_members: { label: 'Supprimer des membres', description: 'Retirer des membres de l\'équipe', category: 'Gestion d\'équipe' },
-  company_change_roles: { label: 'Modifier les rôles', description: 'Changer les rôles des membres', category: 'Gestion d\'équipe' },
+  company_invite_members: { label: t("Inviter des membres"), description: t("Inviter de nouveaux membres"), category: 'Gestion d\'équipe' },
+  company_remove_members: { label: t("Supprimer des membres"), description: 'Retirer des membres de l\'équipe', category: 'Gestion d\'équipe' },
+  company_change_roles: { label: t("Modifier les rôles"), description: t("Changer les rôles des membres"), category: 'Gestion d\'équipe' },
   company_view_activity: { label: 'Voir l\'activité', description: 'Consulter l\'historique d\'activité', category: 'Gestion d\'équipe' },
 };
 
@@ -69,7 +70,7 @@ export default function MyRestrictions() {
   const groupedRestrictions = restrictedFeatures.reduce((acc, restriction) => {
     const featureInfo = FEATURE_LABELS[restriction.feature_key] || {
       label: restriction.feature_key.replace(/_/g, ' '),
-      description: 'Fonctionnalité restreinte',
+      description: t("Fonctionnalité restreinte"),
       category: 'Autres'
     };
     
@@ -93,7 +94,7 @@ export default function MyRestrictions() {
 
   const handleSendRequest = async () => {
     if (selectedFeatures.length === 0) {
-      toast.error('Sélectionnez au moins une fonctionnalité');
+      toast.error(t("Sélectionnez au moins une fonctionnalité"));
       return;
     }
 
@@ -108,8 +109,8 @@ export default function MyRestrictions() {
       if (error) throw error;
 
       setSent(true);
-      toast.success('Demande envoyée', {
-        description: 'Votre administrateur a été notifié de votre demande.'
+      toast.success(t("Demande envoyée"), {
+        description: t("Votre administrateur a été notifié de votre demande.")
       });
 
       // Reset after success
@@ -120,7 +121,7 @@ export default function MyRestrictions() {
       }, 3000);
     } catch (err: any) {
       console.error('Error sending request:', err);
-      toast.error('Erreur', {
+      toast.error(t("Erreur"), {
         description: err.message || 'Impossible d\'envoyer la demande'
       });
     }
@@ -150,9 +151,9 @@ export default function MyRestrictions() {
                 <CheckCircle className="w-6 h-6 text-success" />
               </div>
               <div>
-                <h3 className="font-semibold text-foreground">Aucune restriction</h3>
+                <h3 className="font-semibold text-foreground">{t("Aucune restriction")}</h3>
                 <p className="text-sm text-muted-foreground">
-                  Vous avez accès à toutes les fonctionnalités de votre forfait.
+                  {t("Vous avez accès à toutes les fonctionnalités de votre forfait.")}
                 </p>
               </div>
             </div>
@@ -169,7 +170,7 @@ export default function MyRestrictions() {
                   Fonctionnalités restreintes ({restrictedFeatures.length})
                 </CardTitle>
                 <CardDescription>
-                  Ces fonctionnalités ont été désactivées par votre administrateur
+                  {t("Ces fonctionnalités ont été désactivées par votre administrateur")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -205,7 +206,7 @@ export default function MyRestrictions() {
                             </div>
                             {selectedFeatures.includes(feature.key) && (
                               <Badge variant="default" className="bg-primary">
-                                Sélectionné
+                                {t("Sélectionné")}
                               </Badge>
                             )}
                           </div>
@@ -224,10 +225,10 @@ export default function MyRestrictions() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <MessageSquare className="w-5 h-5 text-primary" />
-                  Demander un accès
+                  {t("Demander un accès")}
                 </CardTitle>
                 <CardDescription>
-                  Sélectionnez les fonctionnalités et envoyez une demande à votre administrateur
+                  {t("Sélectionnez les fonctionnalités et envoyez une demande à votre administrateur")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -247,10 +248,10 @@ export default function MyRestrictions() {
                 )}
 
                 <div className="space-y-2">
-                  <Label htmlFor="message">Message (optionnel)</Label>
+                  <Label htmlFor="message">{t("Message (optionnel)")}</Label>
                   <Textarea
                     id="message"
-                    placeholder="Expliquez pourquoi vous avez besoin de ces fonctionnalités..."
+                    placeholder={t("Expliquez pourquoi vous avez besoin de ces fonctionnalités...")}
                     value={requestMessage}
                     onChange={(e) => setRequestMessage(e.target.value)}
                     rows={4}
@@ -265,17 +266,17 @@ export default function MyRestrictions() {
                   {sending ? (
                     <>
                       <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Envoi en cours...
+                      {t("Envoi en cours...")}
                     </>
                   ) : sent ? (
                     <>
                       <CheckCircle className="w-4 h-4 mr-2" />
-                      Demande envoyée !
+                      {t("Demande envoyée !")}
                     </>
                   ) : (
                     <>
                       <Send className="w-4 h-4 mr-2" />
-                      Envoyer la demande
+                      {t("Envoyer la demande")}
                     </>
                   )}
                 </Button>
@@ -288,12 +289,12 @@ export default function MyRestrictions() {
                 <div className="flex gap-3">
                   <Info className="w-5 h-5 text-muted-foreground flex-shrink-0 mt-0.5" />
                   <div className="text-sm text-muted-foreground">
-                    <p className="font-medium text-foreground mb-1">Comment ça fonctionne ?</p>
+                    <p className="font-medium text-foreground mb-1">{t("Comment ça fonctionne ?")}</p>
                     <ul className="space-y-1 list-disc list-inside">
-                      <li>Sélectionnez les fonctionnalités souhaitées</li>
-                      <li>Ajoutez un message explicatif (optionnel)</li>
-                      <li>Votre administrateur recevra une notification</li>
-                      <li>Il pourra activer les fonctionnalités depuis son panneau</li>
+                      <li>{t("Sélectionnez les fonctionnalités souhaitées")}</li>
+                      <li>{t("Ajoutez un message explicatif (optionnel)")}</li>
+                      <li>{t("Votre administrateur recevra une notification")}</li>
+                      <li>{t("Il pourra activer les fonctionnalités depuis son panneau")}</li>
                     </ul>
                   </div>
                 </div>

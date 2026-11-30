@@ -5,6 +5,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import type { Driver } from '@/types';
+import { t } from '@/lib/i18n';
 
 type ContractFilter = 'all' | 'cdi' | 'cdd' | 'interim' | 'autre' | 'joker';
 
@@ -17,12 +18,12 @@ interface DriverSearchSelectProps {
 }
 
 const CONTRACT_FILTERS: { key: ContractFilter; label: string }[] = [
-  { key: 'all', label: 'Tous' },
-  { key: 'cdi', label: 'CDI' },
-  { key: 'cdd', label: 'CDD' },
-  { key: 'interim', label: 'Intérim' },
-  { key: 'joker', label: 'Joker' },
-  { key: 'autre', label: 'Autre' },
+  { key: 'all', label: t("Tous") },
+  { key: 'cdi', label: t("CDI") },
+  { key: 'cdd', label: t("CDD") },
+  { key: 'interim', label: t("Intérim") },
+  { key: 'joker', label: t("Joker") },
+  { key: 'autre', label: t("Autre") },
 ];
 
 export function DriverSearchSelect({
@@ -126,7 +127,7 @@ export function DriverSearchSelect({
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
             <Input
               ref={inputRef}
-              placeholder="Rechercher un conducteur..."
+              placeholder={t("Rechercher un conducteur...")}
               value={search}
               onChange={e => setSearch(e.target.value)}
               className="pl-8 h-8 text-sm"
@@ -165,12 +166,12 @@ export function DriverSearchSelect({
             onClick={() => { onChange(''); setOpen(false); }}
           >
             <Check className={cn("h-3.5 w-3.5", value ? "opacity-0" : "opacity-100")} />
-            <span className="text-muted-foreground">Aucun</span>
+            <span className="text-muted-foreground">{t("Aucun")}</span>
           </button>
 
           {filteredDrivers.length === 0 ? (
             <div className="py-4 text-center text-sm text-muted-foreground">
-              Aucun conducteur trouvé
+              {t("Aucun conducteur trouvé")}
             </div>
           ) : (
             filteredDrivers.map(d => {

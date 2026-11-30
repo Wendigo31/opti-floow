@@ -33,6 +33,7 @@ import { exportTourDetailedPDF, exportMissionOrderPDF } from '@/utils/tourPdfExp
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import type { SavedTour } from '@/types/savedTour';
+import { t } from '@/lib/i18n';
 
 interface ToursListProps {
   onExportPDF?: (tour: SavedTour) => void;
@@ -90,7 +91,7 @@ export function ToursList({ onExportPDF, onLoadTour, clientFilter }: ToursListPr
         <Input
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          placeholder="Rechercher une tournée..."
+          placeholder={t("Rechercher une tournée...")}
           className="pl-10"
         />
       </div>
@@ -101,7 +102,7 @@ export function ToursList({ onExportPDF, onLoadTour, clientFilter }: ToursListPr
           {filteredTours.length === 0 ? (
             <div className="text-center py-12 text-muted-foreground">
               <Folder className="w-12 h-12 mx-auto mb-3 opacity-50" />
-              <p>Aucune tournée sauvegardée</p>
+              <p>{t("Aucune tournée sauvegardée")}</p>
             </div>
           ) : (
             filteredTours.map((tour) => (
@@ -158,19 +159,19 @@ export function ToursList({ onExportPDF, onLoadTour, clientFilter }: ToursListPr
                     <div className="mt-4 pt-4 border-t border-border space-y-3 animate-fade-in">
                       <div className="grid grid-cols-2 gap-3 text-sm">
                         <div>
-                          <p className="text-muted-foreground">Carburant</p>
+                          <p className="text-muted-foreground">{t("Carburant")}</p>
                           <p>{formatCurrency(tour.fuel_cost)}</p>
                         </div>
                         <div>
-                          <p className="text-muted-foreground">Péages</p>
+                          <p className="text-muted-foreground">{t("Péages")}</p>
                           <p>{formatCurrency(tour.toll_cost)}</p>
                         </div>
                         <div>
-                          <p className="text-muted-foreground">Conducteur</p>
+                          <p className="text-muted-foreground">{t("Conducteur")}</p>
                           <p>{formatCurrency(tour.driver_cost)}</p>
                         </div>
                         <div>
-                          <p className="text-muted-foreground">Structure</p>
+                          <p className="text-muted-foreground">{t("Structure")}</p>
                           <p>{formatCurrency(tour.structure_cost)}</p>
                         </div>
                       </div>
@@ -195,7 +196,7 @@ export function ToursList({ onExportPDF, onLoadTour, clientFilter }: ToursListPr
                       <div className="flex items-center gap-2 pt-2">
                         {onLoadTour && (
                           <Button size="sm" onClick={() => onLoadTour(tour)}>
-                            Charger
+                            {t("Charger")}
                           </Button>
                         )}
                         <Button
@@ -204,7 +205,7 @@ export function ToursList({ onExportPDF, onLoadTour, clientFilter }: ToursListPr
                           onClick={() => onExportPDF ? onExportPDF(tour) : exportTourDetailedPDF(tour, { includeAIAnalysis: false, realCost: realCosts.get(tour.id) })}
                         >
                           <FileText className="w-4 h-4 mr-1" />
-                          PDF complet
+                          {t("PDF complet")}
                         </Button>
                         {tour.mission_order && (
                           <Button
@@ -213,7 +214,7 @@ export function ToursList({ onExportPDF, onLoadTour, clientFilter }: ToursListPr
                             onClick={() => exportMissionOrderPDF(tour)}
                           >
                             <FileText className="w-4 h-4 mr-1" />
-                            ODM PDF
+                            {t("ODM PDF")}
                           </Button>
                         )}
                         <Button
@@ -237,14 +238,14 @@ export function ToursList({ onExportPDF, onLoadTour, clientFilter }: ToursListPr
       <AlertDialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Supprimer la tournée ?</AlertDialogTitle>
+            <AlertDialogTitle>{t("Supprimer la tournée ?")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Cette action est irréversible. La tournée sera définitivement supprimée.
+              {t("Cette action est irréversible. La tournée sera définitivement supprimée.")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Annuler</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete}>Supprimer</AlertDialogAction>
+            <AlertDialogCancel>{t("Annuler")}</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDelete}>{t("Supprimer")}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

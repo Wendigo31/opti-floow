@@ -5,6 +5,7 @@ import type { TablesUpdate, Json } from '@/integrations/supabase/types';
 import type { FixedCharge } from '@/types';
 import { toast } from 'sonner';
 import { useLicenseContext } from '@/context/LicenseContext';
+import { t } from '@/lib/i18n';
 
 export interface ChargePreset {
   id: string;
@@ -91,7 +92,7 @@ export function useChargePresets() {
     try {
       if (!authUserId || !licenseId) {
         if (!contextLoading) {
-          toast.error('Session non initialisée. Veuillez recharger la page.');
+          toast.error(t("Session non initialisée. Veuillez recharger la page."));
         }
         return false;
       }
@@ -110,12 +111,12 @@ export function useChargePresets() {
 
       if (error) throw error;
 
-      toast.success('Preset créé avec succès');
+      toast.success(t("Preset créé avec succès"));
       await fetchPresets();
       return true;
     } catch (error) {
       console.error('Error creating preset:', error);
-      toast.error('Erreur lors de la création du preset');
+      toast.error(t("Erreur lors de la création du preset"));
       return false;
     }
   }, [authUserId, licenseId, contextLoading, fetchPresets]);
@@ -137,12 +138,12 @@ export function useChargePresets() {
 
       if (error) throw error;
 
-      toast.success('Preset mis à jour');
+      toast.success(t("Preset mis à jour"));
       await fetchPresets();
       return true;
     } catch (error) {
       console.error('Error updating preset:', error);
-      toast.error('Erreur lors de la mise à jour');
+      toast.error(t("Erreur lors de la mise à jour"));
       return false;
     }
   }, [fetchPresets]);
@@ -156,12 +157,12 @@ export function useChargePresets() {
 
       if (error) throw error;
 
-      toast.success('Preset supprimé');
+      toast.success(t("Preset supprimé"));
       await fetchPresets();
       return true;
     } catch (error) {
       console.error('Error deleting preset:', error);
-      toast.error('Erreur lors de la suppression');
+      toast.error(t("Erreur lors de la suppression"));
       return false;
     }
   }, [fetchPresets]);

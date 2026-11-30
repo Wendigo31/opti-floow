@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import type { FixedCharge } from '@/types';
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import { useLicenseContext } from '@/context/LicenseContext';
+import { t } from '@/lib/i18n';
 
 const CACHE_KEY = 'optiflow_charges_cache';
 
@@ -66,7 +67,7 @@ export function useCloudCharges() {
       const cached = getCachedCharges();
       if (cached.length > 0) {
         setCharges(cached);
-        toast.warning('Mode hors-ligne : données du cache');
+        toast.warning(t("Mode hors-ligne : données du cache"));
       }
     } finally {
       setLoading(false);
@@ -141,7 +142,7 @@ export function useCloudCharges() {
     try {
       if (!authUserId || !licenseId) {
         if (!contextLoading) {
-          toast.error('Session non initialisée. Veuillez recharger la page.');
+          toast.error(t("Session non initialisée. Veuillez recharger la page."));
         }
         return false;
       }
@@ -167,11 +168,11 @@ export function useCloudCharges() {
         setCachedCharges(updated);
         return updated;
       });
-      if (!opts?.silent) toast.success('Charge ajoutée');
+      if (!opts?.silent) toast.success(t("Charge ajoutée"));
       return true;
     } catch (error) {
       console.error('Error creating charge:', error);
-      toast.error('Erreur lors de la création');
+      toast.error(t("Erreur lors de la création"));
       return false;
     }
   }, [authUserId, licenseId, contextLoading]);
@@ -180,7 +181,7 @@ export function useCloudCharges() {
     try {
       if (!licenseId) {
         if (!contextLoading) {
-          toast.error('Session non initialisée. Veuillez recharger la page.');
+          toast.error(t("Session non initialisée. Veuillez recharger la page."));
         }
         return false;
       }
@@ -206,24 +207,24 @@ export function useCloudCharges() {
         setCachedCharges(updated);
         return updated;
       });
-      toast.success('Charge mise à jour');
+      toast.success(t("Charge mise à jour"));
       return true;
     } catch (error) {
       console.error('Error updating charge:', error);
-      toast.error('Erreur lors de la mise à jour');
+      toast.error(t("Erreur lors de la mise à jour"));
       return false;
     }
   }, [licenseId, contextLoading]);
 
   const deleteCharge = useCallback(async (id: string): Promise<boolean> => {
     if (id === 'optigroup-abonnement') {
-      toast.info("L'abonnement OptiGroup reste dans vos charges fixes : il est mis à jour automatiquement.");
+      toast.info(t("L'abonnement OptiGroup reste dans vos charges fixes : il est mis à jour automatiquement."));
       return false;
     }
     try {
       if (!licenseId) {
         if (!contextLoading) {
-          toast.error('Session non initialisée. Veuillez recharger la page.');
+          toast.error(t("Session non initialisée. Veuillez recharger la page."));
         }
         return false;
       }
@@ -241,11 +242,11 @@ export function useCloudCharges() {
         setCachedCharges(updated);
         return updated;
       });
-      toast.success('Charge supprimée');
+      toast.success(t("Charge supprimée"));
       return true;
     } catch (error) {
       console.error('Error deleting charge:', error);
-      toast.error('Erreur lors de la suppression');
+      toast.error(t("Erreur lors de la suppression"));
       return false;
     }
   }, [licenseId, contextLoading]);

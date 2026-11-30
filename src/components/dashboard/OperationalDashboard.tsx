@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { useCloudVehicles } from '@/hooks/useCloudVehicles';
+import { t } from '@/lib/i18n';
 
 /**
  * OperationalDashboard - A simplified dashboard for exploitation/member roles
@@ -125,8 +126,8 @@ export function OperationalDashboard() {
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Tableau de bord</h1>
-          <p className="text-muted-foreground mt-1">Vue opérationnelle • Données d'exploitation</p>
+          <h1 className="text-3xl font-bold text-foreground">{t("Tableau de bord")}</h1>
+          <p className="text-muted-foreground mt-1">{t("Vue opérationnelle • Données d'exploitation")}</p>
         </div>
         <div className="flex items-center gap-2">
           <Badge variant="outline" className="gap-1 px-3 py-1">
@@ -141,7 +142,7 @@ export function OperationalDashboard() {
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
             <Filter className="w-4 h-4 text-muted-foreground" />
-            <span className="text-sm font-medium text-foreground">Filtres</span>
+            <span className="text-sm font-medium text-foreground">{t("Filtres")}</span>
           </div>
           
           {/* Period Filter */}
@@ -154,10 +155,10 @@ export function OperationalDashboard() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="week">7 derniers jours</SelectItem>
-                <SelectItem value="month">30 derniers jours</SelectItem>
-                <SelectItem value="quarter">3 derniers mois</SelectItem>
-                <SelectItem value="year">12 derniers mois</SelectItem>
+                <SelectItem value="week">{t("7 derniers jours")}</SelectItem>
+                <SelectItem value="month">{t("30 derniers jours")}</SelectItem>
+                <SelectItem value="quarter">{t("3 derniers mois")}</SelectItem>
+                <SelectItem value="year">{t("12 derniers mois")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -169,10 +170,10 @@ export function OperationalDashboard() {
               onValueChange={(value) => setSelectedClientId(value === "all" ? null : value)}
             >
               <SelectTrigger className="w-full">
-                <SelectValue placeholder="Tous les clients" />
+                <SelectValue placeholder={t("Tous les clients")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">Tous les clients</SelectItem>
+                <SelectItem value="all">{t("Tous les clients")}</SelectItem>
                 {clients.map((client) => (
                   <SelectItem key={client.id} value={client.id}>
                     {client.company || client.name}
@@ -186,7 +187,7 @@ export function OperationalDashboard() {
           {hasActiveFilters && (
             <Button variant="ghost" size="sm" onClick={clearFilters} className="text-muted-foreground hover:text-destructive">
               <X className="w-4 h-4 mr-1" />
-              Effacer
+              {t("Effacer")}
             </Button>
           )}
         </div>
@@ -195,7 +196,7 @@ export function OperationalDashboard() {
       {/* KPI Cards - Operational metrics only */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         <StatCard 
-          title="Distance Totale" 
+          title={t("Distance Totale")} 
           value={formatDistance(stats.totalDistance)} 
           subtitle={`Sur ${stats.totalTrips} trajet${stats.totalTrips > 1 ? 's' : ''}`}
           icon={<Route className="w-6 h-6" />} 
@@ -203,7 +204,7 @@ export function OperationalDashboard() {
           delay={100} 
         />
         <StatCard 
-          title="Tournées Planifiées" 
+          title={t("Tournées Planifiées")} 
           value={stats.totalTours} 
           subtitle="Tournées enregistrées"
           icon={<MapPin className="w-6 h-6" />} 
@@ -211,7 +212,7 @@ export function OperationalDashboard() {
           delay={200} 
         />
         <StatCard 
-          title="Clients Actifs" 
+          title={t("Clients Actifs")} 
           value={stats.activeClients} 
           subtitle={`Sur ${clients.length} clients au total`}
           icon={<Users className="w-6 h-6" />} 
@@ -219,7 +220,7 @@ export function OperationalDashboard() {
           delay={300} 
         />
         <StatCard 
-          title="Véhicules Actifs" 
+          title={t("Véhicules Actifs")} 
           value={stats.activeVehicles} 
           subtitle="Véhicules en service"
           icon={<Truck className="w-6 h-6" />} 
@@ -236,11 +237,11 @@ export function OperationalDashboard() {
               <TrendingUp className="w-5 h-5 text-primary" />
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Distance moyenne</p>
+              <p className="text-sm text-muted-foreground">{t("Distance moyenne")}</p>
               <p className="text-2xl font-bold text-foreground">{formatDistance(stats.avgDistancePerTrip)}</p>
             </div>
           </div>
-          <p className="text-xs text-muted-foreground">Par trajet effectué</p>
+          <p className="text-xs text-muted-foreground">{t("Par trajet effectué")}</p>
         </div>
         
         <div className="glass-card p-6">
@@ -249,11 +250,11 @@ export function OperationalDashboard() {
               <Clock className="w-5 h-5 text-success" />
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Temps total</p>
+              <p className="text-sm text-muted-foreground">{t("Temps total")}</p>
               <p className="text-2xl font-bold text-foreground">{formatDuration(stats.totalDuration)}</p>
             </div>
           </div>
-          <p className="text-xs text-muted-foreground">Durée cumulée des trajets</p>
+          <p className="text-xs text-muted-foreground">{t("Durée cumulée des trajets")}</p>
         </div>
         
         <div className="glass-card p-6">
@@ -262,18 +263,18 @@ export function OperationalDashboard() {
               <Package className="w-5 h-5 text-warning" />
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Fréquence</p>
+              <p className="text-sm text-muted-foreground">{t("Fréquence")}</p>
               <p className="text-2xl font-bold text-foreground">{stats.tripsPerDay.toFixed(1)}</p>
             </div>
           </div>
-          <p className="text-xs text-muted-foreground">Trajets par jour en moyenne</p>
+          <p className="text-xs text-muted-foreground">{t("Trajets par jour en moyenne")}</p>
         </div>
       </div>
 
       {/* Recent Activity */}
       <div className="glass-card p-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold text-foreground">Activité Récente</h3>
+          <h3 className="text-lg font-semibold text-foreground">{t("Activité Récente")}</h3>
           <Badge variant="outline">{recentTours.length} tournée{recentTours.length > 1 ? 's' : ''}</Badge>
         </div>
         
@@ -310,7 +311,7 @@ export function OperationalDashboard() {
         ) : (
           <div className="text-center py-8">
             <MapPin className="w-12 h-12 text-muted-foreground mx-auto mb-3" />
-            <p className="text-muted-foreground">Aucune tournée récente</p>
+            <p className="text-muted-foreground">{t("Aucune tournée récente")}</p>
           </div>
         )}
       </div>
@@ -322,10 +323,9 @@ export function OperationalDashboard() {
             <Users className="w-4 h-4 text-primary" />
           </div>
           <div>
-            <p className="font-medium text-foreground text-sm">Vue Exploitation</p>
+            <p className="font-medium text-foreground text-sm">{t("Vue Exploitation")}</p>
             <p className="text-xs text-muted-foreground mt-1">
-              Cette vue affiche les données opérationnelles. Pour accéder aux informations financières 
-              (coûts, marges, bénéfices), veuillez contacter un utilisateur avec le rôle Direction.
+              {t("Cette vue affiche les données opérationnelles. Pour accéder aux informations financières (coûts, marges, bénéfices), veuillez contacter un utilisateur avec le rôle Direction.")}
             </p>
           </div>
         </div>

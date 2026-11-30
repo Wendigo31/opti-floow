@@ -32,6 +32,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { t } from '@/lib/i18n';
 
 export function TeamManagement() {
   const { toast } = useToast();
@@ -89,8 +90,8 @@ export function TeamManagement() {
   const handleAddMember = async () => {
     if (!memberEmail.trim()) {
       toast({
-        title: 'Email requis',
-        description: 'Veuillez entrer une adresse email',
+        title: t("Email requis"),
+        description: t("Veuillez entrer une adresse email"),
         variant: 'destructive',
       });
       return;
@@ -98,7 +99,7 @@ export function TeamManagement() {
 
     if (!memberDisplayName.trim()) {
       toast({
-        title: 'Nom requis',
+        title: t("Nom requis"),
         description: 'Veuillez entrer le nom et prénom de l\'utilisateur',
         variant: 'destructive',
       });
@@ -111,7 +112,7 @@ export function TeamManagement() {
 
     if (result.success) {
       toast({
-        title: 'Membre ajouté',
+        title: t("Membre ajouté"),
         description: `${memberDisplayName || memberEmail} a été ajouté à l'équipe`,
       });
       setMemberEmail('');
@@ -119,7 +120,7 @@ export function TeamManagement() {
       setMemberRole('exploitation');
     } else {
       toast({
-        title: 'Erreur',
+        title: t("Erreur"),
         description: result.error,
         variant: 'destructive',
       });
@@ -134,12 +135,12 @@ export function TeamManagement() {
 
     if (result.success) {
       toast({
-        title: 'Membre supprimé',
+        title: t("Membre supprimé"),
         description: 'Le membre a été retiré de l\'équipe',
       });
     } else {
       toast({
-        title: 'Erreur',
+        title: t("Erreur"),
         description: result.error,
         variant: 'destructive',
       });
@@ -151,12 +152,12 @@ export function TeamManagement() {
 
     if (result.success) {
       toast({
-        title: 'Rôle mis à jour',
-        description: 'Le rôle du membre a été modifié',
+        title: t("Rôle mis à jour"),
+        description: t("Le rôle du membre a été modifié"),
       });
     } else {
       toast({
-        title: 'Erreur',
+        title: t("Erreur"),
         description: result.error,
         variant: 'destructive',
       });
@@ -194,18 +195,18 @@ export function TeamManagement() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Users className="h-5 w-5" />
-            Gestion d'équipe
+            {t("Gestion d'équipe")}
           </CardTitle>
           <CardDescription>
-            Ajoutez des collaborateurs et partagez vos données
+            {t("Ajoutez des collaborateurs et partagez vos données")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <Users className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-lg font-medium mb-2">Gestion d'équipe fermée</h3>
+            <h3 className="text-lg font-medium mb-2">{t("Gestion d'équipe fermée")}</h3>
             <p className="text-muted-foreground mb-4">
-              La gestion d'équipe n'est pas ouverte pour votre société. Votre Direction peut la demander à OptiGroup depuis Paramètres › Votre forfait.
+              {t("La gestion d'équipe n'est pas ouverte pour votre société. Votre Direction peut la demander à OptiGroup depuis Paramètres › Votre forfait.")}
             </p>
           </div>
         </CardContent>
@@ -223,15 +224,15 @@ export function TeamManagement() {
               <div>
                 <CardTitle className="flex items-center gap-2">
                   <Users className="h-5 w-5" />
-                  Gestion d'équipe
+                  {t("Gestion d'équipe")}
                 </CardTitle>
                 <CardDescription>
-                  Gérez les membres de votre entreprise
+                  {t("Gérez les membres de votre entreprise")}
                 </CardDescription>
               </div>
               <div className="text-right">
                 <div className="text-2xl font-bold">{currentUserCount} / {maxUsers === 999 ? '∞' : maxUsers}</div>
-                <div className="text-sm text-muted-foreground">utilisateurs</div>
+                <div className="text-sm text-muted-foreground">{t("utilisateurs")}</div>
               </div>
             </div>
           </CardHeader>
@@ -243,35 +244,35 @@ export function TeamManagement() {
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 <UserPlus className="h-5 w-5" />
-                Ajouter un collaborateur
+                {t("Ajouter un collaborateur")}
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div>
-                  <Label htmlFor="member-name">Prénom et Nom *</Label>
+                  <Label htmlFor="member-name">{t("Prénom et Nom *")}</Label>
                   <Input
                     id="member-name"
                     type="text"
-                    placeholder="Jean Dupont"
+                    placeholder={t("Jean Dupont")}
                     value={memberDisplayName}
                     onChange={(e) => setMemberDisplayName(e.target.value)}
                     disabled={!canAddMore || isAdding}
                   />
                 </div>
                 <div>
-                  <Label htmlFor="member-email">Adresse email *</Label>
+                  <Label htmlFor="member-email">{t("Adresse email *")}</Label>
                   <Input
                     id="member-email"
                     type="email"
-                    placeholder="collaborateur@entreprise.com"
+                    placeholder={t("collaborateur@entreprise.com")}
                     value={memberEmail}
                     onChange={(e) => setMemberEmail(e.target.value)}
                     disabled={!canAddMore || isAdding}
                   />
                 </div>
                 <div>
-                  <Label>Rôle</Label>
+                  <Label>{t("Rôle")}</Label>
                   <Select
                     value={memberRole}
                     onValueChange={(v) => setMemberRole(v as TeamRole)}
@@ -281,9 +282,9 @@ export function TeamManagement() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="exploitation">Exploitation</SelectItem>
-                      <SelectItem value="comptabilite">Comptabilité</SelectItem>
-                      <SelectItem value="rh">RH</SelectItem>
+                      <SelectItem value="exploitation">{t("Exploitation")}</SelectItem>
+                      <SelectItem value="comptabilite">{t("Comptabilité")}</SelectItem>
+                      <SelectItem value="rh">{t("RH")}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -314,7 +315,7 @@ export function TeamManagement() {
         {/* Team members */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Membres de l'équipe</CardTitle>
+            <CardTitle className="text-lg">{t("Membres de l'équipe")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
@@ -335,10 +336,10 @@ export function TeamManagement() {
                           {member.display_name || member.email}
                         </span>
                         {member.isCurrentUser && (
-                          <Badge variant="outline" className="text-xs">Vous</Badge>
+                          <Badge variant="outline" className="text-xs">{t("Vous")}</Badge>
                         )}
                         {!member.user_id && (
-                          <Badge variant="secondary" className="text-xs">En attente de connexion</Badge>
+                          <Badge variant="secondary" className="text-xs">{t("En attente de connexion")}</Badge>
                         )}
                       </div>
                       <div className="text-sm text-muted-foreground flex items-center gap-1">
@@ -362,9 +363,9 @@ export function TeamManagement() {
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="exploitation">Exploitation</SelectItem>
-                            <SelectItem value="comptabilite">Comptabilité</SelectItem>
-                            <SelectItem value="rh">RH</SelectItem>
+                            <SelectItem value="exploitation">{t("Exploitation")}</SelectItem>
+                            <SelectItem value="comptabilite">{t("Comptabilité")}</SelectItem>
+                            <SelectItem value="rh">{t("RH")}</SelectItem>
                           </SelectContent>
                         </Select>
                         {isOwner && (
@@ -385,7 +386,7 @@ export function TeamManagement() {
 
               {members.length === 0 && (
                 <div className="text-center py-8 text-muted-foreground">
-                  Aucun membre dans l'équipe
+                  {t("Aucun membre dans l'équipe")}
                 </div>
               )}
             </div>
@@ -395,7 +396,7 @@ export function TeamManagement() {
         {/* Role descriptions */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Rôles et permissions</CardTitle>
+            <CardTitle className="text-lg">{t("Rôles et permissions")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
@@ -419,15 +420,15 @@ export function TeamManagement() {
       <AlertDialog open={!!memberToRemove} onOpenChange={() => setMemberToRemove(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Supprimer ce membre ?</AlertDialogTitle>
+            <AlertDialogTitle>{t("Supprimer ce membre ?")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Ce membre perdra l'accès aux données de l'entreprise. Cette action est irréversible.
+              {t("Ce membre perdra l'accès aux données de l'entreprise. Cette action est irréversible.")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Annuler</AlertDialogCancel>
+            <AlertDialogCancel>{t("Annuler")}</AlertDialogCancel>
             <AlertDialogAction onClick={handleRemoveMember} className="bg-destructive hover:bg-destructive/90">
-              Supprimer
+              {t("Supprimer")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

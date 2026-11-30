@@ -22,6 +22,7 @@ import { CalculatorVehicleTrailerSection } from '@/components/calculator/Calcula
 import { CalculatorTripPricingSection } from '@/components/calculator/CalculatorTripPricingSection';
 import { CalculatorDriverSection } from '@/components/calculator/CalculatorDriverSection';
 import { CalculatorResultsSummary } from '@/components/calculator/CalculatorResultsSummary';
+import { t } from '@/lib/i18n';
 
 export default function Calculator() {
   const {
@@ -149,7 +150,7 @@ export default function Calculator() {
           profit: profitWithVehicle,
           profit_margin: profitMarginWithVehicle,
         } : null);
-        toast.success('Tournée mise à jour avec les nouveaux calculs');
+        toast.success(t("Tournée mise à jour avec les nouveaux calculs"));
       }
     } finally {
       setUpdating(false);
@@ -306,8 +307,8 @@ export default function Calculator() {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <h1 className="text-3xl font-bold text-foreground">Calculateur de trajet</h1>
-          <p className="text-muted-foreground mt-1">Calculez précisément le coût et la rentabilité de vos trajets</p>
+          <h1 className="text-3xl font-bold text-foreground">{t("Calculateur de trajet")}</h1>
+          <p className="text-muted-foreground mt-1">{t("Calculez précisément le coût et la rentabilité de vos trajets")}</p>
         </div>
         <Button
           variant="outline"
@@ -315,7 +316,7 @@ export default function Calculator() {
           className="gap-2"
         >
           <Upload className="w-4 h-4" />
-          Charger une tournée
+          {t("Charger une tournée")}
         </Button>
       </div>
 

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { useApp } from '@/context/AppContext';
 import { useFuelPrice, type FuelType } from '@/hooks/useFuelPrice';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n';
 
 interface CalculatorTripPricingSectionProps {
   showHTPrice: boolean;
@@ -46,12 +47,12 @@ export function CalculatorTripPricingSection({
         <div className="w-10 h-10 rounded-lg bg-success/20 flex items-center justify-center">
           <Route className="w-5 h-5 text-success" />
         </div>
-        <h2 className="text-lg font-semibold text-foreground">Trajet & Tarification</h2>
+        <h2 className="text-lg font-semibold text-foreground">{t("Trajet & Tarification")}</h2>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="space-y-1">
-          <Label htmlFor="distance" className="text-xs">Distance (km)</Label>
+          <Label htmlFor="distance" className="text-xs">{t("Distance (km)")}</Label>
           <Input
             id="distance"
             type="number"
@@ -96,7 +97,7 @@ export function CalculatorTripPricingSection({
                     ? "bg-primary/20 text-primary"
                     : "bg-warning/20 text-warning"
                 )}
-                title="Cliquez pour basculer entre HT et TTC"
+                title={t("Cliquez pour basculer entre HT et TTC")}
               >
                 {vehicle.fuelPriceIsHT ? 'HT' : 'TTC'}
               </button>
@@ -124,7 +125,7 @@ export function CalculatorTripPricingSection({
           </div>
           {showHTPrice && (
             <div className="flex justify-between text-xs mt-1 p-1.5 rounded bg-muted/50">
-              <span className="text-muted-foreground">Montant HT:</span>
+              <span className="text-muted-foreground">{t("Montant HT:")}</span>
               <span className="font-medium text-primary">{displayedFuelPriceHT.toFixed(3)} {fuelUnit}</span>
             </div>
           )}
@@ -133,7 +134,7 @@ export function CalculatorTripPricingSection({
         {currentFuelType !== 'electric' && (
           <div className="space-y-1">
             <div className="flex items-center justify-between">
-              <Label htmlFor="adBluePrice" className="text-xs">Prix AdBlue (€/L)</Label>
+              <Label htmlFor="adBluePrice" className="text-xs">{t("Prix AdBlue (€/L)")}</Label>
               <div className="flex items-center gap-1">
                 <button
                   type="button"
@@ -153,7 +154,7 @@ export function CalculatorTripPricingSection({
                       ? "bg-primary/20 text-primary"
                       : "bg-warning/20 text-warning"
                   )}
-                  title="Cliquez pour basculer entre HT et TTC"
+                  title={t("Cliquez pour basculer entre HT et TTC")}
                 >
                   {vehicle.adBluePriceIsHT ? 'HT' : 'TTC'}
                 </button>
@@ -177,14 +178,14 @@ export function CalculatorTripPricingSection({
                   if (price) setVehicle({ ...vehicle, adBluePriceHT: price, adBluePriceIsHT: false });
                 }}
                 disabled={fuelLoading.adblue}
-                title="Actualiser prix AdBlue (TTC)"
+                title={t("Actualiser prix AdBlue (TTC)")}
               >
                 {fuelLoading.adblue ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
               </Button>
             </div>
             {showHTPrice && (
               <div className="flex justify-between text-xs mt-1 p-1.5 rounded bg-muted/50">
-                <span className="text-muted-foreground">Montant HT:</span>
+                <span className="text-muted-foreground">{t("Montant HT:")}</span>
                 <span className="font-medium text-primary">{displayedAdBluePriceHT.toFixed(3)} €/L</span>
               </div>
             )}
@@ -256,7 +257,7 @@ export function CalculatorTripPricingSection({
         <div className="grid grid-cols-2 gap-4">
           {trip.pricingMode === 'km' && (
             <div className="space-y-1">
-              <Label htmlFor="pricePerKm" className="text-xs">Prix/km (€)</Label>
+              <Label htmlFor="pricePerKm" className="text-xs">{t("Prix/km (€)")}</Label>
               <Input
                 id="pricePerKm"
                 type="number"
@@ -272,7 +273,7 @@ export function CalculatorTripPricingSection({
           )}
           {trip.pricingMode === 'fixed' && (
             <div className="space-y-1">
-              <Label htmlFor="fixedPrice" className="text-xs">Forfait (€)</Label>
+              <Label htmlFor="fixedPrice" className="text-xs">{t("Forfait (€)")}</Label>
               <Input
                 id="fixedPrice"
                 type="number"
@@ -289,7 +290,7 @@ export function CalculatorTripPricingSection({
           {trip.pricingMode === 'hourly' && (
             <>
               <div className="space-y-1">
-                <Label htmlFor="hourlyRate" className="text-xs">Taux horaire (€/h)</Label>
+                <Label htmlFor="hourlyRate" className="text-xs">{t("Taux horaire (€/h)")}</Label>
                 <Input
                   id="hourlyRate"
                   type="number"
@@ -300,7 +301,7 @@ export function CalculatorTripPricingSection({
                 />
               </div>
               <div className="space-y-1">
-                <Label htmlFor="estimatedHours" className="text-xs">Heures estimées</Label>
+                <Label htmlFor="estimatedHours" className="text-xs">{t("Heures estimées")}</Label>
                 <Input
                   id="estimatedHours"
                   type="number"
@@ -318,7 +319,7 @@ export function CalculatorTripPricingSection({
           {trip.pricingMode === 'km_stops' && (
             <>
               <div className="space-y-1">
-                <Label htmlFor="pricePerKmStops" className="text-xs">Prix/km (€)</Label>
+                <Label htmlFor="pricePerKmStops" className="text-xs">{t("Prix/km (€)")}</Label>
                 <Input
                   id="pricePerKmStops"
                   type="number"
@@ -329,7 +330,7 @@ export function CalculatorTripPricingSection({
                 />
               </div>
               <div className="space-y-1">
-                <Label htmlFor="pricePerStop" className="text-xs">Prix/arrêt (€)</Label>
+                <Label htmlFor="pricePerStop" className="text-xs">{t("Prix/arrêt (€)")}</Label>
                 <Input
                   id="pricePerStop"
                   type="number"
@@ -340,7 +341,7 @@ export function CalculatorTripPricingSection({
                 />
               </div>
               <div className="space-y-1">
-                <Label htmlFor="numberOfStops" className="text-xs">Nombre d'arrêts</Label>
+                <Label htmlFor="numberOfStops" className="text-xs">{t("Nombre d'arrêts")}</Label>
                 <Input
                   id="numberOfStops"
                   type="number"
@@ -368,7 +369,7 @@ export function CalculatorTripPricingSection({
           <div className="space-y-1">
             <Label htmlFor="workingDays" className="text-xs text-muted-foreground flex items-center gap-1">
               <CalendarDays className="w-3 h-3" />
-              Jours travaillés/mois
+              {t("Jours travaillés/mois")}
             </Label>
             <Input
               id="workingDays"

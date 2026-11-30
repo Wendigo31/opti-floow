@@ -31,6 +31,7 @@ import type { Vehicle } from '@/types/vehicle';
 import type { Driver } from '@/types';
 import type { ClientWithCreator } from '@/hooks/useClients';
 import type { Trailer } from '@/types/trailer';
+import { t } from '@/lib/i18n';
 
 interface ItineraryRouteFormProps {
   originAddress: string;
@@ -142,7 +143,7 @@ export function ItineraryRouteForm({
               onChange={setOriginAddress}
               onSelect={(address, position) => { setOriginAddress(address); setOriginPosition(position); }}
               label=""
-              placeholder="Adresse de départ"
+              placeholder={t("Adresse de départ")}
               icon="start"
             />
           </div>
@@ -189,7 +190,7 @@ export function ItineraryRouteForm({
 
         {/* Add stop */}
         <Button variant="ghost" size="sm" onClick={addStop} className="ml-7 text-muted-foreground hover:text-primary hover:bg-primary/5 transition-all rounded-full">
-          <Plus className="w-4 h-4 mr-1.5" /> Ajouter un arrêt
+          <Plus className="w-4 h-4 mr-1.5" /> {t("Ajouter un arrêt")}
         </Button>
 
         {/* Destination */}
@@ -204,7 +205,7 @@ export function ItineraryRouteForm({
               onChange={setDestinationAddress}
               onSelect={(address, position) => { setDestinationAddress(address); setDestinationPosition(position); }}
               label=""
-              placeholder="Adresse d'arrivée"
+              placeholder={t("Adresse d'arrivée")}
               icon="end"
             />
           </div>
@@ -223,14 +224,14 @@ export function ItineraryRouteForm({
       <div className="p-4 rounded-2xl bg-card/60 border border-border/30 shadow-sm space-y-4 animate-fade-in" style={{ animationDelay: '0.15s' }}>
         <div className="flex items-center gap-2 text-sm font-medium text-foreground/80">
           <Truck className="w-4 h-4 text-primary" />
-          <span>Options du trajet</span>
+          <span>{t("Options du trajet")}</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <SearchableSelect
             value={selectedVehicleId || ''}
             onValueChange={(v) => handleVehicleSelect(v || 'none')}
             options={allVehicles.map(v => ({ value: v.id, label: v.name, sublabel: v.licensePlate || undefined }))}
-            placeholder="Véhicule"
+            placeholder={t("Véhicule")}
             emptyLabel="Par défaut"
             searchPlaceholder="Rechercher un véhicule..."
             icon={<Truck className="w-4 h-4 text-primary/70" />}
@@ -241,7 +242,7 @@ export function ItineraryRouteForm({
             value={selectedClientId || ''}
             onValueChange={(v) => setSelectedClientId(v || null)}
             options={clients.map(c => ({ value: c.id, label: clientLabel(c) }))}
-            placeholder="Client"
+            placeholder={t("Client")}
             emptyLabel="Aucun"
             searchPlaceholder="Rechercher un client..."
             icon={<User className="w-4 h-4 text-secondary/70" />}
@@ -256,14 +257,14 @@ export function ItineraryRouteForm({
             onChange={(id) => {
               setSelectedDriverIds(id ? [id] : []);
             }}
-            placeholder="Conducteur"
+            placeholder={t("Conducteur")}
           />
 
           <SearchableSelect
             value={selectedTrailerId || ''}
             onValueChange={(v) => setSelectedTrailerId(v || null)}
             options={trailers.filter(t => t.isActive).map(t => ({ value: t.id, label: t.name, sublabel: t.licensePlate || undefined }))}
-            placeholder="Remorque"
+            placeholder={t("Remorque")}
             emptyLabel="Aucune"
             searchPlaceholder="Rechercher une remorque..."
             icon={<Truck className="w-4 h-4 text-warning/70" />}
@@ -285,7 +286,7 @@ export function ItineraryRouteForm({
       {/* Gabarit poids lourd : l'itinéraire évite ponts bas, routes interdites et limites de tonnage */}
       <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-border/40 bg-muted/40 text-sm">
         <Truck className="w-4 h-4 text-primary shrink-0" />
-        <span className="font-medium">Poids lourd</span>
+        <span className="font-medium">{t("Poids lourd")}</span>
         <span className="text-muted-foreground truncate">
           {Math.round(truckSpecs.weight / 100) / 10} t · {truckSpecs.axles} essieux · h {truckSpecs.height.toLocaleString('fr-FR')} m · L {truckSpecs.length.toLocaleString('fr-FR')} m
         </span>
@@ -301,9 +302,9 @@ export function ItineraryRouteForm({
         variant="gradient"
       >
         {loading ? (
-          <><Loader2 className="w-5 h-5 mr-2 animate-spin" /> Calcul en cours...</>
+          <><Loader2 className="w-5 h-5 mr-2 animate-spin" /> {t("Calcul en cours...")}</>
         ) : (
-          <><Navigation className="w-5 h-5 mr-2" /> Calculer l'itinéraire</>
+          <><Navigation className="w-5 h-5 mr-2" /> {t("Calculer l'itinéraire")}</>
         )}
       </Button>
 

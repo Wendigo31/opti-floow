@@ -9,6 +9,7 @@ import { computePrePayroll, type PrePayroll } from '@/lib/prePayroll';
 import { CATEGORY_INFO, NIGHT_PREMIUM_PER_HOUR, ROAD_ALLOWANCES_2026, type DriverCategory } from '@/lib/driverContract';
 import type { PayslipInput } from '@/lib/payslipCalc';
 import { loadTachoMonth, rowToDay } from '@/lib/tachoRecords';
+import { t } from '@/lib/i18n';
 
 const n = (v: number, d = 2) => v.toLocaleString('fr-FR', { maximumFractionDigits: d });
 
@@ -69,20 +70,20 @@ export function TachoPrePayrollCard({ month, input, onApply, licenseId, driverId
       overnightUnit: pre.overnights || !input.overnightCount ? Math.round((ROAD_ALLOWANCES_2026.grandDeplacement1Repas - ROAD_ALLOWANCES_2026.repas) * 100) / 100 : input.overnightUnit,
       otherAllowances: Math.round((pre.casseCroutes * ROAD_ALLOWANCES_2026.casseCroute + pre.nightMeals * ROAD_ALLOWANCES_2026.repasUniqueNuit) * 100) / 100,
     });
-    toast.success('Bulletin rempli avec les données du chronotachygraphe : vérifiez les découchers et les repas');
+    toast.success(t("Bulletin rempli avec les données du chronotachygraphe : vérifiez les découchers et les repas"));
   };
 
   return (
     <div className="space-y-3 rounded-xl border border-primary/30 bg-primary/5 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="flex items-center gap-2 text-sm font-semibold"><Gauge className="h-4 w-4 text-primary" /> Pré-paie depuis le chronotachygraphe</p>
+        <p className="flex items-center gap-2 text-sm font-semibold"><Gauge className="h-4 w-4 text-primary" /> {t("Pré-paie depuis le chronotachygraphe")}</p>
         <input ref={file} type="file" accept=".ddd,.DDD,.c1b,.C1B,.tgd,.esm,.v1b" className="hidden" onChange={(e) => onFile(e.target.files?.[0])} />
         <Button type="button" size="sm" variant="outline" onClick={() => file.current?.click()} disabled={loading}>
           {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Upload className="mr-2 h-4 w-4" />} Fichier de carte (.ddd)
         </Button>
       </div>
       <div className="grid gap-2 sm:grid-cols-[200px_1fr] sm:items-center">
-        <Label className="text-xs">Catégorie du conducteur</Label>
+        <Label className="text-xs">{t("Catégorie du conducteur")}</Label>
         <Select value={category} onValueChange={(v) => setCategory(v as DriverCategory)}>
           <SelectTrigger className="h-8"><SelectValue /></SelectTrigger>
           <SelectContent>
@@ -97,23 +98,23 @@ export function TachoPrePayrollCard({ month, input, onApply, licenseId, driverId
       ) : (
         <>
           <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs sm:grid-cols-3">
-            <span>Source : <b>{card?.name}</b></span>
-            <span>Journées de service : <b>{pre.days.length}</b></span>
-            <span>Temps de service : <b>{n(pre.serviceHours)} h</b></span>
+            <span>{t("Source :")} <b>{card?.name}</b></span>
+            <span>{t("Journées de service :")} <b>{pre.days.length}</b></span>
+            <span>{t("Temps de service :")} <b>{n(pre.serviceHours)} h</b></span>
             <span>dont conduite : {n(pre.drivingHours)} h</span>
-            <span>Équivalences +25 % : <b>{n(pre.equivalence25)} h</b></span>
-            <span>Heures sup. +25 % : <b>{n(pre.overtime25)} h</b></span>
-            <span>Heures sup. +50 % : <b>{n(pre.overtime50)} h</b></span>
-            <span>Nuit (21 h – 6 h) : <b>{n(pre.nightHours)} h</b></span>
-            <span>Dimanche / férié : <b>{n(pre.sundayHours)} h</b>{pre.holidayHours ? ` (dont ${n(pre.holidayHours)} h fériées)` : ''}</span>
-            <span>Repas : <b>{pre.meals}</b></span>
-            <span>Repas de nuit : <b>{pre.nightMeals}</b></span>
-            <span>Casse-croûte : <b>{pre.casseCroutes}</b></span>
-            {category === 'longue_distance' && <span>Découchers estimés : <b>{pre.overnights}</b></span>}
+            <span>{t("Équivalences +25 % :")} <b>{n(pre.equivalence25)} h</b></span>
+            <span>{t("Heures sup. +25 % :")} <b>{n(pre.overtime25)} h</b></span>
+            <span>{t("Heures sup. +50 % :")} <b>{n(pre.overtime50)} h</b></span>
+            <span>{t("Nuit (21 h – 6 h) :")} <b>{n(pre.nightHours)} h</b></span>
+            <span>{t("Dimanche / férié :")} <b>{n(pre.sundayHours)} h</b>{pre.holidayHours ? ` (dont ${n(pre.holidayHours)} h fériées)` : ''}</span>
+            <span>{t("Repas :")} <b>{pre.meals}</b></span>
+            <span>{t("Repas de nuit :")} <b>{pre.nightMeals}</b></span>
+            <span>{t("Casse-croûte :")} <b>{pre.casseCroutes}</b></span>
+            {category === 'longue_distance' && <span>{t("Découchers estimés :")} <b>{pre.overnights}</b></span>}
           </div>
-          {pre.serviceHours < 151.67 && <p className="text-xs text-warning">Moins de 151,67 h de service : congés ou absences à saisir (le salaire mensualisé reste payé).</p>}
+          {pre.serviceHours < 151.67 && <p className="text-xs text-warning">{t("Moins de 151,67 h de service : congés ou absences à saisir (le salaire mensualisé reste payé).")}</p>}
           <p className="text-xs text-muted-foreground">Repas et casse-croûte ne sont dus qu'en déplacement. {category === 'longue_distance' ? "Découchers estimés par les repos de moins de 24 h entre deux journées (la carte n'indique pas le lieu) : corrigez les nuits passées à la maison." : 'Découchers : saisissez-les (la carte n\'indique pas le lieu).'} Découcher {n(Math.round((ROAD_ALLOWANCES_2026.grandDeplacement1Repas - ROAD_ALLOWANCES_2026.repas) * 100) / 100)} € (grand déplacement moins le repas compté à part). Nuit : prime de {n(NIGHT_PREMIUM_PER_HOUR)} €/h (20 % du taux 150M), repas {n(ROAD_ALLOWANCES_2026.repas)} €, casse-croûte {n(ROAD_ALLOWANCES_2026.casseCroute)} €, repas de nuit {n(ROAD_ALLOWANCES_2026.repasUniqueNuit)} € (barème 2026).</p>
-          <div className="flex justify-end"><Button type="button" size="sm" onClick={apply}>Remplir le bulletin</Button></div>
+          <div className="flex justify-end"><Button type="button" size="sm" onClick={apply}>{t("Remplir le bulletin")}</Button></div>
         </>
       )}
     </div>

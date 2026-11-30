@@ -25,6 +25,7 @@ import {
   type Penalty,
   type PenaltyKind,
 } from '@/lib/penalties';
+import { t } from '@/lib/i18n';
 
 /**
  * Comptabilité › Pénalités : retenues des clients, pénalités de retard de
@@ -88,7 +89,7 @@ export function PenaltiesPanel({
     setBusy(true);
     try {
       await save({ ...edit, kind: edit.kind, occurred_on: edit.occurred_on, amount: Number(edit.amount) || 0 } as Penalty);
-      toast.success('Enregistré');
+      toast.success(t("Enregistré"));
       setEdit(null);
     } catch (e) {
       toast.error(e instanceof Error ? e.message : String(e));
@@ -112,7 +113,7 @@ export function PenaltiesPanel({
 
   const statusSelect = (p: Penalty, map: Record<string, { label: string }>) => (
     <Select value={p.status} onValueChange={(v) => void act(() => setStatus(p.id, v))}>
-      <SelectTrigger className="h-8 w-44" aria-label="Statut"><SelectValue /></SelectTrigger>
+      <SelectTrigger className="h-8 w-44" aria-label={t("Statut")}><SelectValue /></SelectTrigger>
       <SelectContent>
         {Object.entries(map).map(([k, v]) => <SelectItem key={k} value={k}>{v.label}</SelectItem>)}
       </SelectContent>
@@ -121,8 +122,8 @@ export function PenaltiesPanel({
 
   const rowActions = (p: Penalty) => (
     <div className="flex gap-1">
-      <Button variant="ghost" size="icon" aria-label="Modifier" onClick={() => setEdit(p)}><Pencil className="h-4 w-4" /></Button>
-      <Button variant="ghost" size="icon" aria-label="Supprimer" onClick={() => void act(() => remove(p.id))}><Trash2 className="h-4 w-4 text-destructive" /></Button>
+      <Button variant="ghost" size="icon" aria-label={t("Modifier")} onClick={() => setEdit(p)}><Pencil className="h-4 w-4" /></Button>
+      <Button variant="ghost" size="icon" aria-label={t("Supprimer")} onClick={() => void act(() => remove(p.id))}><Trash2 className="h-4 w-4 text-destructive" /></Button>
     </div>
   );
 
@@ -130,10 +131,10 @@ export function PenaltiesPanel({
     <div className="space-y-6">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
-          { label: 'Retenues des clients ce mois', value: eur(totals.withheld), hint: `dont ${eur(all.withheldOpen)} à vérifier ou contester`, icon: Receipt },
-          { label: 'Pénalités de retard réclamées', value: eur(all.lateClaimed), hint: `${eur(all.lateCollected)} encaissées`, icon: Wallet },
-          { label: 'Factures en retard', value: String(late.filter((l) => !l.invoice.paidAt).length), hint: `taux ${lateRate} % + 40 € par facture`, icon: AlertTriangle },
-          { label: 'PV : conducteur à désigner', value: String(all.finesToDesignate), hint: `${eur(all.finesOpen)} d'amendes en cours`, icon: Gavel },
+          { label: t("Retenues des clients ce mois"), value: eur(totals.withheld), hint: `dont ${eur(all.withheldOpen)} à vérifier ou contester`, icon: Receipt },
+          { label: t("Pénalités de retard réclamées"), value: eur(all.lateClaimed), hint: `${eur(all.lateCollected)} encaissées`, icon: Wallet },
+          { label: t("Factures en retard"), value: String(late.filter((l) => !l.invoice.paidAt).length), hint: `taux ${lateRate} % + 40 € par facture`, icon: AlertTriangle },
+          { label: t("PV : conducteur à désigner"), value: String(all.finesToDesignate), hint: `${eur(all.finesOpen)} d'amendes en cours`, icon: Gavel },
         ].map((s) => (
           <Card key={s.label}>
             <CardContent className="flex items-start gap-3 p-4">
@@ -150,17 +151,17 @@ export function PenaltiesPanel({
 
       <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)}>
         <TabsList className="flex h-auto flex-wrap">
-          <TabsTrigger value="withholding">Retenues des clients</TabsTrigger>
-          <TabsTrigger value="late">Retards de paiement</TabsTrigger>
-          <TabsTrigger value="fines">Amendes et PV</TabsTrigger>
+          <TabsTrigger value="withholding">{t("Retenues des clients")}</TabsTrigger>
+          <TabsTrigger value="late">{t("Retards de paiement")}</TabsTrigger>
+          <TabsTrigger value="fines">{t("Amendes et PV")}</TabsTrigger>
         </TabsList>
 
-        {loading && <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> Chargement…</p>}
+        {loading && <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> {t("Chargement…")}</p>}
 
         <TabsContent value="withholding" className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-sm text-muted-foreground">Ce que vos donneurs d'ordre retiennent sur vos paiements (retard, colis perdu ou abîmé…). Contestez dans les délais de votre contrat.</p>
-            <Button size="sm" className="gap-1.5" onClick={() => startNew('client_withholding')}><Plus className="h-4 w-4" /> Nouvelle retenue</Button>
+            <p className="text-sm text-muted-foreground">{t("Ce que vos donneurs d'ordre retiennent sur vos paiements (retard, colis perdu ou abîmé…). Contestez dans les délais de votre contrat.")}</p>
+            <Button size="sm" className="gap-1.5" onClick={() => startNew('client_withholding')}><Plus className="h-4 w-4" /> {t("Nouvelle retenue")}</Button>
           </div>
           {withholdings.length === 0 ? <Empty text="Aucune retenue enregistrée." /> : (
             <ul className="divide-y rounded-lg border">
@@ -184,20 +185,19 @@ export function PenaltiesPanel({
         <TabsContent value="late" className="space-y-3">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <p className="max-w-2xl text-sm text-muted-foreground">
-              Entre professionnels, une facture payée en retard donne droit, sans relance, à des pénalités au taux de vos conditions générales
-              (au moins 3 fois le taux d'intérêt légal) et à 40 € d'indemnité de recouvrement par facture (art. L441-10 du Code de commerce).
+              {t("Entre professionnels, une facture payée en retard donne droit, sans relance, à des pénalités au taux de vos conditions générales (au moins 3 fois le taux d'intérêt légal) et à 40 € d'indemnité de recouvrement par facture (art. L441-10 du Code de commerce).")}
             </p>
             <div className="flex items-end gap-2">
               <div className="space-y-1">
-                <Label htmlFor="late-rate" className="text-xs">Taux annuel (%)</Label>
+                <Label htmlFor="late-rate" className="text-xs">{t("Taux annuel (%)")}</Label>
                 <Input id="late-rate" className="h-9 w-24" inputMode="decimal" value={rateDraft ?? String(lateRate)} onChange={(e) => setRateDraft(e.target.value)} />
               </div>
               {rateDraft != null && (
                 <Button size="sm" variant="outline" className="gap-1.5" onClick={() => {
                   const v = Number(rateDraft.replace(',', '.'));
-                  if (!(v > 0 && v < 100)) { toast.error('Taux invalide'); return; }
-                  void act(async () => { await saveRate(v); setRateDraft(null); toast.success('Taux enregistré'); });
-                }}><Percent className="h-4 w-4" /> Enregistrer</Button>
+                  if (!(v > 0 && v < 100)) { toast.error(t("Taux invalide")); return; }
+                  void act(async () => { await saveRate(v); setRateDraft(null); toast.success(t("Taux enregistré")); });
+                }}><Percent className="h-4 w-4" /> {t("Enregistrer")}</Button>
               )}
             </div>
           </div>
@@ -231,7 +231,7 @@ export function PenaltiesPanel({
               Une société doit désigner le conducteur sous {DESIGNATION_DAYS} jours après l'envoi de l'avis (sinon amende pouvant aller jusqu'à 750 €).
               Une amende ne peut pas être retenue sur le salaire (art. L1331-2 du Code du travail).
             </p>
-            <Button size="sm" className="gap-1.5" onClick={() => startNew('fine')}><Plus className="h-4 w-4" /> Nouveau PV</Button>
+            <Button size="sm" className="gap-1.5" onClick={() => startNew('fine')}><Plus className="h-4 w-4" /> {t("Nouveau PV")}</Button>
           </div>
           {fines.length === 0 ? <Empty text="Aucune amende enregistrée." /> : (
             <ul className="divide-y rounded-lg border">
@@ -276,10 +276,10 @@ export function PenaltiesPanel({
               </Field>
               {edit.kind === 'client_withholding' ? (
                 <>
-                  <Field label="Client">
-                    <Pick value={edit.client_id} options={clients} onChange={(v) => setEdit({ ...edit, client_id: v })} placeholder="Choisir le client" />
+                  <Field label={t("Client")}>
+                    <Pick value={edit.client_id} options={clients} onChange={(v) => setEdit({ ...edit, client_id: v })} placeholder={t("Choisir le client")} />
                   </Field>
-                  <Field label="Motif">
+                  <Field label={t("Motif")}>
                     <Select value={edit.reason ?? WITHHOLDING_REASONS[0]} onValueChange={(v) => setEdit({ ...edit, reason: v })}>
                       <SelectTrigger><SelectValue /></SelectTrigger>
                       <SelectContent>{WITHHOLDING_REASONS.map((r) => <SelectItem key={r} value={r}>{r}</SelectItem>)}</SelectContent>
@@ -287,39 +287,39 @@ export function PenaltiesPanel({
                   </Field>
                   {works.length > 0 && (
                     <Field label={`${workLabel} concernée`} wide>
-                      <Pick value={edit.route_id} options={works} onChange={(v) => setEdit({ ...edit, route_id: v })} placeholder="Aucune" />
+                      <Pick value={edit.route_id} options={works} onChange={(v) => setEdit({ ...edit, route_id: v })} placeholder={t("Aucune")} />
                     </Field>
                   )}
-                  <Field label="Référence (réclamation, avoir du client…)" wide>
+                  <Field label={t("Référence (réclamation, avoir du client…)")} wide>
                     <Input value={edit.reference ?? ''} onChange={(e) => setEdit({ ...edit, reference: e.target.value || null })} />
                   </Field>
                 </>
               ) : (
                 <>
-                  <Field label="N° de l'avis">
+                  <Field label={t("N° de l'avis")}>
                     <Input value={edit.reference ?? ''} onChange={(e) => setEdit({ ...edit, reference: e.target.value || null })} />
                   </Field>
-                  <Field label="Date de l'avis (envoi)">
+                  <Field label={t("Date de l'avis (envoi)")}>
                     <Input type="date" value={edit.due_on ? addDaysIso(edit.due_on, -DESIGNATION_DAYS) : ''} onChange={(e) => setEdit({ ...edit, due_on: e.target.value ? addDaysIso(e.target.value, DESIGNATION_DAYS) : null })} />
                   </Field>
-                  <Field label="Infraction" wide>
-                    <Input value={edit.reason ?? ''} onChange={(e) => setEdit({ ...edit, reason: e.target.value || null })} placeholder="Excès de vitesse, stationnement…" />
+                  <Field label={t("Infraction")} wide>
+                    <Input value={edit.reason ?? ''} onChange={(e) => setEdit({ ...edit, reason: e.target.value || null })} placeholder={t("Excès de vitesse, stationnement…")} />
                   </Field>
-                  <Field label="Véhicule">
-                    <Pick value={edit.vehicle_id} options={vehicles} onChange={(v) => setEdit({ ...edit, vehicle_id: v })} placeholder="Choisir" />
+                  <Field label={t("Véhicule")}>
+                    <Pick value={edit.vehicle_id} options={vehicles} onChange={(v) => setEdit({ ...edit, vehicle_id: v })} placeholder={t("Choisir")} />
                   </Field>
                   <Field label={driverLabel}>
-                    <Pick value={edit.driver_id} options={drivers} onChange={(v) => setEdit({ ...edit, driver_id: v })} placeholder="À identifier" />
+                    <Pick value={edit.driver_id} options={drivers} onChange={(v) => setEdit({ ...edit, driver_id: v })} placeholder={t("À identifier")} />
                   </Field>
                 </>
               )}
-              <Field label="Notes" wide>
+              <Field label={t("Notes")} wide>
                 <Textarea rows={2} value={edit.notes ?? ''} onChange={(e) => setEdit({ ...edit, notes: e.target.value || null })} />
               </Field>
             </div>
           )}
           <DialogFooter>
-            <Button variant="outline" onClick={() => setEdit(null)} disabled={busy}>Annuler</Button>
+            <Button variant="outline" onClick={() => setEdit(null)} disabled={busy}>{t("Annuler")}</Button>
             <Button onClick={() => void submit()} disabled={busy || !edit?.occurred_on || !(Number(edit?.amount) >= 0)}>
               {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Enregistrer
             </Button>

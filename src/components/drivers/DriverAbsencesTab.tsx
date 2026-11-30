@@ -14,6 +14,7 @@ import type { Driver } from '@/types';
 import { format, differenceInDays, parseISO } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n';
 
 interface DriverAbsencesTabProps {
   allDrivers: Driver[];
@@ -21,30 +22,30 @@ interface DriverAbsencesTabProps {
 
 // Extended list of absence types
 const ABSENCE_TYPES: Record<string, { label: string; emoji: string; color: string }> = {
-  conges_payes: { label: 'Congés payés', emoji: '🌴', color: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400' },
-  conges_sans_solde: { label: 'Congé sans solde', emoji: '📅', color: 'bg-slate-100 text-slate-800 dark:bg-slate-900/30 dark:text-slate-400' },
-  conge_sabbatique: { label: 'Congé sabbatique', emoji: '🧘', color: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-400' },
-  conge_parental: { label: 'Congé de présence parentale', emoji: '👶', color: 'bg-pink-100 text-pink-800 dark:bg-pink-900/30 dark:text-pink-400' },
-  mariage_pacs: { label: 'Mariage ou PACS du salarié', emoji: '💍', color: 'bg-rose-100 text-rose-800 dark:bg-rose-900/30 dark:text-rose-400' },
-  naissance_adoption: { label: 'Naissance ou adoption', emoji: '🍼', color: 'bg-pink-100 text-pink-800 dark:bg-pink-900/30 dark:text-pink-400' },
+  conges_payes: { label: t("Congés payés"), emoji: '🌴', color: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400' },
+  conges_sans_solde: { label: t("Congé sans solde"), emoji: '📅', color: 'bg-slate-100 text-slate-800 dark:bg-slate-900/30 dark:text-slate-400' },
+  conge_sabbatique: { label: t("Congé sabbatique"), emoji: '🧘', color: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-400' },
+  conge_parental: { label: t("Congé de présence parentale"), emoji: '👶', color: 'bg-pink-100 text-pink-800 dark:bg-pink-900/30 dark:text-pink-400' },
+  mariage_pacs: { label: t("Mariage ou PACS du salarié"), emoji: '💍', color: 'bg-rose-100 text-rose-800 dark:bg-rose-900/30 dark:text-rose-400' },
+  naissance_adoption: { label: t("Naissance ou adoption"), emoji: '🍼', color: 'bg-pink-100 text-pink-800 dark:bg-pink-900/30 dark:text-pink-400' },
   deces_proche: { label: 'Décès d\'un proche', emoji: '🕊️', color: 'bg-gray-200 text-gray-800 dark:bg-gray-800/50 dark:text-gray-400' },
-  formation_pro: { label: 'Formation professionnelle', emoji: '📚', color: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400' },
-  formation_syndicale: { label: 'Congé de formation économique, sociale et syndicale', emoji: '🎓', color: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400' },
-  convocation_judiciaire: { label: 'Convocation judiciaire', emoji: '⚖️', color: 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400' },
-  retard_injustifie: { label: 'Retard ou absence injustifiée', emoji: '⚠️', color: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400' },
-  greve: { label: 'Grève', emoji: '✊', color: 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400' },
-  demenagement: { label: 'Déménagement', emoji: '📦', color: 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400' },
-  rdv_medical: { label: 'Rendez-vous médicaux', emoji: '🏥', color: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-900/30 dark:text-cyan-400' },
-  maladie: { label: 'Arrêt maladie', emoji: '🩺', color: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400' },
-  accident_travail: { label: 'Accident du travail', emoji: '🦺', color: 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400' },
-  maladie_pro: { label: 'Maladie professionnelle', emoji: '🏭', color: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400' },
-  conge_maternite: { label: 'Congé maternité', emoji: '🤰', color: 'bg-pink-100 text-pink-800 dark:bg-pink-900/30 dark:text-pink-400' },
+  formation_pro: { label: t("Formation professionnelle"), emoji: '📚', color: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400' },
+  formation_syndicale: { label: t("Congé de formation économique, sociale et syndicale"), emoji: '🎓', color: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400' },
+  convocation_judiciaire: { label: t("Convocation judiciaire"), emoji: '⚖️', color: 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400' },
+  retard_injustifie: { label: t("Retard ou absence injustifiée"), emoji: '⚠️', color: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400' },
+  greve: { label: t("Grève"), emoji: '✊', color: 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400' },
+  demenagement: { label: t("Déménagement"), emoji: '📦', color: 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400' },
+  rdv_medical: { label: t("Rendez-vous médicaux"), emoji: '🏥', color: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-900/30 dark:text-cyan-400' },
+  maladie: { label: t("Arrêt maladie"), emoji: '🩺', color: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400' },
+  accident_travail: { label: t("Accident du travail"), emoji: '🦺', color: 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400' },
+  maladie_pro: { label: t("Maladie professionnelle"), emoji: '🏭', color: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400' },
+  conge_maternite: { label: t("Congé maternité"), emoji: '🤰', color: 'bg-pink-100 text-pink-800 dark:bg-pink-900/30 dark:text-pink-400' },
   conge_paternite: { label: 'Congé paternité et d\'accueil de l\'enfant', emoji: '👨‍🍼', color: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400' },
   conge_adoption: { label: 'Congé d\'adoption', emoji: '🤱', color: 'bg-pink-100 text-pink-800 dark:bg-pink-900/30 dark:text-pink-400' },
-  conge_enfant_malade: { label: 'Congé pour enfant malade', emoji: '🧒', color: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-900/30 dark:text-cyan-400' },
+  conge_enfant_malade: { label: t("Congé pour enfant malade"), emoji: '🧒', color: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-900/30 dark:text-cyan-400' },
   // legacy
-  conges: { label: 'Congés', emoji: '🌴', color: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400' },
-  autre: { label: 'Autre', emoji: '❓', color: 'bg-muted text-muted-foreground' },
+  conges: { label: t("Congés"), emoji: '🌴', color: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400' },
+  autre: { label: t("Autre"), emoji: '❓', color: 'bg-muted text-muted-foreground' },
 };
 
 const getTypeInfo = (type: string) => ABSENCE_TYPES[type] || ABSENCE_TYPES.autre;
@@ -212,10 +213,10 @@ export function DriverAbsencesTab({ allDrivers }: DriverAbsencesTabProps) {
       <div className="flex flex-wrap items-center gap-3">
         <Select value={filterType} onValueChange={setFilterType}>
           <SelectTrigger className="w-[220px]">
-            <SelectValue placeholder="Type d'absence" />
+            <SelectValue placeholder={t("Type d'absence")} />
           </SelectTrigger>
           <SelectContent className="max-h-[320px]">
-            <SelectItem value="all">Tous les types</SelectItem>
+            <SelectItem value="all">{t("Tous les types")}</SelectItem>
             {typeOptions.map(k => (
               <SelectItem key={k} value={k}>{ABSENCE_TYPES[k].emoji} {ABSENCE_TYPES[k].label}</SelectItem>
             ))}
@@ -223,18 +224,18 @@ export function DriverAbsencesTab({ allDrivers }: DriverAbsencesTabProps) {
         </Select>
         <Select value={filterStatus} onValueChange={setFilterStatus}>
           <SelectTrigger className="w-[160px]">
-            <SelectValue placeholder="Statut" />
+            <SelectValue placeholder={t("Statut")} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Tous</SelectItem>
-            <SelectItem value="active">En cours</SelectItem>
-            <SelectItem value="past">Terminé</SelectItem>
+            <SelectItem value="all">{t("Tous")}</SelectItem>
+            <SelectItem value="active">{t("En cours")}</SelectItem>
+            <SelectItem value="past">{t("Terminé")}</SelectItem>
           </SelectContent>
         </Select>
         <div className="flex-1" />
         <Button onClick={openAddDialog} className="gap-2">
           <Plus className="h-4 w-4" />
-          Déclarer une absence
+          {t("Déclarer une absence")}
         </Button>
       </div>
 
@@ -242,20 +243,20 @@ export function DriverAbsencesTab({ allDrivers }: DriverAbsencesTabProps) {
       {filteredAbsences.length === 0 ? (
         <div className="text-center py-12 text-muted-foreground">
           <CalendarOff className="h-12 w-12 mx-auto mb-3 opacity-30" />
-          <p>Aucune absence enregistrée</p>
+          <p>{t("Aucune absence enregistrée")}</p>
         </div>
       ) : (
         <div className="rounded-md border">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Conducteur</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead>Début</TableHead>
-                <TableHead>Fin</TableHead>
-                <TableHead>Durée</TableHead>
-                <TableHead>Notes</TableHead>
-                <TableHead className="w-[100px]">Actions</TableHead>
+                <TableHead>{t("Conducteur")}</TableHead>
+                <TableHead>{t("Type")}</TableHead>
+                <TableHead>{t("Début")}</TableHead>
+                <TableHead>{t("Fin")}</TableHead>
+                <TableHead>{t("Durée")}</TableHead>
+                <TableHead>{t("Notes")}</TableHead>
+                <TableHead className="w-[100px]">{t("Actions")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -277,7 +278,7 @@ export function DriverAbsencesTab({ allDrivers }: DriverAbsencesTabProps) {
                     <TableCell>
                       {absence.end_date
                         ? format(parseISO(absence.end_date), 'dd MMM yyyy', { locale: fr })
-                        : <Badge variant="outline" className="text-orange-600">En cours</Badge>
+                        : <Badge variant="outline" className="text-orange-600">{t("En cours")}</Badge>
                       }
                     </TableCell>
                     <TableCell>{getAbsenceDuration(absence.start_date, absence.end_date)}</TableCell>
@@ -311,11 +312,11 @@ export function DriverAbsencesTab({ allDrivers }: DriverAbsencesTabProps) {
           <div className="space-y-4">
             {!editingAbsence && (
               <div className="space-y-2">
-                <Label>Conducteur</Label>
+                <Label>{t("Conducteur")}</Label>
                 <div className="relative">
                   <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                   <Input
-                    placeholder="Rechercher un conducteur par nom..."
+                    placeholder={t("Rechercher un conducteur par nom...")}
                     value={driverSearch}
                     onChange={e => setDriverSearch(e.target.value)}
                     className="pl-8 h-9"
@@ -323,7 +324,7 @@ export function DriverAbsencesTab({ allDrivers }: DriverAbsencesTabProps) {
                 </div>
                 <div className="max-h-40 overflow-y-auto rounded-md border bg-card">
                   {filteredDriversForSelect.length === 0 ? (
-                    <p className="text-sm text-muted-foreground text-center py-4">Aucun conducteur trouvé</p>
+                    <p className="text-sm text-muted-foreground text-center py-4">{t("Aucun conducteur trouvé")}</p>
                   ) : (
                     filteredDriversForSelect.map(d => {
                       const name = d.name || `${d.firstName || ''} ${d.lastName || ''}`.trim() || 'Sans nom';
@@ -350,7 +351,7 @@ export function DriverAbsencesTab({ allDrivers }: DriverAbsencesTabProps) {
               </div>
             )}
             <div className="space-y-2">
-              <Label>Type d'absence</Label>
+              <Label>{t("Type d'absence")}</Label>
               <Select value={formData.absence_type} onValueChange={v => setFormData({ ...formData, absence_type: v })}>
                 <SelectTrigger>
                   <SelectValue />
@@ -366,7 +367,7 @@ export function DriverAbsencesTab({ allDrivers }: DriverAbsencesTabProps) {
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Date de début</Label>
+                <Label>{t("Date de début")}</Label>
                 <Input
                   type="date"
                   value={formData.start_date}
@@ -374,7 +375,7 @@ export function DriverAbsencesTab({ allDrivers }: DriverAbsencesTabProps) {
                 />
               </div>
               <div className="space-y-2">
-                <Label>Date de fin (optionnelle)</Label>
+                <Label>{t("Date de fin (optionnelle)")}</Label>
                 <Input
                   type="date"
                   value={formData.end_date}
@@ -383,17 +384,17 @@ export function DriverAbsencesTab({ allDrivers }: DriverAbsencesTabProps) {
               </div>
             </div>
             <div className="space-y-2">
-              <Label>Notes</Label>
+              <Label>{t("Notes")}</Label>
               <Textarea
                 value={formData.notes}
                 onChange={e => setFormData({ ...formData, notes: e.target.value })}
-                placeholder="Informations complémentaires..."
+                placeholder={t("Informations complémentaires...")}
                 rows={3}
               />
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsDialogOpen(false)}>Annuler</Button>
+            <Button variant="outline" onClick={() => setIsDialogOpen(false)}>{t("Annuler")}</Button>
             <Button onClick={handleSave} disabled={saving || !formData.driver_id || !formData.start_date} className="gap-2">
               {saving && <Loader2 className="h-4 w-4 animate-spin" />}
               {editingAbsence ? 'Mettre à jour' : 'Enregistrer'}

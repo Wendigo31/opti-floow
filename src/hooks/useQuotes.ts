@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 import type { LocalQuote } from '@/types/local';
 import type { Json } from '@/integrations/supabase/types';
 import type { RealtimeChannel } from '@supabase/supabase-js';
+import { t } from '@/lib/i18n';
 
 export function useQuotes() {
   const { licenseId, authUserId, isLoading: contextLoading } = useLicenseContext();
@@ -64,7 +65,7 @@ export function useQuotes() {
       quotesRef.current = mappedQuotes;
     } catch (error) {
       console.error('Error fetching quotes:', error);
-      toast.error('Erreur lors du chargement des devis');
+      toast.error(t("Erreur lors du chargement des devis"));
     } finally {
       setLoading(false);
       fetchInProgressRef.current = false;
@@ -100,7 +101,7 @@ export function useQuotes() {
     try {
       if (!authUserId || !licenseId) {
         if (!contextLoading) {
-          toast.error('Session non initialisée. Veuillez recharger la page.');
+          toast.error(t("Session non initialisée. Veuillez recharger la page."));
         }
         return null;
       }
@@ -153,11 +154,11 @@ export function useQuotes() {
 
       setQuotes(prev => [newQuote, ...prev]);
       quotesRef.current = [newQuote, ...quotesRef.current];
-      toast.success('Devis créé');
+      toast.success(t("Devis créé"));
       return newQuote;
     } catch (error) {
       console.error('Error creating quote:', error);
-      toast.error('Erreur lors de la création');
+      toast.error(t("Erreur lors de la création"));
       return null;
     }
   }, [authUserId, licenseId, contextLoading]);
@@ -177,11 +178,11 @@ export function useQuotes() {
       setQuotes(prev => prev.map(q => 
         q.id === id ? { ...q, ...updates, updated_at: new Date().toISOString() } : q
       ));
-      toast.success('Devis mis à jour');
+      toast.success(t("Devis mis à jour"));
       return true;
     } catch (error) {
       console.error('Error updating quote:', error);
-      toast.error('Erreur lors de la mise à jour');
+      toast.error(t("Erreur lors de la mise à jour"));
       return false;
     }
   }, []);
@@ -193,11 +194,11 @@ export function useQuotes() {
       if (error) throw error;
 
       setQuotes(prev => prev.filter(q => q.id !== id));
-      toast.success('Devis supprimé');
+      toast.success(t("Devis supprimé"));
       return true;
     } catch (error) {
       console.error('Error deleting quote:', error);
-      toast.error('Erreur lors de la suppression');
+      toast.error(t("Erreur lors de la suppression"));
       return false;
     }
   }, []);

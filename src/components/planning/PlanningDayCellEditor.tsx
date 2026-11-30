@@ -14,6 +14,7 @@ import { Label } from '@/components/ui/label';
 import { DriverSearchSelect } from '@/components/planning/DriverSearchSelect';
 import type { Driver } from '@/types';
 import type { PlanningEntry } from '@/types/planning';
+import { t } from '@/lib/i18n';
 
 interface Props {
   date: Date;
@@ -66,22 +67,22 @@ export function PlanningDayCellEditor({ date, lineName, entry, defaultDriverId, 
           <p className="text-xs text-muted-foreground capitalize">{format(date, 'EEEE d MMMM yyyy', { locale: fr })}</p>
         </div>
         <div className="space-y-1.5">
-          <Label className="text-xs">Conducteur ce jour-là</Label>
-          <DriverSearchSelect drivers={drivers} value={driverId} onChange={setDriverId} placeholder="Choisir un conducteur" />
+          <Label className="text-xs">{t("Conducteur ce jour-là")}</Label>
+          <DriverSearchSelect drivers={drivers} value={driverId} onChange={setDriverId} placeholder={t("Choisir un conducteur")} />
           {driverId && (
             <button type="button" className="text-xs text-muted-foreground underline" onClick={() => setDriverId('')}>
-              Laisser sans conducteur
+              {t("Laisser sans conducteur")}
             </button>
           )}
         </div>
         <div className="space-y-1.5">
-          <Label className="text-xs" htmlFor="planning-day-note">Remarque (absence, congé, client fermé…)</Label>
-          <Input id="planning-day-note" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Facultatif" className="h-9" />
+          <Label className="text-xs" htmlFor="planning-day-note">{t("Remarque (absence, congé, client fermé…)")}</Label>
+          <Input id="planning-day-note" value={note} onChange={(e) => setNote(e.target.value)} placeholder={t("Facultatif")} className="h-9" />
         </div>
         <div className="flex items-center justify-between gap-2 pt-1">
           {onRemove ? (
             <Button type="button" variant="ghost" size="sm" className="text-destructive" disabled={busy} onClick={() => run(onRemove)}>
-              Retirer ce jour
+              {t("Retirer ce jour")}
             </Button>
           ) : (
             <span />

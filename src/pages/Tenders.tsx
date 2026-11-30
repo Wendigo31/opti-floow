@@ -18,6 +18,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { QuoteCalculator } from '@/components/quotes/QuoteCalculator';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { t } from '@/lib/i18n';
 
 const STATUSES: Record<string, string> = {
   draft: 'Brouillon',
@@ -68,11 +69,11 @@ export default function Tenders() {
         if (data.acceptUrl) await navigator.clipboard?.writeText(data.acceptUrl).catch(() => {});
         toast.warning(data.warning, data.acceptUrl ? { description: data.acceptUrl, duration: 15000 } : undefined);
       } else {
-        toast.success('Lien envoyé au client par email');
+        toast.success(t("Lien envoyé au client par email"));
       }
     } catch (e) {
       console.error('Error sending quote link:', e);
-      toast.error("Erreur lors de l'envoi du lien");
+      toast.error(t("Erreur lors de l'envoi du lien"));
     } finally {
       setSendingLinkId(null);
     }
@@ -117,33 +118,33 @@ export default function Tenders() {
   return (
     <Tabs value={tab} onValueChange={setTab} className="space-y-4">
       <TabsList>
-        <TabsTrigger value="list">Devis</TabsTrigger>
-        <TabsTrigger value="calc">Calculateur de devis</TabsTrigger>
+        <TabsTrigger value="list">{t("Devis")}</TabsTrigger>
+        <TabsTrigger value="calc">{t("Calculateur de devis")}</TabsTrigger>
       </TabsList>
       <TabsContent value="calc">
-        <Card><CardHeader><CardTitle className="text-base">Calculer un devis sans tournée</CardTitle></CardHeader>
+        <Card><CardHeader><CardTitle className="text-base">{t("Calculer un devis sans tournée")}</CardTitle></CardHeader>
           <CardContent><QuoteCalculator key={calcKey} onSaved={() => { setCalcKey((k) => k + 1); setTab('list'); }} /></CardContent>
         </Card>
       </TabsContent>
       <TabsContent value="list" className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Select value={clientFilter} onValueChange={setClientFilter}>
-          <SelectTrigger className="w-64"><SelectValue placeholder="Client" /></SelectTrigger>
+          <SelectTrigger className="w-64"><SelectValue placeholder={t("Client")} /></SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Tous les clients</SelectItem>
+            <SelectItem value="all">{t("Tous les clients")}</SelectItem>
             {clients.map((c) => <SelectItem key={c.id} value={c.id}>{clientLabel(c)}</SelectItem>)}
           </SelectContent>
         </Select>
         <Button onClick={() => { setForm({ ...emptyForm, client_id: clientFilter === 'all' ? '' : clientFilter }); setOpen(true); }}>
-          <Plus className="mr-2 h-4 w-4" />Nouveau devis
+          <Plus className="mr-2 h-4 w-4" />{t("Nouveau devis")}
         </Button>
       </div>
 
       {loading ? (
-        <p className="text-muted-foreground">Chargement…</p>
+        <p className="text-muted-foreground">{t("Chargement…")}</p>
       ) : filtered.length === 0 ? (
         <Card><CardContent className="flex flex-col items-center gap-2 py-12 text-center text-muted-foreground">
-          <FileText className="h-8 w-8" />Aucun devis pour le moment. Créez-en un à partir d'une tournée du client.
+          <FileText className="h-8 w-8" />{t("Aucun devis pour le moment. Créez-en un à partir d'une tournée du client.")}
         </CardContent></Card>
       ) : (
         <div className="grid gap-3 md:grid-cols-2">
@@ -157,7 +158,7 @@ export default function Tenders() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  aria-label="Supprimer"
+                  aria-label={t("Supprimer")}
                   onClick={() => {
                     // Même garde-fou que pour les clients/conducteurs/véhicules : sans
                     // confirmation, un simple clic supprimait le devis de façon définitive
@@ -202,37 +203,37 @@ export default function Tenders() {
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-lg">
-          <DialogHeader><DialogTitle>Nouveau devis</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle>{t("Nouveau devis")}</DialogTitle></DialogHeader>
           <div className="grid gap-3">
-            <div><Label>Client</Label>
+            <div><Label>{t("Client")}</Label>
               <Select value={form.client_id} onValueChange={(v) => setForm({ ...form, client_id: v, tour_id: '' })}>
-                <SelectTrigger><SelectValue placeholder="Choisir un client" /></SelectTrigger>
+                <SelectTrigger><SelectValue placeholder={t("Choisir un client")} /></SelectTrigger>
                 <SelectContent>{clients.map((c) => <SelectItem key={c.id} value={c.id}>{clientLabel(c)}</SelectItem>)}</SelectContent>
               </Select>
             </div>
-            <div><Label>À partir d'une tournée (coût recalculé)</Label>
+            <div><Label>{t("À partir d'une tournée (coût recalculé)")}</Label>
               <Select value={form.tour_id} onValueChange={pickTour}>
                 <SelectTrigger><SelectValue placeholder={clientTours.length ? 'Choisir une tournée' : 'Aucune tournée pour ce client'} /></SelectTrigger>
                 <SelectContent>{clientTours.map((t) => <SelectItem key={t.id} value={t.id}>{t.name}</SelectItem>)}</SelectContent>
               </Select>
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <div><Label>Départ</Label><Input value={form.origin_address} onChange={(e) => setForm({ ...form, origin_address: e.target.value })} /></div>
-              <div><Label>Arrivée</Label><Input value={form.destination_address} onChange={(e) => setForm({ ...form, destination_address: e.target.value })} /></div>
-              <div><Label>Distance (km)</Label><Input type="number" value={form.distance_km} onChange={(e) => setForm({ ...form, distance_km: Number(e.target.value) })} /></div>
-              <div><Label>Coût de revient (€)</Label><Input type="number" value={form.total_cost} onChange={(e) => setForm({ ...form, total_cost: Number(e.target.value) })} /></div>
-              <div><Label>Marge (%)</Label><Input type="number" value={form.margin_percent} onChange={(e) => setForm({ ...form, margin_percent: Number(e.target.value) })} /></div>
-              <div><Label>TVA (%)</Label><Input type="number" value={form.tva_rate} onChange={(e) => setForm({ ...form, tva_rate: Number(e.target.value) })} /></div>
-              <div className="col-span-2"><Label>Valable jusqu'au</Label><Input type="date" value={form.valid_until} onChange={(e) => setForm({ ...form, valid_until: e.target.value })} /></div>
+              <div><Label>{t("Départ")}</Label><Input value={form.origin_address} onChange={(e) => setForm({ ...form, origin_address: e.target.value })} /></div>
+              <div><Label>{t("Arrivée")}</Label><Input value={form.destination_address} onChange={(e) => setForm({ ...form, destination_address: e.target.value })} /></div>
+              <div><Label>{t("Distance (km)")}</Label><Input type="number" value={form.distance_km} onChange={(e) => setForm({ ...form, distance_km: Number(e.target.value) })} /></div>
+              <div><Label>{t("Coût de revient (€)")}</Label><Input type="number" value={form.total_cost} onChange={(e) => setForm({ ...form, total_cost: Number(e.target.value) })} /></div>
+              <div><Label>{t("Marge (%)")}</Label><Input type="number" value={form.margin_percent} onChange={(e) => setForm({ ...form, margin_percent: Number(e.target.value) })} /></div>
+              <div><Label>{t("TVA (%)")}</Label><Input type="number" value={form.tva_rate} onChange={(e) => setForm({ ...form, tva_rate: Number(e.target.value) })} /></div>
+              <div className="col-span-2"><Label>{t("Valable jusqu'au")}</Label><Input type="date" value={form.valid_until} onChange={(e) => setForm({ ...form, valid_until: e.target.value })} /></div>
             </div>
-            <div><Label>Notes</Label><Textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></div>
+            <div><Label>{t("Notes")}</Label><Textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></div>
             <div className="rounded-lg bg-muted p-3 text-sm">
-              Prix : <strong>{eur(prices.priceHT)} HT</strong> · {eur(prices.priceTTC)} TTC
+              {t("Prix :")} <strong>{eur(prices.priceHT)} HT</strong> · {eur(prices.priceTTC)} TTC
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)}>Annuler</Button>
-            <Button onClick={save} disabled={!form.origin_address || !form.destination_address}>Enregistrer</Button>
+            <Button variant="outline" onClick={() => setOpen(false)}>{t("Annuler")}</Button>
+            <Button onClick={save} disabled={!form.origin_address || !form.destination_address}>{t("Enregistrer")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

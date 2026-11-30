@@ -19,6 +19,7 @@ import { estimateQuote } from '@/domain/quotes/quoteEstimate';
 import { useLicenseContext } from '@/context/LicenseContext';
 import { useRateCards } from '@/hooks/useRateCards';
 import { RateCardSuggestion } from '@/components/pricing/RateCardSuggestion';
+import { t } from '@/lib/i18n';
 
 export interface QuoteCalculatorInitial {
   origin?: string;
@@ -122,42 +123,42 @@ export function QuoteCalculator({ initial, onSaved }: { initial?: QuoteCalculato
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <div className="grid gap-3">
-        <div><Label>Client</Label>
+        <div><Label>{t("Client")}</Label>
           <Select value={clientId} onValueChange={setClientId}>
-            <SelectTrigger><SelectValue placeholder="Choisir un client" /></SelectTrigger>
+            <SelectTrigger><SelectValue placeholder={t("Choisir un client")} /></SelectTrigger>
             <SelectContent>{clients.map((c) => <SelectItem key={c.id} value={c.id}>{clientLabel(c)}</SelectItem>)}</SelectContent>
           </Select>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <div><Label>Départ</Label><Input value={origin} onChange={(e) => setOrigin(e.target.value)} /></div>
-          <div><Label>Arrivée</Label><Input value={destination} onChange={(e) => setDestination(e.target.value)} /></div>
-          <div><Label>Distance (km)</Label><Input type="number" value={distance} onChange={(e) => setDistance(Number(e.target.value))} /></div>
-          <div><Label>Péages HT (€)</Label><Input type="number" value={tolls} onChange={(e) => setTolls(Number(e.target.value))} /></div>
-          <div><Label>Véhicule</Label>
+          <div><Label>{t("Départ")}</Label><Input value={origin} onChange={(e) => setOrigin(e.target.value)} /></div>
+          <div><Label>{t("Arrivée")}</Label><Input value={destination} onChange={(e) => setDestination(e.target.value)} /></div>
+          <div><Label>{t("Distance (km)")}</Label><Input type="number" value={distance} onChange={(e) => setDistance(Number(e.target.value))} /></div>
+          <div><Label>{t("Péages HT (€)")}</Label><Input type="number" value={tolls} onChange={(e) => setTolls(Number(e.target.value))} /></div>
+          <div><Label>{t("Véhicule")}</Label>
             <Select value={vehicleId} onValueChange={setVehicleId}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value={NONE}>Paramètres par défaut</SelectItem>
+                <SelectItem value={NONE}>{t("Paramètres par défaut")}</SelectItem>
                 {vehicles.map((v) => <SelectItem key={v.id} value={v.id}>{v.name}</SelectItem>)}
               </SelectContent>
             </Select>
           </div>
-          <div><Label>Remorque</Label>
+          <div><Label>{t("Remorque")}</Label>
             <Select value={trailerId} onValueChange={setTrailerId}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value={NONE}>Aucune</SelectItem>
+                <SelectItem value={NONE}>{t("Aucune")}</SelectItem>
                 {trailers.map((t) => <SelectItem key={t.id} value={t.id}>{t.name}</SelectItem>)}
               </SelectContent>
             </Select>
           </div>
-          <div><Label>Marge (%)</Label><Input type="number" value={margin} onChange={(e) => { setGridPrice(null); setMargin(Number(e.target.value)); }} /></div>
-          <div><Label>TVA (%)</Label><Input type="number" value={tva} onChange={(e) => setTva(Number(e.target.value))} /></div>
-          <div className="col-span-2"><Label>Valable jusqu'au</Label><Input type="date" value={validUntil} onChange={(e) => setValidUntil(e.target.value)} /></div>
+          <div><Label>{t("Marge (%)")}</Label><Input type="number" value={margin} onChange={(e) => { setGridPrice(null); setMargin(Number(e.target.value)); }} /></div>
+          <div><Label>{t("TVA (%)")}</Label><Input type="number" value={tva} onChange={(e) => setTva(Number(e.target.value))} /></div>
+          <div className="col-span-2"><Label>{t("Valable jusqu'au")}</Label><Input type="date" value={validUntil} onChange={(e) => setValidUntil(e.target.value)} /></div>
         </div>
-        <div><Label>Conducteurs</Label>
+        <div><Label>{t("Conducteurs")}</Label>
           <div className="mt-1 max-h-36 space-y-1 overflow-auto rounded-md border p-2">
-            {drivers.length === 0 && <p className="text-sm text-muted-foreground">Aucun conducteur</p>}
+            {drivers.length === 0 && <p className="text-sm text-muted-foreground">{t("Aucun conducteur")}</p>}
             {drivers.map((d) => (
               <label key={d.id} className="flex items-center gap-2 text-sm">
                 <Checkbox checked={driverIds.includes(d.id)} onCheckedChange={() => toggleDriver(d.id)} />{d.name}
@@ -165,23 +166,23 @@ export function QuoteCalculator({ initial, onSaved }: { initial?: QuoteCalculato
             ))}
           </div>
         </div>
-        <div><Label>Notes</Label><Textarea value={notes} onChange={(e) => setNotes(e.target.value)} /></div>
+        <div><Label>{t("Notes")}</Label><Textarea value={notes} onChange={(e) => setNotes(e.target.value)} /></div>
       </div>
 
       <div className="space-y-3 rounded-lg bg-muted p-4 text-sm">
-        <h3 className="font-semibold text-foreground">Coût réel</h3>
+        <h3 className="font-semibold text-foreground">{t("Coût réel")}</h3>
         {rows.map(([l, v]) => (
           <div key={l} className="flex justify-between"><span className="text-muted-foreground">{l}</span><span>{eur(v)}</span></div>
         ))}
-        <div className="flex justify-between border-t pt-2 font-medium"><span>Coût de revient</span><span>{eur(est.cost.totalCost)}</span></div>
+        <div className="flex justify-between border-t pt-2 font-medium"><span>{t("Coût de revient")}</span><span>{eur(est.cost.totalCost)}</span></div>
         <div className={`flex justify-between ${marginAmount < 0 ? 'text-destructive' : ''}`}><span>Marge ({gridPrice != null ? marginPct : margin} %)</span><span>{eur(marginAmount)}</span></div>
         <div className="flex justify-between font-semibold text-foreground">
-          <span>Prix HT{gridPrice != null && <span className="ml-1 text-xs font-normal text-primary">(grille tarifaire)</span>}</span>
+          <span>Prix HT{gridPrice != null && <span className="ml-1 text-xs font-normal text-primary">{t("(grille tarifaire)")}</span>}</span>
           <span>{eur(priceHT)}</span>
         </div>
         <div className="flex justify-between"><span>TVA ({tva} %)</span><span>{eur(r2(priceTTC - priceHT))}</span></div>
-        <div className="flex justify-between text-base font-bold text-foreground"><span>Prix TTC</span><span>{eur(priceTTC)}</span></div>
-        {gridPrice != null && <button type="button" className="text-xs text-muted-foreground underline" onClick={() => setGridPrice(null)}>Revenir au prix calculé (coût + marge)</button>}
+        <div className="flex justify-between text-base font-bold text-foreground"><span>{t("Prix TTC")}</span><span>{eur(priceTTC)}</span></div>
+        {gridPrice != null && <button type="button" className="text-xs text-muted-foreground underline" onClick={() => setGridPrice(null)}>{t("Revenir au prix calculé (coût + marge)")}</button>}
         {card && (
           <RateCardSuggestion
             card={card}
@@ -190,7 +191,7 @@ export function QuoteCalculator({ initial, onSaved }: { initial?: QuoteCalculato
           />
         )}
         <Button className="w-full" onClick={save} disabled={saving || !clientId || !origin || !destination || distance <= 0}>
-          <Save className="mr-2 h-4 w-4" />Enregistrer le devis
+          <Save className="mr-2 h-4 w-4" />{t("Enregistrer le devis")}
         </Button>
       </div>
     </div>

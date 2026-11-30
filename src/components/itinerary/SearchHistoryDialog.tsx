@@ -15,6 +15,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { SearchHistoryEntry } from '@/hooks/useSearchHistory';
 import { formatDistanceToNow } from 'date-fns';
 import { fr } from 'date-fns/locale';
+import { t } from '@/lib/i18n';
 
 interface SearchHistoryDialogProps {
   history: SearchHistoryEntry[];
@@ -93,12 +94,12 @@ export function SearchHistoryDialog({
           {entry.calculated ? (
             <Badge variant="outline" className="text-xs bg-green-500/10 text-green-600 border-green-500/20">
               <CheckCircle2 className="w-3 h-3 mr-1" />
-              Calculé
+              {t("Calculé")}
             </Badge>
           ) : (
             <Badge variant="outline" className="text-xs bg-amber-500/10 text-amber-600 border-amber-500/20">
               <AlertCircle className="w-3 h-3 mr-1" />
-              Non calculé
+              {t("Non calculé")}
             </Badge>
           )}
         </div>
@@ -121,7 +122,7 @@ export function SearchHistoryDialog({
             className="h-7 px-2 text-xs"
           >
             <Upload className="w-3 h-3 mr-1" />
-            Charger
+            {t("Charger")}
           </Button>
           <Button
             variant="ghost"
@@ -151,7 +152,7 @@ export function SearchHistoryDialog({
       <DialogTrigger asChild>
         <Button variant="outline" size="sm" className="gap-2">
           <History className="w-4 h-4" />
-          <span className="hidden sm:inline">Historique</span>
+          <span className="hidden sm:inline">{t("Historique")}</span>
           {uncalculatedSearches.length > 0 && (
             <Badge variant="secondary" className="ml-1 h-5 px-1.5 text-xs bg-amber-500/20 text-amber-600">
               {uncalculatedSearches.length}
@@ -163,7 +164,7 @@ export function SearchHistoryDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <History className="w-5 h-5" />
-            Historique des recherches
+            {t("Historique des recherches")}
           </DialogTitle>
         </DialogHeader>
 
@@ -172,7 +173,7 @@ export function SearchHistoryDialog({
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
-              placeholder="Rechercher dans l'historique..."
+              placeholder={t("Rechercher dans l'historique...")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="pl-9 pr-9"
@@ -200,7 +201,7 @@ export function SearchHistoryDialog({
                 )}
               </TabsTrigger>
               <TabsTrigger value="all" className="flex-1 gap-1">
-                Tous
+                {t("Tous")}
                 <Badge variant="secondary" className="h-5 px-1.5 text-xs">
                   {history.length}
                 </Badge>
@@ -245,7 +246,7 @@ export function SearchHistoryDialog({
                 className="text-destructive hover:text-destructive"
               >
                 <Trash2 className="w-4 h-4 mr-1" />
-                Effacer l'historique
+                {t("Effacer l'historique")}
               </Button>
             </div>
           )}

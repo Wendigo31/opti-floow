@@ -19,6 +19,7 @@ import { computeInvoiceTotals, formatEuro, generateId, lineTotal, type InvoiceLi
 import { withFuelLine, withLatestCnr, type FuelIndexSettings } from '@/lib/fuelIndex';
 import { useCnrIndex } from '@/hooks/useCnrIndex';
 import type { FlowInvoice, InvoiceDraft } from '@/hooks/useFlowInvoices';
+import { t } from '@/lib/i18n';
 
 const STATUS_LABEL: Record<string, string> = { completed: 'réalisée', in_progress: 'en cours', planned: 'planifiée' };
 
@@ -105,7 +106,7 @@ export function FlowInvoiceDialog({
     const add = available
       .filter((w) => picked.includes(w.key) && !onThis.has(w.key))
       .map((w) => ({ id: generateId('line'), description: w.label, quantity: 1, unitPrice: w.price, sourceRouteId: w.key }));
-    if (!add.length) return toast.info('Ces prestations sont déjà sur la facture');
+    if (!add.length) return toast.info(t("Ces prestations sont déjà sur la facture"));
     setLines([...lines.filter((l) => !l.fuel), ...add, ...lines.filter((l) => l.fuel)]);
     setPicked([]);
     toast.success(`${add.length} prestation(s) ajoutée(s)`);
@@ -114,8 +115,8 @@ export function FlowInvoiceDialog({
   const setLine = (id: string, patch: Partial<InvoiceLine>) => setLines(lines.map((l) => (l.id === id ? { ...l, ...patch } : l)));
 
   const submit = async () => {
-    if (!client) return toast.error('Choisissez le client');
-    if (!lines.length) return toast.error('Ajoutez au moins une ligne');
+    if (!client) return toast.error(t("Choisissez le client"));
+    if (!lines.length) return toast.error(t("Ajoutez au moins une ligne"));
     setBusy(true);
     try {
       await onSave({
@@ -153,19 +154,19 @@ export function FlowInvoiceDialog({
         <div className="space-y-5">
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label>Client (donneur d'ordre)</Label>
+              <Label>{t("Client (donneur d'ordre)")}</Label>
               <Select value={clientId} onValueChange={setClientId}>
-                <SelectTrigger aria-label="Client"><SelectValue placeholder="Choisir un client" /></SelectTrigger>
+                <SelectTrigger aria-label={t("Client")}><SelectValue placeholder={t("Choisir un client")} /></SelectTrigger>
                 <SelectContent>
                   {clients.map((c) => (
                     <SelectItem key={c.id} value={c.id}>{c.company || c.name}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
-              {card && <p className="text-xs text-primary">Grille tarifaire appliquée aux tournées</p>}
+              {card && <p className="text-xs text-primary">{t("Grille tarifaire appliquée aux tournées")}</p>}
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="inv-month">Mois facturé</Label>
+              <Label htmlFor="inv-month">{t("Mois facturé")}</Label>
               <Input id="inv-month" type="month" value={month} onChange={(e) => setMonth(e.target.value)} />
             </div>
           </div>
@@ -173,13 +174,13 @@ export function FlowInvoiceDialog({
           {clientId && (
             <div className="space-y-2 rounded-lg border p-3">
               <div className="flex items-center justify-between gap-2">
-                <Label>Prestations du mois</Label>
+                <Label>{t("Prestations du mois")}</Label>
                 <Button type="button" size="sm" variant="outline" className="gap-1.5" onClick={addPicked} disabled={!picked.length}>
                   <Download className="h-4 w-4" /> Ajouter ({picked.length})
                 </Button>
               </div>
               {work.isLoading ? (
-                <p className="text-sm text-muted-foreground">Chargement…</p>
+                <p className="text-sm text-muted-foreground">{t("Chargement…")}</p>
               ) : !available.length ? (
                 <p className="text-sm text-muted-foreground">
                   {(work.data?.length ?? 0) > 0
@@ -192,9 +193,9 @@ export function FlowInvoiceDialog({
                     <Checkbox
                       checked={picked.length === available.filter((w) => !onThis.has(w.key)).length && picked.length > 0}
                       onCheckedChange={(v) => setPicked(v ? available.filter((w) => !onThis.has(w.key)).map((w) => w.key) : [])}
-                      aria-label="Tout cocher"
+                      aria-label={t("Tout cocher")}
                     />
-                    Tout cocher
+                    {t("Tout cocher")}
                   </label>
                   <ScrollArea className="max-h-56">
                     <div className="space-y-1 pr-2">
@@ -210,7 +211,7 @@ export function FlowInvoiceDialog({
                             />
                             <span className="min-w-0 flex-1 truncate">{w.label}</span>
                             {w.status !== 'completed' && <Badge variant="outline" className="text-[10px]">{STATUS_LABEL[w.status] ?? w.status}</Badge>}
-                            <span className="w-24 text-right">{w.priceSource === 'à saisir' ? <span className="text-xs text-muted-foreground">prix à saisir</span> : formatEuro(w.price)}</span>
+                            <span className="w-24 text-right">{w.priceSource === 'à saisir' ? <span className="text-xs text-muted-foreground">{t("prix à saisir")}</span> : formatEuro(w.price)}</span>
                           </label>
                         );
                       })}
@@ -223,26 +224,26 @@ export function FlowInvoiceDialog({
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <Label>Lignes de la facture</Label>
+              <Label>{t("Lignes de la facture")}</Label>
               <div className="flex gap-1">
                 {fuelReady && (
                   <Button type="button" size="sm" variant="ghost" className="gap-1.5" onClick={() => setLines(withFuelLine(lines, fuelEff))}>
-                    <Fuel className="h-4 w-4" /> Indexation gazole
+                    <Fuel className="h-4 w-4" /> {t("Indexation gazole")}
                   </Button>
                 )}
                 <Button type="button" size="sm" variant="ghost" className="gap-1.5" onClick={() => setLines([...lines, { id: generateId('line'), description: '', quantity: 1, unitPrice: 0 }])}>
-                  <Plus className="h-4 w-4" /> Ligne libre
+                  <Plus className="h-4 w-4" /> {t("Ligne libre")}
                 </Button>
               </div>
             </div>
-            {!lines.length && <p className="text-sm text-muted-foreground">Cochez des prestations ou ajoutez une ligne.</p>}
+            {!lines.length && <p className="text-sm text-muted-foreground">{t("Cochez des prestations ou ajoutez une ligne.")}</p>}
             {lines.map((l) => (
               <div key={l.id} className="grid grid-cols-12 items-center gap-2">
-                <Input className="col-span-12 sm:col-span-6" value={l.description} onChange={(e) => setLine(l.id, { description: e.target.value })} placeholder="Désignation" aria-label="Désignation" />
-                <Input className="col-span-3 sm:col-span-2" inputMode="decimal" value={l.quantity} onChange={(e) => setLine(l.id, { quantity: Number(e.target.value.replace(',', '.')) || 0 })} aria-label="Quantité" />
-                <Input className="col-span-4 sm:col-span-2" inputMode="decimal" value={l.unitPrice} onChange={(e) => setLine(l.id, { unitPrice: Number(e.target.value.replace(',', '.')) || 0 })} aria-label="Prix unitaire HT" />
+                <Input className="col-span-12 sm:col-span-6" value={l.description} onChange={(e) => setLine(l.id, { description: e.target.value })} placeholder={t("Désignation")} aria-label={t("Désignation")} />
+                <Input className="col-span-3 sm:col-span-2" inputMode="decimal" value={l.quantity} onChange={(e) => setLine(l.id, { quantity: Number(e.target.value.replace(',', '.')) || 0 })} aria-label={t("Quantité")} />
+                <Input className="col-span-4 sm:col-span-2" inputMode="decimal" value={l.unitPrice} onChange={(e) => setLine(l.id, { unitPrice: Number(e.target.value.replace(',', '.')) || 0 })} aria-label={t("Prix unitaire HT")} />
                 <span className="col-span-4 text-right text-sm sm:col-span-1">{formatEuro(lineTotal(l))}</span>
-                <Button type="button" variant="ghost" size="icon" className="col-span-1" onClick={() => setLines(lines.filter((x) => x.id !== l.id))} aria-label="Supprimer la ligne">
+                <Button type="button" variant="ghost" size="icon" className="col-span-1" onClick={() => setLines(lines.filter((x) => x.id !== l.id))} aria-label={t("Supprimer la ligne")}>
                   <Trash2 className="h-4 w-4 text-destructive" />
                 </Button>
               </div>
@@ -251,32 +252,32 @@ export function FlowInvoiceDialog({
 
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="space-y-1.5">
-              <Label htmlFor="inv-tva">TVA (%)</Label>
+              <Label htmlFor="inv-tva">{t("TVA (%)")}</Label>
               <Input id="inv-tva" inputMode="decimal" value={taxRate} onChange={(e) => setTaxRate(Number(e.target.value.replace(',', '.')) || 0)} />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="inv-terms">Paiement à (jours)</Label>
+              <Label htmlFor="inv-terms">{t("Paiement à (jours)")}</Label>
               <Input id="inv-terms" inputMode="numeric" value={terms} onChange={(e) => setTerms(Number(e.target.value) || 0)} />
             </div>
             <div className="rounded-lg bg-muted/50 p-3 text-sm">
-              <div className="flex justify-between"><span className="text-muted-foreground">HT</span><span>{formatEuro(totals.subtotal)}</span></div>
-              <div className="flex justify-between"><span className="text-muted-foreground">TVA</span><span>{formatEuro(totals.tax)}</span></div>
-              <div className="flex justify-between font-semibold"><span>TTC</span><span>{formatEuro(totals.total)}</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">{t("HT")}</span><span>{formatEuro(totals.subtotal)}</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">{t("TVA")}</span><span>{formatEuro(totals.tax)}</span></div>
+              <div className="flex justify-between font-semibold"><span>{t("TTC")}</span><span>{formatEuro(totals.total)}</span></div>
             </div>
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="inv-notes">Notes</Label>
-            <Textarea id="inv-notes" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Référence commande, mentions particulières…" />
+            <Label htmlFor="inv-notes">{t("Notes")}</Label>
+            <Textarea id="inv-notes" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t("Référence commande, mentions particulières…")} />
           </div>
         </div>
 
         {client && !String(client.siret || '').replace(/\D/g, '') && (
           <p className="text-xs text-warning">
-            SIREN du client absent : il est obligatoire sur la facture d'un client professionnel depuis le 1er septembre 2026. Complétez la fiche client.
+            {t("SIREN du client absent : il est obligatoire sur la facture d'un client professionnel depuis le 1er septembre 2026. Complétez la fiche client.")}
           </p>
         )}
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={busy}>Annuler</Button>
+          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={busy}>{t("Annuler")}</Button>
           <Button onClick={() => void submit()} disabled={busy} className="gap-2">
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
             Enregistrer le brouillon

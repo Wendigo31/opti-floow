@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import type { Driver } from '@/types';
 import { getLicenseId } from '@/context/LicenseContext';
+import { t } from '@/lib/i18n';
 
 export interface DriverCRUDOptions {
   silent?: boolean;
@@ -34,13 +35,13 @@ export function useDriverCRUD() {
       if (error) throw error;
 
       if (!options?.silent) {
-        toast.success('Conducteur ajouté');
+        toast.success(t("Conducteur ajouté"));
       }
       return true;
     } catch (error) {
       console.error('[useDriverCRUD] createDriver error:', error);
       if (!options?.silent) {
-        toast.error('Erreur lors de la création');
+        toast.error(t("Erreur lors de la création"));
       }
       return false;
     }
@@ -142,11 +143,11 @@ export function useDriverCRUD() {
 
       if (error) throw error;
 
-      toast.success('Conducteur mis à jour');
+      toast.success(t("Conducteur mis à jour"));
       return true;
     } catch (error) {
       console.error('[useDriverCRUD] updateDriver error:', error);
-      toast.error('Erreur lors de la mise à jour');
+      toast.error(t("Erreur lors de la mise à jour"));
       return false;
     }
   }, []);
@@ -171,7 +172,7 @@ export function useDriverCRUD() {
 
           if (fnError) {
             console.error('[useDriverCRUD] delete_company_driver failed:', fnError);
-            toast.error('Suppression refusée');
+            toast.error(t("Suppression refusée"));
             return false;
           }
         } else {
@@ -179,11 +180,11 @@ export function useDriverCRUD() {
         }
       }
 
-      toast.success('Conducteur supprimé');
+      toast.success(t("Conducteur supprimé"));
       return true;
     } catch (error) {
       console.error('[useDriverCRUD] deleteDriver error:', error);
-      toast.error('Erreur lors de la suppression');
+      toast.error(t("Erreur lors de la suppression"));
       return false;
     }
   }, []);

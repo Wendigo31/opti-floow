@@ -10,6 +10,7 @@ import { Building2, Save, Wand2 } from "lucide-react";
 import { toast } from "sonner";
 import { useLicense } from "@/hooks/useLicense";
 import { InvoiceIssuer } from "@/lib/invoices";
+import { t } from '@/lib/i18n';
 
 interface IssuerCardProps {
   issuer: InvoiceIssuer;
@@ -53,16 +54,16 @@ export function IssuerCard({ issuer, onSave }: IssuerCardProps) {
       addressCity: licenseData?.city || prev.addressCity,
       email: lic?.company_email || licenseData?.email || prev.email,
     }));
-    toast.success("Informations de la société reprises");
+    toast.success(t("Informations de la société reprises"));
   };
 
   const handleSave = () => {
     if (!form.companyName.trim()) {
-      toast.error("La raison sociale est obligatoire");
+      toast.error(t("La raison sociale est obligatoire"));
       return;
     }
     onSave(form);
-    toast.success("Émetteur enregistré");
+    toast.success(t("Émetteur enregistré"));
   };
 
   return (
@@ -72,40 +73,40 @@ export function IssuerCard({ issuer, onSave }: IssuerCardProps) {
           <div>
             <CardTitle className="flex items-center gap-2">
               <Building2 className="h-5 w-5 text-primary" />
-              Émetteur des factures
+              {t("Émetteur des factures")}
             </CardTitle>
             <CardDescription>
-              Ces informations apparaissent en en-tête de chaque facture que vous éditez.
+              {t("Ces informations apparaissent en en-tête de chaque facture que vous éditez.")}
             </CardDescription>
           </div>
           <Button variant="outline" size="sm" onClick={prefill} className="gap-2">
             <Wand2 className="h-4 w-4" />
-            Reprendre ma fiche société
+            {t("Reprendre ma fiche société")}
           </Button>
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
-            <Label htmlFor="issuer-name">Raison sociale *</Label>
+            <Label htmlFor="issuer-name">{t("Raison sociale *")}</Label>
             <Input
               id="issuer-name"
               value={form.companyName}
               onChange={(e) => set("companyName", e.target.value)}
-              placeholder="Transports Dupont"
+              placeholder={t("Transports Dupont")}
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="issuer-form">Forme juridique</Label>
+            <Label htmlFor="issuer-form">{t("Forme juridique")}</Label>
             <Input
               id="issuer-form"
               value={form.legalForm}
               onChange={(e) => set("legalForm", e.target.value)}
-              placeholder="SASU"
+              placeholder={t("SASU")}
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="issuer-siren">SIREN / SIRET</Label>
+            <Label htmlFor="issuer-siren">{t("SIREN / SIRET")}</Label>
             <Input
               id="issuer-siren"
               value={form.siren}
@@ -114,25 +115,25 @@ export function IssuerCard({ issuer, onSave }: IssuerCardProps) {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="issuer-vat">N° TVA intracommunautaire</Label>
+            <Label htmlFor="issuer-vat">{t("N° TVA intracommunautaire")}</Label>
             <Input
               id="issuer-vat"
               value={form.vatNumber}
               onChange={(e) => set("vatNumber", e.target.value)}
-              placeholder="FR12345678901"
+              placeholder={t("FR12345678901")}
             />
           </div>
           <div className="space-y-2 sm:col-span-2">
-            <Label htmlFor="issuer-street">Adresse</Label>
+            <Label htmlFor="issuer-street">{t("Adresse")}</Label>
             <Input
               id="issuer-street"
               value={form.addressStreet}
               onChange={(e) => set("addressStreet", e.target.value)}
-              placeholder="12 rue des Transporteurs"
+              placeholder={t("12 rue des Transporteurs")}
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="issuer-zip">Code postal</Label>
+            <Label htmlFor="issuer-zip">{t("Code postal")}</Label>
             <Input
               id="issuer-zip"
               value={form.addressPostalCode}
@@ -141,16 +142,16 @@ export function IssuerCard({ issuer, onSave }: IssuerCardProps) {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="issuer-city">Ville</Label>
+            <Label htmlFor="issuer-city">{t("Ville")}</Label>
             <Input
               id="issuer-city"
               value={form.addressCity}
               onChange={(e) => set("addressCity", e.target.value)}
-              placeholder="Paris"
+              placeholder={t("Paris")}
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="issuer-email">Email</Label>
+            <Label htmlFor="issuer-email">{t("Email")}</Label>
             <Input
               id="issuer-email"
               type="email"
@@ -159,7 +160,7 @@ export function IssuerCard({ issuer, onSave }: IssuerCardProps) {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="issuer-phone">Téléphone</Label>
+            <Label htmlFor="issuer-phone">{t("Téléphone")}</Label>
             <Input
               id="issuer-phone"
               value={form.phone}
@@ -167,7 +168,7 @@ export function IssuerCard({ issuer, onSave }: IssuerCardProps) {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="issuer-iban">IBAN</Label>
+            <Label htmlFor="issuer-iban">{t("IBAN")}</Label>
             <Input
               id="issuer-iban"
               value={form.iban}
@@ -175,11 +176,11 @@ export function IssuerCard({ issuer, onSave }: IssuerCardProps) {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="issuer-bic">BIC</Label>
+            <Label htmlFor="issuer-bic">{t("BIC")}</Label>
             <Input id="issuer-bic" value={form.bic} onChange={(e) => set("bic", e.target.value)} />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="issuer-terms">Délai de paiement (jours)</Label>
+            <Label htmlFor="issuer-terms">{t("Délai de paiement (jours)")}</Label>
             <Input
               id="issuer-terms"
               type="number"
@@ -194,18 +195,18 @@ export function IssuerCard({ issuer, onSave }: IssuerCardProps) {
           <Switch
             checked={!!form.vatOnDebits}
             onCheckedChange={(v) => set("vatOnDebits", v)}
-            aria-label="Option pour le paiement de la TVA d'après les débits"
+            aria-label={t("Option pour le paiement de la TVA d'après les débits")}
           />
           <span>
-            Option pour le paiement de la TVA d'après les débits
+            {t("Option pour le paiement de la TVA d'après les débits")}
             <span className="block text-xs text-muted-foreground">
-              À cocher seulement si votre société a choisi cette option auprès des impôts : la mention est alors obligatoire sur chaque facture (depuis le 1er septembre 2026). Par défaut, le transport paie la TVA à l'encaissement.
+              {t("À cocher seulement si votre société a choisi cette option auprès des impôts : la mention est alors obligatoire sur chaque facture (depuis le 1er septembre 2026). Par défaut, le transport paie la TVA à l'encaissement.")}
             </span>
           </span>
         </label>
 
         <div className="space-y-2">
-          <Label htmlFor="issuer-footer">Mentions de bas de facture</Label>
+          <Label htmlFor="issuer-footer">{t("Mentions de bas de facture")}</Label>
           <Textarea
             id="issuer-footer"
             rows={3}
@@ -216,7 +217,7 @@ export function IssuerCard({ issuer, onSave }: IssuerCardProps) {
 
         <Button onClick={handleSave} className="gap-2">
           <Save className="h-4 w-4" />
-          Enregistrer l'émetteur
+          {t("Enregistrer l'émetteur")}
         </Button>
       </CardContent>
     </Card>

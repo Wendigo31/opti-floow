@@ -33,6 +33,7 @@ import type { Vehicle } from '@/types/vehicle';
 import type { SavedTour } from '@/types/savedTour';
 import type { Driver } from '@/types';
 import type { AnalysisMode, Position, StopWaypoint } from '@/types/aiAnalysis';
+import { t } from '@/lib/i18n';
 
 type InputMode = 'manual' | 'itinerary' | 'tour';
 type Urgency = 'standard' | 'express' | 'flexible';
@@ -182,11 +183,11 @@ export function AIAnalysisInputPanel({
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
               <Folder className="w-5 h-5 text-primary" />
-              <h2 className="font-semibold text-foreground">Tournée chargée</h2>
+              <h2 className="font-semibold text-foreground">{t("Tournée chargée")}</h2>
             </div>
             <Button variant="ghost" size="sm" onClick={handleClearTour}>
               <RotateCcw className="w-4 h-4 mr-1" />
-              Effacer
+              {t("Effacer")}
             </Button>
           </div>
           <div className="p-3 bg-primary/10 rounded-lg">
@@ -199,15 +200,15 @@ export function AIAnalysisInputPanel({
             </div>
             <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
               <div className="p-2 bg-background/50 rounded">
-                <p className="text-muted-foreground">Distance</p>
+                <p className="text-muted-foreground">{t("Distance")}</p>
                 <p className="font-semibold">{loadedTour.distance_km} km</p>
               </div>
               <div className="p-2 bg-background/50 rounded">
-                <p className="text-muted-foreground">Coût actuel</p>
+                <p className="text-muted-foreground">{t("Coût actuel")}</p>
                 <p className="font-semibold">{formatCurrency(loadedTour.total_cost)}</p>
               </div>
               <div className="p-2 bg-background/50 rounded">
-                <p className="text-muted-foreground">Marge</p>
+                <p className="text-muted-foreground">{t("Marge")}</p>
                 <p className={cn("font-semibold", loadedTour.profit >= 0 ? 'text-success' : 'text-destructive')}>
                   {loadedTour.profit_margin?.toFixed(1) || 0}%
                 </p>
@@ -222,7 +223,7 @@ export function AIAnalysisInputPanel({
         <div className="glass-card p-5 opacity-0 animate-slide-up" style={{ animationDelay: '25ms', animationFillMode: 'forwards' }}>
           <div className="flex items-center gap-2 mb-4">
             <Target className="w-5 h-5 text-primary" />
-            <h2 className="font-semibold text-foreground">Mode d'analyse</h2>
+            <h2 className="font-semibold text-foreground">{t("Mode d'analyse")}</h2>
           </div>
           <div className="grid grid-cols-2 gap-2">
             <button
@@ -234,9 +235,9 @@ export function AIAnalysisInputPanel({
             >
               <div className="flex items-center gap-2 mb-1">
                 <Sparkles className="w-4 h-4 text-primary" />
-                <span className="font-medium text-sm">Optimisation complète</span>
+                <span className="font-medium text-sm">{t("Optimisation complète")}</span>
               </div>
-              <p className="text-xs text-muted-foreground">Compare toutes les stratégies</p>
+              <p className="text-xs text-muted-foreground">{t("Compare toutes les stratégies")}</p>
             </button>
             <button
               onClick={() => setAnalysisMode('relay_analysis')}
@@ -247,9 +248,9 @@ export function AIAnalysisInputPanel({
             >
               <div className="flex items-center gap-2 mb-1">
                 <ArrowRightLeft className="w-4 h-4 text-primary" />
-                <span className="font-medium text-sm">Analyse relais</span>
+                <span className="font-medium text-sm">{t("Analyse relais")}</span>
               </div>
-              <p className="text-xs text-muted-foreground">Points de relais optimaux</p>
+              <p className="text-xs text-muted-foreground">{t("Points de relais optimaux")}</p>
             </button>
           </div>
         </div>
@@ -260,7 +261,7 @@ export function AIAnalysisInputPanel({
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <MapPin className="w-5 h-5 text-primary" />
-            <h2 className="font-semibold text-foreground">Trajet</h2>
+            <h2 className="font-semibold text-foreground">{t("Trajet")}</h2>
           </div>
           {inputMode !== 'manual' && (
             <Badge variant="secondary" className="text-xs">
@@ -282,7 +283,7 @@ export function AIAnalysisInputPanel({
             )}
           >
             <Edit3 className="w-4 h-4 mx-auto mb-1 text-primary" />
-            <span>Saisie libre</span>
+            <span>{t("Saisie libre")}</span>
           </button>
           <button
             onClick={handleLoadFromItinerary}
@@ -292,7 +293,7 @@ export function AIAnalysisInputPanel({
             )}
           >
             <Navigation className="w-4 h-4 mx-auto mb-1 text-primary" />
-            <span>Itinéraire</span>
+            <span>{t("Itinéraire")}</span>
           </button>
           <button
             onClick={() => setLoadTourOpen(true)}
@@ -302,7 +303,7 @@ export function AIAnalysisInputPanel({
             )}
           >
             <Folder className="w-4 h-4 mx-auto mb-1 text-primary" />
-            <span>Tournée</span>
+            <span>{t("Tournée")}</span>
           </button>
         </div>
 
@@ -315,8 +316,8 @@ export function AIAnalysisInputPanel({
               setOrigin(address);
               setOriginPosition({ lat: position.lat, lon: position.lon });
             }}
-            label="Origine"
-            placeholder="Ex: 15 rue de la Paix, 75002 Paris"
+            label={t("Origine")}
+            placeholder={t("Ex: 15 rue de la Paix, 75002 Paris")}
             icon="start"
           />
 
@@ -327,7 +328,7 @@ export function AIAnalysisInputPanel({
               size="sm"
               onClick={swapOriginDestination}
               className="text-muted-foreground hover:text-primary h-8 w-8 p-0"
-              title="Intervertir origine et destination"
+              title={t("Intervertir origine et destination")}
               disabled={!origin && !destination}
             >
               <ArrowRightLeft className="w-4 h-4 rotate-90" />
@@ -345,7 +346,7 @@ export function AIAnalysisInputPanel({
                       onChange={(value) => updateStop(stop.id, value, null)}
                       onSelect={(address, position) => updateStop(stop.id, address, { lat: position.lat, lon: position.lon })}
                       label={`Arrêt ${index + 1}`}
-                      placeholder="Adresse de l'arrêt..."
+                      placeholder={t("Adresse de l'arrêt...")}
                       icon="start"
                     />
                   </div>
@@ -370,7 +371,7 @@ export function AIAnalysisInputPanel({
             className="w-full border-dashed"
           >
             <Plus className="w-4 h-4 mr-2" />
-            Ajouter un arrêt
+            {t("Ajouter un arrêt")}
           </Button>
 
           <AddressInput
@@ -380,8 +381,8 @@ export function AIAnalysisInputPanel({
               setDestination(address);
               setDestinationPosition({ lat: position.lat, lon: position.lon });
             }}
-            label="Destination"
-            placeholder="Ex: 25 avenue des Champs-Élysées, 75008 Paris"
+            label={t("Destination")}
+            placeholder={t("Ex: 25 avenue des Champs-Élysées, 75008 Paris")}
             icon="end"
           />
         </div>
@@ -391,11 +392,11 @@ export function AIAnalysisInputPanel({
       <div className="glass-card p-5 opacity-0 animate-slide-up" style={{ animationDelay: '100ms', animationFillMode: 'forwards' }}>
         <div className="flex items-center gap-2 mb-4">
           <Truck className="w-5 h-5 text-primary" />
-          <h2 className="font-semibold text-foreground">Véhicule</h2>
+          <h2 className="font-semibold text-foreground">{t("Véhicule")}</h2>
         </div>
         <Select value={selectedVehicleId} onValueChange={setSelectedVehicleId}>
           <SelectTrigger>
-            <SelectValue placeholder="Sélectionnez un véhicule" />
+            <SelectValue placeholder={t("Sélectionnez un véhicule")} />
           </SelectTrigger>
           <SelectContent>
             {vehicles.map(v => (
@@ -416,13 +417,13 @@ export function AIAnalysisInputPanel({
       <div className="glass-card p-5 opacity-0 animate-slide-up" style={{ animationDelay: '150ms', animationFillMode: 'forwards' }}>
         <div className="flex items-center gap-2 mb-4">
           <Users className="w-5 h-5 text-primary" />
-          <h2 className="font-semibold text-foreground">Conducteurs pour relais</h2>
+          <h2 className="font-semibold text-foreground">{t("Conducteurs pour relais")}</h2>
           <Badge variant="outline" className="ml-auto text-xs">
             {selectedDriverIds.length} sélectionné(s)
           </Badge>
         </div>
         <p className="text-xs text-muted-foreground mb-3">
-          Sélectionnez plusieurs conducteurs pour analyser les options de relais
+          {t("Sélectionnez plusieurs conducteurs pour analyser les options de relais")}
         </p>
         <div className="grid grid-cols-2 gap-2">
           {drivers.map(driver => (
@@ -449,59 +450,59 @@ export function AIAnalysisInputPanel({
       <div className="glass-card p-5 opacity-0 animate-slide-up" style={{ animationDelay: '200ms', animationFillMode: 'forwards' }}>
         <div className="flex items-center gap-2 mb-4">
           <Clock className="w-5 h-5 text-primary" />
-          <h2 className="font-semibold text-foreground">Contraintes</h2>
+          <h2 className="font-semibold text-foreground">{t("Contraintes")}</h2>
         </div>
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ArrowRightLeft className="w-4 h-4 text-muted-foreground" />
-              <span className="text-sm">Autoriser les relais</span>
+              <span className="text-sm">{t("Autoriser les relais")}</span>
             </div>
             <Switch checked={allowRelay} onCheckedChange={setAllowRelay} />
           </div>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Moon className="w-4 h-4 text-muted-foreground" />
-              <span className="text-sm">Préférer la nuit</span>
+              <span className="text-sm">{t("Préférer la nuit")}</span>
             </div>
             <Switch checked={preferNight} onCheckedChange={setPreferNight} />
           </div>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Calendar className="w-4 h-4 text-muted-foreground" />
-              <span className="text-sm">Éviter les weekends</span>
+              <span className="text-sm">{t("Éviter les weekends")}</span>
             </div>
             <Switch checked={avoidWeekends} onCheckedChange={setAvoidWeekends} />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label className="text-xs">Conduite max/jour</Label>
+              <Label className="text-xs">{t("Conduite max/jour")}</Label>
               <Select value={String(maxDrivingHours)} onValueChange={(v) => setMaxDrivingHours(Number(v))}>
                 <SelectTrigger className="mt-1">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="9">9h (standard)</SelectItem>
-                  <SelectItem value="10">10h (2x/sem)</SelectItem>
+                  <SelectItem value="9">{t("9h (standard)")}</SelectItem>
+                  <SelectItem value="10">{t("10h (2x/sem)")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div>
-              <Label className="text-xs">Urgence</Label>
+              <Label className="text-xs">{t("Urgence")}</Label>
               <Select value={urgency} onValueChange={(v) => setUrgency(v as Urgency)}>
                 <SelectTrigger className="mt-1">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="flexible">Flexible</SelectItem>
-                  <SelectItem value="standard">Standard</SelectItem>
-                  <SelectItem value="express">Express</SelectItem>
+                  <SelectItem value="flexible">{t("Flexible")}</SelectItem>
+                  <SelectItem value="standard">{t("Standard")}</SelectItem>
+                  <SelectItem value="express">{t("Express")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
           </div>
           <div>
-            <Label className="text-xs">Heure de départ souhaitée (optionnel)</Label>
+            <Label className="text-xs">{t("Heure de départ souhaitée (optionnel)")}</Label>
             <Input
               type="time"
               value={departureTime}
@@ -516,57 +517,57 @@ export function AIAnalysisInputPanel({
       <div className="glass-card p-5 opacity-0 animate-slide-up" style={{ animationDelay: '250ms', animationFillMode: 'forwards' }}>
         <div className="flex items-center gap-2 mb-4">
           <Shield className="w-5 h-5 text-primary" />
-          <h2 className="font-semibold text-foreground">Contraintes conducteur routier</h2>
+          <h2 className="font-semibold text-foreground">{t("Contraintes conducteur routier")}</h2>
         </div>
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Shield className="w-4 h-4 text-muted-foreground" />
-              <span className="text-sm">Respect RSE strict</span>
+              <span className="text-sm">{t("Respect RSE strict")}</span>
             </div>
             <Switch checked={respectRSE} onCheckedChange={setRespectRSE} />
           </div>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Timer className="w-4 h-4 text-muted-foreground" />
-              <span className="text-sm">Inclure pauses repos (45min/4h30)</span>
+              <span className="text-sm">{t("Inclure pauses repos (45min/4h30)")}</span>
             </div>
             <Switch checked={includeRestBreaks} onCheckedChange={setIncludeRestBreaks} />
           </div>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Fuel className="w-4 h-4 text-muted-foreground" />
-              <span className="text-sm">Inclure pauses repas</span>
+              <span className="text-sm">{t("Inclure pauses repas")}</span>
             </div>
             <Switch checked={includeMealBreaks} onCheckedChange={setIncludeMealBreaks} />
           </div>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Moon className="w-4 h-4 text-muted-foreground" />
-              <span className="text-sm">Repos de nuit obligatoire (11h)</span>
+              <span className="text-sm">{t("Repos de nuit obligatoire (11h)")}</span>
             </div>
             <Switch checked={requireOvernightRest} onCheckedChange={setRequireOvernightRest} />
           </div>
 
           <div className="border-t pt-4">
-            <p className="text-xs font-medium text-muted-foreground mb-3">Restrictions véhicule</p>
+            <p className="text-xs font-medium text-muted-foreground mb-3">{t("Restrictions véhicule")}</p>
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-muted-foreground" />
-                <span className="text-sm">Éviter ponts bas</span>
+                <span className="text-sm">{t("Éviter ponts bas")}</span>
               </div>
               <Switch checked={avoidLowBridges} onCheckedChange={setAvoidLowBridges} />
             </div>
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-muted-foreground" />
-                <span className="text-sm">Éviter limitations tonnage</span>
+                <span className="text-sm">{t("Éviter limitations tonnage")}</span>
               </div>
               <Switch checked={avoidWeightRestrictions} onCheckedChange={setAvoidWeightRestrictions} />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label className="text-xs">Hauteur véhicule (m)</Label>
+                <Label className="text-xs">{t("Hauteur véhicule (m)")}</Label>
                 <Input
                   type="number"
                   step="0.1"
@@ -578,7 +579,7 @@ export function AIAnalysisInputPanel({
                 />
               </div>
               <div>
-                <Label className="text-xs">PTAC (tonnes)</Label>
+                <Label className="text-xs">{t("PTAC (tonnes)")}</Label>
                 <Input
                   type="number"
                   step="1"
@@ -594,13 +595,13 @@ export function AIAnalysisInputPanel({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label className="text-xs">Pause obligatoire après</Label>
+              <Label className="text-xs">{t("Pause obligatoire après")}</Label>
               <Select value={String(maxConsecutiveDrivingHours)} onValueChange={(v) => setMaxConsecutiveDrivingHours(Number(v))}>
                 <SelectTrigger className="mt-1">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="4.5">4h30 (RSE)</SelectItem>
+                  <SelectItem value="4.5">{t("4h30 (RSE)")}</SelectItem>
                   <SelectItem value="4">4h00</SelectItem>
                   <SelectItem value="3.5">3h30</SelectItem>
                 </SelectContent>
@@ -620,12 +621,12 @@ export function AIAnalysisInputPanel({
         {loading ? (
           <>
             <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-            Analyse IA en cours...
+            {t("Analyse IA en cours...")}
           </>
         ) : (
           <>
             <Sparkles className="w-5 h-5 mr-2" />
-            Analyser et Optimiser
+            {t("Analyser et Optimiser")}
           </>
         )}
       </Button>

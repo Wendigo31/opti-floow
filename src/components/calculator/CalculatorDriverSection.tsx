@@ -6,6 +6,7 @@ import { useApp } from '@/context/AppContext';
 import { useCloudDrivers } from '@/hooks/useCloudDrivers';
 import { useExploitationMetrics } from '@/hooks/useExploitationMetrics';
 import type { useCalculations } from '@/hooks/useCalculations';
+import { t } from '@/lib/i18n';
 
 interface CalculatorDriverSectionProps {
   formatCurrency: (value: number) => string;
@@ -41,20 +42,20 @@ export function CalculatorDriverSection({ formatCurrency, costs }: CalculatorDri
           <Users className="w-5 h-5 text-purple-400" />
         </div>
         <div className="flex-1">
-          <h2 className="text-lg font-semibold text-foreground">Conducteurs</h2>
+          <h2 className="text-lg font-semibold text-foreground">{t("Conducteurs")}</h2>
           <p className="text-xs text-muted-foreground">{selectedDriverIds.length} sélectionné(s)</p>
         </div>
         {selectedDriverIds.length > 0 && (
           <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => setSelectedDriverIds([])}>
-            Tout retirer
+            {t("Tout retirer")}
           </Button>
         )}
       </div>
 
       {drivers.length === 0 ? (
         <div className="p-3 bg-muted/50 rounded-lg text-center">
-          <p className="text-sm text-muted-foreground">Aucun conducteur configuré.</p>
-          <Link to="/drivers" className="text-xs text-primary hover:underline mt-1 inline-block">Ajouter un conducteur</Link>
+          <p className="text-sm text-muted-foreground">{t("Aucun conducteur configuré.")}</p>
+          <Link to="/drivers" className="text-xs text-primary hover:underline mt-1 inline-block">{t("Ajouter un conducteur")}</Link>
         </div>
       ) : (
         <>
@@ -73,7 +74,7 @@ export function CalculatorDriverSection({ formatCurrency, costs }: CalculatorDri
                 label: d.name,
                 sublabel: d.contractType?.toUpperCase() || 'CDI',
               }))}
-            placeholder="+ Ajouter un conducteur..."
+            placeholder={t("+ Ajouter un conducteur...")}
             emptyLabel="Aucun"
             searchPlaceholder="Rechercher un conducteur..."
             allowClear={false}
@@ -124,7 +125,7 @@ export function CalculatorDriverSection({ formatCurrency, costs }: CalculatorDri
                     <button
                       onClick={() => toggleDriver(driver.id)}
                       className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded hover:bg-destructive/10 text-muted-foreground hover:text-destructive"
-                      title="Retirer"
+                      title={t("Retirer")}
                     >
                       <span className="text-xs">✕</span>
                     </button>
@@ -134,7 +135,7 @@ export function CalculatorDriverSection({ formatCurrency, costs }: CalculatorDri
               {/* Total driver cost summary */}
               {selectedDrivers.length > 1 && (isDirection || canExploitationView('can_view_driver_cost')) && (
                 <div className="flex justify-between items-center pt-1.5 border-t border-border/30 text-xs">
-                  <span className="text-muted-foreground">Total conducteurs/jour</span>
+                  <span className="text-muted-foreground">{t("Total conducteurs/jour")}</span>
                   <span className="font-semibold text-primary">
                     {formatCurrency(costs.driverCost + costs.driverBonuses + costs.driverAllowances)}
                   </span>

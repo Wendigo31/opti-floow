@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { useCnrIndex } from '@/hooks/useCnrIndex';
 import { CNR_SERIES_LABELS, type CnrSeries } from '@/lib/cnrIndices';
+import { t } from '@/lib/i18n';
 
 export function CnrLatestHint({
   series = 'trm',
@@ -38,15 +39,15 @@ export function CnrLatestHint({
         </div>
       )}
       {isLoading ? (
-        <p className="text-xs text-muted-foreground">Recherche du dernier indice publié…</p>
+        <p className="text-xs text-muted-foreground">{t("Recherche du dernier indice publié…")}</p>
       ) : latest ? (
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p>
-            Dernier indice publié par le CNR : <b>{fmt(latest.value)}</b> ({latest.label}){' '}
-            <a href={latest.source} target="_blank" rel="noreferrer" className="text-xs underline text-muted-foreground">source</a>
+            {t("Dernier indice publié par le CNR :")} <b>{fmt(latest.value)}</b> ({latest.label}){' '}
+            <a href={latest.source} target="_blank" rel="noreferrer" className="text-xs underline text-muted-foreground">{t("source")}</a>
           </p>
           {upToDate ? (
-            <span className="text-xs text-success">Indice du mois à jour</span>
+            <span className="text-xs text-success">{t("Indice du mois à jour")}</span>
           ) : (
             <Button type="button" size="sm" variant="outline" className="h-7 text-xs" onClick={() => onUse(latest.value)}>
               Utiliser {fmt(latest.value)}
@@ -54,11 +55,11 @@ export function CnrLatestHint({
           )}
         </div>
       ) : (
-        <p className="text-xs text-muted-foreground">Dernier indice indisponible pour le moment : saisissez-le depuis cnr.fr.</p>
+        <p className="text-xs text-muted-foreground">{t("Dernier indice indisponible pour le moment : saisissez-le depuis cnr.fr.")}</p>
       )}
       <label className="flex items-center gap-2 text-xs">
-        <Switch checked={auto} onCheckedChange={onAutoChange} aria-label="Mettre à jour l'indice du mois automatiquement" />
-        Mettre à jour l'indice du mois automatiquement à chaque publication du CNR
+        <Switch checked={auto} onCheckedChange={onAutoChange} aria-label={t("Mettre à jour l'indice du mois automatiquement")} />
+        {t("Mettre à jour l'indice du mois automatiquement à chaque publication du CNR")}
       </label>
     </div>
   );

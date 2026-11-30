@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import type { Trailer } from '@/types/trailer';
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import { useLicenseContext } from '@/context/LicenseContext';
+import { t } from '@/lib/i18n';
 
 const CACHE_KEY = 'optiflow_trailers_cache';
 
@@ -65,7 +66,7 @@ export function useCloudTrailers() {
       const cached = getCachedTrailers();
       if (cached.length > 0) {
         setTrailers(cached);
-        toast.warning('Mode hors-ligne : données du cache');
+        toast.warning(t("Mode hors-ligne : données du cache"));
       }
     } finally {
       setLoading(false);
@@ -140,7 +141,7 @@ export function useCloudTrailers() {
     try {
       if (!authUserId || !licenseId) {
         if (!contextLoading) {
-          toast.error('Session non initialisée. Veuillez recharger la page.');
+          toast.error(t("Session non initialisée. Veuillez recharger la page."));
         }
         return false;
       }
@@ -169,11 +170,11 @@ export function useCloudTrailers() {
         setCachedTrailers(updated);
         return updated;
       });
-      toast.success('Remorque ajoutée');
+      toast.success(t("Remorque ajoutée"));
       return true;
     } catch (error) {
       console.error('Error creating trailer:', error);
-      toast.error('Erreur lors de la création');
+      toast.error(t("Erreur lors de la création"));
       return false;
     }
   }, [authUserId, licenseId, contextLoading]);
@@ -182,7 +183,7 @@ export function useCloudTrailers() {
     try {
       if (!licenseId) {
         if (!contextLoading) {
-          toast.error('Session non initialisée. Veuillez recharger la page.');
+          toast.error(t("Session non initialisée. Veuillez recharger la page."));
         }
         return false;
       }
@@ -211,11 +212,11 @@ export function useCloudTrailers() {
         setCachedTrailers(updated);
         return updated;
       });
-      toast.success('Remorque mise à jour');
+      toast.success(t("Remorque mise à jour"));
       return true;
     } catch (error) {
       console.error('Error updating trailer:', error);
-      toast.error('Erreur lors de la mise à jour');
+      toast.error(t("Erreur lors de la mise à jour"));
       return false;
     }
   }, [licenseId, contextLoading]);
@@ -224,7 +225,7 @@ export function useCloudTrailers() {
     try {
       if (!licenseId) {
         if (!contextLoading) {
-          toast.error('Session non initialisée. Veuillez recharger la page.');
+          toast.error(t("Session non initialisée. Veuillez recharger la page."));
         }
         return false;
       }
@@ -242,11 +243,11 @@ export function useCloudTrailers() {
         setCachedTrailers(updated);
         return updated;
       });
-      toast.success('Remorque supprimée');
+      toast.success(t("Remorque supprimée"));
       return true;
     } catch (error) {
       console.error('Error deleting trailer:', error);
-      toast.error('Erreur lors de la suppression');
+      toast.error(t("Erreur lors de la suppression"));
       return false;
     }
   }, [licenseId, contextLoading]);

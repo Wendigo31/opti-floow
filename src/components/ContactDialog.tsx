@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { MessageCircle, Send, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
+import { t } from '@/lib/i18n';
 
 interface ContactDialogProps {
   userEmail?: string;
@@ -19,8 +20,8 @@ interface ContactDialogProps {
 }
 
 const subjectOptions = [
-  { value: 'Problème technique', label: 'Problème technique' },
-  { value: 'Problème de facturation', label: 'Problème de facturation' },
+  { value: 'Problème technique', label: t("Problème technique") },
+  { value: 'Problème de facturation', label: t("Problème de facturation") },
   { value: 'Demande d\'ajout de fonctionnalités', label: 'Demande d\'ajout de fonctionnalités' },
 ];
 
@@ -46,8 +47,8 @@ export function ContactDialog({
   const handleSubmit = async () => {
     if (!subject || !message.trim()) {
       toast({
-        title: 'Erreur',
-        description: 'Veuillez remplir tous les champs',
+        title: t("Erreur"),
+        description: t("Veuillez remplir tous les champs"),
         variant: 'destructive',
       });
       return;
@@ -69,7 +70,7 @@ export function ContactDialog({
       if (error) throw error;
 
       toast({
-        title: 'Message envoyé',
+        title: t("Message envoyé"),
         description: 'Votre message a été envoyé à l\'équipe technique.',
       });
       setOpen(false);
@@ -78,7 +79,7 @@ export function ContactDialog({
     } catch (error: unknown) {
       console.error('Error sending contact email:', error);
       toast({
-        title: 'Erreur',
+        title: t("Erreur"),
         description: 'Impossible d\'envoyer le message. Veuillez réessayer.',
         variant: 'destructive',
       });
@@ -93,21 +94,21 @@ export function ContactDialog({
         <DialogTrigger asChild>
           <Button variant="outline" className="gap-2">
             <MessageCircle className="w-4 h-4" />
-            Contacter l'équipe technique
+            {t("Contacter l'équipe technique")}
           </Button>
         </DialogTrigger>
       )}
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Contacter l'équipe technique</DialogTitle>
-          <DialogDescription>Envoyez un message à notre équipe pour toute question ou problème.</DialogDescription>
+          <DialogTitle>{t("Contacter l'équipe technique")}</DialogTitle>
+          <DialogDescription>{t("Envoyez un message à notre équipe pour toute question ou problème.")}</DialogDescription>
         </DialogHeader>
         <div className="space-y-4 pt-4">
           <div className="space-y-2">
-            <Label htmlFor="subject">Objet</Label>
+            <Label htmlFor="subject">{t("Objet")}</Label>
             <Select value={subject} onValueChange={setSubject}>
               <SelectTrigger>
-                <SelectValue placeholder="Sélectionnez un objet" />
+                <SelectValue placeholder={t("Sélectionnez un objet")} />
               </SelectTrigger>
               <SelectContent>
                 {subjectOptions.map((option) => (
@@ -119,10 +120,10 @@ export function ContactDialog({
             </Select>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="message">Message</Label>
+            <Label htmlFor="message">{t("Message")}</Label>
             <Textarea
               id="message"
-              placeholder="Décrivez votre demande..."
+              placeholder={t("Décrivez votre demande...")}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               rows={5}

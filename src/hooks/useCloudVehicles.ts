@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import type { Vehicle } from '@/types/vehicle';
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import { useLicenseContext, getLicenseId } from '@/context/LicenseContext';
+import { t } from '@/lib/i18n';
 
 // Local storage key for offline cache
 const CACHE_KEY = 'optiflow_vehicles_cache';
@@ -70,7 +71,7 @@ export function useCloudVehicles() {
       const cached = getCachedVehicles();
       if (cached.length > 0) {
         setVehicles(cached);
-        toast.warning('Mode hors-ligne : données du cache utilisées');
+        toast.warning(t("Mode hors-ligne : données du cache utilisées"));
       }
     } finally {
       setLoading(false);
@@ -158,7 +159,7 @@ export function useCloudVehicles() {
       }
       
       if (!uid || !lid) {
-        toast.error('Veuillez vous reconnecter');
+        toast.error(t("Veuillez vous reconnecter"));
         return false;
       }
 
@@ -189,11 +190,11 @@ export function useCloudVehicles() {
         setCachedVehicles(updated);
         return updated;
       });
-      toast.success('Véhicule ajouté');
+      toast.success(t("Véhicule ajouté"));
       return true;
     } catch (error) {
       console.error('Error creating vehicle:', error);
-      toast.error('Erreur lors de la création');
+      toast.error(t("Erreur lors de la création"));
       return false;
     }
   }, [authUserId, licenseId]);
@@ -208,7 +209,7 @@ export function useCloudVehicles() {
       }
       
       if (!lid) {
-        toast.error('Veuillez vous reconnecter');
+        toast.error(t("Veuillez vous reconnecter"));
         return false;
       }
 
@@ -238,11 +239,11 @@ export function useCloudVehicles() {
         setCachedVehicles(updated);
         return updated;
       });
-      toast.success('Véhicule mis à jour');
+      toast.success(t("Véhicule mis à jour"));
       return true;
     } catch (error) {
       console.error('Error updating vehicle:', error);
-      toast.error('Erreur lors de la mise à jour');
+      toast.error(t("Erreur lors de la mise à jour"));
       return false;
     }
   }, [licenseId]);
@@ -256,7 +257,7 @@ export function useCloudVehicles() {
        }
        
        if (!lid) {
-         toast.error('Veuillez vous reconnecter');
+         toast.error(t("Veuillez vous reconnecter"));
          return false;
        }
 
@@ -273,11 +274,11 @@ export function useCloudVehicles() {
         setCachedVehicles(updated);
         return updated;
       });
-      toast.success('Véhicule supprimé');
+      toast.success(t("Véhicule supprimé"));
       return true;
     } catch (error) {
       console.error('Error deleting vehicle:', error);
-      toast.error('Erreur lors de la suppression');
+      toast.error(t("Erreur lors de la suppression"));
       return false;
     }
   }, [licenseId]);

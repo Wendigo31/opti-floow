@@ -19,6 +19,7 @@ import { useClients } from '@/hooks/useClients';
 import { useRateCards } from '@/hooks/useRateCards';
 import { useBillableWork } from '@/hooks/useBillableWork';
 import { formatEuro } from '@/lib/invoices';
+import { t } from '@/lib/i18n';
 
 export interface StatementLine { date: string; label: string; km: number | null; price: number }
 interface Statement {
@@ -48,9 +49,9 @@ const bounds = (ym: string) => {
   return { start: `${ym}-01`, end: `${ym}-${String(new Date(y, m, 0).getDate()).padStart(2, '0')}` };
 };
 const STATUS: Record<Statement['status'], { label: string; cls: string }> = {
-  sent: { label: 'En attente', cls: 'bg-sky-500/15 text-sky-700' },
-  validated: { label: 'Validé', cls: 'bg-emerald-500/15 text-emerald-700' },
-  contested: { label: 'Contesté', cls: 'bg-destructive/15 text-destructive' },
+  sent: { label: t("En attente"), cls: 'bg-sky-500/15 text-sky-700' },
+  validated: { label: t("Validé"), cls: 'bg-emerald-500/15 text-emerald-700' },
+  contested: { label: t("Contesté"), cls: 'bg-destructive/15 text-destructive' },
 };
 
 export function StatementsTab() {
@@ -88,8 +89,8 @@ export function StatementsTab() {
   };
 
   const create = async () => {
-    if (!licenseId || !client) return toast.error('Choisissez le client');
-    if (!lines.length) return toast.error('Aucune tournée réalisée sur ce mois');
+    if (!licenseId || !client) return toast.error(t("Choisissez le client"));
+    if (!lines.length) return toast.error(t("Aucune tournée réalisée sur ce mois"));
     setBusy(true);
     const { data, error } = await db.from('client_statements').insert({
       license_id: licenseId, client_id: client.id, client_name: client.company || client.name,
@@ -97,7 +98,7 @@ export function StatementsTab() {
     }).select('id, client_id, client_name, period_start, period_end, total_ht, token, status, answer_name, answer_comment, answered_at, created_at').single();
     setBusy(false);
     if (error || !data) return toast.error(missing ? 'Les relevés arrivent avec la prochaine mise à jour de la base.' : error?.message || 'Échec');
-    toast.success('Relevé créé, lien copié');
+    toast.success(t("Relevé créé, lien copié"));
     send(data, client.email);
     void load();
   };
@@ -106,20 +107,20 @@ export function StatementsTab() {
     <div className="space-y-4">
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Envoyer un relevé à valider</CardTitle>
-          <CardDescription>Le client reçoit la liste des tournées du mois et la valide ou la conteste en un clic, sans compte. Vous facturez ensuite sans discussion sur les quantités.</CardDescription>
+          <CardTitle className="text-base">{t("Envoyer un relevé à valider")}</CardTitle>
+          <CardDescription>{t("Le client reçoit la liste des tournées du mois et la valide ou la conteste en un clic, sans compte. Vous facturez ensuite sans discussion sur les quantités.")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="space-y-1.5">
-              <Label>Client</Label>
+              <Label>{t("Client")}</Label>
               <Select value={clientId} onValueChange={setClientId}>
-                <SelectTrigger aria-label="Client"><SelectValue placeholder="Choisir…" /></SelectTrigger>
+                <SelectTrigger aria-label={t("Client")}><SelectValue placeholder={t("Choisir…")} /></SelectTrigger>
                 <SelectContent>{clients.map((c) => <SelectItem key={c.id} value={c.id}>{c.company || c.name}</SelectItem>)}</SelectContent>
               </Select>
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="stmt-month">Mois</Label>
+              <Label htmlFor="stmt-month">{t("Mois")}</Label>
               <Input id="stmt-month" type="month" value={month} onChange={(e) => setMonth(e.target.value)} />
             </div>
             <div className="flex items-end">
@@ -140,7 +141,7 @@ export function StatementsTab() {
         <CardContent className="overflow-x-auto p-0">
           <Table>
             <TableHeader>
-              <TableRow><TableHead>Client</TableHead><TableHead>Mois</TableHead><TableHead className="text-right">Total HT</TableHead><TableHead>Réponse</TableHead><TableHead /></TableRow>
+              <TableRow><TableHead>{t("Client")}</TableHead><TableHead>{t("Mois")}</TableHead><TableHead className="text-right">{t("Total HT")}</TableHead><TableHead>{t("Réponse")}</TableHead><TableHead /></TableRow>
             </TableHeader>
             <TableBody>
               {missing || !list?.length ? (
@@ -159,8 +160,8 @@ export function StatementsTab() {
                     {s.answer_comment && <p className="mt-1 text-xs italic text-muted-foreground">« {s.answer_comment} »</p>}
                   </TableCell>
                   <TableCell className="whitespace-nowrap text-right">
-                    <Button size="icon" variant="ghost" title="Copier le lien" aria-label="Copier le lien du relevé" onClick={() => { void navigator.clipboard?.writeText(statementUrl(s.token)); toast.success('Lien copié'); }}><Copy className="h-4 w-4" /></Button>
-                    {s.status === 'sent' && <Button size="icon" variant="ghost" title="Renvoyer" aria-label="Renvoyer le relevé" onClick={() => send(s, clients.find((c) => c.id === s.client_id)?.email)}><Mail className="h-4 w-4" /></Button>}
+                    <Button size="icon" variant="ghost" title={t("Copier le lien")} aria-label={t("Copier le lien du relevé")} onClick={() => { void navigator.clipboard?.writeText(statementUrl(s.token)); toast.success(t("Lien copié")); }}><Copy className="h-4 w-4" /></Button>
+                    {s.status === 'sent' && <Button size="icon" variant="ghost" title={t("Renvoyer")} aria-label={t("Renvoyer le relevé")} onClick={() => send(s, clients.find((c) => c.id === s.client_id)?.email)}><Mail className="h-4 w-4" /></Button>}
                   </TableCell>
                 </TableRow>
               ))}

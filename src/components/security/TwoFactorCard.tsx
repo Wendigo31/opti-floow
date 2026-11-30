@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { confirmMfaEnrollment, disableMfa, listTotpFactors, startMfaEnrollment, verifyMfaCode, type MfaFactor } from '@/lib/mfa';
+import { t } from '@/lib/i18n';
 
 /** Paramètres › Mon compte : activer ou désactiver la double authentification du compte connecté. */
 export function TwoFactorCard() {
@@ -32,8 +33,7 @@ export function TwoFactorCard() {
           {factors && <Badge variant={active ? 'default' : 'outline'}>{active ? 'Activée' : 'Désactivée'}</Badge>}
         </CardTitle>
         <CardDescription>
-          En plus du mot de passe, un code à 6 chiffres donné par une appli sur votre téléphone (Google Authenticator,
-          Microsoft Authenticator, Authy…) est demandé à chaque connexion. Recommandé pour la Direction et la Comptabilité.
+          {t("En plus du mot de passe, un code à 6 chiffres donné par une appli sur votre téléphone (Google Authenticator, Microsoft Authenticator, Authy…) est demandé à chaque connexion. Recommandé pour la Direction et la Comptabilité.")}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
@@ -41,25 +41,25 @@ export function TwoFactorCard() {
           <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
         ) : enroll ? (
           <div className="space-y-3">
-            <p className="text-sm">1. Scannez ce QR code avec votre appli d'authentification.</p>
-            <img src={enroll.qr} alt="QR code de double authentification" className="h-44 w-44 rounded border bg-white p-2" />
-            <p className="text-xs text-muted-foreground break-all">Ou saisissez la clé à la main : <span className="font-mono">{enroll.secret}</span></p>
-            <p className="text-sm">2. Saisissez le code à 6 chiffres affiché par l'appli.</p>
+            <p className="text-sm">{t("1. Scannez ce QR code avec votre appli d'authentification.")}</p>
+            <img src={enroll.qr} alt={t("QR code de double authentification")} className="h-44 w-44 rounded border bg-white p-2" />
+            <p className="text-xs text-muted-foreground break-all">{t("Ou saisissez la clé à la main :")} <span className="font-mono">{enroll.secret}</span></p>
+            <p className="text-sm">{t("2. Saisissez le code à 6 chiffres affiché par l'appli.")}</p>
             <div className="flex gap-2">
               <Input inputMode="numeric" autoComplete="one-time-code" maxLength={7} placeholder="123 456" value={code}
                 onChange={(e) => setCode(e.target.value.replace(/[^\d ]/g, ''))} className="max-w-40 text-center tracking-widest" />
               <Button disabled={!validCode || busy} onClick={() => void run(async () => {
                 await confirmMfaEnrollment(enroll.factorId, code);
                 setEnroll(null); setCode('');
-                toast.success('Double authentification activée');
+                toast.success(t("Double authentification activée"));
                 await load();
-              })}>Activer</Button>
-              <Button variant="ghost" onClick={() => { setEnroll(null); setCode(''); }}>Annuler</Button>
+              })}>{t("Activer")}</Button>
+              <Button variant="ghost" onClick={() => { setEnroll(null); setCode(''); }}>{t("Annuler")}</Button>
             </div>
           </div>
         ) : active ? (
           <div className="space-y-2">
-            <p className="text-sm text-muted-foreground">Pour la désactiver, saisissez un code de votre appli.</p>
+            <p className="text-sm text-muted-foreground">{t("Pour la désactiver, saisissez un code de votre appli.")}</p>
             <div className="flex gap-2">
               <Input inputMode="numeric" maxLength={7} placeholder="123 456" value={code}
                 onChange={(e) => setCode(e.target.value.replace(/[^\d ]/g, ''))} className="max-w-40 text-center tracking-widest" />
@@ -67,9 +67,9 @@ export function TwoFactorCard() {
                 await verifyMfaCode(code);
                 await disableMfa(factors![0].id);
                 setCode('');
-                toast.success('Double authentification désactivée');
+                toast.success(t("Double authentification désactivée"));
                 await load();
-              })}><ShieldOff className="h-4 w-4" /> Désactiver</Button>
+              })}><ShieldOff className="h-4 w-4" /> {t("Désactiver")}</Button>
             </div>
           </div>
         ) : (

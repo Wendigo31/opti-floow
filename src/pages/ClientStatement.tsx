@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
+import { t } from '@/lib/i18n';
 
 interface Line { date: string; label: string; km: number | null; price: number }
 interface View {
@@ -56,8 +57,8 @@ export default function ClientStatement() {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-2 p-6 text-center">
         <AlertCircle className="h-8 w-8 text-muted-foreground" />
-        <p className="font-medium">Ce lien de relevé n'est pas valide.</p>
-        <p className="text-sm text-muted-foreground">Demandez un nouveau lien au transporteur.</p>
+        <p className="font-medium">{t("Ce lien de relevé n'est pas valide.")}</p>
+        <p className="text-sm text-muted-foreground">{t("Demandez un nouveau lien au transporteur.")}</p>
       </div>
     );
   }
@@ -73,7 +74,7 @@ export default function ClientStatement() {
 
       <div className="overflow-x-auto rounded-lg border">
         <table className="w-full text-sm">
-          <thead className="bg-muted/50 text-left"><tr><th className="p-2">Date</th><th className="p-2">Prestation</th><th className="p-2 text-right">Km</th><th className="p-2 text-right">Montant HT</th></tr></thead>
+          <thead className="bg-muted/50 text-left"><tr><th className="p-2">{t("Date")}</th><th className="p-2">{t("Prestation")}</th><th className="p-2 text-right">{t("Km")}</th><th className="p-2 text-right">{t("Montant HT")}</th></tr></thead>
           <tbody>
             {view.lines.map((l, i) => (
               <tr key={i} className="border-t">
@@ -94,21 +95,21 @@ export default function ClientStatement() {
           <div className="text-sm">
             <p className="font-medium">{view.status === 'validated' ? 'Relevé validé' : 'Relevé contesté'}{view.answer_name ? ` par ${view.answer_name}` : ''}{view.answered_at ? ` le ${new Date(view.answered_at).toLocaleDateString('fr-FR')}` : ''}.</p>
             {view.answer_comment && <p className="mt-1 text-muted-foreground">« {view.answer_comment} »</p>}
-            <p className="mt-1 text-muted-foreground">Le transporteur a reçu votre réponse.</p>
+            <p className="mt-1 text-muted-foreground">{t("Le transporteur a reçu votre réponse.")}</p>
           </div>
         </div>
       ) : (
         <div className="space-y-3 rounded-lg border p-4">
-          <div className="space-y-1.5"><Label htmlFor="stmt-name">Votre nom</Label><Input id="stmt-name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></div>
-          <div className="space-y-1.5"><Label htmlFor="stmt-comment">Commentaire (obligatoire pour contester)</Label><Textarea id="stmt-comment" value={comment} onChange={(e) => setComment(e.target.value)} rows={3} placeholder="Ex. : la tournée du 12 n'a pas eu lieu" /></div>
+          <div className="space-y-1.5"><Label htmlFor="stmt-name">{t("Votre nom")}</Label><Input id="stmt-name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></div>
+          <div className="space-y-1.5"><Label htmlFor="stmt-comment">{t("Commentaire (obligatoire pour contester)")}</Label><Textarea id="stmt-comment" value={comment} onChange={(e) => setComment(e.target.value)} rows={3} placeholder={t("Ex. : la tournée du 12 n'a pas eu lieu")} /></div>
           {err && <p className="text-sm text-destructive">{err}</p>}
           <div className="flex flex-col gap-2 sm:flex-row">
-            <Button className="gap-2" disabled={busy} onClick={() => void answer('validated')}><CheckCircle2 className="h-4 w-4" /> Valider le relevé</Button>
-            <Button variant="outline" className="gap-2" disabled={busy} onClick={() => void answer('contested')}><XCircle className="h-4 w-4" /> Signaler un écart</Button>
+            <Button className="gap-2" disabled={busy} onClick={() => void answer('validated')}><CheckCircle2 className="h-4 w-4" /> {t("Valider le relevé")}</Button>
+            <Button variant="outline" className="gap-2" disabled={busy} onClick={() => void answer('contested')}><XCircle className="h-4 w-4" /> {t("Signaler un écart")}</Button>
           </div>
         </div>
       )}
-      <p className="text-center text-xs text-muted-foreground">Relevé transmis via OptiFlow</p>
+      <p className="text-center text-xs text-muted-foreground">{t("Relevé transmis via OptiFlow")}</p>
     </div>
   );
 }

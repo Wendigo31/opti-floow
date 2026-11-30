@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { PALLET_TYPES } from '@/lib/pallets';
 import type { NewPalletMovement } from '@/hooks/usePallets';
+import { t } from '@/lib/i18n';
 
 /** Saisie d'un échange de palettes (laissées / récupérées). Fichier partagé. */
 export function PalletMovementDialog({
@@ -59,52 +60,52 @@ export function PalletMovementDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Échange de palettes</DialogTitle>
-          <DialogDescription>Palettes laissées chez le client et palettes récupérées lors du passage.</DialogDescription>
+          <DialogTitle>{t("Échange de palettes")}</DialogTitle>
+          <DialogDescription>{t("Palettes laissées chez le client et palettes récupérées lors du passage.")}</DialogDescription>
         </DialogHeader>
         <div className="space-y-3">
           <div className="space-y-1.5">
-            <Label>Client</Label>
+            <Label>{t("Client")}</Label>
             <Select value={form.client_id} onValueChange={(v) => setForm({ ...form, client_id: v })}>
-              <SelectTrigger aria-label="Client"><SelectValue placeholder="Choisir un client" /></SelectTrigger>
+              <SelectTrigger aria-label={t("Client")}><SelectValue placeholder={t("Choisir un client")} /></SelectTrigger>
               <SelectContent>{clients.map((c) => <SelectItem key={c.id} value={c.id}>{clientLabel(c)}</SelectItem>)}</SelectContent>
             </Select>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label htmlFor="pal-given">Laissées chez le client</Label>
+              <Label htmlFor="pal-given">{t("Laissées chez le client")}</Label>
               <Input id="pal-given" inputMode="numeric" value={form.given || ''} onChange={(e) => setForm({ ...form, given: int(e.target.value) })} placeholder="0" />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="pal-returned">Récupérées</Label>
+              <Label htmlFor="pal-returned">{t("Récupérées")}</Label>
               <Input id="pal-returned" inputMode="numeric" value={form.returned || ''} onChange={(e) => setForm({ ...form, returned: int(e.target.value) })} placeholder="0" />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label>Type</Label>
+              <Label>{t("Type")}</Label>
               <Select value={form.pallet_type} onValueChange={(v) => setForm({ ...form, pallet_type: v })}>
-                <SelectTrigger aria-label="Type de palette"><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label={t("Type de palette")}><SelectValue /></SelectTrigger>
                 <SelectContent>{PALLET_TYPES.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}</SelectContent>
               </Select>
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="pal-date">Date</Label>
+              <Label htmlFor="pal-date">{t("Date")}</Label>
               <Input id="pal-date" type="date" value={form.movement_date} onChange={(e) => setForm({ ...form, movement_date: e.target.value || today })} />
             </div>
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="pal-site">Lieu (facultatif)</Label>
-            <Input id="pal-site" value={form.site ?? ''} onChange={(e) => setForm({ ...form, site: e.target.value || null })} placeholder="Entrepôt, quai, magasin…" />
+            <Label htmlFor="pal-site">{t("Lieu (facultatif)")}</Label>
+            <Input id="pal-site" value={form.site ?? ''} onChange={(e) => setForm({ ...form, site: e.target.value || null })} placeholder={t("Entrepôt, quai, magasin…")} />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="pal-ref">Référence (facultatif)</Label>
-            <Input id="pal-ref" value={form.reference ?? ''} onChange={(e) => setForm({ ...form, reference: e.target.value || null })} placeholder="N° d'affrètement, bon de livraison…" />
+            <Label htmlFor="pal-ref">{t("Référence (facultatif)")}</Label>
+            <Input id="pal-ref" value={form.reference ?? ''} onChange={(e) => setForm({ ...form, reference: e.target.value || null })} placeholder={t("N° d'affrètement, bon de livraison…")} />
           </div>
           {error && <p className="text-sm text-destructive">{error}</p>}
         </div>
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={busy}>Annuler</Button>
+          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={busy}>{t("Annuler")}</Button>
           <Button onClick={() => void submit()} disabled={!valid || busy} className="gap-2">
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
             Enregistrer

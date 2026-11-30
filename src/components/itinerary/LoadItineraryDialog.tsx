@@ -24,6 +24,7 @@ import {
 import { useSavedTours } from '@/hooks/useSavedTours';
 import type { SavedTour } from '@/types/savedTour';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n';
 
 interface LoadItineraryDialogProps {
   open: boolean;
@@ -88,10 +89,10 @@ export function LoadItineraryDialog({
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Folder className="w-5 h-5 text-primary" />
-              Charger un itinéraire sauvegardé
+              {t("Charger un itinéraire sauvegardé")}
             </DialogTitle>
             <DialogDescription>
-              Sélectionnez une tournée pour importer ses données dans l'itinéraire
+              {t("Sélectionnez une tournée pour importer ses données dans l'itinéraire")}
             </DialogDescription>
           </DialogHeader>
           
@@ -101,7 +102,7 @@ export function LoadItineraryDialog({
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Rechercher par nom ou adresse..."
+              placeholder={t("Rechercher par nom ou adresse...")}
               className="pl-9"
             />
           </div>
@@ -225,16 +226,16 @@ export function LoadItineraryDialog({
       <AlertDialog open={!!tourToDelete} onOpenChange={() => setTourToDelete(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Supprimer cette tournée ?</AlertDialogTitle>
+            <AlertDialogTitle>{t("Supprimer cette tournée ?")}</AlertDialogTitle>
             <AlertDialogDescription>
               La tournée "{tourToDelete?.name}" sera définitivement supprimée. 
               Cette action est irréversible.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Annuler</AlertDialogCancel>
+            <AlertDialogCancel>{t("Annuler")}</AlertDialogCancel>
             <AlertDialogAction onClick={handleDeleteConfirm} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
-              Supprimer
+              {t("Supprimer")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

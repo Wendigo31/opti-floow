@@ -20,6 +20,7 @@ import {
   type GpsStep, type GpsStop, type LatLng,
 } from '@/lib/truckGps';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n';
 
 export interface TruckSpecs {
   weight: number;
@@ -201,7 +202,7 @@ export function TruckGpsDialog({ open, onOpenChange, stops, title, truck }: Prop
     if (!open || !mapEl.current || map.current) return;
     const m = L.map(mapEl.current, { zoomControl: false, attributionControl: true }).setView([46.6, 2.4], 6);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">{t("OpenStreetMap")}</a>',
       maxZoom: 19,
     }).addTo(m);
     m.on('dragstart', () => setFollow(false));
@@ -295,7 +296,7 @@ export function TruckGpsDialog({ open, onOpenChange, stops, title, truck }: Prop
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="z-[200] max-w-none w-screen h-[100dvh] sm:h-[100dvh] p-0 gap-0 border-0 rounded-none sm:rounded-none flex flex-col overflow-hidden [&>button]:hidden">
         <DialogTitle className="sr-only">GPS poids lourd{title ? ` — ${title}` : ''}</DialogTitle>
-        <DialogDescription className="sr-only">Guidage camion vers le chargement et la livraison</DialogDescription>
+        <DialogDescription className="sr-only">{t("Guidage camion vers le chargement et la livraison")}</DialogDescription>
 
         {/* Bandeau de guidage */}
         <div className="bg-primary text-primary-foreground px-4 py-3 flex items-center gap-3 shrink-0">
@@ -317,7 +318,7 @@ export function TruckGpsDialog({ open, onOpenChange, stops, title, truck }: Prop
               </p>
             )}
           </div>
-          <Button size="icon" variant="ghost" className="text-primary-foreground hover:bg-white/15 shrink-0" onClick={() => onOpenChange(false)} aria-label="Quitter le guidage">
+          <Button size="icon" variant="ghost" className="text-primary-foreground hover:bg-white/15 shrink-0" onClick={() => onOpenChange(false)} aria-label={t("Quitter le guidage")}>
             <X className="w-6 h-6" />
           </Button>
         </div>
@@ -329,14 +330,14 @@ export function TruckGpsDialog({ open, onOpenChange, stops, title, truck }: Prop
             <Button size="icon" variant="secondary" className="shadow-lg" onClick={() => setVoice((v) => !v)} aria-label={voice ? 'Couper la voix' : 'Activer la voix'}>
               {voice ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}
             </Button>
-            <Button size="icon" variant="secondary" className={cn('shadow-lg', follow && 'ring-2 ring-primary')} onClick={() => { setFollow(true); if (me) map.current?.setView(me, 17); }} aria-label="Recentrer sur le camion">
+            <Button size="icon" variant="secondary" className={cn('shadow-lg', follow && 'ring-2 ring-primary')} onClick={() => { setFollow(true); if (me) map.current?.setView(me, 17); }} aria-label={t("Recentrer sur le camion")}>
               <LocateFixed className="w-5 h-5" />
             </Button>
           </div>
           {phase === 'error' && (
             <div className="absolute inset-x-3 bottom-3 z-[400] rounded-xl bg-card p-4 shadow-xl space-y-3">
               <p className="text-sm">{error}</p>
-              <Button onClick={() => void start()} className="gap-2"><RotateCw className="w-4 h-4" /> Réessayer</Button>
+              <Button onClick={() => void start()} className="gap-2"><RotateCw className="w-4 h-4" /> {t("Réessayer")}</Button>
             </div>
           )}
         </div>
@@ -345,12 +346,12 @@ export function TruckGpsDialog({ open, onOpenChange, stops, title, truck }: Prop
         <div className="shrink-0 border-t bg-card px-4 py-3 space-y-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
             <span className="flex items-center gap-1.5 font-medium"><Truck className="w-4 h-4 text-primary" /> {Math.round(specs.weight / 1000)} t · h {specs.height.toLocaleString('fr-FR')} m</span>
-            {route && <span><strong>{formatDistance(remaining)}</strong> restants</span>}
+            {route && <span><strong>{formatDistance(remaining)}</strong> {t("restants")}</span>}
             {remainingS > 0 && <span><strong>{formatDuration(remainingS)}</strong>{eta ? ` · arrivée ${eta}` : ''}</span>}
             {points[target] && phase === 'guiding' && (
               <span className="flex items-center gap-1 text-muted-foreground"><MapPin className="w-4 h-4" /> Vers : {points[target].label}</span>
             )}
-            {!me && phase === 'guiding' && <span className="text-amber-600">Position du téléphone indisponible : trajet affiché du premier arrêt au dernier.</span>}
+            {!me && phase === 'guiding' && <span className="text-amber-600">{t("Position du téléphone indisponible : trajet affiché du premier arrêt au dernier.")}</span>}
           </div>
           {links.length > 0 && (
             <div className="flex flex-wrap gap-2">

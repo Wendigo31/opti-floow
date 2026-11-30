@@ -4,6 +4,7 @@ import { ArrowLeft, Loader2 } from 'lucide-react';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { useVisibleNavigation } from '@/hooks/useVisibleNavigation';
+import { t } from '@/lib/i18n';
 
 // Pages existantes, affichées en onglets dans l'espace de leur catégorie.
 const PAGE_COMPONENTS: Record<string, LazyExoticComponent<ComponentType>> = {
@@ -45,8 +46,8 @@ export default function CategoryWorkspace() {
   if (!category) {
     return (
       <div className="flex flex-col items-center gap-4 py-20 text-center">
-        <p className="text-muted-foreground">Cette catégorie n'est pas accessible pour votre compte.</p>
-        <Button variant="outline" onClick={() => navigate('/')}>Retour à l'accueil</Button>
+        <p className="text-muted-foreground">{t("Cette catégorie n'est pas accessible pour votre compte.")}</p>
+        <Button variant="outline" onClick={() => navigate('/')}>{t("Retour à l'accueil")}</Button>
       </div>
     );
   }
@@ -57,7 +58,7 @@ export default function CategoryWorkspace() {
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-3">
-        <Button variant="ghost" size="icon" onClick={() => navigate('/')} aria-label="Retour à l'accueil">
+        <Button variant="ghost" size="icon" onClick={() => navigate('/')} aria-label={t("Retour à l'accueil")}>
           <ArrowLeft className="h-5 w-5" />
         </Button>
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/15 text-primary">

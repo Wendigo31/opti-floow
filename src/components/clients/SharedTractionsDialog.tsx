@@ -20,6 +20,7 @@ import type { LocalClient, LocalClientReport } from '@/types/local';
 import { generateId } from '@/types/local';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
+import { t } from '@/lib/i18n';
 
 export interface SharedTraction {
   id: string;
@@ -88,7 +89,7 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
     e.preventDefault();
     
     if (formData.client_ids.length === 0) {
-      toast({ title: "Sélectionnez au moins un client", variant: "destructive" });
+      toast({ title: t("Sélectionnez au moins un client"), variant: "destructive" });
       return;
     }
 
@@ -100,7 +101,7 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
           ? { ...t, ...formData, updated_at: now }
           : t
       ));
-      toast({ title: "Traction mise à jour" });
+      toast({ title: t("Traction mise à jour") });
     } else {
       const newTraction: SharedTraction = {
         id: generateId(),
@@ -117,7 +118,7 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
         updated_at: now,
       };
       setTractions(prev => [...prev, newTraction]);
-      toast({ title: "Traction créée" });
+      toast({ title: t("Traction créée") });
     }
     
     resetForm();
@@ -142,7 +143,7 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
   const handleDelete = (id: string) => {
     if (!confirm('Supprimer cette traction partagée ?')) return;
     setTractions(prev => prev.filter(t => t.id !== id));
-    toast({ title: "Traction supprimée" });
+    toast({ title: t("Traction supprimée") });
   };
 
   const toggleDriver = (driverId: string) => {
@@ -178,9 +179,9 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Route className="w-5 h-5 text-primary" />
-            Relais Multi-Clients
+            {t("Relais Multi-Clients")}
           </DialogTitle>
-          <DialogDescription>Créez des tractions partagées entre plusieurs clients pour optimiser vos tournées.</DialogDescription>
+          <DialogDescription>{t("Créez des tractions partagées entre plusieurs clients pour optimiser vos tournées.")}</DialogDescription>
         </DialogHeader>
 
         <div className="flex-1 overflow-hidden flex flex-col">
@@ -189,7 +190,7 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input
-                placeholder="Rechercher une traction..."
+                placeholder={t("Rechercher une traction...")}
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
                 className="pl-10"
@@ -197,7 +198,7 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
             </div>
             <Button onClick={() => { resetForm(); setShowForm(true); }}>
               <Plus className="w-4 h-4 mr-2" />
-              Nouvelle traction
+              {t("Nouvelle traction")}
             </Button>
           </div>
 
@@ -215,16 +216,16 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
                     {/* Basic Info */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label>Nom de la traction *</Label>
+                        <Label>{t("Nom de la traction *")}</Label>
                         <Input
                           value={formData.name}
                           onChange={e => setFormData({ ...formData, name: e.target.value })}
-                          placeholder="Ex: Navette Paris-Lyon"
+                          placeholder={t("Ex: Navette Paris-Lyon")}
                           required
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label>Distance (km) *</Label>
+                        <Label>{t("Distance (km) *")}</Label>
                         <Input
                           type="number"
                           value={formData.distance_km}
@@ -236,26 +237,26 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label>Adresse de départ</Label>
+                        <Label>{t("Adresse de départ")}</Label>
                         <Input
                           value={formData.origin_address}
                           onChange={e => setFormData({ ...formData, origin_address: e.target.value })}
-                          placeholder="Ex: Paris"
+                          placeholder={t("Ex: Paris")}
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label>Adresse d'arrivée</Label>
+                        <Label>{t("Adresse d'arrivée")}</Label>
                         <Input
                           value={formData.destination_address}
                           onChange={e => setFormData({ ...formData, destination_address: e.target.value })}
-                          placeholder="Ex: Lyon"
+                          placeholder={t("Ex: Lyon")}
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label>Péages (€)</Label>
+                        <Label>{t("Péages (€)")}</Label>
                         <Input
                           type="number"
                           step="0.01"
@@ -264,7 +265,7 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label>Prix HT (€)</Label>
+                        <Label>{t("Prix HT (€)")}</Label>
                         <Input
                           type="number"
                           step="0.01"
@@ -278,12 +279,12 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
                     <div className="space-y-3">
                       <Label className="flex items-center gap-2">
                         <Building2 className="w-4 h-4" />
-                        Clients associés *
+                        {t("Clients associés *")}
                       </Label>
                       <div className="grid grid-cols-2 md:grid-cols-3 gap-2 max-h-40 overflow-y-auto p-2 bg-muted/20 rounded-lg">
                         {clients.length === 0 ? (
                           <p className="col-span-full text-muted-foreground text-sm text-center py-4">
-                            Aucun client. <Link to="/clients" className="font-medium text-primary underline underline-offset-2">Créer des clients</Link>.
+                            {t("Aucun client.")} <Link to="/clients" className="font-medium text-primary underline underline-offset-2">{t("Créer des clients")}</Link>.
                           </p>
                         ) : (
                           clients.map(client => (
@@ -314,12 +315,12 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
                     <div className="space-y-3">
                       <Label className="flex items-center gap-2">
                         <Users className="w-4 h-4" />
-                        Conducteurs assignés
+                        {t("Conducteurs assignés")}
                       </Label>
                       <div className="grid grid-cols-2 md:grid-cols-3 gap-2 max-h-32 overflow-y-auto p-2 bg-muted/20 rounded-lg">
                         {drivers.length === 0 ? (
                           <p className="col-span-full text-muted-foreground text-sm text-center py-4">
-                            Aucun conducteur configuré.
+                            {t("Aucun conducteur configuré.")}
                           </p>
                         ) : (
                           drivers.map(driver => (
@@ -344,17 +345,17 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
                     </div>
 
                     <div className="space-y-2">
-                      <Label>Notes</Label>
+                      <Label>{t("Notes")}</Label>
                       <Textarea
                         value={formData.notes}
                         onChange={e => setFormData({ ...formData, notes: e.target.value })}
-                        placeholder="Notes additionnelles..."
+                        placeholder={t("Notes additionnelles...")}
                       />
                     </div>
 
                     <div className="flex justify-end gap-2 pt-4">
                       <Button type="button" variant="outline" onClick={resetForm}>
-                        Annuler
+                        {t("Annuler")}
                       </Button>
                       <Button type="submit">
                         {editingId ? 'Mettre à jour' : 'Créer la traction'}
@@ -368,8 +369,8 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
                 {filteredTractions.length === 0 ? (
                   <div className="text-center py-12 text-muted-foreground">
                     <Route className="w-12 h-12 mx-auto mb-3 opacity-30" />
-                    <p>Aucune traction partagée</p>
-                    <p className="text-sm">Créez des tractions multi-clients pour vos relais</p>
+                    <p>{t("Aucune traction partagée")}</p>
+                    <p className="text-sm">{t("Créez des tractions multi-clients pour vos relais")}</p>
                   </div>
                 ) : (
                   filteredTractions.map(traction => {
@@ -427,7 +428,7 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
                           {isExpanded && (
                             <div className="mt-4 pt-4 border-t border-border space-y-3">
                               <div>
-                                <p className="text-xs font-medium text-muted-foreground mb-2">Clients associés:</p>
+                                <p className="text-xs font-medium text-muted-foreground mb-2">{t("Clients associés:")}</p>
                                 <div className="flex flex-wrap gap-2">
                                   {tractionClients.map(c => (
                                     <Badge key={c.id} variant="default" className="gap-1">
@@ -439,7 +440,7 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
                               </div>
                               {tractionDrivers.length > 0 && (
                                 <div>
-                                  <p className="text-xs font-medium text-muted-foreground mb-2">Conducteurs:</p>
+                                  <p className="text-xs font-medium text-muted-foreground mb-2">{t("Conducteurs:")}</p>
                                   <div className="flex flex-wrap gap-2">
                                     {tractionDrivers.map(d => (
                                       <Badge key={d.id} variant="secondary" className="gap-1">
@@ -452,7 +453,7 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
                               )}
                               {traction.notes && (
                                 <div>
-                                  <p className="text-xs font-medium text-muted-foreground mb-1">Notes:</p>
+                                  <p className="text-xs font-medium text-muted-foreground mb-1">{t("Notes:")}</p>
                                   <p className="text-sm text-muted-foreground">{traction.notes}</p>
                                 </div>
                               )}

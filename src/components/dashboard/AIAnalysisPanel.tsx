@@ -34,6 +34,7 @@ import { validateAIRequest } from '@/utils/aiValidation';
 import type { Vehicle } from '@/types/vehicle';
 import type { SavedTour } from '@/types/savedTour';
 import { userAccessToken } from '@/lib/userAccessToken';
+import { t } from '@/lib/i18n';
 
 interface AIResponse {
   recommendation: {
@@ -102,7 +103,7 @@ export default function AIAnalysisPanel() {
     setOrigin(tour.origin_address);
     setDestination(tour.destination_address);
     setResult(null);
-    toast({ title: "Tournée chargée", description: `"${tour.name}" prête pour l'analyse` });
+    toast({ title: t("Tournée chargée"), description: `"${tour.name}" prête pour l'analyse` });
   };
 
   const handleClearTour = () => {
@@ -147,9 +148,9 @@ export default function AIAnalysisPanel() {
         tags: ['IA', 'Optimisé'],
       });
 
-      toast({ title: "Tournée sauvegardée", description: `"${tourName}" créée avec succès` });
+      toast({ title: t("Tournée sauvegardée"), description: `"${tourName}" créée avec succès` });
     } catch (error) {
-      toast({ title: "Erreur", description: "Impossible de sauvegarder", variant: "destructive" });
+      toast({ title: t("Erreur"), description: t("Impossible de sauvegarder"), variant: "destructive" });
     } finally {
       setSaving(false);
     }
@@ -172,7 +173,7 @@ export default function AIAnalysisPanel() {
         : validation.errors.map((e, i) => `${i + 1}. ${e}`).join('\n');
       
       toast({ 
-        title: "Données incomplètes", 
+        title: t("Données incomplètes"), 
         description: errorMessage, 
         variant: "destructive" 
       });
@@ -219,7 +220,7 @@ export default function AIAnalysisPanel() {
     } catch (error) {
       console.error('AI analysis error:', error);
       toast({ 
-        title: "Erreur", 
+        title: t("Erreur"), 
         description: error instanceof Error ? error.message : "Impossible d'analyser le trajet", 
         variant: "destructive" 
       });
@@ -252,8 +253,8 @@ export default function AIAnalysisPanel() {
         channel.close();
         
         toast({
-          title: "Licence synchronisée",
-          description: "Vos fonctionnalités ont été mises à jour",
+          title: t("Licence synchronisée"),
+          description: t("Vos fonctionnalités ont été mises à jour"),
         });
         
         // Give the state a moment to update before reloading if needed
@@ -264,8 +265,8 @@ export default function AIAnalysisPanel() {
       } catch (error) {
         console.error('Erreur lors de la synchronisation:', error);
         toast({
-          title: "Erreur",
-          description: "Impossible de synchroniser la licence",
+          title: t("Erreur"),
+          description: t("Impossible de synchroniser la licence"),
           variant: "destructive",
         });
       }
@@ -274,17 +275,17 @@ export default function AIAnalysisPanel() {
     return (
       <div className="text-center py-12">
         <Sparkles className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-        <h3 className="text-lg font-semibold mb-2">Optimisation IA</h3>
+        <h3 className="text-lg font-semibold mb-2">{t("Optimisation IA")}</h3>
         <p className="text-muted-foreground mb-4">
-          Cette fonctionnalité n'est pas activée pour votre compte.
+          {t("Cette fonctionnalité n'est pas activée pour votre compte.")}
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Button variant="outline" onClick={handleSyncLicense} className="gap-2">
             <RefreshCw className="w-4 h-4" />
-            Synchroniser ma licence
+            {t("Synchroniser ma licence")}
           </Button>
           <Button variant="outline" onClick={() => window.location.href = '/settings'}>
-            Voir les forfaits
+            {t("Voir les forfaits")}
           </Button>
         </div>
       </div>
@@ -297,11 +298,11 @@ export default function AIAnalysisPanel() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Sparkles className="w-5 h-5 text-purple-500" />
-          <h3 className="font-semibold">Optimisation IA</h3>
+          <h3 className="font-semibold">{t("Optimisation IA")}</h3>
         </div>
         <Button onClick={() => setLoadTourOpen(true)} variant="outline" size="sm" className="gap-2">
           <Upload className="w-4 h-4" />
-          Charger une tournée
+          {t("Charger une tournée")}
         </Button>
       </div>
 
@@ -334,24 +335,24 @@ export default function AIAnalysisPanel() {
           <div className="glass-card p-4">
             <div className="flex items-center gap-2 mb-3">
               <MapPin className="w-4 h-4 text-primary" />
-              <h4 className="font-medium">Trajet</h4>
+              <h4 className="font-medium">{t("Trajet")}</h4>
             </div>
             <div className="space-y-3">
               <div>
-                <Label className="text-xs">Origine</Label>
+                <Label className="text-xs">{t("Origine")}</Label>
                 <Input
                   value={origin}
                   onChange={(e) => setOrigin(e.target.value)}
-                  placeholder="Ex: Paris, 75001"
+                  placeholder={t("Ex: Paris, 75001")}
                   disabled={!!loadedTour}
                 />
               </div>
               <div>
-                <Label className="text-xs">Destination</Label>
+                <Label className="text-xs">{t("Destination")}</Label>
                 <Input
                   value={destination}
                   onChange={(e) => setDestination(e.target.value)}
-                  placeholder="Ex: Lyon, 69001"
+                  placeholder={t("Ex: Lyon, 69001")}
                   disabled={!!loadedTour}
                 />
               </div>
@@ -362,11 +363,11 @@ export default function AIAnalysisPanel() {
           <div className="glass-card p-4">
             <div className="flex items-center gap-2 mb-3">
               <Truck className="w-4 h-4 text-primary" />
-              <h4 className="font-medium">Ressources</h4>
+              <h4 className="font-medium">{t("Ressources")}</h4>
             </div>
             <div className="space-y-3">
               <div>
-                <Label className="text-xs">Véhicule</Label>
+                <Label className="text-xs">{t("Véhicule")}</Label>
                 <SearchableSelect
                   value={selectedVehicleId}
                   onValueChange={setSelectedVehicleId}
@@ -374,14 +375,14 @@ export default function AIAnalysisPanel() {
                     value: v.id,
                     label: v.name,
                   }))}
-                  placeholder="Sélectionner..."
+                  placeholder={t("Sélectionner...")}
                   emptyLabel="Aucun"
                   searchPlaceholder="Rechercher un véhicule..."
                   allowClear={false}
                 />
               </div>
               <div>
-                <Label className="text-xs">Conducteurs</Label>
+                <Label className="text-xs">{t("Conducteurs")}</Label>
                 <div className="flex flex-wrap gap-2 mt-1">
                   {drivers.map(d => (
                     <Badge
@@ -402,23 +403,23 @@ export default function AIAnalysisPanel() {
           <div className="glass-card p-4">
             <div className="flex items-center gap-2 mb-3">
               <Target className="w-4 h-4 text-primary" />
-              <h4 className="font-medium">Contraintes</h4>
+              <h4 className="font-medium">{t("Contraintes")}</h4>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="flex items-center justify-between">
-                <Label className="text-xs">Conduite nuit</Label>
+                <Label className="text-xs">{t("Conduite nuit")}</Label>
                 <Switch checked={preferNight} onCheckedChange={setPreferNight} />
               </div>
               <div className="flex items-center justify-between">
-                <Label className="text-xs">Éviter WE</Label>
+                <Label className="text-xs">{t("Éviter WE")}</Label>
                 <Switch checked={avoidWeekends} onCheckedChange={setAvoidWeekends} />
               </div>
               <div className="flex items-center justify-between">
-                <Label className="text-xs">Relais</Label>
+                <Label className="text-xs">{t("Relais")}</Label>
                 <Switch checked={allowRelay} onCheckedChange={setAllowRelay} />
               </div>
               <div>
-                <Label className="text-xs">Max heures/jour</Label>
+                <Label className="text-xs">{t("Max heures/jour")}</Label>
                 <Input
                   type="number"
                   value={maxDrivingHours}
@@ -435,12 +436,12 @@ export default function AIAnalysisPanel() {
             {loading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                Analyse en cours...
+                {t("Analyse en cours...")}
               </>
             ) : (
               <>
                 <Sparkles className="w-4 h-4" />
-                Analyser
+                {t("Analyser")}
               </>
             )}
           </Button>
@@ -452,7 +453,7 @@ export default function AIAnalysisPanel() {
             <div className="glass-card p-8 text-center">
               <Sparkles className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
               <p className="text-muted-foreground">
-                Configurez votre trajet et lancez l'analyse IA pour obtenir des recommandations d'optimisation.
+                {t("Configurez votre trajet et lancez l'analyse IA pour obtenir des recommandations d'optimisation.")}
               </p>
             </div>
           ) : (
@@ -465,7 +466,7 @@ export default function AIAnalysisPanel() {
                 >
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-5 h-5 text-green-500" />
-                    <h4 className="font-semibold">Recommandation</h4>
+                    <h4 className="font-semibold">{t("Recommandation")}</h4>
                   </div>
                   {expandedSection === 'recommendation' ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </div>
@@ -474,15 +475,15 @@ export default function AIAnalysisPanel() {
                     <p className="text-sm text-muted-foreground">{result.recommendation.summary}</p>
                     <div className="grid grid-cols-3 gap-2 text-center">
                       <div className="p-2 bg-muted/30 rounded">
-                        <p className="text-xs text-muted-foreground">Coût estimé</p>
+                        <p className="text-xs text-muted-foreground">{t("Coût estimé")}</p>
                         <p className="font-bold text-primary">{formatCurrency(result.recommendation.estimatedCost)}</p>
                       </div>
                       <div className="p-2 bg-muted/30 rounded">
-                        <p className="text-xs text-muted-foreground">Distance</p>
+                        <p className="text-xs text-muted-foreground">{t("Distance")}</p>
                         <p className="font-bold">{result.recommendation.estimatedDistance} km</p>
                       </div>
                       <div className="p-2 bg-muted/30 rounded">
-                        <p className="text-xs text-muted-foreground">Économies</p>
+                        <p className="text-xs text-muted-foreground">{t("Économies")}</p>
                         <p className="font-bold text-green-500">
                           {result.recommendation.savingsPercent > 0 ? `-${result.recommendation.savingsPercent.toFixed(0)}%` : '0%'}
                         </p>
@@ -497,7 +498,7 @@ export default function AIAnalysisPanel() {
                 <div className="glass-card p-4">
                   <div className="flex items-center gap-2 mb-2">
                     <AlertTriangle className="w-4 h-4 text-amber-500" />
-                    <h4 className="font-medium">Avertissements</h4>
+                    <h4 className="font-medium">{t("Avertissements")}</h4>
                   </div>
                   <ul className="space-y-1 text-sm text-muted-foreground">
                     {result.warnings.map((w, i) => (
@@ -512,7 +513,7 @@ export default function AIAnalysisPanel() {
                 <div className="glass-card p-4">
                   <div className="flex items-center gap-2 mb-2">
                     <Lightbulb className="w-4 h-4 text-amber-500" />
-                    <h4 className="font-medium">Conseils</h4>
+                    <h4 className="font-medium">{t("Conseils")}</h4>
                   </div>
                   <ul className="space-y-1 text-sm text-muted-foreground">
                     {result.tips.map((t, i) => (

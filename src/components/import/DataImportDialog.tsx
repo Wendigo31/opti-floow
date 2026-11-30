@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { convertRows, locateTable, type ImportField, type ImportRow, type SheetData } from '@/lib/importCore';
+import { t } from '@/lib/i18n';
 
 const NONE = '__none__';
 
@@ -156,19 +157,19 @@ export function DataImportDialog({
         ) : (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <input ref={input} type="file" accept=".xlsx,.xls,.csv" className="hidden" onChange={(e) => e.target.files?.[0] && void read(e.target.files[0])} aria-label="Fichier à importer" />
+              <input ref={input} type="file" accept=".xlsx,.xls,.csv" className="hidden" onChange={(e) => e.target.files?.[0] && void read(e.target.files[0])} aria-label={t("Fichier à importer")} />
               <Button type="button" variant="outline" className="gap-2" onClick={() => input.current?.click()}>
-                <Upload className="h-4 w-4" /> Choisir un fichier
+                <Upload className="h-4 w-4" /> {t("Choisir un fichier")}
               </Button>
               <Button type="button" variant="ghost" className="gap-2" onClick={template}>
-                <Download className="h-4 w-4" /> Télécharger le modèle
+                <Download className="h-4 w-4" /> {t("Télécharger le modèle")}
               </Button>
               {fileName && <span className="flex items-center gap-1.5 text-sm text-muted-foreground"><FileSpreadsheet className="h-4 w-4" /> {fileName} · {raw.length} ligne(s){where ? ` · ${where}` : ''}</span>}
             </div>
 
             {headers.length > 0 && (
               <div className="space-y-2">
-                <p className="text-sm font-medium">Colonnes reconnues</p>
+                <p className="text-sm font-medium">{t("Colonnes reconnues")}</p>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {fields.map((f) => (
                     <div key={f.key} className="grid grid-cols-2 items-center gap-2 text-sm">
@@ -176,7 +177,7 @@ export function DataImportDialog({
                       <Select value={map[f.key] ?? NONE} onValueChange={(v) => setMap({ ...map, [f.key]: v === NONE ? undefined : v })}>
                         <SelectTrigger className="h-8" aria-label={`Colonne pour ${f.label}`}><SelectValue /></SelectTrigger>
                         <SelectContent>
-                          <SelectItem value={NONE}>— Ignorer —</SelectItem>
+                          <SelectItem value={NONE}>{t("— Ignorer —")}</SelectItem>
                           {headers.map((h) => <SelectItem key={h} value={h}>{h}</SelectItem>)}
                         </SelectContent>
                       </Select>
@@ -217,10 +218,10 @@ export function DataImportDialog({
 
         <DialogFooter>
           {done ? (
-            <Button onClick={() => { reset(); onOpenChange(false); }}>Fermer</Button>
+            <Button onClick={() => { reset(); onOpenChange(false); }}>{t("Fermer")}</Button>
           ) : (
             <>
-              <Button variant="outline" onClick={() => onOpenChange(false)} disabled={busy}>Annuler</Button>
+              <Button variant="outline" onClick={() => onOpenChange(false)} disabled={busy}>{t("Annuler")}</Button>
               <Button onClick={() => void run()} disabled={busy || !result?.rows.length || missingRequired.length > 0} className="gap-2">
                 {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
                 Importer {result?.rows.length ? `(${result.rows.length})` : ''}

@@ -8,6 +8,7 @@ import type { Json } from '@/integrations/supabase/types';
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import { useLicenseContext, getLicenseId } from '@/context/LicenseContext';
 import { useCompanySyncRefetch } from '@/hooks/useCompanySyncRefetch';
+import { t } from '@/lib/i18n';
 
 // Helper to convert database row to SavedTour
 function mapDbToSavedTour(row: any): SavedTour {
@@ -66,9 +67,9 @@ export function useSavedTours() {
       const now = Date.now();
       if (now - lastToastAtRef.current > 10_000) {
         lastToastAtRef.current = now;
-        toast.error('Erreur lors du chargement des tournées', {
+        toast.error(t("Erreur lors du chargement des tournées"), {
           action: {
-            label: 'Réessayer',
+            label: t("Réessayer"),
             onClick: () => {
               inFlightRef.current = null; // Reset to allow retry
               void fetchToursCore();
@@ -179,7 +180,7 @@ export function useSavedTours() {
     }
     
     if (!uid || !lid) {
-      toast.error('Veuillez vous reconnecter');
+      toast.error(t("Veuillez vous reconnecter"));
       return null;
     }
 
@@ -235,7 +236,7 @@ export function useSavedTours() {
       return newTour;
     } catch (error) {
       console.error('Error saving tour:', error);
-      toast.error('Erreur lors de la sauvegarde');
+      toast.error(t("Erreur lors de la sauvegarde"));
       return null;
     }
   }, [authUserId, licenseId]);
@@ -269,11 +270,11 @@ export function useSavedTours() {
       if (error) throw error;
 
       setTours(prev => prev.map(t => t.id === id ? { ...t, ...updates } as SavedTour : t));
-      toast.success('Tournée mise à jour');
+      toast.success(t("Tournée mise à jour"));
       return true;
     } catch (error) {
       console.error('Error updating tour:', error);
-      toast.error('Erreur lors de la mise à jour');
+      toast.error(t("Erreur lors de la mise à jour"));
       return false;
     }
   }, []);
@@ -289,11 +290,11 @@ export function useSavedTours() {
       if (error) throw error;
 
       setTours(prev => prev.filter(t => t.id !== id));
-      toast.success('Tournée supprimée');
+      toast.success(t("Tournée supprimée"));
       return true;
     } catch (error) {
       console.error('Error deleting tour:', error);
-      toast.error('Erreur lors de la suppression');
+      toast.error(t("Erreur lors de la suppression"));
       return false;
     }
   }, []);

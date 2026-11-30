@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Monitor, Moon, Sun } from 'lucide-react';
 import { THEME_LABELS, useThemeMode, type ThemeMode } from '@/lib/themeMode';
+import { t } from '@/lib/i18n';
 
 const ICONS = { system: Monitor, light: Sun, dark: Moon } as const;
 
@@ -24,7 +25,7 @@ export function ThemeModeSwitch({ variant = 'menu', className = '' }: { variant?
 
   if (variant === 'segmented')
     return (
-      <div className={`inline-flex rounded-lg border p-1 ${className}`} role="radiogroup" aria-label="Thème">
+      <div className={`inline-flex rounded-lg border p-1 ${className}`} role="radiogroup" aria-label={t("Thème")}>
         {(['system', 'light', 'dark'] as ThemeMode[]).map((m) => {
           const Icon = ICONS[m];
           return (

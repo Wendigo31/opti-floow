@@ -13,6 +13,7 @@ import {
   deleteCompanyUser,
   type TeamUser,
 } from '@/lib/accounts';
+import { t } from '@/lib/i18n';
 
 /**
  * Accès de la société — identique dans OptiFlow, OptiFret et OptiXpress.
@@ -105,7 +106,7 @@ export function TeamAccounts({ licenseId }: { licenseId: string }) {
           <Users className="h-5 w-5 text-primary" />
         </div>
         <div className="flex-1">
-          <h2 className="text-base font-semibold">Accès de la société</h2>
+          <h2 className="text-base font-semibold">{t("Accès de la société")}</h2>
           <p className="text-sm text-muted-foreground">
             {activeCount} accès actif{activeCount > 1 ? 's' : ''}
             {maxUsers && maxUsers < 999 ? ` sur ${maxUsers} prévus par votre forfait` : ''}
@@ -116,11 +117,10 @@ export function TeamAccounts({ licenseId }: { licenseId: string }) {
       {secret && (
         <div className="space-y-2 rounded-lg border border-primary/40 bg-primary/5 p-3 text-sm">
           <p>
-            <strong>Mot de passe provisoire de {secret.who}</strong> — à lui transmettre maintenant, il ne sera plus affiché.
-            Il devra choisir son propre mot de passe à sa première connexion.
+            <strong>Mot de passe provisoire de {secret.who}</strong> {t("— à lui transmettre maintenant, il ne sera plus affiché. Il devra choisir son propre mot de passe à sa première connexion.")}
           </p>
           <p>
-            Identifiant : <span className="font-mono">{secret.login}</span>
+            {t("Identifiant :")} <span className="font-mono">{secret.login}</span>
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded bg-background px-3 py-1.5 font-mono text-base tracking-wider">{secret.password}</span>
@@ -136,7 +136,7 @@ export function TeamAccounts({ licenseId }: { licenseId: string }) {
               <Copy className="mr-1 h-3.5 w-3.5" /> {copied ? 'Copié' : 'Copier'}
             </Button>
             <Button type="button" size="sm" variant="ghost" onClick={() => setSecret(null)}>
-              Fermer
+              {t("Fermer")}
             </Button>
           </div>
         </div>
@@ -145,7 +145,7 @@ export function TeamAccounts({ licenseId }: { licenseId: string }) {
       {error && <p className="text-sm text-destructive">{error}</p>}
 
       {loading ? (
-        <p className="py-4 text-center text-sm text-muted-foreground">Chargement…</p>
+        <p className="py-4 text-center text-sm text-muted-foreground">{t("Chargement…")}</p>
       ) : (
         <ul className="divide-y rounded-lg border">
           {users.map((u) => (
@@ -175,10 +175,10 @@ export function TeamAccounts({ licenseId }: { licenseId: string }) {
                   ) : (
                     <Badge variant="secondary" className="text-[10px]">{ROLE_NAMES[u.role] ?? u.role}</Badge>
                   )}
-                  {!u.is_active && <Badge variant="outline" className="text-[10px]">Désactivé</Badge>}
-                  {isMe(u) && <Badge variant="outline" className="text-[10px]">Vous</Badge>}
+                  {!u.is_active && <Badge variant="outline" className="text-[10px]">{t("Désactivé")}</Badge>}
+                  {isMe(u) && <Badge variant="outline" className="text-[10px]">{t("Vous")}</Badge>}
                   {u.must_change_password && u.is_active && (
-                    <Badge variant="outline" className="text-[10px]">Mot de passe provisoire</Badge>
+                    <Badge variant="outline" className="text-[10px]">{t("Mot de passe provisoire")}</Badge>
                   )}
                 </div>
                 <span className="block truncate text-xs text-muted-foreground">
@@ -224,18 +224,18 @@ export function TeamAccounts({ licenseId }: { licenseId: string }) {
       {canManage && (
         <form onSubmit={create} className="space-y-3 rounded-lg border border-dashed p-3">
           <p className="flex items-center gap-2 text-sm font-medium">
-            <UserPlus className="h-4 w-4" /> Créer un accès
+            <UserPlus className="h-4 w-4" /> {t("Créer un accès")}
           </p>
           <div className="grid gap-2 sm:grid-cols-2">
-            <Input placeholder="Email *" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
-            <Input placeholder="Nom affiché" value={form.displayName} onChange={(e) => setForm({ ...form, displayName: e.target.value })} />
+            <Input placeholder={t("Email *")} type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+            <Input placeholder={t("Nom affiché")} value={form.displayName} onChange={(e) => setForm({ ...form, displayName: e.target.value })} />
             <Input
-              placeholder="Identifiant personnel (facultatif)"
+              placeholder={t("Identifiant personnel (facultatif)")}
               value={form.loginId}
               onChange={(e) => setForm({ ...form, loginId: e.target.value })}
             />
             <select
-              aria-label="Rôle"
+              aria-label={t("Rôle")}
               className="h-10 rounded-md border bg-background px-3 text-sm"
               value={form.role}
               onChange={(e) => setForm({ ...form, role: e.target.value })}
@@ -248,9 +248,7 @@ export function TeamAccounts({ licenseId }: { licenseId: string }) {
             </select>
           </div>
           <p className="text-xs text-muted-foreground">
-            Un mot de passe provisoire est généré : la personne se connecte avec son email (ou son identifiant) et le
-            remplace à sa première connexion. Rôles possibles : Exploitation, Comptabilité ou RH (un accès Direction
-            se demande à OptiGroup).
+            {t("Un mot de passe provisoire est généré : la personne se connecte avec son email (ou son identifiant) et le remplace à sa première connexion. Rôles possibles : Exploitation, Comptabilité ou RH (un accès Direction se demande à OptiGroup).")}
           </p>
           <Button type="submit" disabled={busy !== null || full}>
             {busy === 'create' && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}

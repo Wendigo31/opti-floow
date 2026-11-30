@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useLicenseContext } from '@/context/LicenseContext';
 import { toast } from 'sonner';
+import { t } from '@/lib/i18n';
 
 export interface DriverAbsence {
   id: string;
@@ -80,7 +81,7 @@ export function useDriverAbsences() {
     notes?: string | null;
   }) => {
     if (!licenseId || !authUserId) {
-      toast.error('Session non initialisée. Reconnectez-vous.');
+      toast.error(t("Session non initialisée. Reconnectez-vous."));
       console.error('[DriverAbsences] missing licenseId or authUserId', { licenseId, authUserId });
       return false;
     }
@@ -98,11 +99,11 @@ export function useDriverAbsences() {
         } as any);
 
       if (error) throw error;
-      toast.success('Absence enregistrée');
+      toast.success(t("Absence enregistrée"));
       return true;
     } catch (err) {
       console.error('[DriverAbsences] create error:', err);
-      toast.error("Erreur lors de l'enregistrement");
+      toast.error(t("Erreur lors de l'enregistrement"));
       return false;
     }
   }, [licenseId, authUserId]);
@@ -115,11 +116,11 @@ export function useDriverAbsences() {
         .eq('id', id);
 
       if (error) throw error;
-      toast.success('Absence mise à jour');
+      toast.success(t("Absence mise à jour"));
       return true;
     } catch (err) {
       console.error('[DriverAbsences] update error:', err);
-      toast.error('Erreur lors de la mise à jour');
+      toast.error(t("Erreur lors de la mise à jour"));
       return false;
     }
   }, []);
@@ -132,11 +133,11 @@ export function useDriverAbsences() {
         .eq('id', id);
 
       if (error) throw error;
-      toast.success('Absence supprimée');
+      toast.success(t("Absence supprimée"));
       return true;
     } catch (err) {
       console.error('[DriverAbsences] delete error:', err);
-      toast.error('Erreur lors de la suppression');
+      toast.error(t("Erreur lors de la suppression"));
       return false;
     }
   }, []);
