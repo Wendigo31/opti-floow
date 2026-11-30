@@ -323,6 +323,39 @@ export type Database = {
         }
         Relationships: []
       }
+      auth_handoffs: {
+        Row: {
+          code_hash: string
+          created_at: string
+          email: string
+          expires_at: string
+          id: string
+          license_id: string | null
+          used_at: string | null
+          user_id: string
+        }
+        Insert: {
+          code_hash: string
+          created_at?: string
+          email: string
+          expires_at: string
+          id?: string
+          license_id?: string | null
+          used_at?: string | null
+          user_id: string
+        }
+        Update: {
+          code_hash?: string
+          created_at?: string
+          email?: string
+          expires_at?: string
+          id?: string
+          license_id?: string | null
+          used_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       central_announcements: {
         Row: {
           created_at: string
@@ -571,6 +604,68 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "client_rate_cards_license_id_fkey"
+            columns: ["license_id"]
+            isOneToOne: false
+            referencedRelation: "licenses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      client_statements: {
+        Row: {
+          answer_comment: string | null
+          answer_name: string | null
+          answered_at: string | null
+          client_id: string | null
+          client_name: string
+          created_at: string
+          created_by: string | null
+          id: string
+          license_id: string
+          lines: Json
+          period_end: string
+          period_start: string
+          status: string
+          token: string
+          total_ht: number
+        }
+        Insert: {
+          answer_comment?: string | null
+          answer_name?: string | null
+          answered_at?: string | null
+          client_id?: string | null
+          client_name?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          license_id: string
+          lines?: Json
+          period_end: string
+          period_start: string
+          status?: string
+          token?: string
+          total_ht?: number
+        }
+        Update: {
+          answer_comment?: string | null
+          answer_name?: string | null
+          answered_at?: string | null
+          client_id?: string | null
+          client_name?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          license_id?: string
+          lines?: Json
+          period_end?: string
+          period_start?: string
+          status?: string
+          token?: string
+          total_ht?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "client_statements_license_id_fkey"
             columns: ["license_id"]
             isOneToOne: false
             referencedRelation: "licenses"
@@ -1232,6 +1327,41 @@ export type Database = {
           ip?: string
         }
         Relationships: []
+      }
+      driver_positions: {
+        Row: {
+          driver_id: string
+          lat: number
+          license_id: string
+          lng: number
+          speed_kmh: number | null
+          updated_at: string
+        }
+        Insert: {
+          driver_id: string
+          lat: number
+          license_id: string
+          lng: number
+          speed_kmh?: number | null
+          updated_at?: string
+        }
+        Update: {
+          driver_id?: string
+          lat?: number
+          license_id?: string
+          lng?: number
+          speed_kmh?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "driver_positions_license_id_fkey"
+            columns: ["license_id"]
+            isOneToOne: false
+            referencedRelation: "licenses"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       driver_time_entries: {
         Row: {
@@ -2542,19 +2672,88 @@ export type Database = {
           },
         ]
       }
+      pennylane_connections: {
+        Row: {
+          api_token: string
+          company_label: string | null
+          connected_at: string
+          connected_by: string | null
+          last_error: string | null
+          last_sent_at: string | null
+          license_id: string
+        }
+        Insert: {
+          api_token: string
+          company_label?: string | null
+          connected_at?: string
+          connected_by?: string | null
+          last_error?: string | null
+          last_sent_at?: string | null
+          license_id: string
+        }
+        Update: {
+          api_token?: string
+          company_label?: string | null
+          connected_at?: string
+          connected_by?: string | null
+          last_error?: string | null
+          last_sent_at?: string | null
+          license_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pennylane_connections_license_id_fkey"
+            columns: ["license_id"]
+            isOneToOne: true
+            referencedRelation: "licenses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pennylane_sent: {
+        Row: {
+          doc_name: string
+          license_id: string
+          pennylane_id: string | null
+          sent_at: string
+        }
+        Insert: {
+          doc_name: string
+          license_id: string
+          pennylane_id?: string | null
+          sent_at?: string
+        }
+        Update: {
+          doc_name?: string
+          license_id?: string
+          pennylane_id?: string | null
+          sent_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pennylane_sent_license_id_fkey"
+            columns: ["license_id"]
+            isOneToOne: false
+            referencedRelation: "licenses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       planning_entries: {
         Row: {
-          driver_route: Json | null
           client_id: string | null
+          completed_at: string | null
           created_at: string
           destination_address: string | null
           driver_id: string | null
+          driver_route: Json | null
           end_date: string | null
           end_time: string | null
           id: string
           is_all_year: boolean | null
           license_id: string | null
           line_reference: string | null
+          load_ratio: number | null
           mission_order: string | null
           notes: string | null
           origin_address: string | null
@@ -2569,6 +2768,7 @@ export type Database = {
           sector_manager: string | null
           start_date: string | null
           start_time: string | null
+          started_at: string | null
           status: string
           stops: Json | null
           tour_name: string | null
@@ -2577,17 +2777,19 @@ export type Database = {
           vehicle_id: string | null
         }
         Insert: {
-          driver_route?: Json | null
           client_id?: string | null
+          completed_at?: string | null
           created_at?: string
           destination_address?: string | null
           driver_id?: string | null
+          driver_route?: Json | null
           end_date?: string | null
           end_time?: string | null
           id?: string
           is_all_year?: boolean | null
           license_id?: string | null
           line_reference?: string | null
+          load_ratio?: number | null
           mission_order?: string | null
           notes?: string | null
           origin_address?: string | null
@@ -2602,6 +2804,7 @@ export type Database = {
           sector_manager?: string | null
           start_date?: string | null
           start_time?: string | null
+          started_at?: string | null
           status?: string
           stops?: Json | null
           tour_name?: string | null
@@ -2610,17 +2813,19 @@ export type Database = {
           vehicle_id?: string | null
         }
         Update: {
-          driver_route?: Json | null
           client_id?: string | null
+          completed_at?: string | null
           created_at?: string
           destination_address?: string | null
           driver_id?: string | null
+          driver_route?: Json | null
           end_date?: string | null
           end_time?: string | null
           id?: string
           is_all_year?: boolean | null
           license_id?: string | null
           line_reference?: string | null
+          load_ratio?: number | null
           mission_order?: string | null
           notes?: string | null
           origin_address?: string | null
@@ -2635,6 +2840,7 @@ export type Database = {
           sector_manager?: string | null
           start_date?: string | null
           start_time?: string | null
+          started_at?: string | null
           status?: string
           stops?: Json | null
           tour_name?: string | null
@@ -3310,6 +3516,115 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "tacho_days_license_id_fkey"
+            columns: ["license_id"]
+            isOneToOne: false
+            referencedRelation: "licenses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tacho_files: {
+        Row: {
+          file_name: string
+          id: string
+          keep_until: string
+          kind: string
+          label: string | null
+          license_id: string
+          path: string
+          period_end: string | null
+          period_start: string | null
+          sha256: string
+          size: number
+          uploaded_at: string
+          uploaded_by: string | null
+        }
+        Insert: {
+          file_name: string
+          id?: string
+          keep_until: string
+          kind: string
+          label?: string | null
+          license_id: string
+          path: string
+          period_end?: string | null
+          period_start?: string | null
+          sha256: string
+          size?: number
+          uploaded_at?: string
+          uploaded_by?: string | null
+        }
+        Update: {
+          file_name?: string
+          id?: string
+          keep_until?: string
+          kind?: string
+          label?: string | null
+          license_id?: string
+          path?: string
+          period_end?: string | null
+          period_start?: string | null
+          sha256?: string
+          size?: number
+          uploaded_at?: string
+          uploaded_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tacho_files_license_id_fkey"
+            columns: ["license_id"]
+            isOneToOne: false
+            referencedRelation: "licenses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tacho_vehicle_days: {
+        Row: {
+          created_at: string
+          day: string
+          distance_km: number
+          driving_without_card_min: number
+          id: string
+          license_id: string
+          odometer_km: number | null
+          registration: string
+          sessions: Json
+          slots: Json
+          source: string | null
+          vin: string | null
+        }
+        Insert: {
+          created_at?: string
+          day: string
+          distance_km?: number
+          driving_without_card_min?: number
+          id?: string
+          license_id: string
+          odometer_km?: number | null
+          registration: string
+          sessions?: Json
+          slots?: Json
+          source?: string | null
+          vin?: string | null
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          distance_km?: number
+          driving_without_card_min?: number
+          id?: string
+          license_id?: string
+          odometer_km?: number | null
+          registration?: string
+          sessions?: Json
+          slots?: Json
+          source?: string | null
+          vin?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tacho_vehicle_days_license_id_fkey"
             columns: ["license_id"]
             isOneToOne: false
             referencedRelation: "licenses"
@@ -4122,6 +4437,14 @@ export type Database = {
         Args: { p_payload: Json; p_secret: string }
         Returns: Json
       }
+      central_handoff: {
+        Args: {
+          p_secret: string
+          p_action: string
+          p_payload: Json
+        }
+        Returns: Json
+      }
       central_support_session: {
         Args: { p_payload: Json; p_secret: string }
         Returns: Json
@@ -4309,6 +4632,15 @@ export type Database = {
       }
       driver_day: { Args: { p_date?: string; p_token: string }; Returns: Json }
       driver_login_pin: { Args: { p_pin: string }; Returns: string }
+      driver_position: {
+        Args: {
+          p_token: string
+          p_lat: number
+          p_lng: number
+          p_speed_kmh?: number
+        }
+        Returns: undefined
+      }
       driver_save_day: {
         Args: {
           p_date: string
@@ -4316,6 +4648,14 @@ export type Database = {
           p_notes: string
           p_overnight: boolean
           p_token: string
+        }
+        Returns: undefined
+      }
+      driver_set_load: {
+        Args: {
+          p_token: string
+          p_entry: string
+          p_ratio: number
         }
         Returns: undefined
       }
@@ -4577,6 +4917,10 @@ export type Database = {
         Args: { p_company_user_id: string; p_user_id: string }
         Returns: boolean
       }
+      mfa_pre_request: {
+        Args: never
+        Returns: undefined
+      }
       my_companies: { Args: never; Returns: Json }
       opti_export_company: { Args: never; Returns: Json }
       opti_get_settings: { Args: never; Returns: Json }
@@ -4613,6 +4957,18 @@ export type Database = {
           role: string
         }[]
       }
+      pennylane_can_manage: {
+        Args: {
+          p_license_id: string
+        }
+        Returns: boolean
+      }
+      pennylane_status: {
+        Args: {
+          p_license_id: string
+        }
+        Returns: Json
+      }
       pick_driver_salary_keys: { Args: { p_data: Json }; Returns: Json }
       plan_features_of: { Args: { p_license_id: string }; Returns: Json }
       process_access_request: {
@@ -4642,6 +4998,21 @@ export type Database = {
           name: string
           slug: string
         }[]
+      }
+      statement_answer: {
+        Args: {
+          p_token: string
+          p_decision: string
+          p_name: string
+          p_comment?: string
+        }
+        Returns: Json
+      }
+      statement_view: {
+        Args: {
+          p_token: string
+        }
+        Returns: Json
       }
       storage_folder_base: {
         Args: { p_id: string; p_name: string; p_slug: string }
@@ -4686,6 +5057,18 @@ export type Database = {
       support_user_reply: {
         Args: { p_body: string; p_thread_id: string }
         Returns: undefined
+      }
+      tacho_can_read: {
+        Args: {
+          p_license_id: string
+        }
+        Returns: boolean
+      }
+      tacho_can_write: {
+        Args: {
+          p_license_id: string
+        }
+        Returns: boolean
       }
       track_page_view: {
         Args: { p_license_id: string; p_path: string }

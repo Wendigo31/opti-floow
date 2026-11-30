@@ -47,7 +47,7 @@ interface PlanningRowDetailPanelProps {
   onUpdateEntry: (id: string, updates: Partial<PlanningEntryInput>) => Promise<boolean>;
   onDeleteEntry: (id: string) => Promise<boolean>;
   onDeleteTraction?: () => Promise<boolean>;
-  onSyncToSavedTour?: (savedTourId: string, updates: Record<string, any>) => Promise<void>;
+  onSyncToSavedTour?: (savedTourId: string, updates: Record<string, unknown>) => Promise<void>;
 }
 
 interface StopAddress {

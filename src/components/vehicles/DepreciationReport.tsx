@@ -1,3 +1,4 @@
+import { lastTableY } from '@/lib/pdfLastY';
 import '@/lib/jspdfFrenchSpaces';
 import { useState, useMemo } from 'react';
 import {
@@ -172,7 +173,7 @@ export function DepreciationReport({ vehicles, trailers }: DepreciationReportPro
     });
 
     // Detailed table
-    const finalY = (doc as any).lastAutoTable?.finalY || 100;
+    const finalY = lastTableY(doc) || 100;
     doc.setFontSize(14);
     doc.text('Détail par actif', 14, finalY + 15);
 

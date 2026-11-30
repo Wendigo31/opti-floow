@@ -12,6 +12,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.19.2",
+    date: "2026-11-30",
+    title: "Qualité du code",
+    changes: [
+      "Qualité du code : description de la base à jour (suivi en direct, relevés, Pennylane, tachy véhicule), types précisés (tournées enregistrées, PDF)",
+    ],
+  },
+  {
     version: "2.19.1",
     date: "2026-11-30",
     title: "Sécurité des dépendances",

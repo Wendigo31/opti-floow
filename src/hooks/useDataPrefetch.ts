@@ -14,10 +14,10 @@
  const STALE_TIME = 30 * 1000; // 30 seconds - data is considered fresh
  
  interface PrefetchResult {
-   clients: any[];
-   drivers: any[];
-   charges: any[];
-   vehicles: any[];
+   clients: unknown[];
+   drivers: unknown[];
+   charges: unknown[];
+   vehicles: unknown[];
    timestamp: number;
  }
  

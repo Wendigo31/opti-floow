@@ -1,3 +1,4 @@
+import { lastTableY } from '@/lib/pdfLastY';
 import { clientLabel, clientSublabel } from '@/lib/clientLabel';
 import '@/lib/jspdfFrenchSpaces';
 import { useState, useEffect, useCallback } from 'react';
@@ -401,7 +402,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
             margin: { left: 14, right: 14 },
             tableWidth: pageWidth - 28,
           });
-          yPos = (doc as any).lastAutoTable.finalY + 10;
+          yPos = lastTableY(doc) + 10;
         }
 
         // Drivers if available

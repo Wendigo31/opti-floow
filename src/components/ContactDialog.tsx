@@ -75,7 +75,7 @@ export function ContactDialog({
       setOpen(false);
       setSubject('');
       setMessage('');
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Error sending contact email:', error);
       toast({
         title: 'Erreur',

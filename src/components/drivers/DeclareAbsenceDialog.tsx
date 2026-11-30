@@ -140,7 +140,7 @@ export function DeclareAbsenceDialog({ open, onOpenChange, allDrivers, initialDr
 
           if (error) throw error;
 
-          const affected = (entries || []).filter((e: any) => {
+          const affected = (entries || []).filter((e) => {
             // Not replaced = the absent driver is still assigned and no different relay covers them
             const isMain = e.driver_id === formData.driver_id;
             const isRelay = e.relay_driver_id === formData.driver_id;
@@ -152,7 +152,7 @@ export function DeclareAbsenceDialog({ open, onOpenChange, allDrivers, initialDr
           });
 
           if (affected.length > 0) {
-            const lines = affected.slice(0, 8).map((e: any) => {
+            const lines = affected.slice(0, 8).map((e) => {
               const label = e.tour_name || e.line_reference || e.mission_order || `${e.origin_address || '?'} → ${e.destination_address || '?'}`;
               return `• ${format(parseISO(e.planning_date), 'dd/MM', { locale: fr })} : ${label}`;
             }).join('\n');

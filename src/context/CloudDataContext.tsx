@@ -76,16 +76,16 @@ import { uniqueChannelName } from '@/lib/realtimeChannel';
    deleteTour: (id: string) => Promise<boolean>;
  
    // Trips
-   trips: any[];
+   trips: unknown[];
    tripsLoading: boolean;
-   createTrip: (trip: any) => Promise<any>;
+   createTrip: (trip: any) => Promise<unknown>;
    updateTrip: (id: string, updates: any) => Promise<boolean>;
    deleteTrip: (id: string) => Promise<boolean>;
  
    // Quotes
-   quotes: any[];
+   quotes: unknown[];
    quotesLoading: boolean;
-   createQuote: (quote: any) => Promise<any>;
+   createQuote: (quote: any) => Promise<unknown>;
    updateQuote: (id: string, updates: any) => Promise<boolean>;
    deleteQuote: (id: string) => Promise<boolean>;
  

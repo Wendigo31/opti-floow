@@ -52,13 +52,13 @@ export function useNotifications() {
     if (!authUserId) return;
     try {
       const { data, error } = await supabase
-        .from('notifications' as any)
+        .from('notifications')
         .select('*')
         .eq('recipient_user_id', authUserId)
         .order('created_at', { ascending: false })
         .limit(100);
       if (error) throw error;
-      setNotifications((data as any) || []);
+      setNotifications(data || []);
     } catch (err) {
       console.error('[Notifications] fetch error:', err);
     } finally {
@@ -110,7 +110,7 @@ export function useNotifications() {
   const markAsRead = useCallback(async (id: string) => {
     try {
       await supabase
-        .from('notifications' as any)
+        .from('notifications')
         .update({ is_read: true, read_at: new Date().toISOString() } as any)
         .eq('id', id);
       setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, is_read: true } : n)));
@@ -123,7 +123,7 @@ export function useNotifications() {
     if (!authUserId) return;
     try {
       await supabase
-        .from('notifications' as any)
+        .from('notifications')
         .update({ is_read: true, read_at: new Date().toISOString() } as any)
         .eq('recipient_user_id', authUserId)
         .eq('is_read', false);
@@ -135,7 +135,7 @@ export function useNotifications() {
 
   const remove = useCallback(async (id: string) => {
     try {
-      await supabase.from('notifications' as any).delete().eq('id', id);
+      await supabase.from('notifications').delete().eq('id', id);
       setNotifications((prev) => prev.filter((n) => n.id !== id));
     } catch (err) {
       console.error('[Notifications] delete error:', err);
@@ -170,7 +170,7 @@ export function useNotifications() {
 
         const rows =
           (members || [])
-            .map((m: any) => m.user_id as string)
+            .map((m) => m.user_id as string)
             .filter(Boolean)
             .map((uid: string) => ({
               license_id: licenseId,

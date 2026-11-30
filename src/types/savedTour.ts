@@ -1,3 +1,5 @@
+import type { Vehicle } from './vehicle';
+import type { Trailer } from './trailer';
 // Types for saved tours/calculations
 export interface SavedTour {
   id: string;
@@ -33,13 +35,13 @@ export interface SavedTour {
   
   // Vehicle, trailer and drivers info
   vehicle_id: string | null;
-  vehicle_data: any | null;
+  vehicle_data: Partial<Vehicle> | null;
   vehicle_ids: string[];
-  vehicles_data: any[];
+  vehicles_data: unknown[];
   trailer_id: string | null;
-  trailer_data: any | null;
+  trailer_data: Partial<Trailer> | null;
   driver_ids: string[];
-  drivers_data: any[];
+  drivers_data: unknown[];
   
   // Metadata
   notes: string | null;
@@ -79,14 +81,22 @@ export interface SaveTourInput {
   profit: number;
   profit_margin: number;
   vehicle_id?: string | null;
-  vehicle_data?: any;
+  vehicle_data?: Partial<Vehicle> | null;
   vehicle_ids?: string[];
-  vehicles_data?: any[];
+  vehicles_data?: unknown[];
   trailer_id?: string | null;
-  trailer_data?: any;
+  trailer_data?: Partial<Trailer> | null;
   driver_ids?: string[];
-  drivers_data?: any[];
+  drivers_data?: unknown[];
   notes?: string;
   mission_order?: string | null;
   tags?: string[];
+}
+
+
+/** Noms des conducteurs enregistrés avec la tournée. */
+export function tourDriverNames(drivers: unknown[] | null | undefined): string[] {
+  return (drivers || [])
+    .map((d) => (d && typeof d === 'object' ? (d as { name?: unknown }).name : undefined))
+    .filter((n): n is string => typeof n === 'string' && n.length > 0);
 }

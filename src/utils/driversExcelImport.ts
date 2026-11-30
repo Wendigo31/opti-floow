@@ -108,7 +108,7 @@ export interface ParsedDriverRow {
  /**
   * Check if a row represents a driver/chauffeur
   */
-  function isDriverRow(row: any[], headers: string[]): boolean {
+  function isDriverRow(row: unknown[], headers: string[]): boolean {
     // Look for keywords in the row that indicate it's a driver
     const rowText = row.join(' ').toLowerCase();
     

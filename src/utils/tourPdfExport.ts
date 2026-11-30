@@ -1,9 +1,10 @@
+import { lastTableY } from '@/lib/pdfLastY';
 import '@/lib/jspdfFrenchSpaces';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
-import type { SavedTour } from '@/types/savedTour';
+import { tourDriverNames, type SavedTour } from '@/types/savedTour';
 import type { TourCostResult } from '@/utils/tourCostCalculation';
 
 import {
@@ -60,7 +61,7 @@ export function exportTourDetailedPDF(tour: SavedTour, options: TourPDFOptions =
     ],
     margin: { left: PDF_LAYOUT.marginX, right: PDF_LAYOUT.marginX },
   });
-  y = (pdf as any).lastAutoTable.finalY + 6;
+  y = lastTableY(pdf) + 6;
 
   // Résumé financier (KPI)
   y = ensureSpace(pdf, y, 35);
@@ -119,7 +120,7 @@ export function exportTourDetailedPDF(tour: SavedTour, options: TourPDFOptions =
     },
     margin: { left: PDF_LAYOUT.marginX, right: PDF_LAYOUT.marginX },
   });
-  y = (pdf as any).lastAutoTable.finalY + 6;
+  y = lastTableY(pdf) + 6;
 
   // Coût réel recalculé (données actuelles)
   const rc = options.realCost;
@@ -163,7 +164,7 @@ export function exportTourDetailedPDF(tour: SavedTour, options: TourPDFOptions =
       },
       margin: { left: PDF_LAYOUT.marginX, right: PDF_LAYOUT.marginX },
     });
-    y = (pdf as any).lastAutoTable.finalY + 6;
+    y = lastTableY(pdf) + 6;
   }
 
 
@@ -197,22 +198,22 @@ export function exportTourDetailedPDF(tour: SavedTour, options: TourPDFOptions =
     columnStyles: { 0: { fontStyle: 'bold', cellWidth: 70 }, 1: { halign: 'right' } },
     margin: { left: PDF_LAYOUT.marginX, right: PDF_LAYOUT.marginX },
   });
-  y = (pdf as any).lastAutoTable.finalY + 6;
+  y = lastTableY(pdf) + 6;
 
   // Ressources affectées
   if (
     (options.includeVehicleDetails && tour.vehicle_data) ||
-    (options.includeDriverDetails && tour.drivers_data && (tour.drivers_data as any[]).length > 0)
+    (options.includeDriverDetails && tourDriverNames(tour.drivers_data).length > 0)
   ) {
     y = ensureSpace(pdf, y, 30);
     y = sectionTitle(pdf, 'Ressources affectées', y);
-    const body: any[] = [];
+    const body: string[][] = [];
     if (tour.vehicle_data) {
-      const v: any = tour.vehicle_data;
+      const v = tour.vehicle_data;
       body.push(['Véhicule', v.name || v.brand || 'Non spécifié']);
     }
-    if (tour.drivers_data && (tour.drivers_data as any[]).length > 0) {
-      body.push(['Conducteur(s)', (tour.drivers_data as any[]).map((d: any) => d.name).join(', ')]);
+    if (tourDriverNames(tour.drivers_data).length > 0) {
+      body.push(['Conducteur(s)', tourDriverNames(tour.drivers_data).join(', ')]);
     }
     autoTable(pdf, {
       startY: y,
@@ -222,7 +223,7 @@ export function exportTourDetailedPDF(tour: SavedTour, options: TourPDFOptions =
       body,
       margin: { left: PDF_LAYOUT.marginX, right: PDF_LAYOUT.marginX },
     });
-    y = (pdf as any).lastAutoTable.finalY + 6;
+    y = lastTableY(pdf) + 6;
   }
 
   // Analyse IA
@@ -253,7 +254,7 @@ export function exportTourDetailedPDF(tour: SavedTour, options: TourPDFOptions =
       body: analyses.map((a) => [a]),
       margin: { left: PDF_LAYOUT.marginX, right: PDF_LAYOUT.marginX },
     });
-    y = (pdf as any).lastAutoTable.finalY + 6;
+    y = lastTableY(pdf) + 6;
   }
 
   // Notes
@@ -366,17 +367,17 @@ export function exportMissionOrderPDF(tour: SavedTour, options: { companyName?: 
       ['Origine', tour.origin_address],
       ['Destination', tour.destination_address],
       ['Distance', `${formatNumber(tour.distance_km)} km`],
-      ...(tour.drivers_data && (tour.drivers_data as any[]).length > 0
-        ? [['Conducteur(s)', (tour.drivers_data as any[]).map((d: any) => d.name).join(', ')]]
+      ...(tourDriverNames(tour.drivers_data).length > 0
+        ? [['Conducteur(s)', tourDriverNames(tour.drivers_data).join(', ')]]
         : []),
       ...(tour.vehicle_data ? [['Véhicule', tour.vehicle_data.name || tour.vehicle_data.brand || '—']] : []),
     ],
     margin: { left: PDF_LAYOUT.marginX, right: PDF_LAYOUT.marginX },
   });
-  y = (pdf as any).lastAutoTable.finalY + 8;
+  y = lastTableY(pdf) + 8;
 
   // Contenu ODM
-  const missionText = (tour as any).mission_order;
+  const missionText = tour.mission_order;
   if (missionText) {
     y = sectionTitle(pdf, 'Détails de la mission', y);
     pdf.setFillColor(248, 250, 252);

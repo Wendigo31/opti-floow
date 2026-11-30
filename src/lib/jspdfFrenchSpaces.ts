@@ -28,7 +28,7 @@ function wrap(doc: Doc) {
   }
 }
 
-const api = (jsPDF as unknown as { API: Record<string, any> }).API;
+const api = (jsPDF as unknown as { API: Record<string, unknown> }).API;
 if (api && !api.__frenchSpacesPatched) {
   // Anciennes versions : méthodes sur le prototype.
   wrap(api);

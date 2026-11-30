@@ -1,3 +1,4 @@
+import { lastTableY } from '@/lib/pdfLastY';
 import '@/lib/jspdfFrenchSpaces';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
@@ -93,7 +94,7 @@ export function exportForecastPDF(data: PDFExportData) {
       ],
       margin: { left: PDF_LAYOUT.marginX, right: PDF_LAYOUT.marginX },
     });
-    y = (pdf as any).lastAutoTable.finalY + 6;
+    y = lastTableY(pdf) + 6;
   }
 
   // KPI cards
@@ -125,7 +126,7 @@ export function exportForecastPDF(data: PDFExportData) {
     columnStyles: { 0: { fontStyle: 'bold', cellWidth: 60 } },
     margin: { left: PDF_LAYOUT.marginX, right: PDF_LAYOUT.marginX },
   });
-  y = (pdf as any).lastAutoTable.finalY + 6;
+  y = lastTableY(pdf) + 6;
 
   // Décomposition coûts
   if (data.exportOptions?.includeCostChart !== false) {
@@ -158,7 +159,7 @@ export function exportForecastPDF(data: PDFExportData) {
       },
       margin: { left: PDF_LAYOUT.marginX, right: PDF_LAYOUT.marginX },
     });
-    y = (pdf as any).lastAutoTable.finalY + 6;
+    y = lastTableY(pdf) + 6;
   }
 
   // Rentabilité
@@ -183,7 +184,7 @@ export function exportForecastPDF(data: PDFExportData) {
       columnStyles: { 0: { fontStyle: 'bold', cellWidth: 60 }, 1: { halign: 'right' } },
       margin: { left: PDF_LAYOUT.marginX, right: PDF_LAYOUT.marginX },
     });
-    y = (pdf as any).lastAutoTable.finalY + 6;
+    y = lastTableY(pdf) + 6;
   }
 
   // Carte

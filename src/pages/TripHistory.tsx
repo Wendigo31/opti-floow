@@ -159,7 +159,7 @@ export default function TripHistory() {
     return clientLabel(clients.find(c => c.id === clientId));
   };
 
-  const getDriverNames = (driversData: any[] | null) => {
+  const getDriverNames = (driversData: unknown[] | null) => {
     if (driversData && driversData.length > 0) {
       return driversData.map((d: any) => d.name).join(', ');
     }
