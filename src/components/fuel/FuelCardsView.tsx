@@ -8,7 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { supabase } from '@/integrations/supabase/client';
 import { normPlate, parseFuelCsv, vehicleFuelStats, type FuelRow } from '@/lib/fuelImport';
 
-const db = () => supabase as any;
+const db = () => supabase;
 const eur = (n: number | null | undefined) => (n == null ? '—' : n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' }));
 const num = (n: number | null | undefined, d = 1) => (n == null ? '—' : n.toLocaleString('fr-FR', { maximumFractionDigits: d }));
 

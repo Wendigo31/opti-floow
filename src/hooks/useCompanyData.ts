@@ -188,7 +188,7 @@ export function useCompanyData() {
         tours: toursMap,
         currentUserId: authUserId,
         isCompanyMember: true,
-        companyName: (companyUser.licenses as any)?.company_name,
+        companyName: (companyUser.licenses)?.company_name,
         licenseId: companyUser.license_id,
       });
     } catch (error) {

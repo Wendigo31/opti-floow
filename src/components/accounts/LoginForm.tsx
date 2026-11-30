@@ -8,6 +8,8 @@ import { SupportButton } from '@/components/support/SupportButton';
 import { LogoMarkAnimated, type LoaderApp } from '@/components/LogoLoader';
 import { CentralBanner } from '@/components/CentralBanner';
 import { supabase } from '@/integrations/supabase/client';
+import { t } from '@/lib/i18n';
+import { LanguageSelect } from '@/components/LanguageSelect';
 
 /** Adresse d'OptiCentral, qui traite les demandes de mot de passe oublié. */
 const CENTRAL_URL = (
@@ -102,7 +104,7 @@ export function LoginForm({
     try {
       setError(await onSubmit(login.trim(), password));
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Connexion impossible');
+      setError(err instanceof Error ? err.message : t('Connexion impossible'));
     } finally {
       setBusy(false);
     }
@@ -153,7 +155,7 @@ export function LoginForm({
           <h2 className="text-4xl font-bold leading-tight tracking-tight xl:text-5xl">
             Organisation et rentabilité,{' '}
             <span className="bg-clip-text text-transparent" style={{ backgroundImage: gradient }}>
-              au même endroit.
+              {t("au même endroit.")}
             </span>
           </h2>
           <ul className="mt-8 space-y-3">
@@ -169,7 +171,7 @@ export function LoginForm({
         <p className="relative pl-[104px] text-xs text-white/50">
           Un logiciel OptiGroup ·{' '}
           <a href="https://opti-group.fr" target="_blank" rel="noreferrer" className="underline hover:text-white">
-            opti-group.fr
+            {t("opti-group.fr")}
           </a>
         </p>
       </aside>
@@ -193,14 +195,14 @@ export function LoginForm({
           </div>
 
           <div className="mb-6 hidden lg:block">
-            <h1 className="text-2xl font-bold tracking-tight">Connexion</h1>
-            <p className="mt-1 text-sm text-muted-foreground">Accédez à votre espace {appName}.</p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("Connexion")}</h1>
+            <p className="mt-1 text-sm text-muted-foreground">{t('Accédez à votre espace {0}.', appName)}</p>
           </div>
-          <h1 className="sr-only lg:hidden">Connexion à {appName}</h1>
+          <h1 className="sr-only lg:hidden">{t('Connexion à {0}', appName)}</h1>
 
           <form onSubmit={submit} className="space-y-4" noValidate>
             <div className="space-y-1.5">
-              <Label htmlFor="login">Email ou identifiant</Label>
+              <Label htmlFor="login">{t("Email ou identifiant")}</Label>
               <div className="relative">
                 <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
@@ -210,7 +212,7 @@ export function LoginForm({
                   autoCapitalize="none"
                   autoCorrect="off"
                   autoComplete="username"
-                  placeholder="prenom.nom@societe.fr"
+                  placeholder={t("prenom.nom@societe.fr")}
                   value={login}
                   onChange={(e) => setLogin(e.target.value)}
                   disabled={busy}
@@ -221,7 +223,7 @@ export function LoginForm({
             </div>
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <Label htmlFor="password">Mot de passe</Label>
+                <Label htmlFor="password">{t("Mot de passe")}</Label>
                 <button
                   type="button"
                   onClick={() => {
@@ -255,7 +257,7 @@ export function LoginForm({
                   {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
-              {caps && <p className="text-xs text-amber-600 dark:text-amber-400">Majuscules activées.</p>}
+              {caps && <p className="text-xs text-amber-600 dark:text-amber-400">{t("Majuscules activées.")}</p>}
             </div>
             {error && (
               <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 p-2.5 text-sm text-destructive">
@@ -276,14 +278,12 @@ export function LoginForm({
           {forgot && (
             <div className="mt-6 space-y-3 rounded-xl border bg-card p-4">
               <p className="flex items-center gap-2 text-sm font-semibold">
-                <KeyRound className="h-4 w-4" style={{ color: b.from }} /> Mot de passe oublié
+                <KeyRound className="h-4 w-4" style={{ color: b.from }} /> {t("Mot de passe oublié")}
               </p>
               {forgotSent ? (
                 <p className="text-sm text-muted-foreground">
                   <Mail className="mr-1 inline h-4 w-4" />
-                  Si un compte correspond, un <b>mot de passe provisoire</b> vient d'être envoyé à son adresse
-                  email (pensez aux courriers indésirables). Connectez-vous avec : vous choisirez
-                  ensuite votre nouveau mot de passe.
+                  {t("Si un compte correspond, un")} <b>{t("mot de passe provisoire")}</b> {t("vient d'être envoyé à son adresse email (pensez aux courriers indésirables). Connectez-vous avec : vous choisirez ensuite votre nouveau mot de passe.")}
                 </p>
               ) : (
                 <form
@@ -320,7 +320,7 @@ export function LoginForm({
                   }}
                 >
                   <Input
-                    placeholder="Votre email ou identifiant"
+                    placeholder={t("Votre email ou identifiant")}
                     value={forgotLogin}
                     onChange={(e) => setForgotLogin(e.target.value)}
                     autoCapitalize="none"
@@ -333,7 +333,7 @@ export function LoginForm({
                       Recevoir un mot de passe provisoire par email
                     </Button>
                     <Button type="button" size="sm" variant="ghost" onClick={() => setForgot(false)}>
-                      Annuler
+                      {t("Annuler")}
                     </Button>
                   </div>
                 </form>
@@ -341,20 +341,20 @@ export function LoginForm({
             </div>
           )}
 
+          <div className="mt-4 flex justify-center"><LanguageSelect /></div>
+
           <div className="mt-6 rounded-xl border bg-muted/40 p-3.5 text-xs leading-relaxed text-muted-foreground">
             <p>
-              <span className="font-medium text-foreground">Identifiant</span> : la partie de votre email
-              avant le @.
+              <span className="font-medium text-foreground">{t("Identifiant")}</span> {t(": la partie de votre email avant le @.")}
             </p>
             <p className="mt-1">
-              <span className="font-medium text-foreground">Pas encore de compte ?</span> Demandez-le à
-              votre direction ou à vos RH.
+              <span className="font-medium text-foreground">{t("Pas encore de compte ?")}</span> {t("Demandez-le à votre direction ou à vos RH.")}
             </p>
             <p className="mt-1">
-              <span className="font-medium text-foreground">Vous êtes le responsable de la société ?</span>{' '}
-              Utilisez « Mot de passe oublié » ou écrivez à{' '}
+              <span className="font-medium text-foreground">{t("Vous êtes le responsable de la société ?")}</span>{' '}
+              {t('Utilisez « Mot de passe oublié » ou écrivez à')}{' '}
               <a href="mailto:contact@opti-group.fr" className="underline underline-offset-2">
-                contact@opti-group.fr
+                {t("contact@opti-group.fr")}
               </a>
               .
             </p>

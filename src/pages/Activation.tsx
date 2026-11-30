@@ -4,6 +4,7 @@ import optiflowLogo from '@/assets/optiflow-logo-full.svg';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import LegalTabs from '@/components/settings/LegalTabs';
 import { LoginForm } from '@/components/accounts/LoginForm';
+import { t } from '@/lib/i18n';
 
 /**
  * Connexion — identique dans les 3 logiciels : logo, email / identifiant (partie de
@@ -29,7 +30,7 @@ export default function Activation() {
           <p className="text-center text-[11px] leading-tight text-muted-foreground">
             En vous connectant, vous acceptez les{' '}
             <button type="button" onClick={() => setShowLegal(true)} className="underline hover:text-foreground">
-              CGVU et la politique de confidentialité
+              {t("CGVU et la politique de confidentialité")}
             </button>
             .
           </p>
@@ -39,7 +40,7 @@ export default function Activation() {
       <Dialog open={showLegal} onOpenChange={setShowLegal}>
         <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>Conditions Générales & Politique de Confidentialité</DialogTitle>
+            <DialogTitle>{t("Conditions Générales & Politique de Confidentialité")}</DialogTitle>
           </DialogHeader>
           <LegalTabs />
         </DialogContent>

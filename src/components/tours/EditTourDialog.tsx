@@ -101,7 +101,7 @@ export function EditTourDialog({
       setTrailerId(tour.trailer_id || '');
       setSelectedDriverIds(tour.driver_ids || []);
       setNotes(tour.notes || '');
-      setMissionOrder((tour as any).mission_order || '');
+      setMissionOrder(tour.mission_order || '');
       setTags(tour.tags || []);
       setOriginAddress(tour.origin_address);
       setDestinationAddress(tour.destination_address);

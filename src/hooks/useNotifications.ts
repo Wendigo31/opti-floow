@@ -86,15 +86,15 @@ export function useNotifications() {
         },
         (payload) => {
           if (payload.eventType === 'INSERT') {
-            const n = payload.new as any as AppNotification;
+            const n = payload.new as AppNotification;
             setNotifications((prev) => [n, ...prev.filter((x) => x.id !== n.id)]);
             // Toast en plus du centre
             toast(n.title, { description: n.message || undefined });
           } else if (payload.eventType === 'UPDATE') {
-            const n = payload.new as any as AppNotification;
+            const n = payload.new as AppNotification;
             setNotifications((prev) => prev.map((x) => (x.id === n.id ? n : x)));
           } else if (payload.eventType === 'DELETE') {
-            const id = (payload.old as any).id;
+            const id = payload.old.id;
             setNotifications((prev) => prev.filter((x) => x.id !== id));
           }
         }
@@ -157,7 +157,7 @@ export function useNotifications() {
           .eq('license_id', licenseId)
           .maybeSingle();
         const actorName =
-          (actorRow as any)?.display_name || (actorRow as any)?.email || null;
+          (actorRow)?.display_name || (actorRow)?.email || null;
 
         // Get all active members
         const { data: members, error: memErr } = await supabase

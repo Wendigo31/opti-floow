@@ -12,6 +12,15 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.18.0",
+    date: "2026-11-30",
+    title: "Premières langues",
+    changes: [
+      "Langues : choix entre français, anglais, espagnol et italien (écran de connexion et Paramètres › Personne connectée) ; connexion, menu, accueil et Paramètres traduits, les autres écrans suivront",
+      "Qualité : nettoyage du code (typage plus strict), sans changement visible",
+    ],
+  },
+  {
     version: "2.17.0",
     date: "2026-11-30",
     title: "Chronotachygraphes et archives tachy",

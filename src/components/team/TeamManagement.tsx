@@ -348,7 +348,7 @@ export function TeamManagement() {
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Badge variant={getRoleBadgeVariant(member.role) as any} className="flex items-center gap-1">
+                    <Badge variant={getRoleBadgeVariant(member.role)} className="flex items-center gap-1">
                       {getRoleIcon(member.role)}
                       {ROLE_LABELS[member.role]}
                     </Badge>

@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { supabase } from '@/integrations/supabase/client';
 import { appIdFromName, handoffUrl, listOtherApps, type OtherApp } from '@/lib/handoff';
+import { t } from '@/lib/i18n';
 
 export function MyAppsCard({ appName }: { appName?: string }) {
   const app = appIdFromName(appName);
@@ -57,8 +58,8 @@ export function MyAppsCard({ appName }: { appName?: string }) {
   return (
     <Card>
       <CardHeader className="pb-2">
-        <CardTitle className="flex items-center gap-2 text-base"><LayoutGrid className="h-4 w-4 text-primary" /> Mes autres logiciels</CardTitle>
-        <CardDescription>Votre société les utilise aussi : ouvrez-les sans retaper votre mot de passe.</CardDescription>
+        <CardTitle className="flex items-center gap-2 text-base"><LayoutGrid className="h-4 w-4 text-primary" /> {t("Mes autres logiciels")}</CardTitle>
+        <CardDescription>{t("Votre société les utilise aussi : ouvrez-les sans retaper votre mot de passe.")}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-wrap gap-2">
         {apps.map((a) => (

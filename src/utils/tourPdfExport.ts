@@ -369,7 +369,7 @@ export function exportMissionOrderPDF(tour: SavedTour, options: { companyName?: 
       ...(tour.drivers_data && (tour.drivers_data as any[]).length > 0
         ? [['Conducteur(s)', (tour.drivers_data as any[]).map((d: any) => d.name).join(', ')]]
         : []),
-      ...(tour.vehicle_data ? [['Véhicule', (tour.vehicle_data as any).name || (tour.vehicle_data as any).brand || '—']] : []),
+      ...(tour.vehicle_data ? [['Véhicule', tour.vehicle_data.name || tour.vehicle_data.brand || '—']] : []),
     ],
     margin: { left: PDF_LAYOUT.marginX, right: PDF_LAYOUT.marginX },
   });

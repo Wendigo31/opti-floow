@@ -206,7 +206,7 @@ export function ToursList({ onExportPDF, onLoadTour, clientFilter }: ToursListPr
                           <FileText className="w-4 h-4 mr-1" />
                           PDF complet
                         </Button>
-                        {(tour as any).mission_order && (
+                        {tour.mission_order && (
                           <Button
                             size="sm"
                             variant="outline"

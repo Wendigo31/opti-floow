@@ -107,6 +107,7 @@ import type { FeatureKey } from '@/hooks/useLicense';
 import type { FeatureKey as UserFeatureKey } from '@/hooks/useUserFeatureOverrides';
 
 import type { TeamRole } from '@/types/team';
+import { t } from '@/lib/i18n';
 
 
 
@@ -174,56 +175,56 @@ export interface NavCategoryConfig {
 
 const P = {
 
-  planning: { to: '/planning', icon: CalendarDays, label: 'Planning' },
+  planning: { to: '/planning', icon: CalendarDays, label: t("Planning") },
 
-  tours: { to: '/tours', icon: Route, label: 'Tournées', requiredFeature: 'page_tours', userFeatureKey: 'page_tours' },
+  tours: { to: '/tours', icon: Route, label: t("Tournées"), requiredFeature: 'page_tours', userFeatureKey: 'page_tours' },
 
-  lineMontage: { to: '/line-montage', icon: Layers, label: 'Création de ligne', requiredFeature: 'ai_optimization' },
+  lineMontage: { to: '/line-montage', icon: Layers, label: t("Création de ligne"), requiredFeature: 'ai_optimization' },
 
-  clients: { to: '/clients', icon: UserCircle, label: 'Clients', requiredFeature: 'page_clients', userFeatureKey: 'page_clients' },
-  pallets: { to: '/pallets', icon: Boxes, label: 'Palettes', userFeatureKey: 'page_clients' },
+  clients: { to: '/clients', icon: UserCircle, label: t("Clients"), requiredFeature: 'page_clients', userFeatureKey: 'page_clients' },
+  pallets: { to: '/pallets', icon: Boxes, label: t("Palettes"), userFeatureKey: 'page_clients' },
 
-  vehicles: { to: '/vehicles', icon: Truck, label: 'Véhicules', requiredFeature: 'page_vehicles', userFeatureKey: 'page_vehicles' },
+  vehicles: { to: '/vehicles', icon: Truck, label: t("Véhicules"), requiredFeature: 'page_vehicles', userFeatureKey: 'page_vehicles' },
 
-  itinerary: { to: '/itinerary', icon: Navigation, label: 'Itinéraire & lignes', requiredFeature: 'page_itinerary', userFeatureKey: 'page_itinerary' },
+  itinerary: { to: '/itinerary', icon: Navigation, label: t("Itinéraire & lignes"), requiredFeature: 'page_itinerary', userFeatureKey: 'page_itinerary' },
 
-  aiAnalysis: { to: '/ai-analysis', icon: Sparkles, label: 'Analyse par IA', requiredFeature: 'page_ai_analysis' },
+  aiAnalysis: { to: '/ai-analysis', icon: Sparkles, label: t("Analyse par IA"), requiredFeature: 'page_ai_analysis' },
 
-  charges: { to: '/charges', icon: Building2, label: 'Charges fixes', requiredFeature: 'page_charges', userFeatureKey: 'page_charges', userFeatureKeys: ['view_costs'], allowedRoles: ['direction', 'comptabilite'] },
+  charges: { to: '/charges', icon: Building2, label: t("Charges fixes"), requiredFeature: 'page_charges', userFeatureKey: 'page_charges', userFeatureKeys: ['view_costs'], allowedRoles: ['direction', 'comptabilite'] },
 
-  drivers: { to: '/drivers', icon: Users, label: 'Conducteurs', requiredFeature: 'page_drivers', userFeatureKey: 'page_drivers' },
+  drivers: { to: '/drivers', icon: Users, label: t("Conducteurs"), requiredFeature: 'page_drivers', userFeatureKey: 'page_drivers' },
 
-  team: { to: '/team', icon: UsersRound, label: 'Équipe', allowedRoles: ['direction', 'rh'] },
+  team: { to: '/team', icon: UsersRound, label: t("Équipe"), allowedRoles: ['direction', 'rh'] },
 
-  restrictions: { to: '/my-restrictions', icon: ShieldCheck, label: 'Mes accès' },
+  restrictions: { to: '/my-restrictions', icon: ShieldCheck, label: t("Mes accès") },
 
-  calculator: { to: '/calculator', icon: Calculator, label: 'Calculateur', requiredFeature: 'page_calculator', userFeatureKey: 'page_calculator' },
+  calculator: { to: '/calculator', icon: Calculator, label: t("Calculateur"), requiredFeature: 'page_calculator', userFeatureKey: 'page_calculator' },
 
-  dashboard: { to: '/dashboard', icon: BarChart3, label: 'Analyse', requiredFeature: 'page_dashboard', userFeatureKey: 'page_dashboard', userFeatureKeys: ['view_margins'], allowedRoles: ['direction', 'comptabilite'] },
+  dashboard: { to: '/dashboard', icon: BarChart3, label: t("Analyse"), requiredFeature: 'page_dashboard', userFeatureKey: 'page_dashboard', userFeatureKeys: ['view_margins'], allowedRoles: ['direction', 'comptabilite'] },
 
-  forecast: { to: '/forecast', icon: TrendingUp, label: 'Prévisionnel', requiredFeature: 'page_forecast', userFeatureKey: 'page_forecast', userFeatureKeys: ['view_profits'], allowedRoles: ['direction', 'comptabilite'] },
+  forecast: { to: '/forecast', icon: TrendingUp, label: t("Prévisionnel"), requiredFeature: 'page_forecast', userFeatureKey: 'page_forecast', userFeatureKeys: ['view_profits'], allowedRoles: ['direction', 'comptabilite'] },
 
-  fuel: { to: '/fuel', icon: Fuel, label: 'Carburant', requiredFeature: 'page_vehicles', userFeatureKey: 'page_vehicles', allowedRoles: ['direction', 'exploitation', 'comptabilite'] },
-  vehicleReports: { to: '/vehicle-reports', icon: FileSpreadsheet, label: 'Rapports véhicules', requiredFeature: 'page_vehicle_reports' },
+  fuel: { to: '/fuel', icon: Fuel, label: t("Carburant"), requiredFeature: 'page_vehicles', userFeatureKey: 'page_vehicles', allowedRoles: ['direction', 'exploitation', 'comptabilite'] },
+  vehicleReports: { to: '/vehicle-reports', icon: FileSpreadsheet, label: t("Rapports véhicules"), requiredFeature: 'page_vehicle_reports' },
 
-  history: { to: '/history', icon: History, label: 'Historique des trajets', requiredFeature: 'page_calculator', userFeatureKey: 'page_calculator' },
+  history: { to: '/history', icon: History, label: t("Historique des trajets"), requiredFeature: 'page_calculator', userFeatureKey: 'page_calculator' },
 
-  install: { to: '/install', icon: Download, label: "Installer l'application" },
+  install: { to: '/install', icon: Download, label: t("Installer l'application") },
 
-  tenders: { to: '/tenders', icon: FileText, label: 'Devis par client', userFeatureKeys: ['view_pricing'] },
-  invoices: { to: '/invoices', icon: Receipt, label: 'Factures', userFeatureKeys: ['view_pricing'], allowedRoles: ['direction', 'comptabilite'] },
+  tenders: { to: '/tenders', icon: FileText, label: t("Devis par client"), userFeatureKeys: ['view_pricing'] },
+  invoices: { to: '/invoices', icon: Receipt, label: t("Factures"), userFeatureKeys: ['view_pricing'], allowedRoles: ['direction', 'comptabilite'] },
 
   // Fiches de paie : même écran qu'OptiFret (RH prépare, Comptabilité / Direction valident).
-  payslips: { to: '/payslips', icon: Wallet, label: 'Fiches de paie', allowedRoles: ['direction', 'rh', 'comptabilite'] },
+  payslips: { to: '/payslips', icon: Wallet, label: t("Fiches de paie"), allowedRoles: ['direction', 'rh', 'comptabilite'] },
   // Pénalités : retenues des clients, retards de paiement, amendes et PV (nov. 2026).
-  penalties: { to: '/penalties', icon: Gavel, label: 'Pénalités', allowedRoles: ['direction', 'comptabilite', 'exploitation'] },
+  penalties: { to: '/penalties', icon: Gavel, label: t("Pénalités"), allowedRoles: ['direction', 'comptabilite', 'exploitation'] },
   // Expert-comptable : dossier comptable du mois et lien d'accès du cabinet (nov. 2026).
   // Remontées de l'appli OptiFlow Conducteur : heures, frais, contrôles, documents (nov. 2026).
   // Lecture des cartes conducteur du chronotachygraphe (.ddd) : temps de conduite et infractions (nov. 2026).
-  tachograph: { to: '/tachograph', icon: Gauge, label: 'Relevés tachy', allowedRoles: ['direction', 'rh', 'exploitation', 'comptabilite'] },
-  driverActivity: { to: '/driver-activity', icon: Smartphone, label: 'Remontées conducteurs', allowedRoles: ['direction', 'rh', 'exploitation', 'comptabilite'] },
-  accountant: { to: '/accountant', icon: FolderArchive, label: 'Expert-comptable', allowedRoles: ['direction', 'comptabilite'] },
-  settings: { to: '/settings', icon: SettingsIcon, label: 'Paramètres', requiredFeature: 'page_settings' },
+  tachograph: { to: '/tachograph', icon: Gauge, label: t("Relevés tachy"), allowedRoles: ['direction', 'rh', 'exploitation', 'comptabilite'] },
+  driverActivity: { to: '/driver-activity', icon: Smartphone, label: t("Remontées conducteurs"), allowedRoles: ['direction', 'rh', 'exploitation', 'comptabilite'] },
+  accountant: { to: '/accountant', icon: FolderArchive, label: t("Expert-comptable"), allowedRoles: ['direction', 'comptabilite'] },
+  settings: { to: '/settings', icon: SettingsIcon, label: t("Paramètres"), requiredFeature: 'page_settings' },
 
 } satisfies Record<string, NavPageConfig>;
 
@@ -235,7 +236,7 @@ export const NAV_CATEGORIES: NavCategoryConfig[] = [
 
   {
 
-    id: 'exploitation', label: 'Exploitation', icon: Boxes,
+    id: 'exploitation', label: t("Exploitation"), icon: Boxes,
 
     allowedRoles: ['direction', 'exploitation'],
 
@@ -251,7 +252,7 @@ export const NAV_CATEGORIES: NavCategoryConfig[] = [
 
   {
 
-    id: 'geoloc', label: 'Géoloc', icon: MapPinned,
+    id: 'geoloc', label: t("Géoloc"), icon: MapPinned,
 
     allowedRoles: ['direction', 'exploitation'],
 
@@ -267,7 +268,7 @@ export const NAV_CATEGORIES: NavCategoryConfig[] = [
 
   {
 
-    id: 'parc', label: 'Gestion de parc', icon: Warehouse,
+    id: 'parc', label: t("Gestion de parc"), icon: Warehouse,
 
     allowedRoles: ['direction', 'exploitation'],
 
@@ -281,7 +282,7 @@ export const NAV_CATEGORIES: NavCategoryConfig[] = [
 
   {
 
-    id: 'rh', label: 'RH', icon: Users,
+    id: 'rh', label: t("RH"), icon: Users,
 
     allowedRoles: ['direction', 'rh'],
 
@@ -293,7 +294,7 @@ export const NAV_CATEGORIES: NavCategoryConfig[] = [
 
   {
 
-    id: 'appels-offres', label: "Appels d'offres", icon: Gavel,
+    id: 'appels-offres', label: t("Appels d'offres"), icon: Gavel,
 
     allowedRoles: ['direction', 'exploitation'],
 
@@ -307,7 +308,7 @@ export const NAV_CATEGORIES: NavCategoryConfig[] = [
 
   {
 
-    id: 'comptabilite', label: 'Comptabilité', icon: Building2,
+    id: 'comptabilite', label: t("Comptabilité"), icon: Building2,
 
     allowedRoles: ['direction', 'comptabilite'],
 
@@ -321,7 +322,7 @@ export const NAV_CATEGORIES: NavCategoryConfig[] = [
 
   {
 
-    id: 'rentabilite', label: 'Pilotage', icon: TrendingUp,
+    id: 'rentabilite', label: t("Pilotage"), icon: TrendingUp,
 
     allowedRoles: ['direction', 'comptabilite'],
 
@@ -546,19 +547,19 @@ export type LockReason = 'company' | 'feature' | 'user' | 'role';
 
 export const LOCK_TEXT: Record<LockReason, { title: string; detail: string }> = {
   company: {
-    title: 'Non inclus dans votre forfait',
+    title: t("Non inclus dans votre forfait"),
     detail: "Cet onglet n'est pas activé pour votre société. Vous pouvez demander son activation à OptiGroup.",
   },
   feature: {
-    title: 'Fonction désactivée',
+    title: t("Fonction désactivée"),
     detail: "Cette fonction n'est pas activée pour votre société. Vous pouvez demander son activation à OptiGroup.",
   },
   user: {
-    title: 'Accès retiré par votre direction',
+    title: t("Accès retiré par votre direction"),
     detail: 'Votre direction a retiré cet onglet de vos accès. Adressez-vous à elle ou aux RH pour le récupérer.',
   },
   role: {
-    title: 'Réservé à un autre rôle',
+    title: t("Réservé à un autre rôle"),
     detail: "Cet onglet ne fait pas partie des accès de votre rôle. Votre direction peut changer votre rôle dans l'équipe.",
   },
 };

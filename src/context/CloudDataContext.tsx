@@ -212,7 +212,7 @@ export { CloudDataContext };
            filter: `license_id=eq.${licenseId}`,
          },
          async (payload) => {
-           const event = payload.new as any;
+           const event = payload.new;
            
            // Skip events from the current user
            if (event.user_id === authUserId) return;

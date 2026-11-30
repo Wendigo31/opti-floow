@@ -185,10 +185,10 @@ export function usePlanning() {
          relay_time: row.relay_time,
            parent_tour_id: row.parent_tour_id,
            sector_manager: row.sector_manager,
-           stops: Array.isArray(row.stops) ? row.stops as any : [],
-            line_reference: (row as any).line_reference || null,
-            return_line_reference: (row as any).return_line_reference || null,
-            saved_tour_id: (row as any).saved_tour_id || null,
+           stops: Array.isArray(row.stops) ? row.stops : [],
+            line_reference: row.line_reference || null,
+            return_line_reference: row.return_line_reference || null,
+            saved_tour_id: row.saved_tour_id || null,
         }));
  
        setEntries(mappedEntries);
@@ -915,4 +915,4 @@ export function usePlanning() {
       }
     },
    };
- }
+ }

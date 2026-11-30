@@ -11,6 +11,7 @@ import { useLicenseContext } from '@/context/LicenseContext';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useNavAccessContext } from '@/hooks/useVisibleNavigation';
 import { NAV_CATEGORIES, canSeeNavPageIn, canSeeNavCategory, getCategoryIdForPath } from '@/config/appNavigation';
+import { t } from '@/lib/i18n';
 
 // Feature labels for the "restricted features" tooltip
 const FEATURE_LABELS: Record<string, string> = {
@@ -99,13 +100,13 @@ export function Sidebar() {
         <NavLink to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
           <img
             src={optiflowLogo}
-            alt="OptiFlow"
+            alt={t("OptiFlow")}
             className="w-10 h-10 object-contain"
           />
           {!collapsed && (
             <div className="animate-fade-in">
-              <h1 className="font-bold text-lg text-foreground">OptiFlow</h1>
-              <span className="text-xs text-muted-foreground">Pilotage de rentabilité</span>
+              <h1 className="font-bold text-lg text-foreground">{t("OptiFlow")}</h1>
+              <span className="text-xs text-muted-foreground">{t("Pilotage de rentabilité")}</span>
             </div>
           )}
         </NavLink>
@@ -131,7 +132,7 @@ export function Sidebar() {
                         {restrictedFeaturesCount} restriction{restrictedFeaturesCount > 1 ? 's' : ''}
                       </p>
                       <p className="text-xs text-destructive/70 truncate">
-                        Cliquez pour voir
+                        {t("Cliquez pour voir")}
                       </p>
                     </div>
                   )}
@@ -140,7 +141,7 @@ export function Sidebar() {
             </TooltipTrigger>
             <TooltipContent side="right" className="max-w-xs">
               <div className="space-y-2">
-                <p className="font-medium text-sm">Fonctionnalités restreintes</p>
+                <p className="font-medium text-sm">{t("Fonctionnalités restreintes")}</p>
                 <ul className="text-xs space-y-1">
                   {getRestrictedFeatureLabels().map((label, i) => (
                     <li key={i} className="flex items-center gap-2">
@@ -150,7 +151,7 @@ export function Sidebar() {
                   ))}
                 </ul>
                 <p className="text-xs text-muted-foreground pt-1 border-t border-border">
-                  Cliquez pour demander un accès
+                  {t("Cliquez pour demander un accès")}
                 </p>
               </div>
             </TooltipContent>
@@ -205,7 +206,7 @@ export function Sidebar() {
           ) : (
             <>
               <ChevronLeft className="w-5 h-5" />
-              <span>Réduire</span>
+              <span>{t("Réduire")}</span>
             </>
           )}
         </button>

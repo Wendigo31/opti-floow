@@ -39,8 +39,8 @@ export function useDriverRealtime(
         },
         (payload) => {
           if (payload.eventType === 'INSERT' || payload.eventType === 'UPDATE') {
-            const data = (payload.new as any).driver_data as Driver;
-            const type = (payload.new as any).driver_type;
+            const data = payload.new.driver_data as Driver;
+            const type = payload.new.driver_type;
 
             if (data) {
               if (type === 'interim') {
@@ -61,7 +61,7 @@ export function useDriverRealtime(
               }
             }
           } else if (payload.eventType === 'DELETE') {
-            const oldPayload = payload.old as any;
+            const oldPayload = payload.old;
             const localId = oldPayload.local_id || oldPayload.driver_data?.id;
 
             handlersRef.current.onCdiUpdate(prev => prev.filter(d => d.id !== localId));

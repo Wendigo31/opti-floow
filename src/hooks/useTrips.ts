@@ -233,7 +233,7 @@ export function useTrips() {
           console.log('[Realtime] trips change:', payload.eventType);
           
           if (payload.eventType === 'INSERT') {
-            const t = payload.new as any;
+            const t = payload.new;
             const newTrip: LocalTrip = {
               id: t.id,
               client_id: t.client_id,
@@ -270,7 +270,7 @@ export function useTrips() {
               return updated;
             });
           } else if (payload.eventType === 'UPDATE') {
-            const t = payload.new as any;
+            const t = payload.new;
             const updatedTrip: LocalTrip = {
               id: t.id,
               client_id: t.client_id,
@@ -306,7 +306,7 @@ export function useTrips() {
               return updated;
             });
           } else if (payload.eventType === 'DELETE') {
-            const deletedId = (payload.old as any).id;
+            const deletedId = payload.old.id;
             setTrips(prev => {
               const updated = prev.filter(trip => trip.id !== deletedId);
               tripsRef.current = updated;

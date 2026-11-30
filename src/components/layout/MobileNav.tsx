@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { useNavAccessContext } from '@/hooks/useVisibleNavigation';
 import { NAV_CATEGORIES, canSeeNavPageIn, canSeeNavCategory } from '@/config/appNavigation';
+import { t } from '@/lib/i18n';
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -35,20 +36,20 @@ export function MobileNav() {
       <SheetTrigger asChild>
         <Button variant="ghost" size="icon" className="lg:hidden">
           <Menu className="h-6 w-6" />
-          <span className="sr-only">Menu</span>
+          <span className="sr-only">{t("Menu")}</span>
         </Button>
       </SheetTrigger>
       <SheetContent side="left" className="w-72 p-0 bg-sidebar border-sidebar-border">
         <VisuallyHidden>
-          <SheetTitle>Menu de navigation</SheetTitle>
+          <SheetTitle>{t("Menu de navigation")}</SheetTitle>
         </VisuallyHidden>
         {/* Header */}
         <div className="p-4 border-b border-sidebar-border flex items-center justify-between">
           <NavLink to="/" onClick={handleNavClick} className="flex items-center gap-3">
-            <img src={optiflowLogo} alt="OptiFlow" className="w-8 h-8 object-contain" />
+            <img src={optiflowLogo} alt={t("OptiFlow")} className="w-8 h-8 object-contain" />
             <div>
-              <h1 className="font-bold text-sidebar-foreground">OptiFlow</h1>
-              <span className="text-xs text-sidebar-accent-foreground">Pilotage de rentabilité</span>
+              <h1 className="font-bold text-sidebar-foreground">{t("OptiFlow")}</h1>
+              <span className="text-xs text-sidebar-accent-foreground">{t("Pilotage de rentabilité")}</span>
             </div>
           </NavLink>
           <Button variant="ghost" size="icon" onClick={() => setOpen(false)} className="text-sidebar-foreground">

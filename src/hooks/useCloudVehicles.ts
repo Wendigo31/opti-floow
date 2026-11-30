@@ -98,7 +98,7 @@ export function useCloudVehicles() {
         },
         (payload) => {
           if (payload.eventType === 'INSERT' || payload.eventType === 'UPDATE') {
-            const vehicleData = (payload.new as any).vehicle_data as Vehicle;
+            const vehicleData = payload.new.vehicle_data as Vehicle;
             if (vehicleData) {
               setVehicles(prev => {
                 const exists = prev.find(v => v.id === vehicleData.id);
@@ -111,7 +111,7 @@ export function useCloudVehicles() {
               });
             }
           } else if (payload.eventType === 'DELETE') {
-            const localId = (payload.old as any).local_id;
+            const localId = payload.old.local_id;
             setVehicles(prev => {
               const updated = prev.filter(v => v.id !== localId);
               vehiclesRef.current = updated;

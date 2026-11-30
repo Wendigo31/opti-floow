@@ -111,7 +111,7 @@ export function useDriverAbsences() {
     try {
       const { error } = await supabase
         .from('driver_absences')
-        .update(updates as any)
+        .update(updates)
         .eq('id', id);
 
       if (error) throw error;

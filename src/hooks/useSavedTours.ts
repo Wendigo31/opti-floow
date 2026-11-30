@@ -142,7 +142,7 @@ export function useSavedTours() {
               return updated;
             });
           } else if (payload.eventType === 'DELETE') {
-            const deletedId = (payload.old as any).id;
+            const deletedId = payload.old.id;
             setTours(prev => {
               const updated = prev.filter(t => t.id !== deletedId);
               toursRef.current = updated;

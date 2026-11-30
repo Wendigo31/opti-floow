@@ -30,6 +30,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { CloudStatus } from '@/components/cloud/CloudStatus';
 import { NAV_CATEGORIES } from '@/config/appNavigation';
 import { NotificationCenter } from '@/components/layout/NotificationCenter';
+import { t } from '@/lib/i18n';
 
 interface TopBarProps {
   /** Classe Tailwind `left-*` : calculée par MainLayout à partir du même état
@@ -40,17 +41,17 @@ interface TopBarProps {
 
 // Les 3 forfaits, identiques dans OptiFlow, OptiFret et OptiXpress.
 const planConfig: Record<string, { label: string; icon: React.ElementType; color: string }> = {
-  start: { label: 'Essentiel', icon: Star, color: 'bg-sky-500/15 text-sky-600 border-sky-500/30' },
-  pro: { label: 'Pro', icon: Sparkles, color: 'bg-primary/15 text-primary border-primary/30' },
-  enterprise: { label: 'Entreprise', icon: Crown, color: 'bg-amber-500/15 text-amber-600 border-amber-500/30' },
+  start: { label: t("Essentiel"), icon: Star, color: 'bg-sky-500/15 text-sky-600 border-sky-500/30' },
+  pro: { label: t("Pro"), icon: Sparkles, color: 'bg-primary/15 text-primary border-primary/30' },
+  enterprise: { label: t("Entreprise"), icon: Crown, color: 'bg-amber-500/15 text-amber-600 border-amber-500/30' },
 };
 
 // Role configuration for display
 const roleConfig: Record<string, { label: string; icon: React.ElementType; color: string }> = {
-  direction: { label: 'Direction', icon: Crown, color: 'bg-amber-500/20 text-amber-600 border-amber-500/30' },
-  exploitation: { label: 'Exploitation', icon: Briefcase, color: 'bg-blue-500/20 text-blue-600 border-blue-500/30' },
-  comptabilite: { label: 'Comptabilité', icon: Building2, color: 'bg-orange-500/20 text-orange-600 border-orange-500/30' },
-  rh: { label: 'RH', icon: Users, color: 'bg-emerald-500/20 text-emerald-600 border-emerald-500/30' },
+  direction: { label: t("Direction"), icon: Crown, color: 'bg-amber-500/20 text-amber-600 border-amber-500/30' },
+  exploitation: { label: t("Exploitation"), icon: Briefcase, color: 'bg-blue-500/20 text-blue-600 border-blue-500/30' },
+  comptabilite: { label: t("Comptabilité"), icon: Building2, color: 'bg-orange-500/20 text-orange-600 border-orange-500/30' },
+  rh: { label: t("RH"), icon: Users, color: 'bg-emerald-500/20 text-emerald-600 border-emerald-500/30' },
 };
 
 const pageLabel = (path: string) => {
@@ -184,8 +185,8 @@ export function TopBar({ leftOffsetClass }: TopBarProps) {
 
             {/* Retour à l'accueil depuis n'importe quelle page (Paramètres compris) — fix nov. 2026 */}
             {pathname !== '/' && (
-              <Button variant="ghost" size="icon" className="rounded-full" title="Accueil" asChild>
-                <Link to="/" aria-label="Retour à l'accueil">
+              <Button variant="ghost" size="icon" className="rounded-full" title={t("Accueil")} asChild>
+                <Link to="/" aria-label={t("Retour à l'accueil")}>
                   <Home className="h-4 w-4" />
                 </Link>
               </Button>
@@ -197,10 +198,10 @@ export function TopBar({ leftOffsetClass }: TopBarProps) {
                 variant="ghost"
                 size="icon"
                 className="rounded-full"
-                title="Paramètres"
+                title={t("Paramètres")}
                 asChild
               >
-                <Link to="/settings" aria-label="Paramètres">
+                <Link to="/settings" aria-label={t("Paramètres")}>
                   <Settings className="h-4 w-4" />
                 </Link>
               </Button>
@@ -214,22 +215,22 @@ export function TopBar({ leftOffsetClass }: TopBarProps) {
                     variant="outline"
                     size="icon"
                     className="rounded-full"
-                    title="Vider le cache / Forcer rechargement"
+                    title={t("Vider le cache / Forcer rechargement")}
                   >
                     <RefreshCw className="h-4 w-4" />
                   </Button>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
                   <AlertDialogHeader>
-                    <AlertDialogTitle>Vider le cache et relancer ?</AlertDialogTitle>
+                    <AlertDialogTitle>{t("Vider le cache et relancer ?")}</AlertDialogTitle>
                     <AlertDialogDescription>
-                      Cela supprimera les données en cache et forcera un rechargement complet de l'application.
+                      {t("Cela supprimera les données en cache et forcera un rechargement complet de l'application.")}
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
-                    <AlertDialogCancel>Annuler</AlertDialogCancel>
+                    <AlertDialogCancel>{t("Annuler")}</AlertDialogCancel>
                     <AlertDialogAction onClick={clearDesktopCacheAndReload}>
-                      Confirmer
+                      {t("Confirmer")}
                     </AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>
@@ -243,22 +244,22 @@ export function TopBar({ leftOffsetClass }: TopBarProps) {
                   variant="ghost"
                   size="icon"
                   className="rounded-full text-muted-foreground hover:text-destructive"
-                  title="Déconnexion"
+                  title={t("Déconnexion")}
                 >
                   <LogOut className="h-4 w-4" />
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
-                  <AlertDialogTitle>Déconnexion</AlertDialogTitle>
+                  <AlertDialogTitle>{t("Déconnexion")}</AlertDialogTitle>
                   <AlertDialogDescription>
-                    Êtes-vous sûr de vouloir vous déconnecter ? Vous devrez entrer à nouveau votre licence.
+                    {t("Êtes-vous sûr de vouloir vous déconnecter ? Vous devrez entrer à nouveau votre licence.")}
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogCancel>Annuler</AlertDialogCancel>
+                  <AlertDialogCancel>{t("Annuler")}</AlertDialogCancel>
                   <AlertDialogAction onClick={() => clearLicense()} className="bg-destructive hover:bg-destructive/90">
-                    Se déconnecter
+                    {t("Se déconnecter")}
                   </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>

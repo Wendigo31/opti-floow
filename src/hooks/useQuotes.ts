@@ -224,7 +224,7 @@ export function useQuotes() {
           console.log('[Realtime] quotes change:', payload.eventType);
           
           if (payload.eventType === 'INSERT') {
-            const q = payload.new as any;
+            const q = payload.new;
             const newQuote: LocalQuote = {
               id: q.id,
               client_id: q.client_id,
@@ -251,7 +251,7 @@ export function useQuotes() {
               return updated;
             });
           } else if (payload.eventType === 'UPDATE') {
-            const q = payload.new as any;
+            const q = payload.new;
             const updatedQuote: LocalQuote = {
               id: q.id,
               client_id: q.client_id,
@@ -277,7 +277,7 @@ export function useQuotes() {
               return updated;
             });
           } else if (payload.eventType === 'DELETE') {
-            const deletedId = (payload.old as any).id;
+            const deletedId = payload.old.id;
             setQuotes(prev => {
               const updated = prev.filter(quote => quote.id !== deletedId);
               quotesRef.current = updated;

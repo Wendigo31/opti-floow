@@ -93,7 +93,7 @@ export function useCloudTrailers() {
         },
         (payload) => {
           if (payload.eventType === 'INSERT' || payload.eventType === 'UPDATE') {
-            const data = (payload.new as any).trailer_data as Trailer;
+            const data = payload.new.trailer_data as Trailer;
             if (data) {
               setTrailers(prev => {
                 const exists = prev.find(t => t.id === data.id);
@@ -104,7 +104,7 @@ export function useCloudTrailers() {
               });
             }
           } else if (payload.eventType === 'DELETE') {
-            const localId = (payload.old as any).local_id;
+            const localId = payload.old.local_id;
             setTrailers(prev => {
               const updated = prev.filter(t => t.id !== localId);
               trailersRef.current = updated;

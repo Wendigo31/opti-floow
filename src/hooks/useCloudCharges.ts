@@ -94,7 +94,7 @@ export function useCloudCharges() {
         },
         (payload) => {
           if (payload.eventType === 'INSERT' || payload.eventType === 'UPDATE') {
-            const data = (payload.new as any).charge_data as FixedCharge;
+            const data = payload.new.charge_data as FixedCharge;
             if (data) {
               setCharges(prev => {
                 const exists = prev.find(c => c.id === data.id);
@@ -105,7 +105,7 @@ export function useCloudCharges() {
               });
             }
           } else if (payload.eventType === 'DELETE') {
-            const localId = (payload.old as any).local_id;
+            const localId = payload.old.local_id;
             setCharges(prev => {
               const updated = prev.filter(c => c.id !== localId);
               chargesRef.current = updated;

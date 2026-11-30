@@ -297,18 +297,18 @@ export function useClients() {
           
           if (payload.eventType === 'INSERT') {
             const newClient: LocalClient = {
-              id: (payload.new as any).id,
-              name: (payload.new as any).name,
-              company: (payload.new as any).company,
-              email: (payload.new as any).email,
-              phone: (payload.new as any).phone,
-              address: (payload.new as any).address,
-              city: (payload.new as any).city,
-              postal_code: (payload.new as any).postal_code,
-              siret: (payload.new as any).siret,
-              notes: (payload.new as any).notes,
-              created_at: (payload.new as any).created_at,
-              updated_at: (payload.new as any).updated_at,
+              id: payload.new.id,
+              name: payload.new.name,
+              company: payload.new.company,
+              email: payload.new.email,
+              phone: payload.new.phone,
+              address: payload.new.address,
+              city: payload.new.city,
+              postal_code: payload.new.postal_code,
+              siret: payload.new.siret,
+              notes: payload.new.notes,
+              created_at: payload.new.created_at,
+              updated_at: payload.new.updated_at,
             };
             setClients(prev => {
               if (prev.find(c => c.id === newClient.id)) return prev;
@@ -317,7 +317,7 @@ export function useClients() {
               return updated;
             });
           } else if (payload.eventType === 'UPDATE') {
-            const raw = payload.new as any;
+            const raw = payload.new;
             setClients(prev => {
               const updated = prev.map(c => {
                 if (c.id !== raw.id) return c;
@@ -344,7 +344,7 @@ export function useClients() {
               return updated;
             });
           } else if (payload.eventType === 'DELETE') {
-            const deletedId = (payload.old as any).id;
+            const deletedId = payload.old.id;
             setClients(prev => {
               const updated = prev.filter(c => c.id !== deletedId);
               clientsRef.current = updated;

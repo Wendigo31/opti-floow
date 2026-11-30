@@ -19,7 +19,7 @@ async function getStore() {
 
   try {
     const mod = await import(/* @vite-ignore */ TAURI_STORE_SPECIFIER);
-    const Store = (mod as any).Store as new (path: string) => any;
+    const Store = mod.Store as new (path: string) => any;
     storeInstance = new Store('optiflow-data.json');
     return storeInstance;
   } catch (error) {
@@ -170,8 +170,8 @@ export function useTauriFileSystem() {
       const dialog = await import(/* @vite-ignore */ TAURI_DIALOG_SPECIFIER);
       const fs = await import(/* @vite-ignore */ TAURI_FS_SPECIFIER);
 
-      const save = (dialog as any).save as (options?: any) => Promise<string | null>;
-      const writeTextFile = (fs as any).writeTextFile as (path: string, contents: string) => Promise<void>;
+      const save = dialog.save as (options?: any) => Promise<string | null>;
+      const writeTextFile = fs.writeTextFile as (path: string, contents: string) => Promise<void>;
       const filePath = await save({
         defaultPath,
         filters,
@@ -219,8 +219,8 @@ export function useTauriFileSystem() {
       const dialog = await import(/* @vite-ignore */ TAURI_DIALOG_SPECIFIER);
       const fs = await import(/* @vite-ignore */ TAURI_FS_SPECIFIER);
 
-      const open = (dialog as any).open as (options?: any) => Promise<string | string[] | null>;
-      const readTextFile = (fs as any).readTextFile as (path: string) => Promise<string>;
+      const open = dialog.open as (options?: any) => Promise<string | string[] | null>;
+      const readTextFile = fs.readTextFile as (path: string) => Promise<string>;
       const filePath = await open({
         multiple: false,
         filters,

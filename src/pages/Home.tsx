@@ -37,6 +37,7 @@ import { useLicense } from '@/hooks/useLicense';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
+import { t } from '@/lib/i18n';
 
 interface WidgetConfig {
   id: string;
@@ -135,7 +136,7 @@ export default function Home() {
               <CardContent className="p-4">
                 <div className="flex items-center gap-2 text-muted-foreground mb-2">
                   <Route className="w-4 h-4" />
-                  <span className="text-sm">Tournées</span>
+                  <span className="text-sm">{t("Tournées")}</span>
                 </div>
                 <p className="text-2xl font-bold text-foreground">{tours.length}</p>
                 <p className="text-xs text-muted-foreground">{totalDistance.toLocaleString('fr-FR')} km total</p>
@@ -145,7 +146,7 @@ export default function Home() {
               <CardContent className="p-4">
                 <div className="flex items-center gap-2 text-primary mb-2">
                   <Euro className="w-4 h-4" />
-                  <span className="text-sm">CA Total</span>
+                  <span className="text-sm">{t("CA Total")}</span>
                 </div>
                 <p className="text-2xl font-bold text-foreground">{formatCurrency(totalRevenue)}</p>
               </CardContent>
@@ -154,7 +155,7 @@ export default function Home() {
               <CardContent className="p-4">
                 <div className="flex items-center gap-2 text-green-500 mb-2">
                   <TrendingUp className="w-4 h-4" />
-                  <span className="text-sm">Bénéfice</span>
+                  <span className="text-sm">{t("Bénéfice")}</span>
                 </div>
                 <p className={cn("text-2xl font-bold", totalProfit >= 0 ? "text-green-500" : "text-destructive")}>
                   {formatCurrency(totalProfit)}
@@ -165,7 +166,7 @@ export default function Home() {
               <CardContent className="p-4">
                 <div className="flex items-center gap-2 text-amber-500 mb-2">
                   <BarChart3 className="w-4 h-4" />
-                  <span className="text-sm">Marge moyenne</span>
+                  <span className="text-sm">{t("Marge moyenne")}</span>
                 </div>
                 <p className={cn(
                   "text-2xl font-bold",
@@ -184,22 +185,22 @@ export default function Home() {
             <CardHeader className="pb-3 flex flex-row items-center justify-between">
               <CardTitle className="flex items-center gap-2 text-lg">
                 <Clock className="w-5 h-5 text-primary" />
-                Dernières tournées
+                {t("Dernières tournées")}
               </CardTitle>
               <Button variant="ghost" size="sm" onClick={() => navigate('/tours')}>
-                Voir tout
+                {t("Voir tout")}
                 <ChevronRight className="w-4 h-4 ml-1" />
               </Button>
             </CardHeader>
             <CardContent>
               {toursLoading ? (
-                <p className="text-muted-foreground text-sm">Chargement...</p>
+                <p className="text-muted-foreground text-sm">{t("Chargement...")}</p>
               ) : recentTours.length === 0 ? (
                 <div className="text-center py-6">
                   <Route className="w-10 h-10 text-muted-foreground mx-auto mb-2" />
-                  <p className="text-muted-foreground text-sm">Aucune tournée enregistrée</p>
+                  <p className="text-muted-foreground text-sm">{t("Aucune tournée enregistrée")}</p>
                   <Button variant="outline" size="sm" className="mt-3" onClick={() => navigate('/calculator')}>
-                    Créer une tournée
+                    {t("Créer une tournée")}
                   </Button>
                 </div>
               ) : (
@@ -244,7 +245,7 @@ export default function Home() {
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2 text-lg">
                 <Truck className="w-5 h-5 text-primary" />
-                État de la flotte
+                {t("État de la flotte")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -254,7 +255,7 @@ export default function Home() {
                     <Truck className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="font-medium">Véhicules</p>
+                    <p className="font-medium">{t("Véhicules")}</p>
                     <p className="text-xs text-muted-foreground">{activeVehicles} actif(s)</p>
                   </div>
                 </div>
@@ -267,7 +268,7 @@ export default function Home() {
                     <Container className="w-5 h-5 text-orange-500" />
                   </div>
                   <div>
-                    <p className="font-medium">Remorques</p>
+                    <p className="font-medium">{t("Remorques")}</p>
                     <p className="text-xs text-muted-foreground">{activeTrailers} active(s)</p>
                   </div>
                 </div>
@@ -280,15 +281,15 @@ export default function Home() {
                     <Users className="w-5 h-5 text-cyan-500" />
                   </div>
                   <div>
-                    <p className="font-medium">Conducteurs</p>
-                    <p className="text-xs text-muted-foreground">Configurés</p>
+                    <p className="font-medium">{t("Conducteurs")}</p>
+                    <p className="text-xs text-muted-foreground">{t("Configurés")}</p>
                   </div>
                 </div>
                 <p className="text-2xl font-bold">{drivers.length}</p>
               </div>
 
               <Button variant="outline" className="w-full" onClick={() => navigate('/vehicles')}>
-                Gérer la flotte
+                {t("Gérer la flotte")}
               </Button>
             </CardContent>
           </Card>
@@ -300,7 +301,7 @@ export default function Home() {
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2 text-lg">
                 <Plus className="w-5 h-5 text-primary" />
-                Actions rapides
+                {t("Actions rapides")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
@@ -310,7 +311,7 @@ export default function Home() {
                 onClick={() => navigate('/calculator')}
               >
                 <Calculator className="w-4 h-4 mr-2" />
-                Nouveau calcul de coût
+                {t("Nouveau calcul de coût")}
               </Button>
               <Button 
                 variant="outline" 
@@ -318,7 +319,7 @@ export default function Home() {
                 onClick={() => navigate('/itinerary')}
               >
                 <Route className="w-4 h-4 mr-2" />
-                Calculer un itinéraire
+                {t("Calculer un itinéraire")}
               </Button>
               <Button 
                 variant="outline" 
@@ -326,7 +327,7 @@ export default function Home() {
                 onClick={() => navigate('/clients')}
               >
                 <Building2 className="w-4 h-4 mr-2" />
-                Ajouter un client
+                {t("Ajouter un client")}
               </Button>
               <Button 
                 variant="outline" 
@@ -334,7 +335,7 @@ export default function Home() {
                 onClick={() => navigate('/vehicles')}
               >
                 <Truck className="w-4 h-4 mr-2" />
-                Ajouter un véhicule
+                {t("Ajouter un véhicule")}
               </Button>
             </CardContent>
           </Card>
@@ -346,13 +347,13 @@ export default function Home() {
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2 text-lg">
                 <TrendingUp className="w-5 h-5 text-primary" />
-                Indicateurs clés
+                {t("Indicateurs clés")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
                 <div className="flex justify-between mb-1">
-                  <span className="text-sm text-muted-foreground">Clients</span>
+                  <span className="text-sm text-muted-foreground">{t("Clients")}</span>
                   <span className="font-medium">{clients.length}</span>
                 </div>
                 <div className="h-2 bg-muted rounded-full overflow-hidden">
@@ -365,7 +366,7 @@ export default function Home() {
               
               <div>
                 <div className="flex justify-between mb-1">
-                  <span className="text-sm text-muted-foreground">Charges fixes</span>
+                  <span className="text-sm text-muted-foreground">{t("Charges fixes")}</span>
                   <span className="font-medium">{charges.length}</span>
                 </div>
                 <div className="h-2 bg-muted rounded-full overflow-hidden">
@@ -378,7 +379,7 @@ export default function Home() {
               
               <div>
                 <div className="flex justify-between mb-1">
-                  <span className="text-sm text-muted-foreground">Tournées favorites</span>
+                  <span className="text-sm text-muted-foreground">{t("Tournées favorites")}</span>
                   <span className="font-medium">{tours.filter(t => t.is_favorite).length}</span>
                 </div>
                 <div className="h-2 bg-muted rounded-full overflow-hidden">
@@ -390,7 +391,7 @@ export default function Home() {
               </div>
 
               <div className="pt-2 border-t">
-                <p className="text-sm text-muted-foreground mb-1">Plan actuel</p>
+                <p className="text-sm text-muted-foreground mb-1">{t("Plan actuel")}</p>
                 <Badge variant="secondary" className="capitalize">{planType || 'Gratuit'}</Badge>
               </div>
             </CardContent>
@@ -408,7 +409,7 @@ export default function Home() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <h1 className="text-3xl font-bold text-foreground">
-            Bienvenue sur OptiFlow
+            {t("Bienvenue sur OptiFlow")}
           </h1>
           <p className="text-muted-foreground mt-1">
             {settings.companyName || 'Votre tableau de bord personnalisé'}
@@ -420,7 +421,7 @@ export default function Home() {
           onClick={() => setConfig(prev => ({ ...prev, showCustomization: !prev.showCustomization }))}
         >
           <Settings2 className="w-4 h-4 mr-2" />
-          Personnaliser
+          {t("Personnaliser")}
         </Button>
       </div>
 
@@ -430,7 +431,7 @@ export default function Home() {
           <CardHeader className="pb-3">
             <CardTitle className="text-lg flex items-center gap-2">
               <Settings2 className="w-5 h-5" />
-              Personnalisation du tableau de bord
+              {t("Personnalisation du tableau de bord")}
             </CardTitle>
           </CardHeader>
           <CardContent>
