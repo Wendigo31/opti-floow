@@ -70,7 +70,9 @@ create policy tacho_files_insert on public.tacho_files for insert to authenticat
 insert into storage.buckets (id, name, public) values ('tacho-files', 'tacho-files', false) on conflict (id) do nothing;
 drop policy if exists tacho_files_obj_read on storage.objects;
 create policy tacho_files_obj_read on storage.objects for select to authenticated
-  using (bucket_id = 'tacho-files' and public.tacho_can_read(((storage.foldername(name))[1])::uuid));
+  using (case when bucket_id = 'tacho-files' and (storage.foldername(name))[1] ~ '^[0-9a-f-]{36}$'
+              then public.tacho_can_read(((storage.foldername(name))[1])::uuid) else false end);
 drop policy if exists tacho_files_obj_insert on storage.objects;
 create policy tacho_files_obj_insert on storage.objects for insert to authenticated
-  with check (bucket_id = 'tacho-files' and public.tacho_can_write(((storage.foldername(name))[1])::uuid));
+  with check (case when bucket_id = 'tacho-files' and (storage.foldername(name))[1] ~ '^[0-9a-f-]{36}$'
+              then public.tacho_can_write(((storage.foldername(name))[1])::uuid) else false end);
