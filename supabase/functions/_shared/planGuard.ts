@@ -29,3 +29,24 @@ export async function requirePlanFeature(
   }
   return null;
 }
+
+
+/** Cartographie (HERE, TomTom) : utilisateur connecté ET membre actif d'une société. Sans ce
+ *  contrôle, toute personne créant un compte pouvait consommer le quota payant des cartes. */
+export async function requireMember(req: Request, cors: Record<string, string>): Promise<Response | null> {
+  const deny = (status: number, error: string) =>
+    new Response(JSON.stringify({ error }), { status, headers: { ...cors, "Content-Type": "application/json" } });
+  const url = Deno.env.get("SUPABASE_URL");
+  const anon = Deno.env.get("SUPABASE_ANON_KEY");
+  if (!url || !anon) return deny(500, "Configuration serveur incomplète");
+  const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
+  if (!token || token === anon) return deny(401, "Connexion requise");
+  const sb = createClient(url, anon, { global: { headers: { Authorization: `Bearer ${token}` } } });
+  const { data: u } = await sb.auth.getUser(token);
+  if (!u?.user) return deny(401, "Session expirée : reconnectez-vous");
+  // RLS : l'utilisateur lit au moins sa propre ligne de membre.
+  const { data, error } = await sb.from("company_users").select("is_active").eq("user_id", u.user.id).limit(5);
+  const rows = (data ?? []) as unknown as { is_active: boolean | null }[];
+  if (error || !rows.some((r) => r.is_active !== false)) return deny(403, "Réservé aux membres d'une société");
+  return null;
+}

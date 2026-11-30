@@ -1,5 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { requirePlanFeature } from "../_shared/planGuard.ts";
+import { requireMember } from "../_shared/planGuard.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -10,8 +10,8 @@ serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
   }
-  // Cartographie : réservée aux utilisateurs connectés (quota des API payantes).
-  const denied = await requirePlanFeature(req, [], corsHeaders);
+  // Cartographie : réservée aux membres d'une société (quota des API payantes).
+  const denied = await requireMember(req, corsHeaders);
   if (denied) return denied;
 
   try {
