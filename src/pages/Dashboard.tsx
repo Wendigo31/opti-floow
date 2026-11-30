@@ -2,7 +2,8 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import { CnrTripsCard } from '@/components/cnr/CnrTripsCard';
 import { KeyIndicatorsCard } from '@/components/dashboard/KeyIndicatorsCard';
 import { computeKeyIndicators, monthBounds } from '@/lib/keyIndicators';
-import { useKeyIndicatorRows } from '@/hooks/useKeyIndicatorRows';
+import { useFlowEmptyKm, useKeyIndicatorRows } from '@/hooks/useKeyIndicatorRows';
+import { EmptyKmReportCard } from '@/components/dashboard/EmptyKmReportCard';
 import { Euro, Gauge, BarChart3, FileDown, Image, FileSpreadsheet, Banknote, PiggyBank, Sparkles, Filter, X, TrendingUp } from 'lucide-react';
 import { StatCard } from '@/components/dashboard/StatCard';
 import { CostChart } from '@/components/dashboard/CostChart';
@@ -59,6 +60,7 @@ export default function Dashboard() {
   const kpiPeriod = useMemo(() => monthBounds(new Date()), []);
   const kpiRows = useKeyIndicatorRows(kpiPeriod.start, kpiPeriod.end);
   const keyIndicators = useMemo(() => computeKeyIndicators(kpiRows.data ?? []), [kpiRows.data]);
+  const emptyKm = useFlowEmptyKm(kpiPeriod.start, kpiPeriod.end);
   // Seule la source serveur (company_users, via useTeam) fait foi pour le rôle :
   // un repli sur licenseData.userRole (mis en cache dans localStorage) serait
   // modifiable à la main par n'importe quel utilisateur et contournerait cette
@@ -505,7 +507,12 @@ export default function Dashboard() {
         periodLabel={kpiPeriod.label}
         unitLabel="tournées"
         loading={kpiRows.isLoading}
-        notTracked={['remplissage']}
+      />
+      <EmptyKmReportCard
+        entries={emptyKm.data ?? []}
+        periodLabel={kpiPeriod.label}
+        loading={emptyKm.isLoading}
+        howTo="Le conducteur saisit le compteur du camion à la prise et à la fin de service (pointage de l'appli OptiGroup Conducteur)."
       />
 
       {/* Tabs for Analysis and AI */}

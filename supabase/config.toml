@@ -47,3 +47,6 @@ verify_jwt = false
 
 [functions.read-purchase-order]
 verify_jwt = false
+
+[functions.pennylane]
+verify_jwt = false

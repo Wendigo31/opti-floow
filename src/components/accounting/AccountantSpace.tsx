@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAccountantAccess } from '@/hooks/useAccountantAccess';
 import { makeZip, type ZipEntry } from '@/lib/zip';
+import { PennylaneCard } from '@/components/accounting/PennylaneCard';
 
 /**
  * Comptabilité › Expert-comptable : dossier comptable du mois (ZIP déposé et
@@ -123,6 +124,8 @@ export function AccountantSpace({
           )}
         </CardContent>
       </Card>
+
+      <PennylaneCard licenseId={licenseId} period={period} periodLabel={/^\d{4}-\d{2}$/.test(period) ? monthLabel(period) : period} buildFiles={buildFiles} />
 
       <Card>
         <CardHeader>

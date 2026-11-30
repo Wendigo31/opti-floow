@@ -12,6 +12,16 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.16.0",
+    date: "2026-11-30",
+    title: "Km à vide, remplissage et Pennylane",
+    changes: [
+      "Tableau de bord : « Km à vide » par conducteur et véhicule, avec export Excel — compteur du pointage moins les km des tournées",
+      "Indicateurs clés : remplissage, d'après le chargement indiqué par le conducteur en fin de tournée (¼, ½, ¾, plein)",
+      "Comptabilité › Expert-comptable : connexion Pennylane — les factures et avoirs Factur-X du mois partent dans votre Pennylane en un clic, chacun une seule fois (mise en service prochainement)",
+    ],
+  },
+  {
     version: "2.15.0",
     date: "2026-11-29",
     title: "Suivi en direct, relevés à valider et bons de commande",

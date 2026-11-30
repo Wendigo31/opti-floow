@@ -4,12 +4,14 @@
  * enregistrée (forfait ou chiffre d'affaires, coût total) ou du trajet.
  * Ponctualité : tournée terminée dans l'appli conducteur au plus tard 15 min après l'heure
  * de fin prévue. Km à vide : compteur relevé au pointage (début / fin de journée) moins
- * les km des tournées du conducteur ce jour-là. Le remplissage n'est pas suivi.
+ * les km des tournées du conducteur ce jour-là. Remplissage : saisi par le conducteur en fin
+ * de tournée (camion chargé au départ à ¼, ½, ¾ ou plein).
  */
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useLicenseContext } from '@/context/LicenseContext';
 import type { IndicatorRow } from '@/lib/keyIndicators';
+import type { EmptyKmEntry } from '@/lib/emptyKm';
 
 type Res<T> = { data: T | null; error: { message: string } | null };
 type Q<T> = {
@@ -22,7 +24,7 @@ type Q<T> = {
 } & Promise<Res<T>>;
 const from = <T,>(t: string) => (supabase as unknown as { from: (t: string) => Q<T> }).from(t);
 
-interface PlanRow { planning_date: string; client_id: string | null; saved_tour_id: string | null; status: string; driver_id?: string | null; end_time?: string | null; completed_at?: string | null }
+interface PlanRow { planning_date: string; client_id: string | null; saved_tour_id: string | null; status: string; driver_id?: string | null; end_time?: string | null; completed_at?: string | null; load_ratio?: number | string | null }
 interface ClockRow { driver_id: string; work_date: string; kind: string; odometer: number | null }
 interface TourRow { id: string; client_id: string | null; distance_km: number | null; fixed_price: number | null; revenue: number | null; total_cost: number | null }
 interface TripRow { trip_date: string; client_id: string | null; distance_km: number | null; revenue: number | null; total_cost: number | null; status: string | null }
@@ -91,6 +93,7 @@ export function planningToIndicatorRows(plan: PlanRow[], tours: TourRow[], trips
       km: t ? n(t.distance_km) : null,
       emptyKm: emptyAt.get(i) ?? null,
       onTime: tourOnTime(p),
+      loadRatio: n(p.load_ratio),
     });
   });
   for (const t of trips) {
@@ -118,7 +121,7 @@ export function useKeyIndicatorRows(start: string, end: string) {
       const planQ = (cols: string) => from<PlanRow[]>('planning_entries').select(cols)
         .eq('license_id', lid).neq('status', 'cancelled').gte('planning_date', start).lte('planning_date', end);
       const [planFull, trips, clients, clocks] = await Promise.all([
-        planQ('planning_date, client_id, saved_tour_id, status, driver_id, end_time, completed_at'),
+        planQ('planning_date, client_id, saved_tour_id, status, driver_id, end_time, completed_at, load_ratio'),
         from<TripRow[]>('trips').select('trip_date, client_id, distance_km, revenue, total_cost, status')
           .eq('license_id', lid).gte('trip_date', start).lte('trip_date', end),
         from<ClientRow[]>('clients').select('id, name, company').eq('license_id', lid),
@@ -126,13 +129,74 @@ export function useKeyIndicatorRows(start: string, end: string) {
           .eq('license_id', lid).gte('work_date', start).lte('work_date', end),
       ]);
       // Avant la mise à jour de la base (colonne completed_at absente) : sans ponctualité.
-      const plan = planFull.error ? await planQ('planning_date, client_id, saved_tour_id, status, driver_id, end_time') : planFull;
+      const plan = planFull.error ? await planQ('planning_date, client_id, saved_tour_id, status, driver_id, end_time, completed_at') : planFull;
       const planRows = plan.data ?? [];
       const ids = [...new Set(planRows.map((p) => p.saved_tour_id).filter(Boolean))] as string[];
       const tours = ids.length
         ? ((await from<TourRow[]>('saved_tours').select('id, client_id, distance_km, fixed_price, revenue, total_cost').in('id', ids)).data ?? [])
         : [];
       return planningToIndicatorRows(planRows, tours, trips.data ?? [], clients.data ?? [], clocks.data ?? []);
+    },
+  });
+}
+
+// ── Km à vide par conducteur et par jour (rapport « Km à vide » du tableau de bord) ──
+interface EmptyPlanRow { planning_date: string; driver_id: string | null; vehicle_id: string | null; saved_tour_id: string | null; status: string }
+interface NamedRow { local_id: string; name: string | null; license_plate?: string | null }
+
+/** Un relevé par conducteur et jour : compteur du pointage moins les km des tournées. */
+export function planningEmptyKmEntries(plan: EmptyPlanRow[], tours: Pick<TourRow, 'id' | 'distance_km'>[], clocks: ClockRow[], drivers: NamedRow[] = [], vehicles: NamedRow[] = []): EmptyKmEntry[] {
+  const driven = drivenKmByDay(clocks);
+  const tourKm = new Map(tours.map((t) => [t.id, n(t.distance_km)]));
+  const driverName = new Map(drivers.map((d) => [d.local_id, d.name || '—']));
+  const plate = new Map(vehicles.map((v) => [v.local_id, v.license_plate || v.name || '—']));
+  const days = new Map<string, { date: string; driver: string; vehicle: string | null; km: number; complete: boolean }>();
+  for (const p of plan) {
+    if (p.status === 'cancelled' || !p.driver_id) continue;
+    const k = `${p.driver_id}|${p.planning_date}`;
+    const cur = days.get(k) ?? { date: p.planning_date, driver: p.driver_id, vehicle: p.vehicle_id, km: 0, complete: true };
+    const km = p.saved_tour_id ? tourKm.get(p.saved_tour_id) ?? null : null;
+    if (km == null) cur.complete = false; else cur.km += km;
+    cur.vehicle = cur.vehicle ?? p.vehicle_id;
+    days.set(k, cur);
+  }
+  const out: EmptyKmEntry[] = [];
+  for (const [k, d] of days) {
+    const total = driven.get(k);
+    if (total == null || !d.complete || d.km <= 0) continue;
+    out.push({
+      date: d.date,
+      driver: driverName.get(d.driver) ?? '—',
+      vehicle: (d.vehicle && plate.get(d.vehicle)) || '—',
+      loadedKm: Math.round(d.km),
+      emptyKm: Math.max(0, Math.round(total - d.km)),
+    });
+  }
+  return out;
+}
+
+export function useFlowEmptyKm(start: string, end: string) {
+  const { licenseId } = useLicenseContext();
+  return useQuery({
+    queryKey: ['flow-empty-km', licenseId, start, end],
+    enabled: !!licenseId,
+    staleTime: 60_000,
+    queryFn: async (): Promise<EmptyKmEntry[]> => {
+      const lid = licenseId as string;
+      const [plan, clocks, drivers, vehicles] = await Promise.all([
+        from<EmptyPlanRow[]>('planning_entries').select('planning_date, driver_id, vehicle_id, saved_tour_id, status')
+          .eq('license_id', lid).neq('status', 'cancelled').gte('planning_date', start).lte('planning_date', end),
+        from<ClockRow[]>('driver_time_entries').select('driver_id, work_date, kind, odometer')
+          .eq('license_id', lid).gte('work_date', start).lte('work_date', end),
+        from<NamedRow[]>('user_drivers').select('local_id, name').eq('license_id', lid),
+        from<NamedRow[]>('user_vehicles').select('local_id, name, license_plate').eq('license_id', lid),
+      ]);
+      const planRows = plan.data ?? [];
+      const ids = [...new Set(planRows.map((p) => p.saved_tour_id).filter(Boolean))] as string[];
+      const tours = ids.length
+        ? ((await from<TourRow[]>('saved_tours').select('id, client_id, distance_km, fixed_price, revenue, total_cost').in('id', ids)).data ?? [])
+        : [];
+      return planningEmptyKmEntries(planRows, tours, clocks.data ?? [], drivers.data ?? [], vehicles.data ?? []);
     },
   });
 }
