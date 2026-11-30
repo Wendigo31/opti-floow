@@ -79,6 +79,7 @@ import { useTourRealCosts } from '@/hooks/useTourRealCosts';
 import { useMemo } from 'react';
 import { ExcelImportDialog } from '@/components/import/ExcelImportDialog';
 import type { ToursExcelLookups } from '@/utils/excelImport';
+import { t } from '@/lib/i18n';
 
 export default function Tours() {
   const { canManage, deny } = useCanManage('tours');
@@ -372,12 +373,12 @@ export default function Tours() {
       y += 8;
 
       const costs = [
-        { label: 'Péages', value: tour.toll_cost },
-        { label: 'Carburant', value: tour.fuel_cost },
-        { label: 'AdBlue', value: tour.adblue_cost },
-        { label: 'Conducteur', value: tour.driver_cost },
-        { label: 'Structure', value: tour.structure_cost },
-        { label: 'Véhicule', value: tour.vehicle_cost },
+        { label: t("Péages"), value: tour.toll_cost },
+        { label: t("Carburant"), value: tour.fuel_cost },
+        { label: t("AdBlue"), value: tour.adblue_cost },
+        { label: t("Conducteur"), value: tour.driver_cost },
+        { label: t("Structure"), value: tour.structure_cost },
+        { label: t("Véhicule"), value: tour.vehicle_cost },
       ];
 
       costs.forEach((cost, index) => {
@@ -504,14 +505,14 @@ export default function Tours() {
             <Route className="w-6 h-6 text-primary" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold text-foreground">Tournées sauvegardées</h1>
-            <p className="text-muted-foreground">Gérez et exportez vos tournées</p>
+            <h1 className="text-3xl font-bold text-foreground">{t("Tournées sauvegardées")}</h1>
+            <p className="text-muted-foreground">{t("Gérez et exportez vos tournées")}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="outline" onClick={() => setImportToursOpen(true)} title="Importer des trajets/missions depuis Excel">
+          <Button variant="outline" onClick={() => setImportToursOpen(true)} title={t("Importer des trajets/missions depuis Excel")}>
             <Upload className="w-4 h-4 mr-2" />
-            Importer Excel
+            {t("Importer Excel")}
           </Button>
         </div>
       </div>
@@ -522,7 +523,7 @@ export default function Tours() {
           <CardContent className="p-4">
             <div className="flex items-center gap-2 text-muted-foreground mb-1">
               <Route className="w-4 h-4" />
-              <span className="text-sm">Total tournées</span>
+              <span className="text-sm">{t("Total tournées")}</span>
             </div>
             <p className="text-2xl font-bold text-foreground">{stats.total}</p>
           </CardContent>
@@ -531,7 +532,7 @@ export default function Tours() {
           <CardContent className="p-4">
             <div className="flex items-center gap-2 text-amber-500 mb-1">
               <Star className="w-4 h-4" />
-              <span className="text-sm">Favoris</span>
+              <span className="text-sm">{t("Favoris")}</span>
             </div>
             <p className="text-2xl font-bold text-foreground">{stats.favorites}</p>
           </CardContent>
@@ -542,7 +543,7 @@ export default function Tours() {
               <CardContent className="p-4">
                 <div className="flex items-center gap-2 text-primary mb-1">
                   <Euro className="w-4 h-4" />
-                  <span className="text-sm">CA Total</span>
+                  <span className="text-sm">{t("CA Total")}</span>
                 </div>
                 <p className="text-2xl font-bold text-foreground">{formatCurrency(stats.totalRevenue)}</p>
               </CardContent>
@@ -551,7 +552,7 @@ export default function Tours() {
               <CardContent className="p-4">
                 <div className="flex items-center gap-2 text-green-500 mb-1">
                   <TrendingUp className="w-4 h-4" />
-                  <span className="text-sm">Bénéfice Total</span>
+                  <span className="text-sm">{t("Bénéfice Total")}</span>
                 </div>
                 <p className="text-2xl font-bold text-foreground">{formatCurrency(stats.totalProfit)}</p>
               </CardContent>
@@ -562,9 +563,9 @@ export default function Tours() {
             <CardContent className="p-4">
               <div className="flex items-center gap-2 text-muted-foreground mb-1">
                 <EyeOff className="w-4 h-4" />
-                <span className="text-sm">Données financières</span>
+                <span className="text-sm">{t("Données financières")}</span>
               </div>
-              <p className="text-sm text-muted-foreground">Réservé Direction</p>
+              <p className="text-sm text-muted-foreground">{t("Réservé Direction")}</p>
             </CardContent>
           </Card>
         )}
@@ -577,7 +578,7 @@ export default function Tours() {
             <div className="flex-1 relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input
-                placeholder="Rechercher par nom, adresse..."
+                placeholder={t("Rechercher par nom, adresse...")}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10"
@@ -591,10 +592,10 @@ export default function Tours() {
             )}
             <Select value={filterClient} onValueChange={setFilterClient}>
               <SelectTrigger className="w-[200px]">
-                <SelectValue placeholder="Tous les clients" />
+                <SelectValue placeholder={t("Tous les clients")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">Tous les clients</SelectItem>
+                <SelectItem value="all">{t("Tous les clients")}</SelectItem>
                 {clients.map(client => (
                   <SelectItem key={client.id} value={client.id}>
                     {client.company || client.name}
@@ -607,8 +608,8 @@ export default function Tours() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">Tous</SelectItem>
-                <SelectItem value="favorites">Favoris uniquement</SelectItem>
+                <SelectItem value="all">{t("Tous")}</SelectItem>
+                <SelectItem value="favorites">{t("Favoris uniquement")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -631,7 +632,7 @@ export default function Tours() {
         extraActions={
           <Button variant="outline" size="sm" onClick={() => setAssignClientOpen(true)} className="gap-1.5">
             <UserCheck className="w-3.5 h-3.5" />
-            Affecter à un client
+            {t("Affecter à un client")}
           </Button>
         }
       />
@@ -642,13 +643,13 @@ export default function Tours() {
           <DialogHeader>
             <DialogTitle>Affecter {checkedIds.size} tournée(s) à un client</DialogTitle>
             <DialogDescription>
-              Les tournées sélectionnées seront regroupées sous un seul client.
+              {t("Les tournées sélectionnées seront regroupées sous un seul client.")}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <Select value={assignClientId} onValueChange={setAssignClientId}>
               <SelectTrigger>
-                <SelectValue placeholder="Sélectionner un client..." />
+                <SelectValue placeholder={t("Sélectionner un client...")} />
               </SelectTrigger>
               <SelectContent>
                 {clients.map(c => (
@@ -658,8 +659,8 @@ export default function Tours() {
             </Select>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setAssignClientOpen(false)}>Annuler</Button>
-            <Button onClick={handleBulkAssignClient} disabled={!assignClientId}>Affecter</Button>
+            <Button variant="outline" onClick={() => setAssignClientOpen(false)}>{t("Annuler")}</Button>
+            <Button onClick={handleBulkAssignClient} disabled={!assignClientId}>{t("Affecter")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -679,29 +680,29 @@ export default function Tours() {
                 />
               </TableHead>
               <TableHead className="w-10"></TableHead>
-              <TableHead>Tournée</TableHead>
-              {isCompanyMember && <TableHead>Créé par</TableHead>}
-              <TableHead>Client</TableHead>
-              <TableHead>Distance</TableHead>
-              {canViewPricing && <TableHead>Coût enregistré</TableHead>}
-              {canViewPricing && <TableHead>Coût réel</TableHead>}
-              {canViewPricing && <TableHead>Recette</TableHead>}
-              {canViewPricing && <TableHead>Marge</TableHead>}
-              <TableHead>Date</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
+              <TableHead>{t("Tournée")}</TableHead>
+              {isCompanyMember && <TableHead>{t("Créé par")}</TableHead>}
+              <TableHead>{t("Client")}</TableHead>
+              <TableHead>{t("Distance")}</TableHead>
+              {canViewPricing && <TableHead>{t("Coût enregistré")}</TableHead>}
+              {canViewPricing && <TableHead>{t("Coût réel")}</TableHead>}
+              {canViewPricing && <TableHead>{t("Recette")}</TableHead>}
+              {canViewPricing && <TableHead>{t("Marge")}</TableHead>}
+              <TableHead>{t("Date")}</TableHead>
+              <TableHead className="text-right">{t("Actions")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {loading ? (
               <TableRow>
                 <TableCell colSpan={canViewPricing ? 11 : 7} className="text-center py-8 text-muted-foreground">
-                  Chargement...
+                  {t("Chargement...")}
                 </TableCell>
               </TableRow>
             ) : filteredTours.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={canViewPricing ? 11 : 7} className="text-center py-8 text-muted-foreground">
-                  Aucune tournée trouvée
+                  {t("Aucune tournée trouvée")}
                 </TableCell>
               </TableRow>
             ) : (
@@ -776,7 +777,7 @@ export default function Tours() {
                               </div>
                             </TooltipTrigger>
                             <TooltipContent className="text-xs space-y-1">
-                              <p className="font-semibold">Coût réel recalculé (données actuelles)</p>
+                              <p className="font-semibold">{t("Coût réel recalculé (données actuelles)")}</p>
                               <p>Carburant : {formatCurrency(rc.fuelCost)} · AdBlue : {formatCurrency(rc.adBlueCost)}</p>
                               <p>Péages : {formatCurrency(rc.tollCost)}</p>
                               <p>Conducteur : {formatCurrency(rc.driverCost)} + primes {formatCurrency(rc.driverBonuses)} + indemnités {formatCurrency(rc.driverAllowances)}</p>
@@ -811,7 +812,7 @@ export default function Tours() {
                         size="icon"
                         className="h-8 w-8"
                         onClick={() => setEditingTour(tour)}
-                        title="Modifier"
+                        title={t("Modifier")}
                       >
                         <Pencil className="w-4 h-4" />
                       </Button>
@@ -827,8 +828,8 @@ export default function Tours() {
                         variant="ghost"
                         size="icon"
                         className="h-8 w-8 text-primary"
-                        title="GPS poids lourd : guidage vers le chargement puis la livraison"
-                        aria-label="GPS poids lourd"
+                        title={t("GPS poids lourd : guidage vers le chargement puis la livraison")}
+                        aria-label={t("GPS poids lourd")}
                         onClick={() => setGpsTour(tour)}
                       >
                         <Navigation className="w-4 h-4" />
@@ -840,7 +841,7 @@ export default function Tours() {
                           className="h-8 w-8"
                           onClick={() => exportTourToPDF(tour, false)}
                           disabled={exporting}
-                          title="Export PDF standard"
+                          title={t("Export PDF standard")}
                         >
                           <Download className="w-4 h-4" />
                         </Button>
@@ -861,7 +862,7 @@ export default function Tours() {
                                 </Button>
                               </TooltipTrigger>
                               <TooltipContent>
-                                <p>Export PDF avec analyse IA</p>
+                                <p>{t("Export PDF avec analyse IA")}</p>
                               </TooltipContent>
                             </Tooltip>
                           </TooltipProvider>
@@ -875,13 +876,13 @@ export default function Tours() {
                         </AlertDialogTrigger>
                         <AlertDialogContent>
                           <AlertDialogHeader>
-                            <AlertDialogTitle>Supprimer cette tournée ?</AlertDialogTitle>
+                            <AlertDialogTitle>{t("Supprimer cette tournée ?")}</AlertDialogTitle>
                             <AlertDialogDescription>
                               Cette action est irréversible. La tournée "{tour.name}" sera supprimée.
                             </AlertDialogDescription>
                           </AlertDialogHeader>
                           <AlertDialogFooter>
-                            <AlertDialogCancel>Annuler</AlertDialogCancel>
+                            <AlertDialogCancel>{t("Annuler")}</AlertDialogCancel>
                             <AlertDialogAction
                               onClick={() => (canManage ? deleteTour(tour.id) : deny())}
                               className="bg-destructive text-destructive-foreground"
@@ -911,7 +912,7 @@ export default function Tours() {
                   {selectedTour.name}
                 </DialogTitle>
                 <DialogDescription>
-                  Détails complets de la tournée
+                  {t("Détails complets de la tournée")}
                 </DialogDescription>
               </DialogHeader>
               <div className="space-y-4">
@@ -919,14 +920,14 @@ export default function Tours() {
                   <div className="space-y-2">
                     <div className="flex items-center gap-2 text-sm text-muted-foreground">
                       <MapPin className="w-4 h-4" />
-                      Départ
+                      {t("Départ")}
                     </div>
                     <p className="text-sm">{selectedTour.origin_address}</p>
                   </div>
                   <div className="space-y-2">
                     <div className="flex items-center gap-2 text-sm text-muted-foreground">
                       <MapPin className="w-4 h-4" />
-                      Arrivée
+                      {t("Arrivée")}
                     </div>
                     <p className="text-sm">{selectedTour.destination_address}</p>
                   </div>
@@ -934,17 +935,17 @@ export default function Tours() {
 
                 <div className="grid grid-cols-3 gap-4 p-4 bg-muted/50 rounded-lg">
                   <div>
-                    <p className="text-xs text-muted-foreground">Distance</p>
+                    <p className="text-xs text-muted-foreground">{t("Distance")}</p>
                     <p className="text-lg font-semibold">{selectedTour.distance_km.toFixed(0)} km</p>
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground">Durée</p>
+                    <p className="text-xs text-muted-foreground">{t("Durée")}</p>
                     <p className="text-lg font-semibold">
                       {selectedTour.duration_minutes ? `${Math.floor(selectedTour.duration_minutes / 60)}h${(selectedTour.duration_minutes % 60).toString().padStart(2, '0')}` : '-'}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground">Client</p>
+                    <p className="text-xs text-muted-foreground">{t("Client")}</p>
                     <p className="text-lg font-semibold">{getClientName(selectedTour.client_id)}</p>
                   </div>
                 </div>
@@ -952,30 +953,30 @@ export default function Tours() {
                 {canViewFinancialData ? (
                   <>
                     <div className="space-y-2">
-                      <h4 className="font-medium">Détail des coûts</h4>
+                      <h4 className="font-medium">{t("Détail des coûts")}</h4>
                       <div className="grid grid-cols-3 gap-2 text-sm">
                         <div className="flex justify-between p-2 bg-muted/30 rounded">
-                          <span>Péages</span>
+                          <span>{t("Péages")}</span>
                           <span className="font-medium">{formatCurrency(selectedTour.toll_cost)}</span>
                         </div>
                         <div className="flex justify-between p-2 bg-muted/30 rounded">
-                          <span>Carburant</span>
+                          <span>{t("Carburant")}</span>
                           <span className="font-medium">{formatCurrency(selectedTour.fuel_cost)}</span>
                         </div>
                         <div className="flex justify-between p-2 bg-muted/30 rounded">
-                          <span>AdBlue</span>
+                          <span>{t("AdBlue")}</span>
                           <span className="font-medium">{formatCurrency(selectedTour.adblue_cost)}</span>
                         </div>
                         <div className="flex justify-between p-2 bg-muted/30 rounded">
-                          <span>Conducteur</span>
+                          <span>{t("Conducteur")}</span>
                           <span className="font-medium">{formatCurrency(selectedTour.driver_cost)}</span>
                         </div>
                         <div className="flex justify-between p-2 bg-muted/30 rounded">
-                          <span>Structure</span>
+                          <span>{t("Structure")}</span>
                           <span className="font-medium">{formatCurrency(selectedTour.structure_cost)}</span>
                         </div>
                         <div className="flex justify-between p-2 bg-muted/30 rounded">
-                          <span>Véhicule</span>
+                          <span>{t("Véhicule")}</span>
                           <span className="font-medium">{formatCurrency(selectedTour.vehicle_cost)}</span>
                         </div>
                       </div>
@@ -983,15 +984,15 @@ export default function Tours() {
 
                     <div className="flex justify-between items-center p-4 bg-primary/10 rounded-lg">
                       <div>
-                        <p className="text-sm text-muted-foreground">Coût total</p>
+                        <p className="text-sm text-muted-foreground">{t("Coût total")}</p>
                         <p className="text-xl font-bold">{formatCurrency(selectedTour.total_cost)}</p>
                       </div>
                       <div className="text-right">
-                        <p className="text-sm text-muted-foreground">Recette</p>
+                        <p className="text-sm text-muted-foreground">{t("Recette")}</p>
                         <p className="text-xl font-bold text-primary">{formatCurrency(selectedTour.revenue || 0)}</p>
                       </div>
                       <div className="text-right">
-                        <p className="text-sm text-muted-foreground">Bénéfice</p>
+                        <p className="text-sm text-muted-foreground">{t("Bénéfice")}</p>
                         <p className="text-xl font-bold text-green-500">{formatCurrency(selectedTour.profit || 0)}</p>
                       </div>
                     </div>
@@ -999,17 +1000,17 @@ export default function Tours() {
                 ) : (
                   <div className="p-4 bg-muted/30 rounded-lg text-center text-muted-foreground">
                     <EyeOff className="w-5 h-5 mx-auto mb-2" />
-                    <p className="text-sm">Données financières réservées à la Direction</p>
+                    <p className="text-sm">{t("Données financières réservées à la Direction")}</p>
                   </div>
                 )}
               </div>
               <DialogFooter>
                 <Button variant="outline" onClick={() => setSelectedTour(null)}>
-                  Fermer
+                  {t("Fermer")}
                 </Button>
                 <Button onClick={() => exportTourToPDF(selectedTour)} disabled={exporting}>
                   <Download className="w-4 h-4 mr-2" />
-                  Exporter PDF
+                  {t("Exporter PDF")}
                 </Button>
               </DialogFooter>
             </>
@@ -1045,9 +1046,9 @@ export default function Tours() {
         title={gpsTour?.name}
         truck={gpsTour?.vehicle_data ? { weight: gpsTour.vehicle_data.weight, height: gpsTour.vehicle_data.height, length: gpsTour.vehicle_data.length, width: gpsTour.vehicle_data.width, axles: gpsTour.vehicle_data.axles } : null}
         stops={gpsTour ? [
-          { label: 'Chargement', address: gpsTour.origin_address || '' },
+          { label: t("Chargement"), address: gpsTour.origin_address || '' },
           ...((gpsTour.stops as { address?: string; label?: string }[] | null) ?? []).filter((st) => st?.address?.trim()).map((st, i) => ({ label: st.label || `Étape ${i + 1}`, address: st.address as string })),
-          { label: 'Livraison', address: gpsTour.destination_address || '' },
+          { label: t("Livraison"), address: gpsTour.destination_address || '' },
         ].filter((st) => st.address.trim()) : []}
       />
     </div>

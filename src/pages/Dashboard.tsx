@@ -31,6 +31,7 @@ import AIAnalysisPanel from '@/components/dashboard/AIAnalysisPanel';
 import { FeatureGate } from '@/components/license/FeatureGate';
 import { useLicenseContext } from '@/context/LicenseContext';
 import { useCompanyAccess } from '@/lib/companyAccess';
+import { t } from '@/lib/i18n';
 
 type ChartType = 'pie' | 'donut' | 'bar' | 'radial';
 
@@ -346,20 +347,20 @@ export default function Dashboard() {
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Analyse & Graphiques</h1>
-          <p className="text-muted-foreground mt-1">Visualisez la rentabilité de vos trajets</p>
+          <h1 className="text-3xl font-bold text-foreground">{t("Analyse & Graphiques")}</h1>
+          <p className="text-muted-foreground mt-1">{t("Visualisez la rentabilité de vos trajets")}</p>
         </div>
         <div className="flex items-center gap-3 flex-wrap">
           {aiAllowed && (
             <Button onClick={() => setShowPrediction(!showPrediction)} variant={showPrediction ? "default" : "outline"} size="sm" className="gap-2">
               <TrendingUp className="w-4 h-4" />
-              Prédiction IA
+              {t("Prédiction IA")}
             </Button>
           )}
           <FeatureGate feature="btn_export_pdf" showLockedIndicator={false}>
             <Button onClick={() => setShowExportDialog(true)} variant="outline" size="sm" className="gap-2">
               <FileDown className="w-4 h-4" />
-              PDF
+              {t("PDF")}
             </Button>
           </FeatureGate>
           <FeatureGate feature="btn_export_excel" showLockedIndicator={false}>
@@ -369,12 +370,12 @@ export default function Dashboard() {
               className="gap-2"
             >
               <FileSpreadsheet className="w-4 h-4" />
-              Excel
+              {t("Excel")}
             </Button>
           </FeatureGate>
           <Button onClick={handleExportImage} variant="outline" size="sm" className="gap-2">
             <Image className="w-4 h-4" />
-            Image
+            {t("Image")}
           </Button>
         </div>
       </div>
@@ -384,7 +385,7 @@ export default function Dashboard() {
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
             <Filter className="w-4 h-4 text-muted-foreground" />
-            <span className="text-sm font-medium text-foreground">Filtres</span>
+            <span className="text-sm font-medium text-foreground">{t("Filtres")}</span>
           </div>
           
           {/* Client Filter */}
@@ -394,10 +395,10 @@ export default function Dashboard() {
               onValueChange={(value) => setSelectedClientId(value === "all" ? null : value)}
             >
               <SelectTrigger className="w-full">
-                <SelectValue placeholder="Tous les clients" />
+                <SelectValue placeholder={t("Tous les clients")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">Tous les clients</SelectItem>
+                <SelectItem value="all">{t("Tous les clients")}</SelectItem>
                 {clients.map((client) => (
                   <SelectItem key={client.id} value={client.id}>
                     {client.company || client.name}
@@ -410,7 +411,7 @@ export default function Dashboard() {
           {/* Tour Filter - Multi-select with checkboxes */}
           <div className="flex-1 min-w-[200px] max-w-[400px]">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm text-muted-foreground">Tournées:</span>
+              <span className="text-sm text-muted-foreground">{t("Tournées:")}</span>
               {selectedTourIds.length > 0 ? (
                 <Badge variant="secondary" className="gap-1">
                   {selectedTourIds.length} sélectionnée{selectedTourIds.length > 1 ? 's' : ''}
@@ -420,17 +421,17 @@ export default function Dashboard() {
                   />
                 </Badge>
               ) : (
-                <span className="text-sm text-muted-foreground italic">Aucune</span>
+                <span className="text-sm text-muted-foreground italic">{t("Aucune")}</span>
               )}
               {filteredTours.length > 0 && selectedTourIds.length < filteredTours.length && (
                 <Button variant="ghost" size="sm" onClick={selectAllTours} className="text-xs h-6 px-2">
-                  Tout sélectionner
+                  {t("Tout sélectionner")}
                 </Button>
               )}
             </div>
             <div className="mt-2 max-h-[200px] overflow-y-auto space-y-1 border border-border/50 rounded-md p-2">
               {filteredTours.length === 0 ? (
-                <p className="text-sm text-muted-foreground text-center py-2">Aucune tournée disponible</p>
+                <p className="text-sm text-muted-foreground text-center py-2">{t("Aucune tournée disponible")}</p>
               ) : (
                 filteredTours.map((tour) => (
                   <label 
@@ -466,7 +467,7 @@ export default function Dashboard() {
                 </Badge>
               )}
               <Button variant="ghost" size="sm" onClick={clearFilters} className="text-muted-foreground hover:text-destructive">
-                Effacer tout
+                {t("Effacer tout")}
               </Button>
             </div>
           )}
@@ -520,12 +521,12 @@ export default function Dashboard() {
         <TabsList className={cn("grid w-full max-w-md", aiAllowed ? "grid-cols-2" : "grid-cols-1")}>
           <TabsTrigger value="analysis" className="gap-2">
             <BarChart3 className="w-4 h-4" />
-            Analyse
+            {t("Analyse")}
           </TabsTrigger>
           {aiAllowed && (
             <TabsTrigger value="ai" className="gap-2">
               <Sparkles className="w-4 h-4" />
-              Analyse par IA
+              {t("Analyse par IA")}
             </TabsTrigger>
           )}
         </TabsList>
@@ -543,10 +544,10 @@ export default function Dashboard() {
           )}
           {/* KPI Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-            <StatCard title="Coût Total HT" value={formatCurrency(displayCosts.totalCost)} subtitle={selectedTours.length > 1 ? `${selectedTours.length} tournées` : "Coût de revient"} icon={<Euro className="w-6 h-6" />} variant="default" delay={100} />
-            <StatCard title="Chiffre d'Affaires" value={formatCurrency(displayCosts.revenue)} subtitle={selectedTours.length > 0 ? (selectedTours.length > 1 ? 'Agrégé' : selectedTours[0]?.pricing_mode || 'Prix au km') : (trip.pricingMode === 'auto' ? 'Marge auto' : trip.pricingMode === 'km' ? 'Prix au km' : 'Forfait')} icon={<Banknote className="w-6 h-6" />} variant="default" delay={200} />
-            <StatCard title="Bénéfice" value={formatCurrency(displayCosts.profit)} subtitle={`${displayCosts.profitMargin.toFixed(1)}% de marge`} icon={<PiggyBank className="w-6 h-6" />} variant={displayCosts.profit >= 0 ? 'success' : 'danger'} trend={displayCosts.profit >= 0 ? 'up' : 'down'} trendValue={`${displayCosts.profit >= 0 ? '+' : ''}${displayCosts.profitMargin.toFixed(1)}%`} delay={300} />
-            <StatCard title="Coût au Kilomètre" value={`${displayCosts.costPerKm.toFixed(3)} €`} subtitle={`Pour ${analysisData ? analysisData.distance.toFixed(0) : trip.distance} km`} icon={<Gauge className="w-6 h-6" />} variant="default" delay={400} />
+            <StatCard title={t("Coût Total HT")} value={formatCurrency(displayCosts.totalCost)} subtitle={selectedTours.length > 1 ? `${selectedTours.length} tournées` : "Coût de revient"} icon={<Euro className="w-6 h-6" />} variant="default" delay={100} />
+            <StatCard title={t("Chiffre d'Affaires")} value={formatCurrency(displayCosts.revenue)} subtitle={selectedTours.length > 0 ? (selectedTours.length > 1 ? 'Agrégé' : selectedTours[0]?.pricing_mode || 'Prix au km') : (trip.pricingMode === 'auto' ? 'Marge auto' : trip.pricingMode === 'km' ? 'Prix au km' : 'Forfait')} icon={<Banknote className="w-6 h-6" />} variant="default" delay={200} />
+            <StatCard title={t("Bénéfice")} value={formatCurrency(displayCosts.profit)} subtitle={`${displayCosts.profitMargin.toFixed(1)}% de marge`} icon={<PiggyBank className="w-6 h-6" />} variant={displayCosts.profit >= 0 ? 'success' : 'danger'} trend={displayCosts.profit >= 0 ? 'up' : 'down'} trendValue={`${displayCosts.profit >= 0 ? '+' : ''}${displayCosts.profitMargin.toFixed(1)}%`} delay={300} />
+            <StatCard title={t("Coût au Kilomètre")} value={`${displayCosts.costPerKm.toFixed(3)} €`} subtitle={`Pour ${analysisData ? analysisData.distance.toFixed(0) : trip.distance} km`} icon={<Gauge className="w-6 h-6" />} variant="default" delay={400} />
           </div>
 
           {/* Charts */}
@@ -555,19 +556,19 @@ export default function Dashboard() {
             <div className="glass-card p-6">
               <div className="flex items-center gap-3 mb-4">
                 <BarChart3 className="w-5 h-5 text-primary" />
-                <h3 className="text-lg font-semibold text-foreground">Tarification (HT)</h3>
+                <h3 className="text-lg font-semibold text-foreground">{t("Tarification (HT)")}</h3>
               </div>
               <div className="space-y-4">
                 <div className="flex justify-between items-center py-3 border-b border-border/50">
-                  <span className="text-muted-foreground">Chiffre d'affaires</span>
+                  <span className="text-muted-foreground">{t("Chiffre d'affaires")}</span>
                   <span className="text-xl font-bold text-primary">{formatCurrency(displayCosts.revenue)}</span>
                 </div>
                 <div className="flex justify-between items-center py-3 border-b border-border/50">
-                  <span className="text-muted-foreground">Coût de revient</span>
+                  <span className="text-muted-foreground">{t("Coût de revient")}</span>
                   <span className="text-lg font-medium text-foreground">{formatCurrency(displayCosts.totalCost)}</span>
                 </div>
                 <div className="flex justify-between items-center py-3 border-b border-border/50">
-                  <span className="text-muted-foreground">Bénéfice</span>
+                  <span className="text-muted-foreground">{t("Bénéfice")}</span>
                   <span className={cn("text-xl font-bold", displayCosts.profit >= 0 ? "text-success" : "text-destructive")}>{formatCurrency(displayCosts.profit)}</span>
                 </div>
                 <div className="flex justify-between items-center py-3">
@@ -583,18 +584,18 @@ export default function Dashboard() {
             <TourComparisonChart tours={selectedTours} />
           )}
           <div className="glass-card p-6">
-            <h3 className="text-lg font-semibold text-foreground mb-4">Détail des Coûts (HT)</h3>
+            <h3 className="text-lg font-semibold text-foreground mb-4">{t("Détail des Coûts (HT)")}</h3>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
               {[
-                { label: 'Gazole', value: displayCosts.fuel, color: 'text-primary' },
-                { label: 'AdBlue', value: displayCosts.adBlue, color: 'text-success' },
-                { label: 'Péages', value: displayCosts.tolls, color: 'text-warning' },
-                { label: 'Conducteur', value: displayCosts.driverCost, color: 'text-purple-400' },
-                { label: 'Primes', value: displayCosts.driverBonuses || 0, color: 'text-pink-400' },
-                { label: 'Indemnités', value: displayCosts.driverAllowances || 0, color: 'text-amber-500' },
-                { label: 'Structure', value: displayCosts.structureCost, color: 'text-destructive' },
-                { label: 'Véhicule', value: displayCosts.vehicleCost || 0, color: 'text-blue-500' },
-                { label: 'Remorque', value: displayCosts.trailerCost || 0, color: 'text-teal-500' },
+                { label: t("Gazole"), value: displayCosts.fuel, color: 'text-primary' },
+                { label: t("AdBlue"), value: displayCosts.adBlue, color: 'text-success' },
+                { label: t("Péages"), value: displayCosts.tolls, color: 'text-warning' },
+                { label: t("Conducteur"), value: displayCosts.driverCost, color: 'text-purple-400' },
+                { label: t("Primes"), value: displayCosts.driverBonuses || 0, color: 'text-pink-400' },
+                { label: t("Indemnités"), value: displayCosts.driverAllowances || 0, color: 'text-amber-500' },
+                { label: t("Structure"), value: displayCosts.structureCost, color: 'text-destructive' },
+                { label: t("Véhicule"), value: displayCosts.vehicleCost || 0, color: 'text-blue-500' },
+                { label: t("Remorque"), value: displayCosts.trailerCost || 0, color: 'text-teal-500' },
               ].filter(item => item.value > 0).map((item) => (
                 <div key={item.label} className="text-center p-4 rounded-lg bg-muted/30">
                   <p className="text-sm text-muted-foreground mb-1">{item.label}</p>

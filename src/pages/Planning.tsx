@@ -30,15 +30,16 @@ import { usePlanningImport } from '@/context/PlanningImportContext';
 import { UncreatedDriversBanner } from '@/components/planning/UncreatedDriversBanner';
 import { PlanningDayCellEditor } from '@/components/planning/PlanningDayCellEditor';
 import type { Driver } from '@/types';
+import { t } from '@/lib/i18n';
 
 const DAY_COLUMNS = [
-  { label: 'Lundi', idx: 0 },
-  { label: 'Mardi', idx: 1 },
-  { label: 'Mercredi', idx: 2 },
-  { label: 'Jeudi', idx: 3 },
-  { label: 'Vendredi', idx: 4 },
-  { label: 'Samedi', idx: 5 },
-  { label: 'Dim. soir', idx: 6 },
+  { label: t("Lundi"), idx: 0 },
+  { label: t("Mardi"), idx: 1 },
+  { label: t("Mercredi"), idx: 2 },
+  { label: t("Jeudi"), idx: 3 },
+  { label: t("Vendredi"), idx: 4 },
+  { label: t("Samedi"), idx: 5 },
+  { label: t("Dim. soir"), idx: 6 },
 ];
 
 const ROW_HEIGHT = 56; // px per row
@@ -100,10 +101,10 @@ function VirtualizedGrid({ filteredGroups, weekDays, getDriverDisplay, getClient
       <div className="min-w-[1200px]">
         {/* Header row */}
         <div className="grid grid-cols-[140px_140px_160px_140px_repeat(7,1fr)] border-b bg-muted/50 sticky top-0 z-10">
-          <div className="p-2.5 font-medium text-xs border-r">Resp. secteur</div>
-          <div className="p-2.5 font-medium text-xs border-r">Client</div>
-          <div className="p-2.5 font-medium text-xs border-r">Ligne</div>
-          <div className="p-2.5 font-medium text-xs border-r">Titulaire</div>
+          <div className="p-2.5 font-medium text-xs border-r">{t("Resp. secteur")}</div>
+          <div className="p-2.5 font-medium text-xs border-r">{t("Client")}</div>
+          <div className="p-2.5 font-medium text-xs border-r">{t("Ligne")}</div>
+          <div className="p-2.5 font-medium text-xs border-r">{t("Titulaire")}</div>
           {DAY_COLUMNS.map((col, i) => {
             const day = weekDays[col.idx];
             const isToday = day ? isSameDay(day, new Date()) : false;
@@ -160,7 +161,7 @@ function VirtualizedGrid({ filteredGroups, weekDays, getDriverDisplay, getClient
                     </TooltipTrigger>
                     {group.missionOrder && (
                       <TooltipContent side="right" className="max-w-md text-xs whitespace-pre-line max-h-60 overflow-y-auto">
-                        <p className="font-semibold mb-1">Ordre de mission</p>
+                        <p className="font-semibold mb-1">{t("Ordre de mission")}</p>
                         {group.missionOrder}
                       </TooltipContent>
                     )}
@@ -247,7 +248,7 @@ function VirtualizedGrid({ filteredGroups, weekDays, getDriverDisplay, getClient
                             )}
                           </div>
                         ) : dayEntry ? (
-                          <span className="text-[10px] font-medium text-destructive">Sans conducteur</span>
+                          <span className="text-[10px] font-medium text-destructive">{t("Sans conducteur")}</span>
                         ) : (
                           <span className="text-[10px] text-muted-foreground/0 group-hover:text-muted-foreground">+</span>
                         )}
@@ -566,27 +567,27 @@ export default function Planning() {
       {/* Header */}
       <div className="flex items-center justify-between flex-shrink-0 flex-wrap gap-2">
         <div>
-          <h1 className="text-2xl font-bold">Planning</h1>
-          <p className="text-muted-foreground text-sm">Cliquez sur un jour pour changer le conducteur, sur le nom de la ligne pour tout modifier</p>
+          <h1 className="text-2xl font-bold">{t("Planning")}</h1>
+          <p className="text-muted-foreground text-sm">{t("Cliquez sur un jour pour changer le conducteur, sur le nom de la ligne pour tout modifier")}</p>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
           <Button variant="default" size="sm" onClick={() => setIsTourDialogOpen(true)} className="gap-1.5">
-            <Plus className="h-4 w-4" /> Ajouter une tournée
+            <Plus className="h-4 w-4" /> {t("Ajouter une tournée")}
           </Button>
           <Button variant="outline" size="sm" onClick={() => setIsImportDialogOpen(true)} className="gap-1.5">
-            <Upload className="h-4 w-4" /> Importer Excel
+            <Upload className="h-4 w-4" /> {t("Importer Excel")}
           </Button>
           <Button variant="outline" size="sm" onClick={() => setOrderOpen(true)} className="gap-1.5">
-            <Sparkles className="h-4 w-4" /> Bon de commande
+            <Sparkles className="h-4 w-4" /> {t("Bon de commande")}
           </Button>
           <Button variant="outline" size="sm" onClick={() => setLiveOpen(true)} className="gap-1.5">
-            <Radio className="h-4 w-4" /> Suivi en direct
+            <Radio className="h-4 w-4" /> {t("Suivi en direct")}
           </Button>
 
           <div className="h-6 w-px bg-border mx-1" />
 
-          <Button variant="outline" size="sm" onClick={handleToday}>Aujourd'hui</Button>
+          <Button variant="outline" size="sm" onClick={handleToday}>{t("Aujourd'hui")}</Button>
           <Button variant="outline" size="icon" onClick={handlePreviousWeek}>
             <ChevronLeft className="h-4 w-4" />
           </Button>
@@ -673,7 +674,7 @@ export default function Planning() {
         <div className="relative flex-1 max-w-md">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Rechercher une ligne, un conducteur, un ODM…"
+            placeholder={t("Rechercher une ligne, un conducteur, un ODM…")}
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') doSearch(); }}
@@ -686,7 +687,7 @@ export default function Planning() {
           )}
         </div>
         <Button variant="default" size="sm" onClick={doSearch} className="gap-1.5">
-          <Search className="h-4 w-4" /> Rechercher
+          <Search className="h-4 w-4" /> {t("Rechercher")}
         </Button>
         {hasSearched && (
           <Badge variant="secondary" className="text-xs whitespace-nowrap">
@@ -712,10 +713,10 @@ export default function Planning() {
               </p>
               <div className="flex gap-2">
                 <Button variant="outline" size="sm" onClick={() => setIsTourDialogOpen(true)}>
-                  <Plus className="h-4 w-4 mr-1" /> Ajouter
+                  <Plus className="h-4 w-4 mr-1" /> {t("Ajouter")}
                 </Button>
                 <Button variant="outline" size="sm" onClick={() => setIsImportDialogOpen(true)}>
-                  <Upload className="h-4 w-4 mr-1" /> Importer
+                  <Upload className="h-4 w-4 mr-1" /> {t("Importer")}
                 </Button>
               </div>
             </div>

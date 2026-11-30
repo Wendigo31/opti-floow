@@ -19,15 +19,16 @@ import { amountDueTTC, computeInvoiceTotals, creditableHT, formatDateFr, formatE
 import { downloadBytes } from '@/lib/facturx';
 import { invoiceFacturXBytes } from '@/lib/invoiceFacturX';
 import { downloadInvoicePdf } from '@/lib/invoicePdf';
+import { t } from '@/lib/i18n';
 
 type View = 'draft' | 'sent' | 'overdue' | 'paid' | 'cancelled' | 'credit';
 const LABEL: Record<View, { label: string; className: string }> = {
-  draft: { label: 'Brouillon', className: 'bg-muted text-muted-foreground' },
-  sent: { label: 'À encaisser', className: 'bg-sky-500/15 text-sky-700 dark:text-sky-300' },
-  overdue: { label: 'En retard', className: 'bg-destructive/15 text-destructive' },
-  paid: { label: 'Payée', className: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' },
-  cancelled: { label: 'Annulée', className: 'bg-muted text-muted-foreground line-through' },
-  credit: { label: 'Avoir', className: 'bg-amber-500/15 text-amber-700 dark:text-amber-300' },
+  draft: { label: t("Brouillon"), className: 'bg-muted text-muted-foreground' },
+  sent: { label: t("À encaisser"), className: 'bg-sky-500/15 text-sky-700 dark:text-sky-300' },
+  overdue: { label: t("En retard"), className: 'bg-destructive/15 text-destructive' },
+  paid: { label: t("Payée"), className: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' },
+  cancelled: { label: t("Annulée"), className: 'bg-muted text-muted-foreground line-through' },
+  credit: { label: t("Avoir"), className: 'bg-amber-500/15 text-amber-700 dark:text-amber-300' },
 };
 const today = () => new Date().toISOString().slice(0, 10);
 const viewOf = (i: FlowInvoice): View =>
@@ -132,12 +133,12 @@ export default function Invoices() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">Factures</h1>
-          <p className="text-sm text-muted-foreground">Facture mensuelle par donneur d'ordre, à partir des tournées réalisées</p>
+          <h1 className="text-2xl font-bold">{t("Factures")}</h1>
+          <p className="text-sm text-muted-foreground">{t("Facture mensuelle par donneur d'ordre, à partir des tournées réalisées")}</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" className="gap-2" onClick={() => setFecOpen(true)}><FileDown className="h-4 w-4" /> Export comptable (FEC)</Button>
-          <Button className="gap-2" onClick={() => { setEditing(null); setFormOpen(true); }}><Plus className="h-4 w-4" /> Nouvelle facture</Button>
+          <Button variant="outline" className="gap-2" onClick={() => setFecOpen(true)}><FileDown className="h-4 w-4" /> {t("Export comptable (FEC)")}</Button>
+          <Button className="gap-2" onClick={() => { setEditing(null); setFormOpen(true); }}><Plus className="h-4 w-4" /> {t("Nouvelle facture")}</Button>
         </div>
       </div>
 
@@ -150,9 +151,9 @@ export default function Invoices() {
 
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList>
-          <TabsTrigger value="invoices">Factures</TabsTrigger>
-          <TabsTrigger value="statements">Relevés à valider</TabsTrigger>
-          <TabsTrigger value="issuer">Ma société</TabsTrigger>
+          <TabsTrigger value="invoices">{t("Factures")}</TabsTrigger>
+          <TabsTrigger value="statements">{t("Relevés à valider")}</TabsTrigger>
+          <TabsTrigger value="issuer">{t("Ma société")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="statements">
@@ -166,11 +167,11 @@ export default function Invoices() {
 
         <TabsContent value="invoices" className="space-y-3">
           <div className="flex flex-col gap-2 sm:flex-row">
-            <Input placeholder="Rechercher un numéro ou un client…" value={search} onChange={(e) => setSearch(e.target.value)} className="sm:max-w-sm" />
+            <Input placeholder={t("Rechercher un numéro ou un client…")} value={search} onChange={(e) => setSearch(e.target.value)} className="sm:max-w-sm" />
             <Select value={filter} onValueChange={(v) => setFilter(v as typeof filter)}>
-              <SelectTrigger className="sm:w-48" aria-label="Filtrer par statut"><SelectValue /></SelectTrigger>
+              <SelectTrigger className="sm:w-48" aria-label={t("Filtrer par statut")}><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">Toutes</SelectItem>
+                <SelectItem value="all">{t("Toutes")}</SelectItem>
                 {(Object.keys(LABEL) as View[]).map((v) => <SelectItem key={v} value={v}>{LABEL[v].label}</SelectItem>)}
               </SelectContent>
             </Select>
@@ -181,34 +182,34 @@ export default function Invoices() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>N°</TableHead>
-                    <TableHead>Client</TableHead>
-                    <TableHead className="hidden md:table-cell">Période</TableHead>
-                    <TableHead className="hidden sm:table-cell">Échéance</TableHead>
-                    <TableHead className="text-right">TTC</TableHead>
-                    <TableHead>Statut</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
+                    <TableHead>{t("Client")}</TableHead>
+                    <TableHead className="hidden md:table-cell">{t("Période")}</TableHead>
+                    <TableHead className="hidden sm:table-cell">{t("Échéance")}</TableHead>
+                    <TableHead className="text-right">{t("TTC")}</TableHead>
+                    <TableHead>{t("Statut")}</TableHead>
+                    <TableHead className="text-right">{t("Actions")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {inv.loading ? (
-                    <TableRow><TableCell colSpan={7} className="py-10 text-center text-muted-foreground">Chargement…</TableCell></TableRow>
+                    <TableRow><TableCell colSpan={7} className="py-10 text-center text-muted-foreground">{t("Chargement…")}</TableCell></TableRow>
                   ) : !rows.length ? (
                     <TableRow><TableCell colSpan={7} className="py-10 text-center text-muted-foreground">{inv.error ? inv.error.message : 'Aucune facture. Créez la facture du mois d\'un client à partir de ses tournées.'}</TableCell></TableRow>
                   ) : rows.map((i) => {
                     const v = viewOf(i);
-                    const t = computeInvoiceTotals(i.lines, i.taxRate);
+                    const tot = computeInvoiceTotals(i.lines, i.taxRate);
                     const credited = inv.invoices.some((c) => c.creditOf?.id === i.id);
                     return (
                       <TableRow key={i.id}>
                         <TableCell className="font-mono text-xs">
-                          {i.number || <span className="font-sans text-muted-foreground">Brouillon</span>}
+                          {i.number || <span className="font-sans text-muted-foreground">{t("Brouillon")}</span>}
                           {i.creditOf && <span className="block font-sans text-[11px] text-muted-foreground">sur {i.creditOf.number}</span>}
                         </TableCell>
                         <TableCell className="font-medium">{i.clientName || '—'}</TableCell>
                         <TableCell className="hidden md:table-cell text-muted-foreground">{i.periodStart ? `${formatDateFr(i.periodStart)} – ${formatDateFr(i.periodEnd)}` : '—'}</TableCell>
                         <TableCell className="hidden sm:table-cell">{i.status === 'draft' ? '—' : formatDateFr(i.dueDate)}</TableCell>
                         <TableCell className={`text-right font-semibold ${v === 'cancelled' ? 'text-muted-foreground line-through' : ''}`}>
-                          {formatEuro(t.total)}
+                          {formatEuro(tot.total)}
                           {credited && v !== 'cancelled' && <span className="block text-[11px] font-normal text-muted-foreground">reste {formatEuro(amountDueTTC(i, inv.invoices))}</span>}
                         </TableCell>
                         <TableCell>
@@ -219,22 +220,22 @@ export default function Invoices() {
                           <div className="flex justify-end gap-0.5">
                             {i.status === 'draft' ? (
                               <>
-                                <Button size="icon" variant="ghost" title="Modifier" aria-label="Modifier le brouillon" onClick={() => { setEditing(i); setFormOpen(true); }}><Pencil className="h-4 w-4" /></Button>
-                                <Button size="sm" variant="ghost" className="gap-1" onClick={() => ensureIssuer() && void run(() => inv.issue(i.id), 'Facture émise et numérotée')}><Stamp className="h-4 w-4" /> Émettre</Button>
-                                <Button size="icon" variant="ghost" title="Supprimer" aria-label="Supprimer le brouillon" onClick={() => window.confirm('Supprimer ce brouillon ?') && void run(() => inv.deleteDraft(i.id), 'Brouillon supprimé')}><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                                <Button size="icon" variant="ghost" title={t("Modifier")} aria-label={t("Modifier le brouillon")} onClick={() => { setEditing(i); setFormOpen(true); }}><Pencil className="h-4 w-4" /></Button>
+                                <Button size="sm" variant="ghost" className="gap-1" onClick={() => ensureIssuer() && void run(() => inv.issue(i.id), 'Facture émise et numérotée')}><Stamp className="h-4 w-4" /> {t("Émettre")}</Button>
+                                <Button size="icon" variant="ghost" title={t("Supprimer")} aria-label={t("Supprimer le brouillon")} onClick={() => window.confirm('Supprimer ce brouillon ?') && void run(() => inv.deleteDraft(i.id), 'Brouillon supprimé')}><Trash2 className="h-4 w-4 text-destructive" /></Button>
                               </>
                             ) : (
                               <>
-                                <Button size="icon" variant="ghost" title="PDF (Factur-X)" aria-label={`PDF de ${i.number}`} onClick={() => void pdf(i)}><Download className="h-4 w-4" /></Button>
-                                <Button size="icon" variant="ghost" title="Envoyer par e-mail" aria-label={`Envoyer ${i.number}`} onClick={() => void mail(i, 'invoice')}><Mail className="h-4 w-4" /></Button>
+                                <Button size="icon" variant="ghost" title={t("PDF (Factur-X)")} aria-label={`PDF de ${i.number}`} onClick={() => void pdf(i)}><Download className="h-4 w-4" /></Button>
+                                <Button size="icon" variant="ghost" title={t("Envoyer par e-mail")} aria-label={`Envoyer ${i.number}`} onClick={() => void mail(i, 'invoice')}><Mail className="h-4 w-4" /></Button>
                                 {(v === 'sent' || v === 'overdue') && (
                                   <>
-                                    <Button size="icon" variant="ghost" title="Relancer" aria-label={`Relancer ${i.number}`} onClick={() => void mail(i, 'reminder')}><BellRing className={`h-4 w-4 ${v === 'overdue' ? 'text-destructive' : ''}`} /></Button>
-                                    <Button size="sm" variant="ghost" className="gap-1 text-emerald-600" onClick={() => void run(() => inv.setStatus(i.id, 'paid'), 'Facture marquée payée')}><CheckCircle className="h-4 w-4" /> Payée</Button>
+                                    <Button size="icon" variant="ghost" title={t("Relancer")} aria-label={`Relancer ${i.number}`} onClick={() => void mail(i, 'reminder')}><BellRing className={`h-4 w-4 ${v === 'overdue' ? 'text-destructive' : ''}`} /></Button>
+                                    <Button size="sm" variant="ghost" className="gap-1 text-emerald-600" onClick={() => void run(() => inv.setStatus(i.id, 'paid'), 'Facture marquée payée')}><CheckCircle className="h-4 w-4" /> {t("Payée")}</Button>
                                   </>
                                 )}
                                 {i.kind === 'invoice' && i.status !== 'cancelled' && (
-                                  <Button size="icon" variant="ghost" title="Créer un avoir" aria-label={`Créer un avoir sur ${i.number}`} onClick={() => setCreditFor(i)}><FileMinus className="h-4 w-4 text-amber-600" /></Button>
+                                  <Button size="icon" variant="ghost" title={t("Créer un avoir")} aria-label={`Créer un avoir sur ${i.number}`} onClick={() => setCreditFor(i)}><FileMinus className="h-4 w-4 text-amber-600" /></Button>
                                 )}
                               </>
                             )}
@@ -247,7 +248,7 @@ export default function Invoices() {
               </Table>
             </CardContent>
           </Card>
-          <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><Send className="h-3.5 w-3.5" /> « Envoyer » télécharge le PDF Factur-X et ouvre votre messagerie : joignez-le au message.</p>
+          <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><Send className="h-3.5 w-3.5" /> {t("« Envoyer » télécharge le PDF Factur-X et ouvre votre messagerie : joignez-le au message.")}</p>
         </TabsContent>
       </Tabs>
 

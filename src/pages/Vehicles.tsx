@@ -83,6 +83,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { BulkActionsBar } from '@/components/shared/BulkActionsBar';
 import { VehicleForm, type VehicleFormTab } from '@/components/vehicles/VehicleForm';
 import { VehicleCard } from '@/components/vehicles/VehicleCard';
+import { t } from '@/lib/i18n';
 
 // Lazy load VehicleReports
 const VehicleReportsContent = lazy(() => import('./VehicleReports'));
@@ -99,12 +100,12 @@ function LockedFeatureOverlay({ featureName, onUpgrade }: { featureName: string;
           <div>
             <p className="font-medium text-foreground">{featureName}</p>
             <p className="text-sm text-muted-foreground">
-              Disponible avec l'add-on Gestion flotte avancée
+              {t("Disponible avec l'add-on Gestion flotte avancée")}
             </p>
           </div>
           <Button variant="outline" size="sm" onClick={onUpgrade} className="gap-2">
             <Sparkles className="w-4 h-4" />
-            Débloquer cette fonctionnalité
+            {t("Débloquer cette fonctionnalité")}
           </Button>
         </div>
       </div>
@@ -1171,10 +1172,10 @@ export default function Vehicles() {
         <div>
           <h1 className="text-3xl font-bold text-foreground flex items-center gap-3">
             <Truck className="w-8 h-8 text-primary" />
-            Gestion de la flotte
+            {t("Gestion de la flotte")}
           </h1>
           <p className="text-muted-foreground mt-1">
-            Gérez véhicules, remorques et analysez leur rentabilité
+            {t("Gérez véhicules, remorques et analysez leur rentabilité")}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -1184,7 +1185,7 @@ export default function Vehicles() {
             disabled={vehicles.length === 0 && trailers.length === 0}
           >
             <TrendingDown className="w-4 h-4 mr-2" />
-            Sync amortissements
+            {t("Sync amortissements")}
           </Button>
           <DepreciationReport vehicles={vehicles} trailers={trailers} />
         </div>
@@ -1203,7 +1204,7 @@ export default function Vehicles() {
           </TabsTrigger>
           <TabsTrigger value="reports" className="gap-2">
             <FileBarChart className="w-4 h-4" />
-            Rapports
+            {t("Rapports")}
           </TabsTrigger>
         </TabsList>
 
@@ -1225,7 +1226,7 @@ export default function Vehicles() {
                 <CardContent className="p-4">
                   <div className="flex items-center gap-2 mb-1">
                     <Gauge className="w-4 h-4 text-primary" />
-                    <span className="text-xs text-muted-foreground">Kilométrage total</span>
+                    <span className="text-xs text-muted-foreground">{t("Kilométrage total")}</span>
                   </div>
                   <p className="text-xl font-bold text-foreground">{formatNumber(vehicleStats.totalKm)} km</p>
                 </CardContent>
@@ -1234,7 +1235,7 @@ export default function Vehicles() {
                 <CardContent className="p-4">
                   <div className="flex items-center gap-2 mb-1">
                     <CircleDollarSign className="w-4 h-4 text-success" />
-                    <span className="text-xs text-muted-foreground">Coût moyen/km</span>
+                    <span className="text-xs text-muted-foreground">{t("Coût moyen/km")}</span>
                   </div>
                   <p className="text-xl font-bold text-foreground">{formatCostPerKm(vehicleStats.avgCostPerKm)}</p>
                 </CardContent>
@@ -1243,7 +1244,7 @@ export default function Vehicles() {
                 <CardContent className="p-4">
                   <div className="flex items-center gap-2 mb-1">
                     <Wrench className={cn("w-4 h-4", vehicleStats.maintenanceAlerts > 0 ? "text-warning" : "text-muted-foreground")} />
-                    <span className="text-xs text-muted-foreground">Alertes entretien</span>
+                    <span className="text-xs text-muted-foreground">{t("Alertes entretien")}</span>
                   </div>
                   <p className={cn("text-xl font-bold", vehicleStats.maintenanceAlerts > 0 ? "text-warning" : "text-foreground")}>
                     {vehicleStats.maintenanceAlerts}
@@ -1254,7 +1255,7 @@ export default function Vehicles() {
                 <CardContent className="p-4">
                   <div className="flex items-center gap-2 mb-1">
                     <Truck className="w-4 h-4 text-primary" />
-                    <span className="text-xs text-muted-foreground">Répartition</span>
+                    <span className="text-xs text-muted-foreground">{t("Répartition")}</span>
                   </div>
                   <div className="flex flex-wrap gap-1">
                     {vehicleStats.typeBreakdown.map(t => (
@@ -1273,7 +1274,7 @@ export default function Vehicles() {
             <div className="relative flex-1 min-w-[220px]">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input
-                placeholder="Rechercher par plaque, nom, marque..."
+                placeholder={t("Rechercher par plaque, nom, marque...")}
                 value={vehicleSearch}
                 onChange={(e) => setVehicleSearch(e.target.value)}
                 className="pl-10"
@@ -1288,10 +1289,10 @@ export default function Vehicles() {
             <Select value={vehicleTypeFilter} onValueChange={setVehicleTypeFilter}>
               <SelectTrigger className="w-[160px]">
                 <Filter className="w-4 h-4 mr-2" />
-                <SelectValue placeholder="Type" />
+                <SelectValue placeholder={t("Type")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">Tous les types</SelectItem>
+                <SelectItem value="all">{t("Tous les types")}</SelectItem>
                 {vehicleTypes.map(type => (
                   <SelectItem key={type.value} value={type.value}>{type.label}</SelectItem>
                 ))}
@@ -1317,19 +1318,19 @@ export default function Vehicles() {
                 </Button>
               </div>
               <FeatureGate feature="btn_export_excel" showLockedIndicator={false}>
-                <Button variant="outline" onClick={downloadFleetTemplate} title="Télécharger le modèle Excel">
+                <Button variant="outline" onClick={downloadFleetTemplate} title={t("Télécharger le modèle Excel")}>
                   <Download className="w-4 h-4" />
                 </Button>
               </FeatureGate>
               <FeatureGate feature="btn_export_excel" showLockedIndicator={false}>
-                <Button variant="outline" onClick={() => fileInputRef.current?.click()} title="Importer depuis Excel">
+                <Button variant="outline" onClick={() => fileInputRef.current?.click()} title={t("Importer depuis Excel")}>
                   <Upload className="w-4 h-4 mr-2" />
-                  Import
+                  {t("Import")}
                 </Button>
               </FeatureGate>
               <Button onClick={handleAdd} disabled={isAdding}>
                 <Plus className="w-4 h-4 mr-2" />
-                Ajouter
+                {t("Ajouter")}
               </Button>
             </div>
           </div>
@@ -1376,14 +1377,14 @@ export default function Vehicles() {
                           onCheckedChange={toggleAllVehicles}
                         />
                       </TableHead>
-                      <TableHead>Nom</TableHead>
-                      <TableHead>Immatriculation</TableHead>
-                      <TableHead>Type</TableHead>
-                      <TableHead>Marque / Modèle</TableHead>
-                      <TableHead className="text-right">Kilométrage</TableHead>
-                      <TableHead className="text-right">Conso.</TableHead>
-                      <TableHead className="text-right">Coût/km</TableHead>
-                      <TableHead className="w-28">Actions</TableHead>
+                      <TableHead>{t("Nom")}</TableHead>
+                      <TableHead>{t("Immatriculation")}</TableHead>
+                      <TableHead>{t("Type")}</TableHead>
+                      <TableHead>{t("Marque / Modèle")}</TableHead>
+                      <TableHead className="text-right">{t("Kilométrage")}</TableHead>
+                      <TableHead className="text-right">{t("Conso.")}</TableHead>
+                      <TableHead className="text-right">{t("Coût/km")}</TableHead>
+                      <TableHead className="w-28">{t("Actions")}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -1486,31 +1487,31 @@ export default function Vehicles() {
           ) : vehicles.length > 0 ? (
             <div className="glass-card p-8 text-center">
               <Search className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
-              <h3 className="font-medium text-foreground mb-1">Aucun résultat</h3>
+              <h3 className="font-medium text-foreground mb-1">{t("Aucun résultat")}</h3>
               <p className="text-sm text-muted-foreground">
-                Aucun véhicule ne correspond aux critères de recherche
+                {t("Aucun véhicule ne correspond aux critères de recherche")}
               </p>
               {(vehicleSearch || vehicleTypeFilter !== 'all') && (
                 <Button variant="link" onClick={() => { setVehicleSearch(''); setVehicleTypeFilter('all'); }}>
-                  Réinitialiser les filtres
+                  {t("Réinitialiser les filtres")}
                 </Button>
               )}
             </div>
           ) : !isAdding && (
             <div className="glass-card p-12 text-center">
               <Truck className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-foreground mb-2">Aucun véhicule</h3>
+              <h3 className="text-lg font-medium text-foreground mb-2">{t("Aucun véhicule")}</h3>
               <p className="text-muted-foreground mb-4">
-                Commencez par ajouter un véhicule ou importez depuis Excel.
+                {t("Commencez par ajouter un véhicule ou importez depuis Excel.")}
               </p>
               <div className="flex justify-center gap-2">
                 <Button variant="outline" onClick={() => fileInputRef.current?.click()}>
                   <Upload className="w-4 h-4 mr-2" />
-                  Importer Excel
+                  {t("Importer Excel")}
                 </Button>
                 <Button onClick={handleAdd}>
                   <Plus className="w-4 h-4 mr-2" />
-                  Ajouter un véhicule
+                  {t("Ajouter un véhicule")}
                 </Button>
               </div>
             </div>
@@ -1526,7 +1527,7 @@ export default function Vehicles() {
                 <CardContent className="p-4">
                   <div className="flex items-center gap-2 mb-1">
                     <Gauge className="w-4 h-4 text-primary" />
-                    <span className="text-xs text-muted-foreground">Kilométrage total</span>
+                    <span className="text-xs text-muted-foreground">{t("Kilométrage total")}</span>
                   </div>
                   <p className="text-xl font-bold text-foreground">{formatNumber(trailerStats.totalKm)} km</p>
                 </CardContent>
@@ -1535,7 +1536,7 @@ export default function Vehicles() {
                 <CardContent className="p-4">
                   <div className="flex items-center gap-2 mb-1">
                     <CircleDollarSign className="w-4 h-4 text-success" />
-                    <span className="text-xs text-muted-foreground">Coût moyen/km</span>
+                    <span className="text-xs text-muted-foreground">{t("Coût moyen/km")}</span>
                   </div>
                   <p className="text-xl font-bold text-foreground">{formatCostPerKm(trailerStats.avgCostPerKm)}</p>
                 </CardContent>
@@ -1544,7 +1545,7 @@ export default function Vehicles() {
                 <CardContent className="p-4">
                   <div className="flex items-center gap-2 mb-1">
                     <Wrench className={cn("w-4 h-4", trailerStats.maintenanceAlerts > 0 ? "text-warning" : "text-muted-foreground")} />
-                    <span className="text-xs text-muted-foreground">Alertes entretien</span>
+                    <span className="text-xs text-muted-foreground">{t("Alertes entretien")}</span>
                   </div>
                   <p className={cn("text-xl font-bold", trailerStats.maintenanceAlerts > 0 ? "text-warning" : "text-foreground")}>
                     {trailerStats.maintenanceAlerts}
@@ -1559,7 +1560,7 @@ export default function Vehicles() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input
-                placeholder="Rechercher par plaque, nom, marque..."
+                placeholder={t("Rechercher par plaque, nom, marque...")}
                 value={trailerSearch}
                 onChange={(e) => setTrailerSearch(e.target.value)}
                 className="pl-10"
@@ -1576,7 +1577,7 @@ export default function Vehicles() {
               setTrailerDialogOpen(true);
             }}>
               <Plus className="w-4 h-4 mr-2" />
-              Ajouter une remorque
+              {t("Ajouter une remorque")}
             </Button>
           </div>
 
@@ -1632,19 +1633,19 @@ export default function Vehicles() {
                   <CardContent className="pt-0">
                     <div className="grid grid-cols-2 gap-2 text-sm">
                       <div>
-                        <span className="text-muted-foreground">Dimensions</span>
+                        <span className="text-muted-foreground">{t("Dimensions")}</span>
                         <p className="font-medium">{trailer.length}m × {trailer.width}m</p>
                       </div>
                       <div>
-                        <span className="text-muted-foreground">Charge utile</span>
+                        <span className="text-muted-foreground">{t("Charge utile")}</span>
                         <p className="font-medium">{(trailer.payload / 1000).toFixed(1)} T</p>
                       </div>
                       <div>
-                        <span className="text-muted-foreground">Volume</span>
+                        <span className="text-muted-foreground">{t("Volume")}</span>
                         <p className="font-medium">{trailer.volume} m³</p>
                       </div>
                       <div>
-                        <span className="text-muted-foreground">Kilométrage</span>
+                        <span className="text-muted-foreground">{t("Kilométrage")}</span>
                         <p className="font-medium">{formatNumber(trailer.currentKm)} km</p>
                       </div>
                     </div>
@@ -1660,7 +1661,7 @@ export default function Vehicles() {
           ) : trailers.length > 0 ? (
             <div className="glass-card p-8 text-center">
               <Search className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
-              <h3 className="font-medium text-foreground mb-1">Aucun résultat</h3>
+              <h3 className="font-medium text-foreground mb-1">{t("Aucun résultat")}</h3>
               <p className="text-sm text-muted-foreground">
                 Aucune remorque ne correspond à "{trailerSearch}"
               </p>
@@ -1668,13 +1669,13 @@ export default function Vehicles() {
           ) : (
             <div className="glass-card p-12 text-center">
               <Container className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-foreground mb-2">Aucune remorque</h3>
+              <h3 className="text-lg font-medium text-foreground mb-2">{t("Aucune remorque")}</h3>
               <p className="text-muted-foreground mb-4">
-                Commencez par ajouter une remorque pour gérer votre flotte.
+                {t("Commencez par ajouter une remorque pour gérer votre flotte.")}
               </p>
               <Button variant="outline" onClick={() => setTrailerDialogOpen(true)}>
                 <Plus className="w-4 h-4 mr-2" />
-                Ajouter une remorque
+                {t("Ajouter une remorque")}
               </Button>
             </div>
           )}
@@ -1685,7 +1686,7 @@ export default function Vehicles() {
           <Suspense fallback={
             <div className="glass-card p-12 text-center">
               <div className="animate-spin w-8 h-8 border-2 border-primary border-t-transparent rounded-full mx-auto mb-4" />
-              <p className="text-muted-foreground">Chargement des rapports...</p>
+              <p className="text-muted-foreground">{t("Chargement des rapports...")}</p>
             </div>
           }>
             <VehicleReportsContent />

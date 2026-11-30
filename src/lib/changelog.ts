@@ -12,6 +12,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.19.0",
+    date: "2026-11-30",
+    title: "Langues : grands écrans",
+    changes: [
+      "Anglais, espagnol et italien : planning, tournées, clients, factures, véhicules et tableau de bord traduits",
+    ],
+  },
+  {
     version: "2.18.0",
     date: "2026-11-30",
     title: "Premières langues",

@@ -31,6 +31,7 @@ import { useLicenseContext } from '@/context/LicenseContext';
 import { useRateCards } from '@/hooks/useRateCards';
 import { RateCardDialog } from '@/components/pricing/RateCardDialog';
 import { useTeam } from '@/hooks/useTeam';
+import { t } from '@/lib/i18n';
 
 export default function Clients() {
   // Grilles tarifaires : modifiables par la Direction et la Comptabilité seulement.
@@ -70,7 +71,7 @@ export default function Clients() {
 
     if (editingClient) {
       await updateClient(editingClient.id, formData);
-      toast({ title: "Client mis à jour" });
+      toast({ title: t("Client mis à jour") });
     } else {
       await createClient({
         name: formData.name,
@@ -259,23 +260,23 @@ export default function Clients() {
     <div className="space-y-6 animate-fade-in">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Gestion des clients</h1>
-          <p className="text-muted-foreground">Gérez votre portefeuille clients</p>
+          <h1 className="text-3xl font-bold text-foreground">{t("Gestion des clients")}</h1>
+          <p className="text-muted-foreground">{t("Gérez votre portefeuille clients")}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" onClick={() => setImportOpen(true)}>
             <FileSpreadsheet className="w-4 h-4 mr-2" />
-            Importer Excel
+            {t("Importer Excel")}
           </Button>
           <Button variant="outline" onClick={() => setSharedTractionsOpen(true)}>
             <Link2 className="w-4 h-4 mr-2" />
-            Relais multi-clients
+            {t("Relais multi-clients")}
           </Button>
           <Dialog open={dialogOpen} onOpenChange={(open) => { setDialogOpen(open); if (!open) resetForm(); }}>
             <DialogTrigger asChild>
               <Button className="btn-primary">
                 <Plus className="w-4 h-4 mr-2" />
-                Nouveau client
+                {t("Nouveau client")}
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-lg">
@@ -286,44 +287,44 @@ export default function Clients() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>Nom *</Label>
+                    <Label>{t("Nom *")}</Label>
                     <Input value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} required />
                   </div>
                   <div className="space-y-2">
-                    <Label>Société</Label>
+                    <Label>{t("Société")}</Label>
                     <Input value={formData.company} onChange={e => setFormData({...formData, company: e.target.value})} />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>Email</Label>
+                    <Label>{t("Email")}</Label>
                     <Input type="email" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} />
                   </div>
                   <div className="space-y-2">
-                    <Label>Téléphone</Label>
+                    <Label>{t("Téléphone")}</Label>
                     <Input value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label>Adresse</Label>
+                  <Label>{t("Adresse")}</Label>
                   <Input value={formData.address} onChange={e => setFormData({...formData, address: e.target.value})} />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>Ville</Label>
+                    <Label>{t("Ville")}</Label>
                     <Input value={formData.city} onChange={e => setFormData({...formData, city: e.target.value})} />
                   </div>
                   <div className="space-y-2">
-                    <Label>Code postal</Label>
+                    <Label>{t("Code postal")}</Label>
                     <Input value={formData.postal_code} onChange={e => setFormData({...formData, postal_code: e.target.value})} />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label>SIRET</Label>
+                  <Label>{t("SIRET")}</Label>
                   <Input value={formData.siret} onChange={e => setFormData({...formData, siret: e.target.value})} />
                 </div>
                 <div className="space-y-2">
-                  <Label>Notes</Label>
+                  <Label>{t("Notes")}</Label>
                   <Textarea value={formData.notes} onChange={e => setFormData({...formData, notes: e.target.value})} />
                 </div>
                 <Button type="submit" className="w-full btn-primary">
@@ -339,15 +340,15 @@ export default function Clients() {
         <TabsList className="grid w-full max-w-lg grid-cols-3">
           <TabsTrigger value="clients" className="flex items-center gap-2">
             <Users className="w-4 h-4" />
-            Répertoire
+            {t("Répertoire")}
           </TabsTrigger>
           <TabsTrigger value="dashboard" className="flex items-center gap-2">
             <BarChart3 className="w-4 h-4" />
-            Statistiques
+            {t("Statistiques")}
           </TabsTrigger>
           <TabsTrigger value="analysis" className="flex items-center gap-2">
             <Target className="w-4 h-4" />
-            Rentabilité
+            {t("Rentabilité")}
           </TabsTrigger>
         </TabsList>
 
@@ -369,7 +370,7 @@ export default function Clients() {
                 onClick={() => { setSearchMode('clients'); setSearchTerm(''); }}
               >
                 <Users className="w-4 h-4 mr-1" />
-                Clients
+                {t("Clients")}
               </Button>
               <Button
                 variant={searchMode === 'tours' ? 'default' : 'outline'}
@@ -377,7 +378,7 @@ export default function Clients() {
                 onClick={() => { setSearchMode('tours'); setSearchTerm(''); }}
               >
                 <Route className="w-4 h-4 mr-1" />
-                Tournées
+                {t("Tournées")}
               </Button>
               <div className="h-8 w-px bg-border mx-1" />
               <Button variant={viewMode === 'grid' ? 'default' : 'outline'} size="icon" className="h-8 w-8" onClick={() => setViewMode('grid')}>
@@ -427,12 +428,12 @@ export default function Clients() {
                         </div>
                         <Button variant="outline" size="sm" onClick={() => { setDetailClient(client!); setDetailOpen(true); }}>
                           <Eye className="w-4 h-4 mr-1" />
-                          Voir fiche
+                          {t("Voir fiche")}
                         </Button>
                       </div>
                     </CardHeader>
                     <CardContent className="space-y-2">
-                      <p className="text-xs font-medium text-muted-foreground">Tournées correspondantes:</p>
+                      <p className="text-xs font-medium text-muted-foreground">{t("Tournées correspondantes:")}</p>
                       {matchingReports.map(report => (
                         <div key={report.id} className="p-2 bg-muted/30 rounded-md text-sm">
                           <p className="font-medium">{report.title}</p>
@@ -480,12 +481,12 @@ export default function Clients() {
                           }}
                         />
                       </TableHead>
-                      <TableHead>Nom</TableHead>
-                      <TableHead>Société</TableHead>
-                      <TableHead>Email</TableHead>
-                      <TableHead>Téléphone</TableHead>
-                      <TableHead>Ville</TableHead>
-                      <TableHead className="text-right">Actions</TableHead>
+                      <TableHead>{t("Nom")}</TableHead>
+                      <TableHead>{t("Société")}</TableHead>
+                      <TableHead>{t("Email")}</TableHead>
+                      <TableHead>{t("Téléphone")}</TableHead>
+                      <TableHead>{t("Ville")}</TableHead>
+                      <TableHead className="text-right">{t("Actions")}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -511,7 +512,7 @@ export default function Clients() {
                             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => { setDetailClient(client); setDetailOpen(true); }}>
                               <Eye className="w-4 h-4" />
                             </Button>
-                            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setPricingClient(client)} title="Grille tarifaire" aria-label={`Grille tarifaire de ${client.name}`}>
+                            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setPricingClient(client)} title={t("Grille tarifaire")} aria-label={`Grille tarifaire de ${client.name}`}>
                               <Tags className={`w-4 h-4 ${rateCards.cards.get(client.id) ? 'text-primary' : ''}`} />
                             </Button>
                             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEdit(client)}>
@@ -527,8 +528,7 @@ export default function Clients() {
                   </TableBody>
                 </Table>
               </Card>
-            ) : (
-              /* GRID VIEW */
+            ) : ( /* GRID VIEW */
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {filteredClients.map(client => {
                 const clientAddresses = getClientAddressesLocal(client.id);
@@ -556,7 +556,7 @@ export default function Clients() {
                           <Button variant="ghost" size="icon" onClick={() => { setDetailClient(client); setDetailOpen(true); }}>
                             <Eye className="w-4 h-4" />
                           </Button>
-                          <Button variant="ghost" size="icon" onClick={() => setPricingClient(client)} title="Grille tarifaire" aria-label={`Grille tarifaire de ${client.name}`}>
+                          <Button variant="ghost" size="icon" onClick={() => setPricingClient(client)} title={t("Grille tarifaire")} aria-label={`Grille tarifaire de ${client.name}`}>
                             <Tags className={`w-4 h-4 ${rateCards.cards.get(client.id) ? 'text-primary' : ''}`} />
                           </Button>
                           <Button variant="ghost" size="icon" onClick={() => openEdit(client)}>
@@ -586,7 +586,7 @@ export default function Clients() {
                       )}
                       {clientAddresses.length > 0 && (
                         <div className="pt-2 border-t border-border mt-2">
-                          <p className="text-xs font-medium text-foreground mb-1">Adresses fréquentes:</p>
+                          <p className="text-xs font-medium text-foreground mb-1">{t("Adresses fréquentes:")}</p>
                           {clientAddresses.slice(0, 3).map(addr => (
                             <p key={addr.id} className="text-xs text-muted-foreground truncate">
                               • {addr.label}: {addr.address}
