@@ -1932,4 +1932,12 @@ export const it: Record<string, string> = {
   "🛣️ 100% Autoroute (rapide, péages)": "🛣️ 100% autostrada (veloce, pedaggi)",
   "🛤️ 100% Nationale / Départementale (sans péage)": "🛤️ 100% statale / provinciale (senza pedaggio)",
   "Retour à la page précédente": "Torna alla pagina precedente",
+  "Bon de palettes": "Bolla pallet",
+  "Le bon s'imprime en deux exemplaires, à signer à la main par le conducteur et le client. L'échange est enregistré dans le compte palettes.": "La bolla si stampa in due copie, da firmare a mano dall'autista e dal cliente. Lo scambio viene registrato nel conto pallet.",
+  "Enregistrer et imprimer": "Salva e stampa",
+  "Remises": "Consegnati",
+  "Reprises": "Ritirati",
+  "Observations (facultatif)": "Osservazioni (facoltativo)",
+  "Palettes abîmées, refus, réserves…": "Pallet danneggiati, rifiuti, riserve…",
+  "Réimprimer le bon": "Ristampa la bolla",
 };

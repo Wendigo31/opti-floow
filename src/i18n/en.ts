@@ -1932,4 +1932,12 @@ export const en: Record<string, string> = {
   "🛣️ 100% Autoroute (rapide, péages)": "🛣️ 100% Motorway (fast, tolls)",
   "🛤️ 100% Nationale / Départementale (sans péage)": "🛤️ 100% Main / Local road (no tolls)",
   "Retour à la page précédente": "Back to the previous page",
+  "Bon de palettes": "Pallet note",
+  "Le bon s'imprime en deux exemplaires, à signer à la main par le conducteur et le client. L'échange est enregistré dans le compte palettes.": "The note prints in two copies, to be signed by hand by the driver and the customer. The exchange is recorded in the pallet account.",
+  "Enregistrer et imprimer": "Save and print",
+  "Remises": "Delivered",
+  "Reprises": "Taken back",
+  "Observations (facultatif)": "Remarks (optional)",
+  "Palettes abîmées, refus, réserves…": "Damaged pallets, refusals, reservations…",
+  "Réimprimer le bon": "Reprint the note",
 };

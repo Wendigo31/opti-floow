@@ -1,6 +1,6 @@
 import { clientLabel } from '@/lib/clientLabel';
 import { useMemo, useState } from 'react';
-import { Boxes, Download, Plus, Smartphone, Trash2, Warehouse, Send } from 'lucide-react';
+import { Boxes, Download, Plus, Smartphone, Trash2, Warehouse, Send, FileText, Printer } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
 import * as XLSX from 'xlsx';
@@ -11,6 +11,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { usePallets, usePalletStock } from '@/hooks/usePallets';
 import { PalletMovementDialog } from '@/components/pallets/PalletMovementDialog';
+import { PalletNoteDialog } from '@/components/pallets/PalletNoteDialog';
+import { openPalletNotePdf, parseNoteText } from '@/lib/palletNotePdf';
 import { PALLET_TYPES, balanceText, palletBalances } from '@/lib/pallets';
 import { t } from '@/lib/i18n';
 
@@ -21,13 +23,19 @@ const fr = (d?: string | null) => (d ? new Date(`${d.slice(0, 10)}T00:00:00`).to
  * Palettes échangées avec les clients : soldes, historique, saisie et export Excel.
  * Même écran dans les 3 logiciels. Fichier partagé (bridge/shared/pallets).
  */
-export function PalletsPanel({ licenseId, clients }: { licenseId: string | null | undefined; clients: { id: string; name: string }[] }) {
+export function PalletsPanel({ licenseId, clients, company = {} }: {
+  licenseId: string | null | undefined;
+  clients: { id: string; name: string }[];
+  /** Société qui émet les bons de palettes (en-tête du PDF). */
+  company?: { name?: string; address?: string };
+}) {
   const p = usePallets(licenseId);
   const nameOf = useMemo(() => new Map(clients.map((c) => [c.id, c.name])), [clients]);
   const st = usePalletStock(licenseId);
   const [filter, setFilter] = useState(ALL);
   const [side, setSide] = useState<'all' | 'dues' | 'rendre'>('all');
   const [open, setOpen] = useState(false);
+  const [noteOpen, setNoteOpen] = useState(false);
   const [dispatchType, setDispatchType] = useState<string | undefined>();
 
   const allBalances = palletBalances(p.moves);
@@ -68,6 +76,19 @@ export function PalletsPanel({ licenseId, clients }: { licenseId: string | null 
     XLSX.writeFile(wb, `palettes-${new Date().toISOString().slice(0, 10)}.xlsx`);
   };
 
+  // Réimpression d'un bon : tous les échanges enregistrés sous le même numéro.
+  const reprint = (number: string) => {
+    const same = p.moves.filter((m) => parseNoteText(m.note).number === number);
+    if (!same.length) return;
+    const first = same[0];
+    const info = parseNoteText(first.note);
+    openPalletNotePdf({
+      number, date: first.movement_date, company, client: nameOf.get(first.client_id) ?? '',
+      site: first.site, driver: info.driver, vehicle: info.vehicle, reference: first.reference,
+      lines: same.map((m) => ({ type: m.pallet_type, given: m.given, returned: m.returned })), note: info.obs,
+    });
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -77,6 +98,7 @@ export function PalletsPanel({ licenseId, clients }: { licenseId: string | null 
         </div>
         <div className="flex gap-2">
           <Button variant="outline" className="gap-2" onClick={exportXlsx} disabled={!p.moves.length}><Download className="h-4 w-4" /> {t("Exporter")}</Button>
+          <Button variant="outline" className="gap-2" onClick={() => setNoteOpen(true)} disabled={!p.available || !clients.length}><FileText className="h-4 w-4" /> {t("Bon de palettes")}</Button>
           <Button className="gap-2" onClick={() => { setDispatchType(undefined); setOpen(true); }} disabled={!p.available || !clients.length}><Plus className="h-4 w-4" /> {t("Échange de palettes")}</Button>
         </div>
       </div>
@@ -195,7 +217,12 @@ export function PalletsPanel({ licenseId, clients }: { licenseId: string | null 
                   <TableCell className="text-right">{m.given || '—'}</TableCell>
                   <TableCell className="text-right">{m.returned || '—'}</TableCell>
                   <TableCell className="hidden md:table-cell text-muted-foreground">{[m.site, m.reference, m.note].filter(Boolean).join(' · ') || '—'}</TableCell>
-                  <TableCell>
+                  <TableCell className="whitespace-nowrap">
+                    {parseNoteText(m.note).number && (
+                      <Button size="icon" variant="ghost" aria-label={t("Réimprimer le bon")} title={t("Réimprimer le bon")} onClick={() => reprint(parseNoteText(m.note).number as string)}>
+                        <Printer className="h-4 w-4" />
+                      </Button>
+                    )}
                     <Button size="icon" variant="ghost" aria-label={t("Supprimer l'échange")} onClick={() => window.confirm('Supprimer cet échange ?') && void p.remove(m.id).catch((e) => toast.error((e as Error).message))}>
                       <Trash2 className="h-4 w-4 text-destructive" />
                     </Button>
@@ -206,6 +233,15 @@ export function PalletsPanel({ licenseId, clients }: { licenseId: string | null 
           </Table>
         </CardContent>
       </Card>
+
+      <PalletNoteDialog
+        open={noteOpen}
+        onOpenChange={setNoteOpen}
+        clients={clients}
+        company={company}
+        existingNotes={p.moves.map((m) => m.note)}
+        onSave={p.add}
+      />
 
       <PalletMovementDialog
         open={open}

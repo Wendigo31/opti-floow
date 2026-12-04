@@ -12,6 +12,15 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.21.0",
+    date: "2026-12-04",
+    title: "Bons de palettes",
+    changes: [
+      "Palettes › « Bon de palettes » : formulaire qui imprime un bon numéroté en deux exemplaires (transporteur, client), à signer à la main par le conducteur et le client",
+      "Le bon enregistre l'échange dans le compte palettes ; il se réimprime depuis la liste des échanges",
+    ],
+  },
+  {
     version: "2.20.1",
     date: "2026-12-04",
     title: "Retour à la page précédente",

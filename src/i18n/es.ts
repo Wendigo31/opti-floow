@@ -1932,4 +1932,12 @@ export const es: Record<string, string> = {
   "🛣️ 100% Autoroute (rapide, péages)": "🛣️ 100 % autopista (rápido, peajes)",
   "🛤️ 100% Nationale / Départementale (sans péage)": "🛤️ 100 % nacional / comarcal (sin peaje)",
   "Retour à la page précédente": "Volver a la página anterior",
+  "Bon de palettes": "Albarán de palés",
+  "Le bon s'imprime en deux exemplaires, à signer à la main par le conducteur et le client. L'échange est enregistré dans le compte palettes.": "El albarán se imprime en dos copias, para firmar a mano por el conductor y el cliente. El intercambio se registra en la cuenta de palés.",
+  "Enregistrer et imprimer": "Guardar e imprimir",
+  "Remises": "Entregados",
+  "Reprises": "Recogidos",
+  "Observations (facultatif)": "Observaciones (opcional)",
+  "Palettes abîmées, refus, réserves…": "Palés dañados, rechazos, reservas…",
+  "Réimprimer le bon": "Reimprimir el albarán",
 };
