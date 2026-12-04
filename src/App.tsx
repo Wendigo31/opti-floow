@@ -6,6 +6,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
+import { HistoryBridge } from "@/components/layout/HistoryBridge";
 import { AppProvider } from "./context/AppContext";
 import { LicenseProvider, useLicenseContext } from "./context/LicenseContext";
 import { installCloudStatus } from "@/lib/cloudStatus";
@@ -247,6 +248,7 @@ function AppContent() {
 
   return (
     <MemoryRouter initialEntries={[initialEntry]}>
+      <HistoryBridge />
       <GlobalShortcuts>
         <AppRoutes />
       </GlobalShortcuts>

@@ -1931,4 +1931,5 @@ export const es: Record<string, string> = {
   "😌 Confort conducteur": "😌 Comodidad del conductor",
   "🛣️ 100% Autoroute (rapide, péages)": "🛣️ 100 % autopista (rápido, peajes)",
   "🛤️ 100% Nationale / Départementale (sans péage)": "🛤️ 100 % nacional / comarcal (sin peaje)",
+  "Retour à la page précédente": "Volver a la página anterior",
 };

@@ -1,7 +1,8 @@
 import { ThemeModeSwitch } from '@/components/ThemeModeSwitch';
 import React, { useEffect, useState } from 'react';
-import { Calendar, Crown, Star, Sparkles, Clock, Building2, User, LogOut, Briefcase, RefreshCw, Settings, Users, Home } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { Calendar, Crown, Star, Sparkles, Clock, Building2, User, LogOut, Briefcase, RefreshCw, Settings, Users, Home, ArrowLeft } from 'lucide-react';
+import { historyDepth } from './HistoryBridge';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 
@@ -62,7 +63,8 @@ const pageLabel = (path: string) => {
 };
 
 export function TopBar({ leftOffsetClass }: TopBarProps) {
-  const { pathname } = useLocation();
+  const { pathname, key: locationKey } = useLocation();
+  const navigate = useNavigate();
   const { licenseData, clearLicense, hasFeature } = useLicense();
   const [currentTime, setCurrentTime] = useState(new Date());
   const { currentUserRole, currentUserInfo } = useTeam();
@@ -182,6 +184,20 @@ export function TopBar({ leftOffsetClass }: TopBarProps) {
 
             {/* Thème jour / nuit : Automatique, Clair ou Sombre */}
             <ThemeModeSwitch />
+
+            {/* Retour à la page précédente (le navigateur garde la même adresse, voir HistoryBridge) */}
+            {locationKey !== 'default' && (
+              <Button
+                variant="ghost"
+                size="icon"
+                className="rounded-full"
+                title={t("Retour")}
+                aria-label={t("Retour à la page précédente")}
+                onClick={() => (historyDepth() > 0 ? window.history.back() : navigate(-1))}
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </Button>
+            )}
 
             {/* Retour à l'accueil depuis n'importe quelle page (Paramètres compris) — fix nov. 2026 */}
             {pathname !== '/' && (

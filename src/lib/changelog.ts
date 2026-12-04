@@ -12,6 +12,15 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.20.1",
+    date: "2026-12-04",
+    title: "Retour à la page précédente",
+    changes: [
+      "Le bouton retour du navigateur ou du téléphone revient à la page précédente du logiciel au lieu d'en sortir",
+      "Nouveau bouton « Retour » en haut de chaque page",
+    ],
+  },
+  {
     version: "2.20.0",
     date: "2026-11-30",
     title: "Langues : fenêtres, messages, autres pages",
