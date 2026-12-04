@@ -100,6 +100,7 @@ import {
 
   Wallet,
   Fuel,
+  Wrench,
 } from 'lucide-react';
 
 import type { FeatureKey } from '@/hooks/useLicense';
@@ -205,6 +206,8 @@ const P = {
   forecast: { to: '/forecast', icon: TrendingUp, label: t("Prévisionnel"), requiredFeature: 'page_forecast', userFeatureKey: 'page_forecast', userFeatureKeys: ['view_profits'], allowedRoles: ['direction', 'comptabilite'] },
 
   fuel: { to: '/fuel', icon: Fuel, label: t("Carburant"), requiredFeature: 'page_vehicles', userFeatureKey: 'page_vehicles', allowedRoles: ['direction', 'exploitation', 'comptabilite'] },
+  // Véhicules et remorques immobilisés (panne, entretien…), signalés dans le planning (déc. 2026).
+  downtimes: { to: '/downtimes', icon: Wrench, label: t("Immobilisations"), requiredFeature: 'page_vehicles', userFeatureKey: 'page_vehicles' },
   vehicleReports: { to: '/vehicle-reports', icon: FileSpreadsheet, label: t("Rapports véhicules"), requiredFeature: 'page_vehicle_reports' },
 
   history: { to: '/history', icon: History, label: t("Historique des trajets"), requiredFeature: 'page_calculator', userFeatureKey: 'page_calculator' },
@@ -276,7 +279,7 @@ export const NAV_CATEGORIES: NavCategoryConfig[] = [
 
     // indisponibles - entretien, accident...) → ses rapports → les conducteurs qui les utilisent → installer l'appli.
 
-    pages: [P.vehicles, P.fuel, P.planning, P.vehicleReports, P.drivers, P.install],
+    pages: [P.vehicles, P.downtimes, P.fuel, P.planning, P.vehicleReports, P.drivers, P.install],
 
   },
 

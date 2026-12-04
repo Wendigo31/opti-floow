@@ -12,6 +12,16 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.22.0",
+    date: "2026-12-04",
+    title: "Immobilisations des véhicules",
+    changes: [
+      "Gestion de parc › Immobilisations : véhicules et remorques immobilisés, avec la raison (panne, entretien, concession, accident…), les informations, les dates et la personne qui immobilise",
+      "Le planning signale les véhicules immobilisés sur la semaine et sur chaque jour concerné",
+      "Bouton « Remettre en service » quand le véhicule roule à nouveau",
+    ],
+  },
+  {
     version: "2.21.0",
     date: "2026-12-04",
     title: "Bons de palettes",

@@ -8,6 +8,9 @@ import { Input } from '@/components/ui/input';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { ChevronLeft, ChevronRight, Plus, Calendar as CalendarIcon, Upload, Search, X, Filter, AlertCircle, Radio, Sparkles } from 'lucide-react';
 import { format, startOfWeek, addDays, addWeeks, subWeeks, isSameDay } from 'date-fns';
+import { DowntimeAlert } from '@/components/downtimes/DowntimeAlert';
+import { useVehicleDowntimes } from '@/hooks/useVehicleDowntimes';
+import { downtimesFor, reasonLabel } from '@/lib/downtimes';
 import { fr } from 'date-fns/locale';
 import { usePlanning, type PlanningFilters as PlanningServerFilters } from '@/hooks/usePlanning';
 import { useCloudVehicles } from '@/hooks/useCloudVehicles';
@@ -69,9 +72,11 @@ interface VirtualizedGridProps {
   drivers: Driver[];
   onSetDay: (group: TractionGroup, date: Date, driverId: string | null, note: string | null) => Promise<boolean>;
   onRemoveDay: (entry: PlanningEntry) => Promise<boolean>;
+  /** Immobilisation du véhicule ce jour-là (Gestion de parc), sinon null. */
+  vehicleDownOn?: (vehicleId: string | null | undefined, day: Date) => string | null;
 }
 
-function VirtualizedGrid({ filteredGroups, weekDays, getDriverDisplay, getClientName, getGroupEntryForDay, handleRowClick, drivers, onSetDay, onRemoveDay }: VirtualizedGridProps) {
+function VirtualizedGrid({ filteredGroups, weekDays, getDriverDisplay, getClientName, getGroupEntryForDay, handleRowClick, drivers, onSetDay, onRemoveDay, vehicleDownOn }: VirtualizedGridProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scrollTop, setScrollTop] = useState(0);
   const [containerHeight, setContainerHeight] = useState(600);
@@ -212,10 +217,12 @@ function VirtualizedGrid({ filteredGroups, weekDays, getDriverDisplay, getClient
                       ? 'bg-gray-100 dark:bg-gray-900/40'
                       : '';
 
+                    const down = day && dayEntry ? vehicleDownOn?.(dayEntry.vehicle_id, day) ?? null : null;
                     const cellClass = cn(
                       "p-1.5 border-r last:border-r-0 flex items-center justify-center w-full h-full hover:ring-2 hover:ring-inset hover:ring-primary/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary",
                       isToday && "bg-primary/5",
                       contractBg,
+                      down && "ring-2 ring-inset ring-red-500/70",
                       dayEntry && !dayEntry.driver_id && !dayEntry.notes && "bg-destructive/10"
                     );
                     if (!day) return <div key={col.idx} className={cellClass} />;
@@ -233,6 +240,7 @@ function VirtualizedGrid({ filteredGroups, weekDays, getDriverDisplay, getClient
                       >
                         {cellContent ? (
                           <div className="text-[11px] text-center leading-tight">
+                            {down && <span className="block text-[9px] font-semibold text-red-600" title={down}>{t("Véhicule immobilisé")}</span>}
                             <span className="font-medium">{cellContent}</span>
                             {cellDriverType && (
                               <Badge variant="outline" className={cn(
@@ -366,6 +374,12 @@ export default function Planning() {
   const weekDays = useMemo(() => {
     return Array.from({ length: 7 }, (_, i) => addDays(currentWeekStart, i));
   }, [currentWeekStart]);
+  // Immobilisations (Gestion de parc) : signalées sur le planning.
+  const { downtimes } = useVehicleDowntimes(licenseId);
+  const vehicleDownOn = useCallback((vehicleId: string | null | undefined, day: Date) => {
+    const d = downtimesFor(downtimes, vehicleId, format(day, 'yyyy-MM-dd'))[0];
+    return d ? `${reasonLabel(d.reason)}${d.info ? ` · ${d.info}` : ''}` : null;
+  }, [downtimes]);
 
   // Trigger search function
   const doSearch = useCallback(() => {
@@ -696,6 +710,8 @@ export default function Planning() {
         )}
       </div>
 
+      <DowntimeAlert licenseId={licenseId} from={format(weekDays[0], 'yyyy-MM-dd')} to={format(weekDays[6], 'yyyy-MM-dd')} labels={new Map(vehicles.map((v) => [v.id, v.name]))} />
+
       {/* Grid */}
       <Card className="flex-1 overflow-hidden">
         <CardContent className="p-0 h-full">
@@ -731,6 +747,7 @@ export default function Planning() {
               drivers={allDrivers}
               onSetDay={handleSetDay}
               onRemoveDay={handleRemoveDay}
+              vehicleDownOn={vehicleDownOn}
             />
           )}
         </CardContent>

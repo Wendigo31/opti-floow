@@ -51,6 +51,7 @@ const Activation = lazy(() => import("./pages/Activation"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const AIAnalysis = lazy(() => import("./pages/AIAnalysis"));
 const VehicleReports = lazy(() => import("./pages/VehicleReports"));
+const Downtimes = lazy(() => import("./pages/Downtimes"));
 const Tours = lazy(() => import("./pages/Tours"));
 const Tenders = lazy(() => import("./pages/Tenders"));
 const Settings = lazy(() => import("./pages/Settings"));
@@ -146,6 +147,7 @@ function LicensedAppContent() {
                   <Route path="/ai-analysis" element={<AIAnalysis />} />
                   <Route path="/line-montage" element={<Navigate to="/itinerary?vue=ligne" replace />} />
                   <Route path="/vehicle-reports" element={<VehicleReports />} />
+                  <Route path="/downtimes" element={<Downtimes />} />
                   <Route path="/tours" element={<Tours />} />
                   <Route path="/tenders" element={<Tenders />} />
                   <Route path="/planning" element={<Planning />} />

@@ -24,6 +24,7 @@ const PAGE_COMPONENTS: Record<string, LazyExoticComponent<ComponentType>> = {
   '/dashboard': lazy(() => import('./Dashboard')),
   '/forecast': lazy(() => import('./Forecast')),
   '/vehicle-reports': lazy(() => import('./VehicleReports')),
+  '/downtimes': lazy(() => import('./Downtimes')),
   '/settings': lazy(() => import('./Settings')),
   '/my-restrictions': lazy(() => import('./MyRestrictions')),
   '/history': lazy(() => import('./TripHistory')),
