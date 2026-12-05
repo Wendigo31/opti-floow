@@ -10,7 +10,7 @@ import { SupportButton } from '@/components/support/SupportButton';
 import { useLicenseContext } from '@/context/LicenseContext';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useNavAccessContext } from '@/hooks/useVisibleNavigation';
-import { NAV_CATEGORIES, canSeeNavPageIn, canSeeNavCategory, getCategoryIdForPath } from '@/config/appNavigation';
+import { NAV_CATEGORIES, canSeeNavPageIn, canSeeNavCategory, getCategoryIdForPath, getMenuEntries } from '@/config/appNavigation';
 import { t } from '@/lib/i18n';
 
 // Feature labels for the "restricted features" tooltip
@@ -168,8 +168,9 @@ export function Sidebar() {
               {activeCategory.label}
             </p>
           )}
-          {visiblePages.map((page) => {
-            const isActive = activePageTo === page.to;
+          {getMenuEntries(activeCategory, visiblePages).map(({ page, members }) => {
+            // Une entrée peut regrouper plusieurs pages (onglets en haut de la page).
+            const isActive = members.some((m) => m.to === activePageTo);
             return (
               <NavLink
                 key={page.to}

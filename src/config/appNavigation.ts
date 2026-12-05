@@ -124,6 +124,8 @@ export type NavCategoryId =
 
   | 'parc'
 
+  | 'palettes'
+
   | 'appels-offres'
 
   | 'rentabilite';
@@ -170,6 +172,13 @@ export interface NavCategoryConfig {
 
   allowedRoles?: TeamRole[];
 
+  /**
+   * Pages voisines regroupées sous une seule entrée du menu (premier chemin = entrée),
+   * affichées en onglets en haut de la page (déc. 2026 : menus allégés). Les pages
+   * restent dans `pages` : droits, forfait et audit ne changent pas.
+   */
+  groups?: string[][];
+
 }
 
 
@@ -183,7 +192,7 @@ const P = {
   lineMontage: { to: '/line-montage', icon: Layers, label: t("Création de ligne"), requiredFeature: 'ai_optimization' },
 
   clients: { to: '/clients', icon: UserCircle, label: t("Clients"), requiredFeature: 'page_clients', userFeatureKey: 'page_clients' },
-  pallets: { to: '/pallets', icon: Boxes, label: t("Palettes"), userFeatureKey: 'page_clients' },
+  pallets: { to: '/pallets', icon: Boxes, label: t("Compte palettes"), userFeatureKey: 'page_clients' },
 
   vehicles: { to: '/vehicles', icon: Truck, label: t("Véhicules"), requiredFeature: 'page_vehicles', userFeatureKey: 'page_vehicles' },
 
@@ -233,111 +242,82 @@ const P = {
 
 
 
-/** Une même page peut figurer dans plusieurs espaces quand elle sert à plusieurs métiers. */
-
+/**
+ * Une même page peut figurer dans plusieurs espaces quand elle sert à plusieurs métiers.
+ * Menus allégés (déc. 2026) : Géoloc et Appels d'offres rentrent dans l'Exploitation,
+ * Palettes devient un espace, et les pages voisines sont regroupées en onglets (`groups`).
+ * Aucune page n'a disparu : chaque rôle garde exactement les mêmes accès.
+ * « Installer l'application » reste ouverte à tous (lien dans les Paramètres).
+ */
 export const NAV_CATEGORIES: NavCategoryConfig[] = [
-
   {
-
     id: 'exploitation', label: t("Exploitation"), icon: Boxes,
-
     allowedRoles: ['direction', 'exploitation'],
-
-    // Planifier (Planning) → monter une ligne → gérer les tournées → calculer un trajet →
-
-    // consulter l'historique → données de référence (clients/véhicules/conducteurs).
-
-    // Pas d'onglet Paramètres ici : l'écrou en haut à droite de l'app y donne déjà accès.
-
-    pages: [P.planning, P.tours, P.itinerary, P.calculator, P.history, P.clients, P.pallets, P.vehicles, P.drivers],
-
+    // Planning → tournées (itinéraire, analyse IA) → calcul d'un trajet → clients et devis.
+    pages: [P.planning, P.tours, P.itinerary, P.aiAnalysis, P.calculator, P.history, P.clients, P.tenders],
+    groups: [['/tours', '/itinerary', '/ai-analysis'], ['/calculator', '/history'], ['/clients', '/tenders']],
   },
-
   {
-
-    id: 'geoloc', label: t("Géoloc"), icon: MapPinned,
-
-    allowedRoles: ['direction', 'exploitation'],
-
-    // Calculer un itinéraire → l'optimiser par IA → le retrouver dans les tournées.
-
-    // Planning retiré d'ici : réservé à Exploitation / RH / Gestion de parc.
-
-    // Pas d'onglet Paramètres nulle part : l'écrou en haut à droite de l'app y donne déjà accès.
-
-    pages: [P.itinerary, P.aiAnalysis, P.tours],
-
-  },
-
-  {
-
     id: 'parc', label: t("Gestion de parc"), icon: Warehouse,
-
     allowedRoles: ['direction', 'exploitation'],
-
-    // Le parc de véhicules → planifier leurs missions (sert à terme à repérer les véhicules
-
-    // indisponibles - entretien, accident...) → ses rapports → les conducteurs qui les utilisent → installer l'appli.
-
-    pages: [P.vehicles, P.downtimes, P.fuel, P.planning, P.vehicleReports, P.drivers, P.install],
-
+    // Véhicules (et conducteurs qui les utilisent, rapports) → immobilisations → carburant.
+    pages: [P.vehicles, P.drivers, P.vehicleReports, P.downtimes, P.fuel],
+    groups: [['/vehicles', '/drivers', '/vehicle-reports']],
   },
-
   {
-
+    id: 'palettes', label: t("Palettes"), icon: Boxes,
+    allowedRoles: ['direction', 'exploitation'],
+    pages: [P.pallets],
+  },
+  {
     id: 'rh', label: t("RH"), icon: Users,
-
     allowedRoles: ['direction', 'rh'],
-
-    // Les conducteurs → l'équipe → leur planning → mes propres accès.
-
-    pages: [P.drivers, P.driverActivity, P.tachograph, P.team, P.payslips, P.planning, P.restrictions],
-
+    pages: [P.drivers, P.driverActivity, P.team, P.restrictions, P.tachograph, P.payslips, P.planning],
+    groups: [['/drivers', '/driver-activity'], ['/team', '/my-restrictions']],
   },
-
   {
-
-    id: 'appels-offres', label: t("Appels d'offres"), icon: Gavel,
-
-    allowedRoles: ['direction', 'exploitation'],
-
-    // Le devis (outil principal) → le client → l'itinéraire → le prix → comparaison avec les tournées passées.
-
-    // Planning retiré d'ici : réservé à Exploitation / RH / Gestion de parc.
-
-    pages: [P.tenders, P.clients, P.itinerary, P.calculator, P.tours],
-
-  },
-
-  {
-
     id: 'comptabilite', label: t("Comptabilité"), icon: Building2,
-
     allowedRoles: ['direction', 'comptabilite'],
-
-    // Les charges fixes (base de coût) → calculer → historiser → analyser → prévoir → clients.
-
-    // Planning retiré d'ici : réservé à Exploitation / RH / Gestion de parc.
-
-    pages: [P.invoices, P.charges, P.penalties, P.accountant, P.payslips, P.calculator, P.history, P.dashboard, P.forecast, P.clients],
-
+    pages: [P.invoices, P.clients, P.charges, P.penalties, P.accountant, P.payslips],
+    groups: [['/invoices', '/clients'], ['/charges', '/penalties']],
   },
-
   {
-
     id: 'rentabilite', label: t("Pilotage"), icon: TrendingUp,
-
     allowedRoles: ['direction', 'comptabilite'],
-
-    // La vue de synthèse (Analyse) en premier → IA → prévisionnel → données sources qui l'alimentent (tournées, charges, parc).
-
-    // Planning retiré d'ici : réservé à Exploitation / RH / Gestion de parc.
-
-    pages: [P.dashboard, P.aiAnalysis, P.forecast, P.calculator, P.history, P.tours, P.charges, P.vehicleReports],
-
+    // La vue de synthèse (Analyse, IA, rapports véhicules) → prévisionnel → calculs et tournées passées.
+    pages: [P.dashboard, P.aiAnalysis, P.vehicleReports, P.forecast, P.calculator, P.history, P.tours],
+    groups: [['/dashboard', '/ai-analysis', '/vehicle-reports'], ['/calculator', '/history', '/tours']],
   },
-
 ];
+
+/** Entrée du menu latéral : une page seule, ou un groupe de pages affichées en onglets. */
+export interface NavMenuEntry {
+  page: NavPageConfig;
+  members: NavPageConfig[];
+}
+
+/** Entrées du menu d'un espace, à partir de ses pages visibles. */
+export function getMenuEntries(category: NavCategoryConfig, visiblePages: NavPageConfig[] = category.pages): NavMenuEntry[] {
+  const used = new Set<string>();
+  const entries: NavMenuEntry[] = [];
+  for (const page of visiblePages) {
+    if (used.has(page.to)) continue;
+    const group = category.groups?.find((g) => g.includes(page.to));
+    const members = group
+      ? group.map((to) => visiblePages.find((p) => p.to === to)).filter((p): p is NavPageConfig => !!p)
+      : [page];
+    members.forEach((m) => used.add(m.to));
+    entries.push({ page: members[0] ?? page, members: members.length ? members : [page] });
+  }
+  return entries;
+}
+
+/** Onglets à afficher pour la page courante (au moins deux pages du même groupe). */
+export function getPageTabs(category: NavCategoryConfig, visiblePages: NavPageConfig[], path: string | null): NavPageConfig[] {
+  if (!path) return [];
+  const entry = getMenuEntries(category, visiblePages).find((e) => e.members.some((m) => m.to === path));
+  return entry && entry.members.length > 1 ? entry.members : [];
+}
 
 
 

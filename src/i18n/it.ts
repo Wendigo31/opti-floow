@@ -1980,4 +1980,6 @@ export const it: Record<string, string> = {
   "véhicules immobilisés sur la période": "veicoli fermi nel periodo",
   "Remorque immobilisée": "Rimorchio fermo",
   "immobilisé": "fermo",
+  "Compte palettes": "Conto pallet",
+  "OptiFlow sur l'ordinateur ou le téléphone, comme une application.": "OptiFlow sul computer o sul telefono, come un'applicazione.",
 };

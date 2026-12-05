@@ -12,6 +12,16 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.23.0",
+    date: "2026-12-05",
+    title: "Menus allégés",
+    changes: [
+      "Moitié moins d'entrées dans les menus : les pages voisines sont regroupées en onglets en haut de la page (Tournées · Itinéraire · Analyse IA, Calculateur · Historique, Clients · Devis, Véhicules · Conducteurs · Rapports, Charges fixes · Pénalités…)",
+      "Géoloc et Appels d'offres rejoignent l'Exploitation ; Palettes devient un espace à part (compte palettes et bons de palettes)",
+      "« Installer l'application » se trouve dans les Paramètres ; chacun garde les mêmes accès",
+    ],
+  },
+  {
     version: "2.22.0",
     date: "2026-12-04",
     title: "Immobilisations des véhicules",

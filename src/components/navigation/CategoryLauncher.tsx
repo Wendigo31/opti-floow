@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 import { useLicense } from '@/hooks/useLicense';
 import { useTeam } from '@/hooks/useTeam';
 import { useUserFeatureOverrides } from '@/hooks/useUserFeatureOverrides';
-import { type NavCategoryId } from '@/config/appNavigation';
+import { type NavCategoryId, getMenuEntries } from '@/config/appNavigation';
 import { useVisibleNavigation } from '@/hooks/useVisibleNavigation';
 
 /**
@@ -73,10 +73,10 @@ export function CategoryLauncher() {
 
         {selectedCategory && (
           <div className="pt-2 border-t space-y-1 animate-fade-in">
-            {selectedCategory.pages.map((page) => (
+            {getMenuEntries(selectedCategory).map(({ page }) => (
               <button
                 key={page.to}
-                onClick={() => navigate(page.to)}
+                onClick={() => navigate(`/espace/${selectedCategory.id}?tab=${page.to}`)}
                 className="flex items-center justify-between w-full p-3 rounded-lg hover:bg-muted/50 transition-colors group"
               >
                 <div className="flex items-center gap-3">

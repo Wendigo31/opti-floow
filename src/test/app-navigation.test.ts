@@ -18,13 +18,11 @@ describe('authenticated app navigation', () => {
 
       'Exploitation',
 
-      'Géoloc',
-
       'Gestion de parc',
 
-      'RH',
+      'Palettes',
 
-      "Appels d'offres",
+      'RH',
 
       'Comptabilité',
 
@@ -102,7 +100,7 @@ describe('authenticated app navigation', () => {
 
     expect(operations?.pages.map((page) => page.to)).toEqual(expect.arrayContaining([
 
-      '/planning', '/tours', '/clients', '/vehicles',
+      '/planning', '/tours', '/clients', '/tenders',
 
     ]));
 
@@ -110,11 +108,11 @@ describe('authenticated app navigation', () => {
 
 
 
-  it('reserves the Planification tab to Exploitation, RH and Gestion de parc only', () => {
+  it('reserves the Planification tab to Exploitation and RH only', () => {
 
-    const withPlanning = ['exploitation', 'rh', 'parc'];
+    const withPlanning = ['exploitation', 'rh'];
 
-    const withoutPlanning = ['geoloc', 'appels-offres', 'comptabilite', 'rentabilite'];
+    const withoutPlanning = ['parc', 'palettes', 'comptabilite', 'rentabilite'];
 
 
 
@@ -172,7 +170,7 @@ describe('authenticated app navigation', () => {
 
     // Exploitant : les espaces opérationnels, jamais Comptabilité ni Rentabilité.
 
-    expect(exploitantCategories).toEqual(expect.arrayContaining(['exploitation', 'geoloc', 'parc', 'appels-offres']));
+    expect(exploitantCategories).toEqual(expect.arrayContaining(['exploitation', 'parc', 'palettes']));
 
     expect(exploitantCategories).not.toContain('rentabilite');
     // Espaces RH et Comptabilité : seulement les pages qui citent l'Exploitation.
@@ -189,7 +187,7 @@ describe('authenticated app navigation', () => {
 
     expect(comptaCategories).not.toContain('exploitation');
 
-    expect(comptaCategories).not.toContain('geoloc');
+    expect(comptaCategories).not.toContain('palettes');
 
     expect(pagesIn('comptabilite', 'parc')).toEqual(['/fuel']);
     expect(pagesIn('comptabilite', 'rh')).toEqual(['/driver-activity', '/payslips', '/tachograph']);

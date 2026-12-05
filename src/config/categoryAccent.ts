@@ -12,6 +12,7 @@ import type { NavCategoryId } from '@/config/appNavigation';
 export const CATEGORY_ACCENT: Record<NavCategoryId, { from: string; to: string }> = {
   exploitation: { from: 'hsl(175 85% 42%)', to: 'hsl(175 85% 30%)' },
   geoloc: { from: 'hsl(200 80% 55%)', to: 'hsl(200 80% 40%)' },
+  palettes: { from: 'hsl(36 85% 52%)', to: 'hsl(30 80% 40%)' },
   comptabilite: { from: 'hsl(24 95% 58%)', to: 'hsl(24 90% 45%)' },
   rh: { from: 'hsl(158 70% 48%)', to: 'hsl(158 70% 35%)' },
   parc: { from: 'hsl(210 45% 55%)', to: 'hsl(210 45% 38%)' },

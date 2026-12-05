@@ -27,6 +27,7 @@ const CATEGORY_TEXT: Record<NavCategoryId, string> = {
   exploitation: 'Le quotidien : vos tournées, vos lignes et vos clients.',
   geoloc: 'Des itinéraires adaptés aux poids lourds.',
   parc: 'Votre flotte et ceux qui la conduisent.',
+  palettes: 'Le compte palettes de chaque client et les bons à faire signer.',
   rh: 'Vos conducteurs, votre équipe et leurs accès.',
   'appels-offres': 'Gagnez de nouveaux contrats au bon prix.',
   comptabilite: 'Facturer vos donneurs d\'ordre et suivre vos charges.',
@@ -36,10 +37,10 @@ const CATEGORY_TEXT: Record<NavCategoryId, string> = {
 const CATEGORY_DETAILS: Record<NavCategoryId, TutorialDetail[]> = {
   exploitation: [
     ['Planning : vos tournées par jour, conducteur et véhicule', '/planning'],
-    ['Tournées, itinéraire et calculateur de coût', '/tours', '/itinerary', '/calculator'],
+    ['Tournées, avec en onglets l\'itinéraire poids lourd et l\'analyse par IA', '/tours', '/itinerary', '/ai-analysis'],
+    ['Calculateur de coût et historique des trajets', '/calculator', '/history'],
     ['Création de ligne et optimisation des tournées', '/line-montage'],
-    ['Clients avec leur grille tarifaire, et palettes échangées (solde par client)', '/clients', '/pallets'],
-    ["Conducteurs : chacun installe l'appli OptiFlow Conducteur par son lien personnel, sans mot de passe", '/drivers'],
+    ['Clients avec leur grille tarifaire, et devis par client en onglet', '/clients', '/tenders'],
   ],
   geoloc: [
     ["Calcul d'itinéraire poids lourd : ponts bas, restrictions, zones interdites", '/itinerary'],
@@ -47,10 +48,14 @@ const CATEGORY_DETAILS: Record<NavCategoryId, TutorialDetail[]> = {
     ['Tournées enregistrées', '/tours'],
   ],
   parc: [
-    ['Véhicules : suivi et coûts', '/vehicles'],
-    ['Rapports détaillés par véhicule', '/vehicle-reports'],
-    ['Conducteurs affectés à chaque véhicule', '/drivers'],
-    ["Installation de l'application sur téléphone et ordinateur", '/install'],
+    ['Véhicules : suivi et coûts, avec en onglets les conducteurs et les rapports par véhicule', '/vehicles', '/drivers', '/vehicle-reports'],
+    ["Conducteurs : chacun installe l'appli OptiFlow Conducteur par son lien personnel, sans mot de passe", '/drivers'],
+    ['Immobilisations : véhicules en panne, en entretien ou au garage, signalés dans le planning', '/downtimes'],
+    ['Carburant', '/fuel'],
+  ],
+  palettes: [
+    ['Compte palettes : stock, solde par client, échanges', '/pallets'],
+    ['Bons de palettes à imprimer, signés à la main par le conducteur et le client', '/pallets'],
   ],
   rh: [
     ['Conducteurs : fiche, coûts, absences, import depuis Excel', '/drivers'],

@@ -10,7 +10,7 @@ import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/s
 import { Button } from '@/components/ui/button';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { useNavAccessContext } from '@/hooks/useVisibleNavigation';
-import { NAV_CATEGORIES, canSeeNavPageIn, canSeeNavCategory } from '@/config/appNavigation';
+import { NAV_CATEGORIES, canSeeNavPageIn, canSeeNavCategory, getMenuEntries } from '@/config/appNavigation';
 import { t } from '@/lib/i18n';
 
 export function MobileNav() {
@@ -70,12 +70,12 @@ export function MobileNav() {
                   <category.icon className="w-3 h-3" />
                   {category.label}
                 </p>
-                {visiblePages.map((page) => {
-                  const isActive = location.pathname === page.to;
+                {getMenuEntries(category, visiblePages).map(({ page, members }) => {
+                  const isActive = members.some((m) => m.to === location.pathname);
                   return (
                     <NavLink
                       key={page.to}
-                      to={page.to}
+                      to={`/espace/${category.id}?tab=${page.to}`}
                       onClick={handleNavClick}
                       className={cn(
                         "flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors",

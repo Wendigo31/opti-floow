@@ -5,6 +5,8 @@ import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { useVisibleNavigation } from '@/hooks/useVisibleNavigation';
 import { t } from '@/lib/i18n';
+import { cn } from '@/lib/utils';
+import { getPageTabs } from '@/config/appNavigation';
 
 // Pages existantes, affichées en onglets dans l'espace de leur catégorie.
 const PAGE_COMPONENTS: Record<string, LazyExoticComponent<ComponentType>> = {
@@ -55,6 +57,7 @@ export default function CategoryWorkspace() {
 
   const requested = params.get('tab');
   const active = category.pages.some((p) => p.to === requested) ? requested! : category.pages[0].to;
+  const groupTabs = getPageTabs(category, category.pages, active);
 
   return (
     <div className="space-y-4">
@@ -68,8 +71,30 @@ export default function CategoryWorkspace() {
         <h1 className="text-2xl font-semibold text-foreground">{category.label}</h1>
       </div>
 
-      {/* Pas de barre d'onglets ici : la navigation entre pages de l'espace se fait
-          depuis la barre latérale (Sidebar), qui liste déjà les mêmes pages. */}
+      {/* Onglets des pages regroupées sous une même entrée du menu (menus allégés, déc. 2026) ;
+          le reste de la navigation se fait depuis la barre latérale. */}
+      {groupTabs.length > 1 && (
+        <nav className="flex gap-1 overflow-x-auto border-b border-border" aria-label={category.label}>
+          {groupTabs.map((p) => {
+            const on = p.to === active;
+            return (
+              <button
+                key={p.to}
+                type="button"
+                onClick={() => setParams({ tab: p.to })}
+                aria-current={on ? 'page' : undefined}
+                className={cn(
+                  '-mb-px flex items-center gap-2 whitespace-nowrap border-b-2 px-3 py-2 text-sm transition-colors',
+                  on ? 'border-primary font-semibold text-primary' : 'border-transparent text-muted-foreground hover:text-foreground',
+                )}
+              >
+                <p.icon className="h-4 w-4" />
+                {p.label}
+              </button>
+            );
+          })}
+        </nav>
+      )}
       <Tabs value={active} onValueChange={(v) => setParams({ tab: v }, { replace: true })}>
         {category.pages.map((page) => {
           const PageComponent = PAGE_COMPONENTS[page.to];

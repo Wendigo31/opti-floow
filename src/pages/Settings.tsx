@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { TwoFactorCard } from '@/components/security/TwoFactorCard';
-import { Settings as SettingsIcon, FileText, HelpCircle, HardDrive, Info as InfoIcon } from 'lucide-react';
+import { Settings as SettingsIcon, FileText, HelpCircle, HardDrive, Info as InfoIcon, Download } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { t } from '@/lib/i18n';
 import { NotificationSettings } from '@/components/settings/NotificationSettings';
 import { AddonMarketplace } from '@/components/settings/AddonMarketplace';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -86,6 +88,16 @@ export default function Settings() {
   const appSettings = (
     <div className="space-y-5">
       <TwoFactorCard />
+      {/* Ancienne entrée « Installer l'application » de Gestion de parc (menus allégés, déc. 2026). */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2"><Download className="h-5 w-5" /> {t("Installer l'application")}</CardTitle>
+          <CardDescription>{t("OptiFlow sur l'ordinateur ou le téléphone, comme une application.")}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Button asChild variant="outline"><Link to="/install">{t("Installer l'application")}</Link></Button>
+        </CardContent>
+      </Card>
       <Card>
         <CardHeader className="pb-2">
           <CardTitle className="text-base flex items-center gap-2"><HardDrive className="w-4 h-4 text-primary" /> Téléchargements</CardTitle>
