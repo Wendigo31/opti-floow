@@ -493,7 +493,7 @@ export function OptiSettingsPage(props: OptiSettingsPageProps) {
 
   return (
     <Tabs value={tab} onValueChange={setTab} className="space-y-5">
-      <TabsList className="grid h-auto w-full grid-cols-4 sm:w-auto sm:inline-grid">
+      <TabsList className="grid h-auto w-full grid-cols-2 sm:w-auto sm:inline-grid sm:grid-cols-4">
         <TabsTrigger value="general">{t("Général")}</TabsTrigger>
         <TabsTrigger value="app">{t("Mon App")}</TabsTrigger>
         <TabsTrigger value="file">{t("Fichier")}</TabsTrigger>
