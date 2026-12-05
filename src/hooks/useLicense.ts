@@ -569,10 +569,11 @@ export function useLicense(): UseLicenseReturn {
                     broadcastLicenseUpdate(cachedLicense.data);
                   }
                 }
-                // Keep the stored license as the source of truth if the server is temporarily unreachable
-                setLicenseData(data);
-                setIsLicensed(true);
-                broadcastLicenseUpdate(data);
+                // Serveur injoignable : on ne garde que la licence déjà vérifiée et encore valide
+                // (le cache ci-dessus), jamais la seule valeur stockée sur l'appareil.
+                if (!cachedLicense || new Date(cachedLicense.expiresAt) <= new Date()) {
+                  setIsLicensed(false);
+                }
               } else if (checkResponse?.valid) {
                 // Update license data with fresh info from edge function
                 // IMPORTANT: Keep existing planType if server doesn't return one
