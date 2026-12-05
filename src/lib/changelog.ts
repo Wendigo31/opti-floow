@@ -12,6 +12,15 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.25.2",
+    date: "2026-12-05",
+    title: "Corrections (audit utilisateur)",
+    changes: [
+      "Paramètres › Mon App : l'historique des modifications ne fait plus planter la page quand il est vide",
+      "Listes déroulantes : une valeur vide ne fait plus planter la fenêtre",
+    ],
+  },
+  {
     version: "2.25.1",
     date: "2026-12-05",
     title: "Sécurité",

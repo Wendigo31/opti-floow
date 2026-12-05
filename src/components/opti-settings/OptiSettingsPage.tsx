@@ -229,13 +229,13 @@ function HistoryCard() {
   const [rows, setRows] = useState<TeamActivity[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
-    teamMembers().then(setMembers).catch(() => setMembers([]));
+    teamMembers().then((m) => setMembers(Array.isArray(m) ? m : [])).catch(() => setMembers([]));
   }, []);
   useEffect(() => {
     setRows(null);
     teamActivity({ member: member === 'all' ? null : member, limit: 200 })
       .then((r) => {
-        setRows(r);
+        setRows(Array.isArray(r) ? r : []);
         setError(null);
       })
       .catch((e) => setError(e instanceof Error ? e.message : 'Chargement impossible'));
