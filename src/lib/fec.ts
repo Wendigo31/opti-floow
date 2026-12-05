@@ -48,7 +48,8 @@ const HEADER = ['JournalCode', 'JournalLib', 'EcritureNum', 'EcritureDate', 'Com
 
 const d8 = (iso?: string | null) => (iso ? iso.slice(0, 10).replace(/-/g, '') : '');
 const money = (n: number) => (Math.round((Number(n) || 0) * 100) / 100).toFixed(2).replace('.', ',');
-const clean = (s: string) => String(s || '').replace(/[\t\r\n|]/g, ' ').trim();
+// Texte libre (noms, libellés) : sans tabulation ni retour, et sans = + - @ en tête (pris pour une formule par un tableur).
+const clean = (s: string) => String(s || '').replace(/[\t\r\n|]/g, ' ').trim().replace(/^[=+\-@]+\s*/, '');
 /** Code auxiliaire client : CLI + lettres/chiffres du nom (8 max). */
 export const supplierCode = (name: string) => `F${clean(name).normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 8) || 'DIVERS'}`;
 export const clientCode = (name: string) => `C${clean(name).normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 8) || 'DIVERS'}`;

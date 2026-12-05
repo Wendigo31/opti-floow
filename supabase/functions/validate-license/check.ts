@@ -38,15 +38,32 @@ export async function handleCheck(body: any, supabase: any, req: Request): Promi
       .maybeSingle();
 
     if (!memberRecord || !memberRecord.is_active) {
-      console.log("[check] Email not a valid company member:", normalizedEmail);
+      console.log("[check] Email not a valid company member");
       return jsonResponse({ valid: false });
     }
-    console.log("[check] Valid company member found:", normalizedEmail, "role:", memberRecord.role);
+    console.log("[check] Valid company member found, role:", memberRecord.role);
   }
 
   if (!license.is_active) {
     console.log("[check] License is inactive");
     return jsonResponse({ valid: false });
+  }
+
+  // Les informations de la société ne sont renvoyées qu'à un utilisateur connecté qui en fait partie
+  // (le code société et un email ne suffisent plus).
+  {
+    const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+    const { data: who } = jwt.split(".").length === 3 ? await supabase.auth.getUser(jwt) : { data: null };
+    const me = who?.user;
+    if (!me) return jsonResponse({ valid: false, error: "session_required" });
+    const isOwner = String(license.email || "").toLowerCase() === String(me.email || "").toLowerCase();
+    if (!isOwner) {
+      const { data: mine } = await supabase
+        .from("company_users").select("id")
+        .eq("license_id", license.id).eq("user_id", me.id).eq("is_active", true)
+        .maybeSingle();
+      if (!mine) return jsonResponse({ valid: false, error: "not_member" });
+    }
   }
 
   // Fetch custom features

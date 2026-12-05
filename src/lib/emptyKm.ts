@@ -57,7 +57,9 @@ export function emptyKmCsv(entries: EmptyKmEntry[], period: string): string {
   const { lines, total } = summarizeEmptyKm(entries);
   const pct = (r: number | null) => (r == null ? '' : `${(r * 100).toFixed(1).replace('.', ',')} %`);
   const cell = (v: string | number) => {
-    const s = String(v);
+    let s = String(v);
+    // Texte commençant par = + - @ : Excel le prendrait pour une formule → apostrophe devant.
+    if (typeof v !== 'number' && /^[=+\-@\t\r]/.test(s)) s = `'${s}`;
     return /[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   const rows: (string | number)[][] = [

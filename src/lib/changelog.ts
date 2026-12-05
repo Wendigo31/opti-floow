@@ -12,6 +12,16 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.25.1",
+    date: "2026-12-05",
+    title: "Sécurité",
+    changes: [
+      "Sécurité : exports CSV et fichier comptable (FEC) sans formules cachées",
+      "Informations de la société et synchronisation réservées aux membres connectés ; lien d'acceptation des devis limité à nos adresses",
+      "Adresses e-mail retirées des journaux du serveur",
+    ],
+  },
+  {
     version: "2.25.0",
     date: "2026-12-05",
     title: "Polonais",

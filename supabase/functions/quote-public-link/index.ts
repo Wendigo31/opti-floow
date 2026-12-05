@@ -191,7 +191,13 @@ async function handleGenerate(req: Request, body: Record<string, unknown>): Prom
     return jsonResponse({ success: false, error: "Impossible de créer le lien" }, 500);
   }
 
-  const acceptUrl = `${origin || "https://opti-flow.app"}/accepter-devis?token=${link.token}`;
+  // Adresse du lien envoyé au client : seulement nos domaines, jamais une adresse choisie librement.
+  let base = "https://opti-flow.app";
+  try {
+    const u = new URL(String(origin || ""));
+    if (u.protocol === "https:" && (/(^|\.)opti-flow\.app$/.test(u.hostname) || /(^|\.)opti-group\.fr$/.test(u.hostname) || /\.lovable\.app$/.test(u.hostname))) base = u.origin;
+  } catch { /* adresse par défaut */ }
+  const acceptUrl = `${base}/accepter-devis?token=${link.token}`;
 
   try {
     await sendQuoteEmail({

@@ -132,7 +132,7 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
   const exportCsv = () => {
     const head = ['Conducteur', 'Catégorie', 'Journées', 'Temps de service (h)', 'Conduite (h)', 'Équivalences +25 % (h)', 'Heures sup. +25 % (h)', 'Heures sup. +50 % (h)', 'Nuit (h)', 'Dimanche / férié (h)', 'Repas', 'Repas de nuit', 'Casse-croûte', 'Découchers estimés', 'Km', 'Infractions'];
     const lines = months.map((m) => [m.name, CATEGORY_INFO[m.category].label, m.pre.days.length, m.pre.serviceHours, m.pre.drivingHours, m.pre.equivalence25, m.pre.overtime25, m.pre.overtime50, m.pre.nightHours, m.pre.sundayHours, m.pre.meals, m.pre.nightMeals, m.pre.casseCroutes, m.pre.overnights, m.km, m.alerts.filter((a) => a.level === 'infraction').length]);
-    const csv = [head, ...lines].map((l) => l.map((v) => (typeof v === 'number' ? String(v).replace('.', ',') : `"${String(v).replace(/"/g, '""')}"`)).join(';')).join('\r\n');
+    const csv = [head, ...lines].map((l) => l.map((v) => (typeof v === 'number' ? String(v).replace('.', ',') : `"${String(v).replace(/^([=+\-@\t\r])/, "'$1").replace(/"/g, '""')}"`)).join(';')).join('\r\n');
     const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;

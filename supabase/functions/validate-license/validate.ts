@@ -45,7 +45,7 @@ export async function handleValidate(body: any, supabase: any, req: Request, cli
     console.log(`[validate-license] Demo license detected, skipping rate limit`);
   }
 
-  console.log("[validate-license] Validating license:", normalizedCode.substring(0, 4) + '...', "for email:", normalizedEmail);
+  console.log("[validate-license] Validating license:", normalizedCode.substring(0, 4) + '...');
 
   const { license: licenseByCode, error: codeError } = await findLicense(supabase, normalizedCode, LICENSE_SELECT_FIELDS_EXTENDED);
 
@@ -78,7 +78,7 @@ export async function handleValidate(body: any, supabase: any, req: Request, cli
       return errorResponse("Compte désactivé. Contactez votre administrateur.", 403);
     }
     isMemberLogin = true;
-    console.log("[validate-license] Member login detected for:", normalizedEmail, "role:", memberRecord.role);
+    console.log("[validate-license] Member login detected, role:", memberRecord.role);
   }
 
   if (!license.is_active) {
@@ -113,7 +113,7 @@ export async function handleValidate(body: any, supabase: any, req: Request, cli
       });
 
       if (recentDifferentIP) {
-        console.log("[validate-license] Simultaneous login detected for:", normalizedEmail);
+        console.log("[validate-license] Simultaneous login detected");
         return jsonResponse({
           success: false,
           error: "Connexion simultanée détectée. Ce compte est déjà connecté depuis un autre appareil. Veuillez patienter quelques minutes ou déconnectez l'autre session.",
@@ -175,7 +175,7 @@ export async function handleValidate(body: any, supabase: any, req: Request, cli
               p_company_user_id: existingMemberByEmail.id, p_user_id: authUserId,
             });
           if (linkError) console.error("[validate-license] Failed to link user:", linkError);
-          else if (linked) console.log(`[validate-license] Linked user to company_users for ${normalizedEmail}`);
+          else if (linked) console.log("[validate-license] Linked user to company_users");
         } else {
           const { data: existingDirection } = await supabase
             .from("company_users").select("id").eq("license_id", license.id).eq("role", "direction").maybeSingle();
@@ -214,7 +214,7 @@ export async function handleValidate(body: any, supabase: any, req: Request, cli
     user_agent: userAgent.substring(0, 500), device_type: deviceType, success: true,
   });
 
-  console.log("[validate-license] License validated successfully for:", normalizedEmail, "with auth:", !!authUserId);
+  console.log("[validate-license] License validated, with auth:", !!authUserId);
 
   // Fetch user-specific feature overrides
   let userFeatureOverrides: { feature_key: string; enabled: boolean }[] = [];

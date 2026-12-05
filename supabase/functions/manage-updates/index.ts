@@ -73,6 +73,15 @@ Deno.serve(async (req) => {
       }
 
       case 'increment-download': {
+        // Compteur de téléchargements : seulement pour un utilisateur connecté.
+        const jwt = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+        const { data: who } = jwt.split('.').length === 3 ? await supabase.auth.getUser(jwt) : { data: null };
+        if (!who?.user) {
+          return new Response(
+            JSON.stringify({ success: false, error: 'Session requise' }),
+            { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          );
+        }
         if (!updateId) {
           return new Response(
             JSON.stringify({ success: false, error: 'updateId required' }),

@@ -41,7 +41,7 @@ serve(async (req: Request): Promise<Response> => {
 
     // Synchronisation de la société (Paramètres)
     if (action === "sync-company") {
-      return handleSyncCompany(body, supabase);
+      return handleSyncCompany(body, supabase, req);
     }
 
     // Route to check module
