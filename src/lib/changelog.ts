@@ -12,6 +12,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.24.1",
+    date: "2026-12-05",
+    title: "Palettes sur téléphone",
+    changes: [
+      "Page Palettes : les boutons passent à la ligne sur téléphone (la page dépassait de l'écran)",
+    ],
+  },
+  {
     version: "2.24.0",
     date: "2026-12-05",
     title: "Langues : derniers écrans",

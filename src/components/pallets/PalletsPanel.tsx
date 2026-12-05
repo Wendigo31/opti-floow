@@ -96,7 +96,7 @@ export function PalletsPanel({ licenseId, clients, company = {} }: {
           <h1 className="flex items-center gap-2 text-2xl font-bold"><Boxes className="h-6 w-6 text-primary" /> {t("Palettes")}</h1>
           <p className="text-sm text-muted-foreground">{t("Palettes laissées chez vos clients et récupérées, avec le solde de chacun.")}</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button variant="outline" className="gap-2" onClick={exportXlsx} disabled={!p.moves.length}><Download className="h-4 w-4" /> {t("Exporter")}</Button>
           <Button variant="outline" className="gap-2" onClick={() => setNoteOpen(true)} disabled={!p.available || !clients.length}><FileText className="h-4 w-4" /> {t("Bon de palettes")}</Button>
           <Button className="gap-2" onClick={() => { setDispatchType(undefined); setOpen(true); }} disabled={!p.available || !clients.length}><Plus className="h-4 w-4" /> {t("Échange de palettes")}</Button>
