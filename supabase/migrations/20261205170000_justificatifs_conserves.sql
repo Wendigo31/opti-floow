@@ -1,0 +1,3 @@
+-- Justificatifs à conserver : aucun membre ne peut supprimer ni écraser un fichier de software/fichiers (appliqué le 05/12).
+alter policy "optiflow_delete_own_company" on storage.objects using ((bucket_id = 'optiflow'::text) AND ((storage.foldername(name))[2] = 'software'::text) AND ((storage.foldername(name))[1] = get_user_storage_folder()) AND ((storage.foldername(name))[3] is distinct from 'fichiers'));
+alter policy "optiflow_update_own_company" on storage.objects using ((bucket_id = 'optiflow'::text) AND ((storage.foldername(name))[2] = 'software'::text) AND ((storage.foldername(name))[1] = get_user_storage_folder()) AND ((storage.foldername(name))[3] is distinct from 'fichiers'));
