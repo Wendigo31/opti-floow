@@ -628,7 +628,7 @@ export const pl: Record<string, string> = {
   "Crédit-bail": "Leasing",
   "Crédits insuffisants": "Niewystarczające kredyty",
   "Créer": "Utwórz",
-  "Créer (CDI/CDD/Intérim)": "Utwórz (umowa stała/czasowa/tymczasowa)",
+  "Créer (CDI/CDD/Intérim)": "Utwórz kierowcę",
   "Créer CDI": "Utwórz umowę stałą",
   "Créer Intérim": "Utwórz pracownika tymczasowego",
   "Créer des clients": "Twórz klientów",
