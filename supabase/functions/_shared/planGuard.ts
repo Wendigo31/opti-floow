@@ -19,7 +19,8 @@ export async function requirePlanFeature(
   const sb = createClient(url, anon, { global: { headers: { Authorization: `Bearer ${token}` } } });
   const { data: u } = await sb.auth.getUser(token);
   if (!u?.user) return deny(401, "Session expirée : reconnectez-vous");
-  if (!anyOf.length) return null;
+  // Sans fonction précise demandée : il faut au moins être membre actif d'une société.
+  if (!anyOf.length) return await requireMember(req, cors);
   // RLS : l'utilisateur ne lit que la ligne de sa société.
   const { data, error } = await sb.from("license_features").select(anyOf.join(",")).limit(5);
   if (error) return deny(403, "Licence introuvable");
