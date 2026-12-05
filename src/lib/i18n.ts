@@ -1,5 +1,5 @@
 /**
- * Langues des logiciels (français, anglais, espagnol, italien). Les textes du code sont en
+ * Langues des logiciels (français, anglais, espagnol, italien, polonais). Les textes du code sont en
  * français : t("texte français") renvoie la traduction dans la langue choisie, ou le français
  * si elle manque encore (la traduction avance écran par écran).
  * Le choix est gardé sur l'appareil ; changer de langue recharge le logiciel, ce qui permet de
@@ -10,19 +10,21 @@
 import { en } from '@/i18n/en';
 import { es } from '@/i18n/es';
 import { it } from '@/i18n/it';
+import { pl } from '@/i18n/pl';
 
-export type Lang = 'fr' | 'en' | 'es' | 'it';
+export type Lang = 'fr' | 'en' | 'es' | 'it' | 'pl';
 
 export const LANGS: { code: Lang; label: string; flag: string }[] = [
   { code: 'fr', label: 'Français', flag: '🇫🇷' },
   { code: 'en', label: 'English', flag: '🇬🇧' },
   { code: 'es', label: 'Español', flag: '🇪🇸' },
   { code: 'it', label: 'Italiano', flag: '🇮🇹' },
+  { code: 'pl', label: 'Polski', flag: '🇵🇱' },
 ];
 
 const STORAGE_KEY = 'opti_lang';
-const DICTS: Record<Exclude<Lang, 'fr'>, Record<string, string>> = { en, es, it };
-const isLang = (v: unknown): v is Lang => v === 'fr' || v === 'en' || v === 'es' || v === 'it';
+const DICTS: Record<Exclude<Lang, 'fr'>, Record<string, string>> = { en, es, it, pl };
+const isLang = (v: unknown): v is Lang => v === 'fr' || v === 'en' || v === 'es' || v === 'it' || v === 'pl';
 
 function detect(): Lang {
   try {
@@ -59,7 +61,7 @@ export function t(key: string, ...args: unknown[]): string {
   return args.length ? s.replace(/\{(\d+)\}/g, (_, i: string) => String(args[Number(i)] ?? '')) : s;
 }
 
-const LOCALES: Record<Lang, string> = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', it: 'it-IT' };
+const LOCALES: Record<Lang, string> = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', it: 'it-IT', pl: 'pl-PL' };
 /** Code de langue pour les dates et les nombres (toLocaleDateString, Intl…). */
 export const dateLocale = (): string => LOCALES[current];
 

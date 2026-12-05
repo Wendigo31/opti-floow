@@ -12,6 +12,15 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.25.0",
+    date: "2026-12-05",
+    title: "Polonais",
+    changes: [
+      "Nouvelle langue : polonais (Polski), à choisir par chaque utilisateur dans Paramètres ou sur l'écran de connexion",
+      "Tous les écrans traduits, dates et nombres au format polonais",
+    ],
+  },
+  {
     version: "2.24.1",
     date: "2026-12-05",
     title: "Palettes sur téléphone",
