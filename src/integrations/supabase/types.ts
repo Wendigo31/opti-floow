@@ -4218,6 +4218,55 @@ export type Database = {
           },
         ]
       }
+      vehicle_downtimes: {
+        Row: {
+          asset_id: string
+          asset_label: string | null
+          asset_type: string
+          created_at: string
+          created_by: string | null
+          declared_by: string | null
+          end_date: string | null
+          id: string
+          info: string | null
+          license_id: string
+          reason: string
+          start_date: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          asset_id: string
+          asset_label?: string | null
+          asset_type?: string
+          created_at?: string
+          created_by?: string | null
+          declared_by?: string | null
+          end_date?: string | null
+          id?: string
+          info?: string | null
+          license_id: string
+          reason?: string
+          start_date: string
+          updated_at?: string
+        }
+        Update: {
+          asset_id?: string
+          asset_label?: string | null
+          asset_type?: string
+          created_at?: string
+          created_by?: string | null
+          declared_by?: string | null
+          end_date?: string | null
+          id?: string
+          info?: string | null
+          license_id?: string
+          reason?: string
+          start_date?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       clients_safe: {
