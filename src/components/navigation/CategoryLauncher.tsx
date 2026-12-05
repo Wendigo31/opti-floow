@@ -8,6 +8,7 @@ import { useTeam } from '@/hooks/useTeam';
 import { useUserFeatureOverrides } from '@/hooks/useUserFeatureOverrides';
 import { type NavCategoryId, getMenuEntries } from '@/config/appNavigation';
 import { useVisibleNavigation } from '@/hooks/useVisibleNavigation';
+import { t } from '@/lib/i18n';
 
 /**
  * Lanceur d'accueil : 5 icônes de catégories métier qui réorganisent les
@@ -38,7 +39,7 @@ export function CategoryLauncher() {
   return (
     <Card className="col-span-full">
       <CardHeader className="pb-3">
-        <CardTitle className="text-lg">Accès par catégorie</CardTitle>
+        <CardTitle className="text-lg">{t("Accès par catégorie")}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">

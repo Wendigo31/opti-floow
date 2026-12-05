@@ -39,6 +39,7 @@ import { trailerDepreciationMethods } from '@/types/trailer';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { FeatureGate } from '@/components/license/FeatureGate';
+import { t } from '@/lib/i18n';
 
 interface DepreciationReportProps {
   vehicles: Vehicle[];
@@ -235,17 +236,17 @@ export function DepreciationReport({ vehicles, trailers }: DepreciationReportPro
       <DialogTrigger asChild>
         <Button variant="outline" className="gap-2">
           <BarChart3 className="w-4 h-4" />
-          Rapport Amortissement
+          {t("Rapport Amortissement")}
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <TrendingDown className="w-5 h-5 text-primary" />
-            Rapport d'Amortissement Consolidé
+            {t("Rapport d'Amortissement Consolidé")}
           </DialogTitle>
           <DialogDescription>
-            Vue d'ensemble de l'amortissement de votre flotte
+            {t("Vue d'ensemble de l'amortissement de votre flotte")}
           </DialogDescription>
         </DialogHeader>
 
@@ -255,7 +256,7 @@ export function DepreciationReport({ vehicles, trailers }: DepreciationReportPro
             <CardContent className="pt-4">
               <div className="flex items-center gap-2 text-muted-foreground text-sm mb-1">
                 <DollarSign className="w-4 h-4" />
-                Valeur d'achat
+                {t("Valeur d'achat")}
               </div>
               <p className="text-xl font-bold">{formatCurrency(totals.totalPurchasePrice)}</p>
             </CardContent>
@@ -264,7 +265,7 @@ export function DepreciationReport({ vehicles, trailers }: DepreciationReportPro
             <CardContent className="pt-4">
               <div className="flex items-center gap-2 text-muted-foreground text-sm mb-1">
                 <FileText className="w-4 h-4" />
-                Valeur comptable
+                {t("Valeur comptable")}
               </div>
               <p className="text-xl font-bold text-primary">{formatCurrency(totals.totalBookValue)}</p>
             </CardContent>
@@ -273,7 +274,7 @@ export function DepreciationReport({ vehicles, trailers }: DepreciationReportPro
             <CardContent className="pt-4">
               <div className="flex items-center gap-2 text-muted-foreground text-sm mb-1">
                 <TrendingDown className="w-4 h-4" />
-                Amort. annuel
+                {t("Amort. annuel")}
               </div>
               <p className="text-xl font-bold text-orange-500">{formatCurrency(totals.totalAnnualDepreciation)}</p>
             </CardContent>
@@ -282,7 +283,7 @@ export function DepreciationReport({ vehicles, trailers }: DepreciationReportPro
             <CardContent className="pt-4">
               <div className="flex items-center gap-2 text-muted-foreground text-sm mb-1">
                 <Clock className="w-4 h-4" />
-                Amort. mensuel
+                {t("Amort. mensuel")}
               </div>
               <p className="text-xl font-bold">{formatCurrency(totals.totalMonthlyDepreciation)}</p>
             </CardContent>
@@ -293,7 +294,7 @@ export function DepreciationReport({ vehicles, trailers }: DepreciationReportPro
         <Card className="mb-6">
           <CardContent className="pt-4">
             <div className="flex justify-between text-sm mb-2">
-              <span className="text-muted-foreground">Progression globale de l'amortissement</span>
+              <span className="text-muted-foreground">{t("Progression globale de l'amortissement")}</span>
               <span className="font-medium">
                 {Math.round((totals.totalDepreciated / (totals.totalPurchasePrice - totals.totalResidualValue)) * 100) || 0}%
               </span>
@@ -314,15 +315,15 @@ export function DepreciationReport({ vehicles, trailers }: DepreciationReportPro
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Type</TableHead>
-                <TableHead>Nom</TableHead>
-                <TableHead>Immat.</TableHead>
-                <TableHead>Méthode</TableHead>
-                <TableHead className="text-right">Prix achat</TableHead>
-                <TableHead className="text-right">Val. comptable</TableHead>
-                <TableHead className="text-right">Amort./an</TableHead>
-                <TableHead className="text-center">Restant</TableHead>
-                <TableHead className="text-center">Statut</TableHead>
+                <TableHead>{t("Type")}</TableHead>
+                <TableHead>{t("Nom")}</TableHead>
+                <TableHead>{t("Immat.")}</TableHead>
+                <TableHead>{t("Méthode")}</TableHead>
+                <TableHead className="text-right">{t("Prix achat")}</TableHead>
+                <TableHead className="text-right">{t("Val. comptable")}</TableHead>
+                <TableHead className="text-right">{t("Amort./an")}</TableHead>
+                <TableHead className="text-center">{t("Restant")}</TableHead>
+                <TableHead className="text-center">{t("Statut")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -354,10 +355,10 @@ export function DepreciationReport({ vehicles, trailers }: DepreciationReportPro
                   </TableCell>
                   <TableCell className="text-center">
                     {item.depreciation?.isFullyDepreciated ? (
-                      <Badge variant="secondary">Amorti</Badge>
+                      <Badge variant="secondary">{t("Amorti")}</Badge>
                     ) : (
                       <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
-                        En cours
+                        {t("En cours")}
                       </Badge>
                     )}
                   </TableCell>
@@ -372,7 +373,7 @@ export function DepreciationReport({ vehicles, trailers }: DepreciationReportPro
           <FeatureGate feature="btn_export_pdf" showLockedIndicator={false}>
             <Button onClick={exportToPDF} className="gap-2">
               <Download className="w-4 h-4" />
-              Exporter en PDF
+              {t("Exporter en PDF")}
             </Button>
           </FeatureGate>
         </div>

@@ -3,6 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { PLAN_INFO, PLAN_ORDER, includedText, asPlanKey } from '@/lib/planCatalog';
+import { t } from '@/lib/i18n';
 
 /**
  * Les trois forfaits côte à côte (même présentation dans OptiFlow, OptiFret et OptiXpress) :
@@ -40,7 +41,7 @@ export function PlansOverview({
                   {key === 'enterprise' && <Crown className="w-4 h-4 text-amber-500" />}
                   {p.label}
                 </h3>
-                {isCurrent && <Badge className="bg-primary/15 text-primary border-primary/30">Votre forfait</Badge>}
+                {isCurrent && <Badge className="bg-primary/15 text-primary border-primary/30">{t("Votre forfait")}</Badge>}
               </div>
               <p className="text-sm text-muted-foreground">{p.description}</p>
               <p className="text-xs font-medium">{includedText(p)}</p>
@@ -55,7 +56,7 @@ export function PlansOverview({
                   </li>
                 ))}
               </ul>
-              <p className="mt-auto text-sm font-semibold">Sur devis</p>
+              <p className="mt-auto text-sm font-semibold">{t("Sur devis")}</p>
             </div>
           );
         })}

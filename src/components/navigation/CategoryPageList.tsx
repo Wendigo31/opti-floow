@@ -2,6 +2,7 @@ import { ArrowRight, CircleSlash2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import type { NavCategoryConfig } from '@/config/appNavigation';
 import { Button } from '@/components/ui/button';
+import { t } from '@/lib/i18n';
 
 interface CategoryPageListProps {
   category: NavCategoryConfig;
@@ -15,8 +16,8 @@ export function CategoryPageList({ category }: CategoryPageListProps) {
       <div className="flex min-h-40 flex-col items-center justify-center gap-3 border border-dashed border-border bg-muted/20 p-6 text-center">
         <CircleSlash2 className="h-7 w-7 text-muted-foreground" />
         <div>
-          <p className="font-medium text-foreground">Aucun accès disponible</p>
-          <p className="mt-1 text-sm text-muted-foreground">Cette catégorie ne contient aucune page accessible pour votre rôle.</p>
+          <p className="font-medium text-foreground">{t("Aucun accès disponible")}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{t("Cette catégorie ne contient aucune page accessible pour votre rôle.")}</p>
         </div>
       </div>
     );

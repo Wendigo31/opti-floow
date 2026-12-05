@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { PUBLIC_PLANS } from '@/config/pricingPlans';
+import { t } from '@/lib/i18n';
 
 /**
  * ⚠️ This component is PUBLIC (shown to non-authenticated visitors).
@@ -19,9 +20,9 @@ export default function PricingSection({ onChoosePlan }: PricingSectionProps) {
   return (
     <section className="w-full max-w-5xl">
       <div className="text-center mb-8">
-        <h2 className="text-2xl font-bold text-foreground mb-2">Trois forfaits : Essentiel, Pro et Entreprise</h2>
+        <h2 className="text-2xl font-bold text-foreground mb-2">{t("Trois forfaits : Essentiel, Pro et Entreprise")}</h2>
         <p className="text-muted-foreground max-w-lg mx-auto">
-          Véhicules et accès au-delà de ceux inclus sont facturés à l'unité. Des options peuvent compléter chaque forfait.
+          {t("Véhicules et accès au-delà de ceux inclus sont facturés à l'unité. Des options peuvent compléter chaque forfait.")}
         </p>
       </div>
 
@@ -44,14 +45,14 @@ export default function PricingSection({ onChoosePlan }: PricingSectionProps) {
               {isBest && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                   <Badge className="bg-gradient-to-r from-amber-500 to-orange-600 text-white border-0 shadow-md">
-                    Tout inclus
+                    {t("Tout inclus")}
                   </Badge>
                 </div>
               )}
               {isPopular && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                   <Badge className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white border-0 shadow-md">
-                    🔥 Le plus populaire
+                    {t("🔥 Le plus populaire")}
                   </Badge>
                 </div>
               )}
@@ -91,7 +92,7 @@ export default function PricingSection({ onChoosePlan }: PricingSectionProps) {
 
               {/* Limits */}
               <div className="space-y-2 mb-4 pb-4 border-b border-border">
-                <p className="text-xs font-semibold text-foreground uppercase tracking-wider">Ressources</p>
+                <p className="text-xs font-semibold text-foreground uppercase tracking-wider">{t("Ressources")}</p>
                 {plan.limits.map((limit, i) => {
                   const LimitIcon = limit.icon;
                   return (
@@ -105,7 +106,7 @@ export default function PricingSection({ onChoosePlan }: PricingSectionProps) {
 
               {/* Features */}
               <div className="space-y-2 flex-1">
-                <p className="text-xs font-semibold text-foreground uppercase tracking-wider">Fonctionnalités</p>
+                <p className="text-xs font-semibold text-foreground uppercase tracking-wider">{t("Fonctionnalités")}</p>
                 {plan.features.map((feature, i) => (
                   <div key={i} className={cn("flex items-start gap-2 text-sm", feature.included ? "text-foreground" : "text-muted-foreground/50")}>
                     {feature.included ? (
@@ -126,10 +127,10 @@ export default function PricingSection({ onChoosePlan }: PricingSectionProps) {
       <div className="text-center mt-6 p-4 rounded-xl bg-accent/50 border border-border">
         <p className="text-sm text-foreground font-medium flex items-center justify-center gap-2">
           <Zap className="w-4 h-4 text-secondary" />
-          Modules complémentaires disponibles
+          {t("Modules complémentaires disponibles")}
         </p>
         <p className="text-xs text-muted-foreground mt-1">
-          Support prioritaire 24/7 et capacité supplémentaire — activables depuis votre espace.
+          {t("Support prioritaire 24/7 et capacité supplémentaire — activables depuis votre espace.")}
         </p>
       </div>
     </section>

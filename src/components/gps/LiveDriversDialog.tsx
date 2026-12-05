@@ -8,6 +8,7 @@ import 'leaflet/dist/leaflet.css';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useLicenseContext } from '@/context/LicenseContext';
+import { t } from '@/lib/i18n';
 
 interface Pos { driver_id: string; lat: number; lng: number; speed_kmh: number | null; updated_at: string }
 
@@ -82,13 +83,13 @@ export function LiveDriversDialog({ open, onOpenChange, names }: { open: boolean
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-4xl">
-        <DialogTitle>Suivi en direct</DialogTitle>
-        <DialogDescription>Conducteurs en tournée aujourd'hui, d'après leur appli OptiGroup Conducteur (mise à jour chaque minute).</DialogDescription>
+        <DialogTitle>{t("Suivi en direct")}</DialogTitle>
+        <DialogDescription>{t("Conducteurs en tournée aujourd'hui, d'après leur appli OptiGroup Conducteur (mise à jour chaque minute).")}</DialogDescription>
         <div ref={mapEl} className="h-[55vh] min-h-[300px] w-full rounded-md border" />
         {missing ? (
-          <p className="text-sm text-muted-foreground">Le suivi en direct arrive avec la prochaine mise à jour de la base.</p>
+          <p className="text-sm text-muted-foreground">{t("Le suivi en direct arrive avec la prochaine mise à jour de la base.")}</p>
         ) : positions && list.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Aucun conducteur en tournée pour le moment. La position apparaît dès qu'un conducteur démarre sa tournée dans son appli.</p>
+          <p className="text-sm text-muted-foreground">{t("Aucun conducteur en tournée pour le moment. La position apparaît dès qu'un conducteur démarre sa tournée dans son appli.")}</p>
         ) : (
           <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
             {list.map((p) => <span key={p.driver_id}><b className="text-foreground">{names[p.driver_id] || 'Conducteur'}</b> · {ago(p.updated_at)}</span>)}

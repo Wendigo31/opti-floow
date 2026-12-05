@@ -5,6 +5,7 @@ import { AlertTriangle, Cloud, CloudOff, Loader2, RefreshCw } from 'lucide-react
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cloudActivity, sinceText, useCloudState } from '@/lib/cloudStatus';
 import { useCloudPresenceState } from '@/hooks/useCloudPresence';
+import { t } from '@/lib/i18n';
 
 const ROLE_NAMES: Record<string, string> = {
   direction: 'Direction',
@@ -130,7 +131,7 @@ export function CloudStatus({
           <div className="flex gap-2 pt-1">
             {kind === 'session' ? (
               <button type="button" className="rounded-md bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground" onClick={() => (onReconnect ? onReconnect() : nav(loginPath))}>
-                Se reconnecter
+                {t("Se reconnecter")}
               </button>
             ) : (
               <button
@@ -139,7 +140,7 @@ export function CloudStatus({
                 className="flex items-center gap-1 rounded-md border border-border px-2.5 py-1 text-xs hover:bg-accent disabled:opacity-50"
                 onClick={syncNow}
               >
-                <RefreshCw className="h-3 w-3" /> Synchroniser maintenant
+                <RefreshCw className="h-3 w-3" /> {t("Synchroniser maintenant")}
               </button>
             )}
           </div>
@@ -168,7 +169,7 @@ export function CloudStatus({
                   <span className="h-2 w-2 rounded-full bg-success" />
                 </li>
               ))}
-              {!connected && <li className="px-3 py-2 text-xs text-muted-foreground">Connexion au cloud…</li>}
+              {!connected && <li className="px-3 py-2 text-xs text-muted-foreground">{t("Connexion au cloud…")}</li>}
             </ul>
           </>
         )}
@@ -198,9 +199,9 @@ export function CloudBanner({ loginPath = '/login', onReconnect }: { loginPath?:
         </span>
       ) : (
         <>
-          <span>Session expirée — reconnectez-vous pour continuer à enregistrer dans le cloud.</span>
+          <span>{t("Session expirée — reconnectez-vous pour continuer à enregistrer dans le cloud.")}</span>
           <button type="button" className="underline underline-offset-2" onClick={() => (onReconnect ? onReconnect() : nav(loginPath))}>
-            Se reconnecter
+            {t("Se reconnecter")}
           </button>
         </>
       )}

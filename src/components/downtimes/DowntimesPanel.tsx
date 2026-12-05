@@ -25,9 +25,9 @@ export interface FleetAsset {
 }
 
 const STATUS: Record<DowntimeStatus, { label: string; cls: string }> = {
-  en_cours: { label: 'Immobilisé', cls: 'bg-red-500/10 text-red-700 border-red-500/30 dark:text-red-300' },
-  a_venir: { label: 'À venir', cls: 'bg-amber-500/10 text-amber-700 border-amber-500/30 dark:text-amber-300' },
-  terminee: { label: 'Remis en service', cls: 'bg-emerald-500/10 text-emerald-700 border-emerald-500/30 dark:text-emerald-300' },
+  en_cours: { label: t("Immobilisé"), cls: 'bg-red-500/10 text-red-700 border-red-500/30 dark:text-red-300' },
+  a_venir: { label: t("À venir"), cls: 'bg-amber-500/10 text-amber-700 border-amber-500/30 dark:text-amber-300' },
+  terminee: { label: t("Remis en service"), cls: 'bg-emerald-500/10 text-emerald-700 border-emerald-500/30 dark:text-emerald-300' },
 };
 
 type Filter = 'actives' | 'terminee' | 'toutes';

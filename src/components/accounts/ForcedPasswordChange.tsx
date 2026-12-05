@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { changeOwnPassword, passwordProblem } from '@/lib/accounts';
+import { t } from '@/lib/i18n';
 
 /**
  * Première connexion avec un mot de passe provisoire : la personne choisit son
@@ -47,30 +48,29 @@ export function ForcedPasswordChange({
             <KeyRound className="h-5 w-5 text-primary" />
           </div>
           <div>
-            <h1 className="text-lg font-semibold">Choisissez votre mot de passe</h1>
+            <h1 className="text-lg font-semibold">{t("Choisissez votre mot de passe")}</h1>
             {name && <p className="text-sm text-muted-foreground">{name}</p>}
           </div>
         </div>
         <p className="text-sm text-muted-foreground">
-          Vous vous êtes connecté avec un mot de passe provisoire. Choisissez maintenant votre mot de passe
-          personnel : il ne sera connu que de vous.
+          {t("Vous vous êtes connecté avec un mot de passe provisoire. Choisissez maintenant votre mot de passe personnel : il ne sera connu que de vous.")}
         </p>
         <div className="space-y-2">
-          <Label htmlFor="new-password">Nouveau mot de passe</Label>
+          <Label htmlFor="new-password">{t("Nouveau mot de passe")}</Label>
           <Input id="new-password" type="password" autoComplete="new-password" value={pwd} onChange={(e) => setPwd(e.target.value)} required />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="confirm-password">Confirmez le mot de passe</Label>
+          <Label htmlFor="confirm-password">{t("Confirmez le mot de passe")}</Label>
           <Input id="confirm-password" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} required />
         </div>
-        <p className="text-xs text-muted-foreground">Au moins 8 caractères, avec des lettres et des chiffres.</p>
+        <p className="text-xs text-muted-foreground">{t("Au moins 8 caractères, avec des lettres et des chiffres.")}</p>
         {error && <p className="text-sm text-destructive">{error}</p>}
         <Button type="submit" className="w-full" disabled={busy}>
           {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
           Enregistrer et continuer
         </Button>
         <button type="button" onClick={onLogout} className="flex w-full items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-          <LogOut className="h-4 w-4" /> Se déconnecter
+          <LogOut className="h-4 w-4" /> {t("Se déconnecter")}
         </button>
       </form>
     </div>

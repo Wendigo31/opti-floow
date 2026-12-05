@@ -1,6 +1,7 @@
 import { useEffect, useRef, useCallback, useState } from 'react';
 import { Loader2, AlertTriangle, Scale, CircleSlash, Mountain, ArrowLeftRight } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { t } from '@/lib/i18n';
 
 // HERE Maps types (loose - the SDK injects window.H at runtime)
 declare global {
@@ -462,7 +463,7 @@ export function MapPreview({
       <div className={`rounded-lg overflow-hidden bg-muted flex items-center justify-center ${className}`}>
         <div className="text-center text-muted-foreground p-4">
           <p className="text-sm font-medium">{error}</p>
-          <p className="text-xs mt-1 mb-3">Vérifiez votre connexion internet</p>
+          <p className="text-xs mt-1 mb-3">{t("Vérifiez votre connexion internet")}</p>
           <button
             onClick={retryLoadMap}
             className="px-3 py-1.5 text-xs bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
@@ -475,11 +476,11 @@ export function MapPreview({
   }
 
   const restrictionTypes = [
-    { type: 'lowBridge' as const, label: 'Pont bas', icon: AlertTriangle, color: '#FF6B35' },
-    { type: 'weightLimit' as const, label: 'Limite poids', icon: Scale, color: '#E63946' },
-    { type: 'truckForbidden' as const, label: 'Interdit PL', icon: CircleSlash, color: '#D62828' },
-    { type: 'tunnel' as const, label: 'Tunnel', icon: Mountain, color: '#5C4033' },
-    { type: 'narrowRoad' as const, label: 'Route étroite', icon: ArrowLeftRight, color: '#F4A261' },
+    { type: 'lowBridge' as const, label: t("Pont bas"), icon: AlertTriangle, color: '#FF6B35' },
+    { type: 'weightLimit' as const, label: t("Limite poids"), icon: Scale, color: '#E63946' },
+    { type: 'truckForbidden' as const, label: t("Interdit PL"), icon: CircleSlash, color: '#D62828' },
+    { type: 'tunnel' as const, label: t("Tunnel"), icon: Mountain, color: '#5C4033' },
+    { type: 'narrowRoad' as const, label: t("Route étroite"), icon: ArrowLeftRight, color: '#F4A261' },
   ];
 
   return (

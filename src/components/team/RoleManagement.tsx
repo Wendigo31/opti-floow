@@ -18,6 +18,7 @@ import {
   UsersRound,
 } from 'lucide-react';
 import { TeamRole } from '@/types/team';
+import { t } from '@/lib/i18n';
 
 const SIMPLE_ROLES = ['exploitation', 'comptabilite', 'rh'] as const;
 type SimpleRole = typeof SIMPLE_ROLES[number];
@@ -29,20 +30,20 @@ const ROLE_CONFIG: Record<SimpleRole, {
   color: string;
 }> = {
   exploitation: {
-    label: 'Exploitation',
+    label: t("Exploitation"),
     description: 'Le quotidien opérationnel — pas d\'accès à la Comptabilité ni à la RH',
     icon: Truck,
     color: 'bg-blue-500/20 text-blue-600 border-blue-500/30',
   },
   comptabilite: {
-    label: 'Comptabilité',
+    label: t("Comptabilité"),
     description: 'Charges, prévisionnel et rentabilité — pas d\'accès aux espaces opérationnels ni à la RH',
     icon: Building2,
     color: 'bg-orange-500/20 text-orange-600 border-orange-500/30',
   },
   rh: {
-    label: 'RH',
-    description: 'Équipe et conducteurs — peut aussi créer de nouveaux accès',
+    label: t("RH"),
+    description: t("Équipe et conducteurs — peut aussi créer de nouveaux accès"),
     icon: UsersRound,
     color: 'bg-emerald-500/20 text-emerald-600 border-emerald-500/30',
   },
@@ -66,12 +67,12 @@ export function RoleManagement() {
 
     if (result.success) {
       toast({
-        title: 'Rôle mis à jour',
-        description: 'Le rôle du membre a été modifié avec succès',
+        title: t("Rôle mis à jour"),
+        description: t("Le rôle du membre a été modifié avec succès"),
       });
     } else {
       toast({
-        title: 'Erreur',
+        title: t("Erreur"),
         description: result.error,
         variant: 'destructive',
       });
@@ -138,10 +139,10 @@ export function RoleManagement() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Users className="h-5 w-5" />
-          Gestion des rôles
+          {t("Gestion des rôles")}
         </CardTitle>
         <CardDescription>
-          Changez le rôle des membres de l'équipe (Exploitation, Comptabilité ou RH)
+          {t("Changez le rôle des membres de l'équipe (Exploitation, Comptabilité ou RH)")}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
@@ -150,7 +151,7 @@ export function RoleManagement() {
           <div>
             <h3 className="text-sm font-medium text-muted-foreground mb-3 flex items-center gap-2">
               <Crown className="h-4 w-4 text-amber-500" />
-              Direction
+              {t("Direction")}
             </h3>
             <div className="space-y-2">
               {directionMembers.map((member) => (
@@ -168,7 +169,7 @@ export function RoleManagement() {
                       <div className="font-medium flex items-center gap-2">
                         {member.display_name || member.email}
                         {member.isCurrentUser && (
-                          <Badge variant="outline" className="text-xs">Vous</Badge>
+                          <Badge variant="outline" className="text-xs">{t("Vous")}</Badge>
                         )}
                       </div>
                       <div className="text-xs text-muted-foreground flex items-center gap-1">
@@ -179,7 +180,7 @@ export function RoleManagement() {
                   </div>
                   <Badge className="bg-amber-500/20 text-amber-600 border-amber-500/30">
                     <Crown className="h-3 w-3 mr-1" />
-                    Direction
+                    {t("Direction")}
                   </Badge>
                 </div>
               ))}
@@ -192,7 +193,7 @@ export function RoleManagement() {
           <div>
             <h3 className="text-sm font-medium text-muted-foreground mb-3 flex items-center gap-2">
               <Briefcase className="h-4 w-4" />
-              Membres de l'équipe
+              {t("Membres de l'équipe")}
             </h3>
             <div className="space-y-2">
               {editableMembers.map((member) => {
@@ -257,14 +258,14 @@ export function RoleManagement() {
         ) : (
           <div className="text-center py-8 text-muted-foreground">
             <Users className="h-8 w-8 mx-auto mb-2 opacity-50" />
-            <p>Aucun membre à gérer</p>
-            <p className="text-sm">Invitez des collaborateurs depuis l'onglet Équipe</p>
+            <p>{t("Aucun membre à gérer")}</p>
+            <p className="text-sm">{t("Invitez des collaborateurs depuis l'onglet Équipe")}</p>
           </div>
         )}
 
         {/* Role descriptions */}
         <div className="bg-muted/30 rounded-lg p-4 space-y-3">
-          <h4 className="font-medium text-sm">Permissions par rôle</h4>
+          <h4 className="font-medium text-sm">{t("Permissions par rôle")}</h4>
           {SIMPLE_ROLES.map((role) => {
             const config = ROLE_CONFIG[role];
             const RoleIcon = config.icon;

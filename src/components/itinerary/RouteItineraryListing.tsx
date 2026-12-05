@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import { exportItineraryPDF } from '@/utils/itineraryPdfExport';
 import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
+import { t } from '@/lib/i18n';
 
 interface Position {
   lat: number;
@@ -60,9 +61,9 @@ export function RouteItineraryListing({
   const [exporting, setExporting] = useState(false);
   // Build the ordered list of points with positions (for distance estimation)
   const points: { label: string; address: string; position: Position | null; type: 'start' | 'stop' | 'end' }[] = [
-    { label: 'Départ', address: originAddress || '—', position: null, type: 'start' },
+    { label: t("Départ"), address: originAddress || '—', position: null, type: 'start' },
     ...stops.map((s, i) => ({ label: `Arrêt ${i + 1}`, address: s.address || '—', position: s.position, type: 'stop' as const })),
-    { label: 'Arrivée', address: destinationAddress || '—', position: null, type: 'end' as const },
+    { label: t("Arrivée"), address: destinationAddress || '—', position: null, type: 'end' as const },
   ];
 
   // Estimate per-segment distance share via haversine ratios
@@ -118,10 +119,10 @@ export function RouteItineraryListing({
         clientName,
         mapElement,
       });
-      toast({ title: 'PDF généré', description: 'Le détail de l\'itinéraire a été exporté.' });
+      toast({ title: t("PDF généré"), description: 'Le détail de l\'itinéraire a été exporté.' });
     } catch (e) {
       console.error(e);
-      toast({ title: 'Erreur', description: 'Impossible de générer le PDF.', variant: 'destructive' });
+      toast({ title: t("Erreur"), description: t("Impossible de générer le PDF."), variant: 'destructive' });
     } finally {
       setExporting(false);
     }
@@ -148,7 +149,7 @@ export function RouteItineraryListing({
       <div className="flex items-center justify-between">
         <h3 className="font-semibold text-sm text-foreground flex items-center gap-2">
           <RouteIcon className="w-4 h-4 text-primary" />
-          Détail de l'itinéraire
+          {t("Détail de l'itinéraire")}
         </h3>
         <div className="flex items-center gap-2">
           <span className="text-xs text-muted-foreground">{points.length} points</span>
@@ -210,11 +211,11 @@ export function RouteItineraryListing({
 
         <div className="mt-2 pt-3 border-t border-border/50 grid grid-cols-2 gap-3 text-center">
           <div>
-            <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Distance totale</p>
+            <p className="text-[10px] uppercase tracking-wide text-muted-foreground">{t("Distance totale")}</p>
             <p className="font-bold text-base">{route.distance} km</p>
           </div>
           <div>
-            <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Durée totale</p>
+            <p className="text-[10px] uppercase tracking-wide text-muted-foreground">{t("Durée totale")}</p>
             <p className="font-bold text-base">{formatDuration(route.duration)}</p>
           </div>
         </div>
@@ -227,7 +228,7 @@ export function RouteItineraryListing({
             <Sparkles className="w-4 h-4 text-primary-foreground" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-foreground">Proposition : créer une ligne régulière</p>
+            <p className="text-sm font-semibold text-foreground">{t("Proposition : créer une ligne régulière")}</p>
             <p className="text-xs text-muted-foreground">
               Sauvegardez ce trajet comme tournée récurrente
               {lineCode && (
@@ -248,7 +249,7 @@ export function RouteItineraryListing({
         </div>
         <Button onClick={() => onSaveAsLine(route)} className="w-full h-10" variant="gradient">
           <Save className="w-4 h-4 mr-2" />
-          Mettre en place cette ligne
+          {t("Mettre en place cette ligne")}
         </Button>
       </div>
     </div>

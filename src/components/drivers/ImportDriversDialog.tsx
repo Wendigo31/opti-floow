@@ -7,6 +7,7 @@ import { Upload, FileSpreadsheet, Check, AlertCircle, Loader2, User, Phone, Down
  import { parseExcelFile } from '@/utils/excelImport';
  import { parseDriversExcel, convertToDrivers, type ParsedDriverRow, type ExtendedParsedDriver } from '@/utils/driversExcelImport';
 import { downloadDriversTemplate, downloadInterimDriversTemplate } from '@/utils/excelTemplates';
+import { t } from '@/lib/i18n';
  
  interface ImportDriversDialogProps {
    open: boolean;
@@ -95,10 +96,10 @@ import { downloadDriversTemplate, downloadInterimDriversTemplate } from '@/utils
          <DialogHeader>
            <DialogTitle className="flex items-center gap-2">
              <FileSpreadsheet className="w-5 h-5 text-primary" />
-             Importer des conducteurs depuis Excel
+             {t("Importer des conducteurs depuis Excel")}
            </DialogTitle>
            <DialogDescription>
-             Importez votre liste du personnel. Le système détectera automatiquement les chauffeurs et leurs contrats.
+             {t("Importez votre liste du personnel. Le système détectera automatiquement les chauffeurs et leurs contrats.")}
            </DialogDescription>
          </DialogHeader>
 
@@ -112,7 +113,7 @@ import { downloadDriversTemplate, downloadInterimDriversTemplate } from '@/utils
               className="gap-2"
             >
               <Download className="w-4 h-4" />
-              Modèle CDI/CDD
+              {t("Modèle CDI/CDD")}
             </Button>
             <Button 
               variant="outline" 
@@ -121,7 +122,7 @@ import { downloadDriversTemplate, downloadInterimDriversTemplate } from '@/utils
               className="gap-2"
             >
               <Download className="w-4 h-4" />
-              Modèle Intérimaires
+              {t("Modèle Intérimaires")}
             </Button>
           </div>
 
@@ -146,7 +147,7 @@ import { downloadDriversTemplate, downloadInterimDriversTemplate } from '@/utils
                {file ? file.name : 'Cliquez pour sélectionner un fichier'}
              </p>
              <p className="text-xs text-muted-foreground mt-1">
-               Liste du personnel au format Excel (.xlsx, .xls)
+               {t("Liste du personnel au format Excel (.xlsx, .xls)")}
              </p>
            </div>
 
@@ -177,18 +178,18 @@ import { downloadDriversTemplate, downloadInterimDriversTemplate } from '@/utils
                  </div>
                  <Badge variant="secondary" className="bg-success/20 text-success">
                    <Check className="w-3 h-3 mr-1" />
-                   Fichier valide
+                   {t("Fichier valide")}
                  </Badge>
                </div>
                <ScrollArea className="flex-1 border rounded-lg">
                   <table className="w-full text-sm">
                     <thead className="bg-muted/50 sticky top-0">
                       <tr>
-                        <th className="text-left p-2">Nom</th>
-                        <th className="text-left p-2">Téléphone</th>
-                        <th className="text-left p-2">Type</th>
-                        <th className="text-left p-2">Contrat</th>
-                        <th className="text-left p-2">Horaire</th>
+                        <th className="text-left p-2">{t("Nom")}</th>
+                        <th className="text-left p-2">{t("Téléphone")}</th>
+                        <th className="text-left p-2">{t("Type")}</th>
+                        <th className="text-left p-2">{t("Contrat")}</th>
+                        <th className="text-left p-2">{t("Horaire")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -230,12 +231,12 @@ import { downloadDriversTemplate, downloadInterimDriversTemplate } from '@/utils
                               {driver.shiftType === 'nuit' ? (
                                 <Badge variant="outline" className="border-indigo-500 text-indigo-600 gap-1">
                                   <Moon className="w-3 h-3" />
-                                  Nuit
+                                  {t("Nuit")}
                                 </Badge>
                               ) : (
                                 <Badge variant="secondary" className="gap-1">
                                   <Sun className="w-3 h-3" />
-                                  Jour
+                                  {t("Jour")}
                                 </Badge>
                               )}
                             </div>
@@ -251,7 +252,7 @@ import { downloadDriversTemplate, downloadInterimDriversTemplate } from '@/utils
 
          <DialogFooter>
            <Button variant="outline" onClick={handleClose}>
-             Annuler
+             {t("Annuler")}
            </Button>
            <Button 
              onClick={handleImport} 

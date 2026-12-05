@@ -1,6 +1,7 @@
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend, BarChart, Bar, XAxis, YAxis, CartesianGrid, RadialBarChart, RadialBar } from 'recharts';
 import type { CostBreakdown } from '@/types';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { t } from '@/lib/i18n';
 
 type ChartType = 'pie' | 'donut' | 'bar' | 'radial';
 
@@ -58,7 +59,7 @@ export function CostChart({ costs, chartType, onChartTypeChange }: CostChartProp
     return (
       <div className="glass-card p-6 h-80 flex items-center justify-center">
         <p className="text-muted-foreground text-center">
-          Configurez un trajet pour voir<br />la répartition des coûts
+          {t("Configurez un trajet pour voir")}<br />{t("la répartition des coûts")}
         </p>
       </div>
     );
@@ -149,16 +150,16 @@ export function CostChart({ costs, chartType, onChartTypeChange }: CostChartProp
   return (
     <div className="glass-card p-6">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold text-foreground">Répartition des Coûts</h3>
+        <h3 className="text-lg font-semibold text-foreground">{t("Répartition des Coûts")}</h3>
         <Select value={chartType} onValueChange={(v) => onChartTypeChange(v as ChartType)}>
           <SelectTrigger className="w-32">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="pie">Camembert</SelectItem>
-            <SelectItem value="donut">Anneau</SelectItem>
-            <SelectItem value="bar">Barres</SelectItem>
-            <SelectItem value="radial">Radial</SelectItem>
+            <SelectItem value="pie">{t("Camembert")}</SelectItem>
+            <SelectItem value="donut">{t("Anneau")}</SelectItem>
+            <SelectItem value="bar">{t("Barres")}</SelectItem>
+            <SelectItem value="radial">{t("Radial")}</SelectItem>
           </SelectContent>
         </Select>
       </div>

@@ -1,6 +1,7 @@
 import { Layers, Lock } from 'lucide-react';
 import { FeatureGate } from '@/components/license/FeatureGate';
 import { LineMontageTab } from '@/components/ai/LineMontageTab';
+import { t } from '@/lib/i18n';
 
 export default function LineMontage() {
   return (
@@ -10,8 +11,8 @@ export default function LineMontage() {
       fallback={
         <div className="max-w-lg mx-auto mt-16 text-center space-y-3">
           <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center mx-auto"><Lock className="w-6 h-6 text-muted-foreground" /></div>
-          <h1 className="text-xl font-semibold">Création de ligne</h1>
-          <p className="text-muted-foreground">Le montage de lignes assisté par IA n'est pas inclus dans votre forfait. Contactez OptiGroup pour l'activer.</p>
+          <h1 className="text-xl font-semibold">{t("Création de ligne")}</h1>
+          <p className="text-muted-foreground">{t("Le montage de lignes assisté par IA n'est pas inclus dans votre forfait. Contactez OptiGroup pour l'activer.")}</p>
         </div>
       }
     >
@@ -22,8 +23,8 @@ export default function LineMontage() {
             <Layers className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold text-foreground">Création de ligne</h1>
-            <p className="text-muted-foreground">Montage économique avec IA, conforme RSE</p>
+            <h1 className="text-3xl font-bold text-foreground">{t("Création de ligne")}</h1>
+            <p className="text-muted-foreground">{t("Montage économique avec IA, conforme RSE")}</p>
           </div>
         </div>
 

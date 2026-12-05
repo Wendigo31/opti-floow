@@ -7,6 +7,7 @@ import mockupDashboard from '@/assets/presentation/mockup-dashboard.jpg';
 import mockupCalculator from '@/assets/presentation/mockup-calculator.jpg';
 import mockupPlanning from '@/assets/presentation/mockup-planning.jpg';
 import mockupItinerary from '@/assets/presentation/mockup-itinerary.jpg';
+import { t } from '@/lib/i18n';
 
 // Fixed slide resolution
 const SLIDE_W = 1920;
@@ -34,25 +35,25 @@ const SLIDES = [
         </div>
         <div className="relative z-10 flex flex-col justify-center h-full px-24">
           <div className="max-w-[900px]">
-            <img src={optiflowLogo} alt="OptiFlow" className="w-28 h-28 mb-8" />
+            <img src={optiflowLogo} alt={t("OptiFlow")} className="w-28 h-28 mb-8" />
             <h1 className="text-[72px] font-extrabold text-[hsl(210,45%,15%)] leading-[0.95] mb-8">
-              Pilotez la rentabilité<br />de votre flotte<br />
-              <span className="text-[hsl(175,85%,35%)]">poids lourds.</span>
+              {t("Pilotez la rentabilité")}<br />{t("de votre flotte")}<br />
+              <span className="text-[hsl(175,85%,35%)]">{t("poids lourds.")}</span>
             </h1>
             <p className="text-[26px] text-[hsl(210,20%,40%)] max-w-[700px] mb-12">
-              Le calculateur de rentabilité conçu par et pour les transporteurs routiers. Calculez, planifiez, optimisez.
+              {t("Le calculateur de rentabilité conçu par et pour les transporteurs routiers. Calculez, planifiez, optimisez.")}
             </p>
             <div className="flex items-center gap-6">
               <div className="px-8 py-4 rounded-2xl text-white font-bold text-[20px]" style={{ background: 'linear-gradient(135deg, hsl(175,85%,35%) 0%, hsl(24,95%,53%) 100%)' }}>
-                Demander une démo
+                {t("Demander une démo")}
               </div>
-              <span className="text-[hsl(210,20%,65%)] text-[18px]">opti-group.fr</span>
+              <span className="text-[hsl(210,20%,65%)] text-[18px]">{t("opti-group.fr")}</span>
             </div>
           </div>
         </div>
         {/* Dashboard preview */}
         <div className="absolute right-16 top-1/2 -translate-y-1/2 w-[750px]">
-          <img src={mockupDashboard} alt="Dashboard OptiFlow" className="w-full rounded-2xl shadow-2xl border border-[hsl(210,10%,90%)]" />
+          <img src={mockupDashboard} alt={t("Dashboard OptiFlow")} className="w-full rounded-2xl shadow-2xl border border-[hsl(210,10%,90%)]" />
         </div>
       </SlideBox>
     ),
@@ -65,10 +66,10 @@ const SLIDES = [
       <SlideBox>
         <div className="w-full h-full bg-white flex">
           <div className="flex-1 flex flex-col justify-center px-24 py-16">
-            <p className="text-[hsl(0,72%,50%)] font-bold text-[18px] mb-6 uppercase tracking-[0.2em]">Le constat</p>
+            <p className="text-[hsl(0,72%,50%)] font-bold text-[18px] mb-6 uppercase tracking-[0.2em]">{t("Le constat")}</p>
             <h2 className="text-[56px] font-extrabold text-[hsl(210,45%,15%)] leading-[1.1] mb-10">
-              87% des transporteurs<br />ne connaissent pas leur<br />
-              <span className="text-[hsl(0,72%,50%)]">coût réel au kilomètre.</span>
+              {t("87% des transporteurs")}<br />{t("ne connaissent pas leur")}<br />
+              <span className="text-[hsl(0,72%,50%)]">{t("coût réel au kilomètre.")}</span>
             </h2>
             <div className="space-y-6">
               {[
@@ -89,7 +90,7 @@ const SLIDES = [
           <div className="w-[42%] bg-[hsl(0,72%,97%)] flex items-center justify-center p-20">
             <div className="text-center">
               <p className="text-[180px] font-black text-[hsl(0,72%,50%)] leading-none">-15%</p>
-              <p className="text-[26px] text-[hsl(210,20%,35%)] mt-6">de marge perdue<br />en moyenne par an</p>
+              <p className="text-[26px] text-[hsl(210,20%,35%)] mt-6">{t("de marge perdue")}<br />{t("en moyenne par an")}</p>
             </div>
           </div>
         </div>
@@ -103,20 +104,20 @@ const SLIDES = [
     render: () => (
       <SlideBox>
         <div className="w-full h-full bg-[hsl(180,15%,98%)] flex flex-col items-center justify-center px-24">
-          <img src={optiflowLogo} alt="OptiFlow" className="w-24 h-24 mb-8" />
+          <img src={optiflowLogo} alt={t("OptiFlow")} className="w-24 h-24 mb-8" />
           <h2 className="text-[62px] font-extrabold text-[hsl(210,45%,15%)] mb-6 text-center leading-[1.1]">
-            OptiFlow — Votre copilote<br />
-            <span className="text-[hsl(175,85%,35%)]">financier transport.</span>
+            {t("OptiFlow — Votre copilote")}<br />
+            <span className="text-[hsl(175,85%,35%)]">{t("financier transport.")}</span>
           </h2>
           <p className="text-[26px] text-[hsl(210,20%,45%)] max-w-[900px] text-center mb-16">
-            Une solution tout-en-un pour calculer vos coûts, piloter votre rentabilité et planifier votre exploitation.
+            {t("Une solution tout-en-un pour calculer vos coûts, piloter votre rentabilité et planifier votre exploitation.")}
           </p>
           <div className="grid grid-cols-4 gap-8 w-full max-w-[1500px]">
             {[
-              { icon: Calculator, name: 'Calculateur', desc: 'Prix de revient en 30 secondes' },
-              { icon: Route, name: 'Itinéraires', desc: 'Routes PL optimisées avec péages' },
-              { icon: CalendarDays, name: 'Planning', desc: 'Gestion hebdomadaire des tournées' },
-              { icon: BarChart3, name: 'Analyse', desc: 'Dashboard financier en temps réel' },
+              { icon: Calculator, name: 'Calculateur', desc: t("Prix de revient en 30 secondes") },
+              { icon: Route, name: 'Itinéraires', desc: t("Routes PL optimisées avec péages") },
+              { icon: CalendarDays, name: 'Planning', desc: t("Gestion hebdomadaire des tournées") },
+              { icon: BarChart3, name: 'Analyse', desc: t("Dashboard financier en temps réel") },
             ].map((item, i) => (
               <div key={i} className="bg-white border border-[hsl(180,15%,88%)] rounded-2xl p-8 text-center shadow-sm">
                 <div className="w-16 h-16 rounded-2xl bg-[hsl(175,85%,92%)] flex items-center justify-center mx-auto mb-5">
@@ -129,10 +130,10 @@ const SLIDES = [
           </div>
           <div className="grid grid-cols-4 gap-8 w-full max-w-[1500px] mt-8">
             {[
-              { icon: Truck, name: 'Flotte', desc: 'Véhicules, remorques & conducteurs' },
-              { icon: Users, name: 'Clients', desc: 'Analyse de rentabilité par client' },
-              { icon: FileText, name: 'Devis', desc: 'Devis professionnels automatisés' },
-              { icon: TrendingUp, name: 'Prévisionnel', desc: 'Prédictions & alertes de marge' },
+              { icon: Truck, name: 'Flotte', desc: t("Véhicules, remorques & conducteurs") },
+              { icon: Users, name: 'Clients', desc: t("Analyse de rentabilité par client") },
+              { icon: FileText, name: 'Devis', desc: t("Devis professionnels automatisés") },
+              { icon: TrendingUp, name: 'Prévisionnel', desc: t("Prédictions & alertes de marge") },
             ].map((item, i) => (
               <div key={i} className="bg-white border border-[hsl(180,15%,88%)] rounded-2xl p-8 text-center shadow-sm">
                 <div className="w-16 h-16 rounded-2xl bg-[hsl(24,95%,92%)] flex items-center justify-center mx-auto mb-5">
@@ -159,14 +160,14 @@ const SLIDES = [
               <div className="w-14 h-14 rounded-xl bg-[hsl(175,85%,92%)] flex items-center justify-center">
                 <Calculator className="w-7 h-7 text-[hsl(175,85%,35%)]" />
               </div>
-              <p className="text-[hsl(175,85%,35%)] font-bold text-[18px] uppercase tracking-[0.15em]">Calculateur</p>
+              <p className="text-[hsl(175,85%,35%)] font-bold text-[18px] uppercase tracking-[0.15em]">{t("Calculateur")}</p>
             </div>
             <h2 className="text-[50px] font-extrabold text-[hsl(210,45%,15%)] leading-[1.1] mb-8">
-              Votre prix de<br />revient réel en<br />
-              <span className="text-[hsl(175,85%,35%)]">30 secondes.</span>
+              {t("Votre prix de")}<br />{t("revient réel en")}<br />
+              <span className="text-[hsl(175,85%,35%)]">{t("30 secondes.")}</span>
             </h2>
             <p className="text-[22px] text-[hsl(210,20%,45%)] mb-10">
-              Salaires, charges, carburant, péages, AdBlue, amortissements… Tout est intégré automatiquement.
+              {t("Salaires, charges, carburant, péages, AdBlue, amortissements… Tout est intégré automatiquement.")}
             </p>
             <div className="grid grid-cols-2 gap-4">
               {[
@@ -185,7 +186,7 @@ const SLIDES = [
             </div>
           </div>
           <div className="w-[55%] flex items-center justify-center bg-[hsl(180,10%,97%)] p-12">
-            <img src={mockupCalculator} alt="Calculateur OptiFlow" className="w-full rounded-xl shadow-2xl border border-[hsl(180,15%,88%)]" />
+            <img src={mockupCalculator} alt={t("Calculateur OptiFlow")} className="w-full rounded-xl shadow-2xl border border-[hsl(180,15%,88%)]" />
           </div>
         </div>
       </SlideBox>
@@ -199,26 +200,26 @@ const SLIDES = [
       <SlideBox>
         <div className="w-full h-full bg-white flex">
           <div className="w-[55%] flex items-center justify-center bg-[hsl(180,10%,97%)] p-12">
-            <img src={mockupItinerary} alt="Itinéraire OptiFlow" className="w-full rounded-xl shadow-2xl border border-[hsl(180,15%,88%)]" />
+            <img src={mockupItinerary} alt={t("Itinéraire OptiFlow")} className="w-full rounded-xl shadow-2xl border border-[hsl(180,15%,88%)]" />
           </div>
           <div className="w-[45%] flex flex-col justify-center px-20 py-16">
             <div className="flex items-center gap-4 mb-8">
               <div className="w-14 h-14 rounded-xl bg-[hsl(24,95%,92%)] flex items-center justify-center">
                 <Route className="w-7 h-7 text-[hsl(24,95%,53%)]" />
               </div>
-              <p className="text-[hsl(24,95%,53%)] font-bold text-[18px] uppercase tracking-[0.15em]">Itinéraires PL</p>
+              <p className="text-[hsl(24,95%,53%)] font-bold text-[18px] uppercase tracking-[0.15em]">{t("Itinéraires PL")}</p>
             </div>
             <h2 className="text-[50px] font-extrabold text-[hsl(210,45%,15%)] leading-[1.1] mb-8">
-              Optimisez chaque<br />trajet, maximisez<br />
-              <span className="text-[hsl(175,85%,35%)]">chaque euro.</span>
+              {t("Optimisez chaque")}<br />{t("trajet, maximisez")}<br />
+              <span className="text-[hsl(175,85%,35%)]">{t("chaque euro.")}</span>
             </h2>
             <div className="space-y-4">
               {[
-                { icon: Target, label: 'Restrictions PL intégrées (hauteur, poids, largeur)' },
-                { icon: Clock, label: 'Temps de conduite estimé' },
-                { icon: TrendingUp, label: 'Comparaison autoroute vs nationale' },
-                { icon: Gauge, label: 'Coût péages détaillé par classe' },
-                { icon: MapPin, label: 'Adresses favorites & carnet clients' },
+                { icon: Target, label: t("Restrictions PL intégrées (hauteur, poids, largeur)") },
+                { icon: Clock, label: t("Temps de conduite estimé") },
+                { icon: TrendingUp, label: t("Comparaison autoroute vs nationale") },
+                { icon: Gauge, label: t("Coût péages détaillé par classe") },
+                { icon: MapPin, label: t("Adresses favorites & carnet clients") },
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-4 bg-[hsl(180,15%,97%)] border border-[hsl(180,15%,90%)] rounded-xl px-6 py-4">
                   <item.icon className="w-6 h-6 text-[hsl(175,85%,35%)]" />
@@ -243,11 +244,11 @@ const SLIDES = [
               <div className="w-14 h-14 rounded-xl bg-[hsl(175,85%,92%)] flex items-center justify-center">
                 <CalendarDays className="w-7 h-7 text-[hsl(175,85%,35%)]" />
               </div>
-              <p className="text-[hsl(175,85%,35%)] font-bold text-[18px] uppercase tracking-[0.15em]">Planning</p>
+              <p className="text-[hsl(175,85%,35%)] font-bold text-[18px] uppercase tracking-[0.15em]">{t("Planning")}</p>
             </div>
             <h2 className="text-[50px] font-extrabold text-[hsl(210,45%,15%)] leading-[1.1] mb-8">
-              Planifiez votre<br />exploitation en<br />
-              <span className="text-[hsl(24,95%,53%)]">un clin d'œil.</span>
+              {t("Planifiez votre")}<br />{t("exploitation en")}<br />
+              <span className="text-[hsl(24,95%,53%)]">{t("un clin d'œil.")}</span>
             </h2>
             <div className="space-y-5">
               {[
@@ -265,7 +266,7 @@ const SLIDES = [
             </div>
           </div>
           <div className="w-[55%] flex items-center justify-center bg-[hsl(180,10%,97%)] p-12">
-            <img src={mockupPlanning} alt="Planning OptiFlow" className="w-full rounded-xl shadow-2xl border border-[hsl(180,15%,88%)]" />
+            <img src={mockupPlanning} alt={t("Planning OptiFlow")} className="w-full rounded-xl shadow-2xl border border-[hsl(180,15%,88%)]" />
           </div>
         </div>
       </SlideBox>
@@ -279,18 +280,18 @@ const SLIDES = [
       <SlideBox>
         <div className="w-full h-full bg-[hsl(180,15%,98%)] flex flex-col items-center justify-center px-24">
           <h2 className="text-[56px] font-extrabold text-[hsl(210,45%,15%)] mb-5 text-center leading-[1.1]">
-            Tout votre parc dans<br />
-            <span className="text-[hsl(175,85%,35%)]">un seul outil.</span>
+            {t("Tout votre parc dans")}<br />
+            <span className="text-[hsl(175,85%,35%)]">{t("un seul outil.")}</span>
           </h2>
           <p className="text-[24px] text-[hsl(210,20%,45%)] mb-16 text-center max-w-[800px]">
-            Gérez conducteurs, véhicules, remorques et clients depuis une seule interface.
+            {t("Gérez conducteurs, véhicules, remorques et clients depuis une seule interface.")}
           </p>
           <div className="grid grid-cols-2 gap-10 w-full max-w-[1400px]">
             {[
-              { icon: Users, title: 'Conducteurs', desc: 'Fiches complètes : salaires brut/net, primes, taux horaire, contrats CDI/CDD/intérim. Calcul automatique du coût conducteur.', color: 'hsl(175,85%,35%)' },
-              { icon: Truck, title: 'Véhicules & Remorques', desc: 'Consommation, leasing, amortissement, coûts d\'entretien. Suivi par véhicule avec rapports de dépréciation.', color: 'hsl(24,95%,53%)' },
-              { icon: Star, title: 'Clients', desc: 'Analyse de rentabilité par client. Détection automatique des clients toxiques qui érodent vos marges.', color: 'hsl(158,70%,40%)' },
-              { icon: BarChart3, title: 'Dashboard', desc: 'Tableau de bord avec KPIs : CA, bénéfice, marge moyenne, état de la flotte, indicateurs clés en temps réel.', color: 'hsl(200,80%,50%)' },
+              { icon: Users, title: t("Conducteurs"), desc: t("Fiches complètes : salaires brut/net, primes, taux horaire, contrats CDI/CDD/intérim. Calcul automatique du coût conducteur."), color: 'hsl(175,85%,35%)' },
+              { icon: Truck, title: t("Véhicules & Remorques"), desc: 'Consommation, leasing, amortissement, coûts d\'entretien. Suivi par véhicule avec rapports de dépréciation.', color: 'hsl(24,95%,53%)' },
+              { icon: Star, title: t("Clients"), desc: t("Analyse de rentabilité par client. Détection automatique des clients toxiques qui érodent vos marges."), color: 'hsl(158,70%,40%)' },
+              { icon: BarChart3, title: t("Dashboard"), desc: t("Tableau de bord avec KPIs : CA, bénéfice, marge moyenne, état de la flotte, indicateurs clés en temps réel."), color: 'hsl(200,80%,50%)' },
             ].map((item, i) => (
               <div key={i} className="flex items-start gap-6 bg-white rounded-2xl p-8 border border-[hsl(180,15%,90%)] shadow-sm">
                 <div className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: item.color + '18' }}>
@@ -318,17 +319,17 @@ const SLIDES = [
             <Shield className="w-10 h-10 text-white" />
           </div>
           <h2 className="text-[56px] font-extrabold text-[hsl(210,45%,15%)] mb-5 text-center leading-[1.1]">
-            Sécurisé, collaboratif,<br />
-            <span className="text-[hsl(175,85%,35%)]">conçu pour les équipes.</span>
+            {t("Sécurisé, collaboratif,")}<br />
+            <span className="text-[hsl(175,85%,35%)]">{t("conçu pour les équipes.")}</span>
           </h2>
           <p className="text-[24px] text-[hsl(210,20%,45%)] mb-16 text-center max-w-[800px]">
-            Chaque utilisateur accède uniquement aux données qui le concernent.
+            {t("Chaque utilisateur accède uniquement aux données qui le concernent.")}
           </p>
           <div className="grid grid-cols-3 gap-10 w-full max-w-[1400px]">
             {[
-              { role: 'Direction', desc: 'Accès total : marges, salaires, coûts de structure, tableau de bord financier complet', color: 'hsl(24,95%,53%)' },
-              { role: 'Exploitation', desc: 'Gestion opérationnelle complète, données financières sensibles masquées par défaut', color: 'hsl(175,85%,35%)' },
-              { role: 'Membre', desc: 'Accès restreint aux fonctions opérationnelles du quotidien', color: 'hsl(210,45%,50%)' },
+              { role: 'Direction', desc: t("Accès total : marges, salaires, coûts de structure, tableau de bord financier complet"), color: 'hsl(24,95%,53%)' },
+              { role: 'Exploitation', desc: t("Gestion opérationnelle complète, données financières sensibles masquées par défaut"), color: 'hsl(175,85%,35%)' },
+              { role: 'Membre', desc: t("Accès restreint aux fonctions opérationnelles du quotidien"), color: 'hsl(210,45%,50%)' },
             ].map((item, i) => (
               <div key={i} className="rounded-3xl border-2 p-10 text-center" style={{ borderColor: item.color }}>
                 <div className="w-16 h-16 rounded-full mx-auto mb-6 flex items-center justify-center" style={{ backgroundColor: item.color + '18' }}>
@@ -340,11 +341,11 @@ const SLIDES = [
             ))}
           </div>
           <div className="mt-14 flex items-center gap-8 text-[18px] text-[hsl(210,20%,50%)]">
-            <div className="flex items-center gap-2"><Settings className="w-5 h-5 text-[hsl(175,85%,35%)]" /> Synchronisation cloud</div>
+            <div className="flex items-center gap-2"><Settings className="w-5 h-5 text-[hsl(175,85%,35%)]" /> {t("Synchronisation cloud")}</div>
             <span className="text-[hsl(210,10%,85%)]">•</span>
-            <div className="flex items-center gap-2"><Shield className="w-5 h-5 text-[hsl(175,85%,35%)]" /> Données chiffrées</div>
+            <div className="flex items-center gap-2"><Shield className="w-5 h-5 text-[hsl(175,85%,35%)]" /> {t("Données chiffrées")}</div>
             <span className="text-[hsl(210,10%,85%)]">•</span>
-            <div className="flex items-center gap-2"><Users className="w-5 h-5 text-[hsl(175,85%,35%)]" /> Multi-utilisateurs</div>
+            <div className="flex items-center gap-2"><Users className="w-5 h-5 text-[hsl(175,85%,35%)]" /> {t("Multi-utilisateurs")}</div>
           </div>
         </div>
       </SlideBox>
@@ -358,9 +359,9 @@ const SLIDES = [
       <SlideBox>
         <div className="w-full h-full bg-white flex flex-col items-center justify-center px-24">
           <h2 className="text-[58px] font-extrabold text-[hsl(210,45%,15%)] mb-5 text-center">
-            Des résultats <span className="text-[hsl(175,85%,35%)]">concrets.</span>
+            {t("Des résultats")} <span className="text-[hsl(175,85%,35%)]">{t("concrets.")}</span>
           </h2>
-          <p className="text-[24px] text-[hsl(210,20%,45%)] mb-20 text-center">Ce que nos utilisateurs constatent en moyenne après 3 mois.</p>
+          <p className="text-[24px] text-[hsl(210,20%,45%)] mb-20 text-center">{t("Ce que nos utilisateurs constatent en moyenne après 3 mois.")}</p>
           <div className="grid grid-cols-4 gap-10 w-full max-w-[1500px] mb-20">
             {[
               { value: '+12%', label: 'de marge\nrécupérée', color: 'hsl(158,70%,40%)' },
@@ -376,10 +377,9 @@ const SLIDES = [
           </div>
           <div className="bg-[hsl(180,15%,97%)] border border-[hsl(180,15%,90%)] rounded-3xl px-14 py-8 max-w-[1100px] text-center">
             <p className="text-[24px] text-[hsl(210,20%,30%)] italic leading-relaxed">
-              « Depuis qu'on utilise OptiFlow, on a découvert qu'on vendait 3 lignes à perte. 
-              On a ajusté nos prix et récupéré une marge significative en quelques mois. »
+              {t("« Depuis qu'on utilise OptiFlow, on a découvert qu'on vendait 3 lignes à perte. On a ajusté nos prix et récupéré une marge significative en quelques mois. »")}
             </p>
-            <p className="text-[hsl(175,85%,35%)] mt-4 font-semibold text-[20px]">— Directeur, Transport régional · 44 véhicules</p>
+            <p className="text-[hsl(175,85%,35%)] mt-4 font-semibold text-[20px]">{t("— Directeur, Transport régional · 44 véhicules")}</p>
           </div>
         </div>
       </SlideBox>
@@ -393,10 +393,10 @@ const SLIDES = [
       <SlideBox>
         <div className="w-full h-full bg-[hsl(180,15%,98%)] flex flex-col items-center justify-center px-24">
           <h2 className="text-[56px] font-extrabold text-[hsl(210,45%,15%)] mb-5 text-center leading-[1.1]">
-            Un investissement qui se<br />
-            <span className="text-[hsl(175,85%,35%)]">rentabilise dès le 1er mois.</span>
+            {t("Un investissement qui se")}<br />
+            <span className="text-[hsl(175,85%,35%)]">{t("rentabilise dès le 1er mois.")}</span>
           </h2>
-          <p className="text-[22px] text-[hsl(210,20%,45%)] mb-16 text-center">Trois forfaits, mêmes noms dans tous les logiciels OptiGroup. Tarif sur devis.</p>
+          <p className="text-[22px] text-[hsl(210,20%,45%)] mb-16 text-center">{t("Trois forfaits, mêmes noms dans tous les logiciels OptiGroup. Tarif sur devis.")}</p>
           <div className="grid grid-cols-3 gap-8 w-full max-w-[1500px]">
             {PLAN_ORDER.map((k) => PLAN_INFO[k]).map((p) => ({ plan: p.label, desc: p.description, features: [includedText(p), ...p.adds], highlight: p.key === 'pro' })).map((item, i) => (
               <div key={i} className={`rounded-3xl p-10 ${item.highlight ? 'bg-[hsl(175,85%,35%)] text-white ring-4 ring-[hsl(175,85%,28%)] scale-105' : 'bg-white border border-[hsl(180,15%,88%)]'}`}>
@@ -430,26 +430,26 @@ const SLIDES = [
             <div className="absolute bottom-32 right-32 w-[500px] h-[500px] rounded-full bg-[hsl(24,95%,53%)] blur-[150px]" />
           </div>
           <div className="relative z-10">
-            <img src={optiflowLogo} alt="OptiFlow" className="w-32 h-32 mx-auto mb-10" />
+            <img src={optiflowLogo} alt={t("OptiFlow")} className="w-32 h-32 mx-auto mb-10" />
             <h2 className="text-[66px] font-extrabold text-[hsl(210,45%,15%)] mb-8 leading-[1.05]">
-              Prêt à reprendre le contrôle<br />
-              <span className="text-[hsl(175,85%,35%)]">de votre rentabilité ?</span>
+              {t("Prêt à reprendre le contrôle")}<br />
+              <span className="text-[hsl(175,85%,35%)]">{t("de votre rentabilité ?")}</span>
             </h2>
             <p className="text-[28px] text-[hsl(210,20%,40%)] max-w-[800px] mx-auto mb-14">
-              Demandez votre démonstration gratuite et découvrez combien vous pourriez économiser.
+              {t("Demandez votre démonstration gratuite et découvrez combien vous pourriez économiser.")}
             </p>
             <div className="flex items-center justify-center gap-8 mb-20">
               <div className="flex items-center gap-4 bg-[hsl(180,15%,97%)] rounded-2xl px-8 py-5 border border-[hsl(180,15%,90%)]">
                 <Mail className="w-6 h-6 text-[hsl(175,85%,35%)]" />
-                <span className="text-[22px] text-[hsl(210,45%,15%)] font-medium">contact@opti-group.fr</span>
+                <span className="text-[22px] text-[hsl(210,45%,15%)] font-medium">{t("contact@opti-group.fr")}</span>
               </div>
               <div className="flex items-center gap-4 bg-[hsl(180,15%,97%)] rounded-2xl px-8 py-5 border border-[hsl(180,15%,90%)]">
                 <Globe className="w-6 h-6 text-[hsl(175,85%,35%)]" />
-                <span className="text-[22px] text-[hsl(210,45%,15%)] font-medium">opti-group.fr</span>
+                <span className="text-[22px] text-[hsl(210,45%,15%)] font-medium">{t("opti-group.fr")}</span>
               </div>
             </div>
             <p className="text-[hsl(210,20%,70%)] text-[16px]">
-              © 2026 OptiGroup — Tous droits réservés
+              {t("© 2026 OptiGroup — Tous droits réservés")}
             </p>
           </div>
         </div>
@@ -528,7 +528,7 @@ export default function Presentation() {
         </div>
         <Button variant="outline" onClick={() => window.print()} className="h-9 text-sm">
           <Printer className="w-4 h-4 mr-2" />
-          Imprimer / PDF
+          {t("Imprimer / PDF")}
         </Button>
       </div>
 

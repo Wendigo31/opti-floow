@@ -7,6 +7,7 @@ import { Download, Gauge } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { emptyKmCsv, summarizeEmptyKm, type EmptyKmEntry } from '@/lib/emptyKm';
+import { t } from '@/lib/i18n';
 
 const km = (n: number) => `${n.toLocaleString('fr-FR')} km`;
 const pct = (r: number | null) => (r == null ? '—' : `${Math.round(r * 100)} %`);
@@ -33,22 +34,22 @@ export function EmptyKmReportCard({ entries, periodLabel, loading, howTo }: {
       <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0">
         <div className="space-y-1">
           <CardTitle className="flex items-center gap-2 text-base"><Gauge className="h-4 w-4 text-primary" /> Km à vide — {periodLabel}</CardTitle>
-          <CardDescription>Kilomètres roulés sans marchandise, par conducteur et véhicule.</CardDescription>
+          <CardDescription>{t("Kilomètres roulés sans marchandise, par conducteur et véhicule.")}</CardDescription>
         </div>
         <Button variant="outline" size="sm" className="gap-1.5" disabled={!lines.length} onClick={download}>
-          <Download className="h-4 w-4" /> Exporter
+          <Download className="h-4 w-4" /> {t("Exporter")}
         </Button>
       </CardHeader>
       <CardContent>
         {loading ? (
-          <p className="text-sm text-muted-foreground">Calcul en cours…</p>
+          <p className="text-sm text-muted-foreground">{t("Calcul en cours…")}</p>
         ) : !lines.length ? (
           <p className="text-sm text-muted-foreground">Rien de mesuré sur cette période. {howTo}</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="text-left text-xs text-muted-foreground">
-                <tr><th className="py-1.5 pr-2 font-medium">Conducteur</th><th className="py-1.5 pr-2 font-medium">Véhicule</th><th className="py-1.5 pr-2 text-right font-medium">En charge</th><th className="py-1.5 pr-2 text-right font-medium">À vide</th><th className="py-1.5 text-right font-medium">Part</th></tr>
+                <tr><th className="py-1.5 pr-2 font-medium">{t("Conducteur")}</th><th className="py-1.5 pr-2 font-medium">{t("Véhicule")}</th><th className="py-1.5 pr-2 text-right font-medium">{t("En charge")}</th><th className="py-1.5 pr-2 text-right font-medium">{t("À vide")}</th><th className="py-1.5 text-right font-medium">{t("Part")}</th></tr>
               </thead>
               <tbody>
                 {lines.map((l) => (
@@ -63,7 +64,7 @@ export function EmptyKmReportCard({ entries, periodLabel, loading, howTo }: {
               </tbody>
               <tfoot>
                 <tr className="border-t font-semibold">
-                  <td className="py-1.5 pr-2" colSpan={2}>Total</td>
+                  <td className="py-1.5 pr-2" colSpan={2}>{t("Total")}</td>
                   <td className="whitespace-nowrap py-1.5 pr-2 text-right">{km(total.loadedKm)}</td>
                   <td className="whitespace-nowrap py-1.5 pr-2 text-right">{km(total.emptyKm)}</td>
                   <td className="py-1.5 text-right">{pct(total.emptyRate)}</td>

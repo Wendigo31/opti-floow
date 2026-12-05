@@ -22,6 +22,7 @@ import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import type { FixedCharge } from '@/types';
 import { YearlyTourForecast } from '@/components/forecast/YearlyTourForecast';
+import { t } from '@/lib/i18n';
 
 type PeriodType = '3' | '6' | '12';
 
@@ -167,10 +168,9 @@ export default function Forecast() {
         <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center">
           <Lock className="w-8 h-8 text-muted-foreground" />
         </div>
-        <h2 className="text-xl font-semibold text-foreground">Accès restreint</h2>
+        <h2 className="text-xl font-semibold text-foreground">{t("Accès restreint")}</h2>
         <p className="text-muted-foreground text-center max-w-md">
-          Le prévisionnel est réservé aux utilisateurs avec le rôle Direction.
-          Contactez votre administrateur pour obtenir l'accès.
+          {t("Le prévisionnel est réservé aux utilisateurs avec le rôle Direction. Contactez votre administrateur pour obtenir l'accès.")}
         </p>
       </div>
     );
@@ -250,15 +250,15 @@ export default function Forecast() {
         {/* Header */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
-            <h1 className="text-3xl font-bold text-foreground">Prévisionnel</h1>
+            <h1 className="text-3xl font-bold text-foreground">{t("Prévisionnel")}</h1>
             <p className="text-muted-foreground mt-1">
-              Planifiez vos revenus et dépenses
+              {t("Planifiez vos revenus et dépenses")}
             </p>
           </div>
           <FeatureGate feature="btn_export_pdf" showLockedIndicator={false}>
             <Button onClick={exportToPDF} className="gap-2">
               <Download className="w-4 h-4" />
-              Export PDF
+              {t("Export PDF")}
             </Button>
           </FeatureGate>
         </div>
@@ -269,29 +269,29 @@ export default function Forecast() {
             <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
               <Filter className="w-5 h-5 text-primary" />
             </div>
-            <h2 className="text-lg font-semibold text-foreground">Paramètres</h2>
+            <h2 className="text-lg font-semibold text-foreground">{t("Paramètres")}</h2>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div className="space-y-2">
-              <Label>Période</Label>
+              <Label>{t("Période")}</Label>
               <Select value={period} onValueChange={(v: PeriodType) => setPeriod(v)}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="3">3 mois</SelectItem>
-                  <SelectItem value="6">6 mois</SelectItem>
-                  <SelectItem value="12">12 mois</SelectItem>
+                  <SelectItem value="3">{t("3 mois")}</SelectItem>
+                  <SelectItem value="6">{t("6 mois")}</SelectItem>
+                  <SelectItem value="12">{t("12 mois")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label>Jours travaillés/mois</Label>
+                <Label>{t("Jours travaillés/mois")}</Label>
                 <div className="flex items-center gap-2">
-                  <Label htmlFor="custom-days" className="text-xs text-muted-foreground">Personnaliser</Label>
+                  <Label htmlFor="custom-days" className="text-xs text-muted-foreground">{t("Personnaliser")}</Label>
                   <Switch 
                     id="custom-days"
                     checked={useCustomDays} 
@@ -303,24 +303,24 @@ export default function Forecast() {
                 <div className="flex items-center gap-2 h-10 px-3 rounded-md border border-input bg-background text-sm">
                   <CalendarDays className="w-4 h-4 text-muted-foreground" />
                   <span className="font-medium">{defaultWorkingDays} jours</span>
-                  <span className="text-xs text-muted-foreground">(depuis Calculateur)</span>
+                  <span className="text-xs text-muted-foreground">{t("(depuis Calculateur)")}</span>
                 </div>
               ) : (
                 <div className="flex items-center gap-2 h-10 px-3 rounded-md border border-primary/50 bg-primary/5 text-sm">
                   <Edit3 className="w-4 h-4 text-primary" />
-                  <span className="font-medium text-primary">Édition par mois</span>
+                  <span className="font-medium text-primary">{t("Édition par mois")}</span>
                 </div>
               )}
             </div>
 
             <div className="space-y-2">
-              <Label>Client</Label>
+              <Label>{t("Client")}</Label>
               <Select value={filterClient} onValueChange={setFilterClient}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les clients</SelectItem>
+                  <SelectItem value="all">{t("Tous les clients")}</SelectItem>
                   {clients.map(c => (
                     <SelectItem key={c.id} value={c.id}>{clientLabel(c)}</SelectItem>
                   ))}
@@ -329,7 +329,7 @@ export default function Forecast() {
             </div>
 
             <div className="space-y-2">
-              <Label>Charges</Label>
+              <Label>{t("Charges")}</Label>
               <div className="flex items-center gap-2">
                 <Button 
                   variant="outline" 
@@ -348,10 +348,10 @@ export default function Forecast() {
           {showChargeFilter && (
             <div className="mt-4 p-4 bg-muted/30 rounded-lg border border-border">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-sm font-medium text-foreground">Sélectionner les charges à inclure</span>
+                <span className="text-sm font-medium text-foreground">{t("Sélectionner les charges à inclure")}</span>
                 <div className="flex gap-2">
-                  <Button variant="ghost" size="sm" onClick={selectAllCharges}>Tout</Button>
-                  <Button variant="ghost" size="sm" onClick={deselectAllCharges}>Aucun</Button>
+                  <Button variant="ghost" size="sm" onClick={selectAllCharges}>{t("Tout")}</Button>
+                  <Button variant="ghost" size="sm" onClick={deselectAllCharges}>{t("Aucun")}</Button>
                 </div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 max-h-48 overflow-y-auto">
@@ -383,7 +383,7 @@ export default function Forecast() {
           <div className="glass-card p-4 opacity-0 animate-slide-up" style={{ animationDelay: '150ms', animationFillMode: 'forwards' }}>
             <div className="flex items-center gap-2 text-muted-foreground mb-1">
               <TrendingUp className="w-4 h-4" />
-              <span className="text-sm">CA Prévisionnel</span>
+              <span className="text-sm">{t("CA Prévisionnel")}</span>
             </div>
             <p className="text-2xl font-bold text-foreground">{formatCurrency(totals.revenue)}</p>
           </div>
@@ -391,7 +391,7 @@ export default function Forecast() {
           <div className="glass-card p-4 opacity-0 animate-slide-up" style={{ animationDelay: '200ms', animationFillMode: 'forwards' }}>
             <div className="flex items-center gap-2 text-destructive mb-1">
               <BarChart3 className="w-4 h-4" />
-              <span className="text-sm">Coûts</span>
+              <span className="text-sm">{t("Coûts")}</span>
             </div>
             <p className="text-2xl font-bold text-foreground">{formatCurrency(totals.costs)}</p>
           </div>
@@ -399,7 +399,7 @@ export default function Forecast() {
           <div className="glass-card p-4 opacity-0 animate-slide-up" style={{ animationDelay: '250ms', animationFillMode: 'forwards' }}>
             <div className={cn("flex items-center gap-2 mb-1", totals.profit >= 0 ? "text-success" : "text-destructive")}>
               <TrendingUp className="w-4 h-4" />
-              <span className="text-sm">Bénéfice</span>
+              <span className="text-sm">{t("Bénéfice")}</span>
             </div>
             <p className="text-2xl font-bold text-foreground">{formatCurrency(totals.profit)}</p>
           </div>
@@ -407,7 +407,7 @@ export default function Forecast() {
           <div className="glass-card p-4 opacity-0 animate-slide-up" style={{ animationDelay: '300ms', animationFillMode: 'forwards' }}>
             <div className="flex items-center gap-2 text-primary mb-1">
               <Truck className="w-4 h-4" />
-              <span className="text-sm">Distance totale</span>
+              <span className="text-sm">{t("Distance totale")}</span>
             </div>
             <p className="text-2xl font-bold text-foreground">{totals.distance.toLocaleString('fr-FR')} km</p>
           </div>
@@ -419,22 +419,22 @@ export default function Forecast() {
             <div className="w-10 h-10 rounded-lg bg-success/20 flex items-center justify-center">
               <Calendar className="w-5 h-5 text-success" />
             </div>
-            <h2 className="text-lg font-semibold text-foreground">Détail mensuel</h2>
+            <h2 className="text-lg font-semibold text-foreground">{t("Détail mensuel")}</h2>
           </div>
           
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-border">
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Mois</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">{t("Mois")}</th>
                   <th className="text-right py-3 px-4 font-medium text-muted-foreground">
                     {useCustomDays ? 'Jours (éditable)' : 'Trajets'}
                   </th>
-                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">Distance</th>
-                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">CA</th>
-                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">Coûts</th>
-                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">Bénéfice</th>
-                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">Marge</th>
+                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">{t("Distance")}</th>
+                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">{t("CA")}</th>
+                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">{t("Coûts")}</th>
+                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">{t("Bénéfice")}</th>
+                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">{t("Marge")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -469,7 +469,7 @@ export default function Forecast() {
               </tbody>
               <tfoot>
                 <tr className="bg-muted/50 font-bold">
-                  <td className="py-3 px-4 text-foreground">TOTAL</td>
+                  <td className="py-3 px-4 text-foreground">{t("TOTAL")}</td>
                   <td className="py-3 px-4 text-right text-foreground">{totals.trips}</td>
                   <td className="py-3 px-4 text-right text-foreground">{totals.distance.toLocaleString('fr-FR')} km</td>
                   <td className="py-3 px-4 text-right text-foreground">{formatCurrency(totals.revenue)}</td>

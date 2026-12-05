@@ -22,6 +22,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { QuoteCalculator } from '@/components/quotes/QuoteCalculator';
 import type { AIResponse, AnalysisMode, Position, StopWaypoint } from '@/types/aiAnalysis';
 import { userAccessToken } from '@/lib/userAccessToken';
+import { t } from '@/lib/i18n';
 
 // Import itinerary state to get current search
 const ITINERARY_STORAGE_KEY = 'optiflow_itinerary_state';
@@ -139,15 +140,15 @@ export default function AIAnalysis() {
 
       if (newTour) {
         toast({ 
-          title: "Tournée sauvegardée", 
+          title: t("Tournée sauvegardée"), 
           description: `"${tourName}" créée avec succès` 
         });
       }
     } catch (error) {
       console.error('Error saving tour:', error);
       toast({ 
-        title: "Erreur", 
-        description: "Impossible de sauvegarder la tournée", 
+        title: t("Erreur"), 
+        description: t("Impossible de sauvegarder la tournée"), 
         variant: "destructive" 
       });
     } finally {
@@ -159,8 +160,8 @@ export default function AIAnalysis() {
     const itineraryState = getItineraryState();
     if (!itineraryState?.originAddress || !itineraryState?.destinationAddress) {
       toast({
-        title: "Aucun itinéraire",
-        description: "Aucun trajet programmé dans la page Itinéraire",
+        title: t("Aucun itinéraire"),
+        description: t("Aucun trajet programmé dans la page Itinéraire"),
         variant: "destructive",
       });
       return;
@@ -199,7 +200,7 @@ export default function AIAnalysis() {
     setAnalysisMode('full_optimization');
     
     toast({
-      title: "Itinéraire chargé",
+      title: t("Itinéraire chargé"),
       description: `${itineraryState.originAddress.split(',')[0]} → ${itineraryState.destinationAddress.split(',')[0]}`,
     });
   };
@@ -221,7 +222,7 @@ export default function AIAnalysis() {
     setInputMode('tour');
     setResult(null);
     setAnalysisMode('optimize_route');
-    toast({ title: "Tournée chargée", description: `"${tour.name}" prête pour l'analyse` });
+    toast({ title: t("Tournée chargée"), description: `"${tour.name}" prête pour l'analyse` });
   };
 
   const handleClearTour = () => {
@@ -280,7 +281,7 @@ export default function AIAnalysis() {
         : validation.errors.map((e, i) => `${i + 1}. ${e}`).join('\n');
       
       toast({ 
-        title: "Données incomplètes", 
+        title: t("Données incomplètes"), 
         description: errorMessage, 
         variant: "destructive" 
       });
@@ -347,7 +348,7 @@ export default function AIAnalysis() {
     } catch (error) {
       console.error('AI analysis error:', error);
       toast({ 
-        title: "Erreur", 
+        title: t("Erreur"), 
         description: error instanceof Error ? error.message : "Impossible d'analyser le trajet", 
         variant: "destructive" 
       });
@@ -388,15 +389,15 @@ export default function AIAnalysis() {
               <Sparkles className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold text-foreground">Analyse par IA</h1>
-              <p className="text-muted-foreground">Optimisation relais, horaires & coûts</p>
+              <h1 className="text-3xl font-bold text-foreground">{t("Analyse par IA")}</h1>
+              <p className="text-muted-foreground">{t("Optimisation relais, horaires & coûts")}</p>
             </div>
           </div>
           <div className="flex gap-2">
             {(origin || destination || stops.length > 0) && (
               <Button onClick={handleClearTour} variant="ghost" className="gap-2 text-muted-foreground">
                 <RotateCcw className="w-4 h-4" />
-                Réinitialiser
+                {t("Réinitialiser")}
               </Button>
             )}
           </div>
@@ -485,7 +486,7 @@ export default function AIAnalysis() {
 
       <Dialog open={quoteOpen} onOpenChange={setQuoteOpen}>
         <DialogContent className="max-h-[90vh] max-w-4xl overflow-y-auto">
-          <DialogHeader><DialogTitle>Devis client depuis l'analyse IA</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle>{t("Devis client depuis l'analyse IA")}</DialogTitle></DialogHeader>
           {result && (
             <QuoteCalculator
               initial={{
@@ -496,7 +497,7 @@ export default function AIAnalysis() {
                 driverIds: selectedDriverIds,
                 notes: `Analyse IA - ${result.recommendation.strategy || 'optimisée'}`,
               }}
-              onSaved={() => { setQuoteOpen(false); toast({ title: 'Devis enregistré', description: "Retrouvez-le dans Appels d'offres." }); }}
+              onSaved={() => { setQuoteOpen(false); toast({ title: t("Devis enregistré"), description: t("Retrouvez-le dans Appels d'offres.") }); }}
             />
           )}
         </DialogContent>

@@ -3,6 +3,7 @@ import { Download, FolderArchive, Loader2, ShieldAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { supabase } from '@/integrations/supabase/client';
+import { t } from '@/lib/i18n';
 
 /**
  * Espace expert-comptable (page publique, lien personnel #t=<jeton>) : dossiers
@@ -45,7 +46,7 @@ export default function AccountantPortal() {
             </CardContent>
           </Card>
         ) : !data ? (
-          <p className="flex items-center justify-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> Chargement…</p>
+          <p className="flex items-center justify-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> {t("Chargement…")}</p>
         ) : (
           <Card>
             <CardHeader>
@@ -57,7 +58,7 @@ export default function AccountantPortal() {
             </CardHeader>
             <CardContent>
               {data.exports.length === 0 ? (
-                <p className="text-sm text-muted-foreground">Aucun dossier pour l'instant : votre client ne l'a pas encore préparé.</p>
+                <p className="text-sm text-muted-foreground">{t("Aucun dossier pour l'instant : votre client ne l'a pas encore préparé.")}</p>
               ) : (
                 <ul className="divide-y rounded-lg border">
                   {data.exports.map((e) => (
@@ -70,7 +71,7 @@ export default function AccountantPortal() {
                         </p>
                       </div>
                       <Button size="sm" variant="outline" className="gap-1.5" asChild>
-                        <a href={e.url} download><Download className="h-4 w-4" /> Télécharger</a>
+                        <a href={e.url} download><Download className="h-4 w-4" /> {t("Télécharger")}</a>
                       </Button>
                     </li>
                   ))}

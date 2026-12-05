@@ -7,6 +7,7 @@ import { Progress } from '@/components/ui/progress';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useCostPrediction, type MonthPrediction, type CostPredictionResult } from '@/hooks/useCostPrediction';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n';
 
 interface CostPredictionPanelProps {
   currentFuelPrice: number;
@@ -68,15 +69,15 @@ export function CostPredictionPanel({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-primary" />
-            Prédiction IA des coûts
+            {t("Prédiction IA des coûts")}
           </CardTitle>
           <CardDescription>
-            Estimez l'évolution des prix du carburant et des péages sur les prochains mois
+            {t("Estimez l'évolution des prix du carburant et des péages sur les prochains mois")}
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col items-center justify-center py-8">
           <p className="text-muted-foreground text-center mb-4 max-w-md">
-            Notre IA analyse les tendances du marché pour vous aider à anticiper les variations de coûts
+            {t("Notre IA analyse les tendances du marché pour vous aider à anticiper les variations de coûts")}
           </p>
           <Button onClick={handleGenerate} disabled={loading || distanceKm <= 0} className="gap-2">
             {loading ? (
@@ -88,7 +89,7 @@ export function CostPredictionPanel({
           </Button>
           {distanceKm <= 0 && (
             <p className="text-sm text-muted-foreground mt-2">
-              Entrez une distance pour activer les prédictions
+              {t("Entrez une distance pour activer les prédictions")}
             </p>
           )}
         </CardContent>
@@ -103,7 +104,7 @@ export function CostPredictionPanel({
           <div>
             <CardTitle className="flex items-center gap-2">
               <Sparkles className="h-5 w-5 text-primary" />
-              Prédiction IA des coûts
+              {t("Prédiction IA des coûts")}
             </CardTitle>
             <CardDescription>
               Projection sur {months} mois basée sur les tendances actuelles
@@ -114,7 +115,7 @@ export function CostPredictionPanel({
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
             </Button>
             <Button variant="ghost" size="sm" onClick={clearPrediction}>
-              Fermer
+              {t("Fermer")}
             </Button>
           </div>
         </div>
@@ -123,7 +124,7 @@ export function CostPredictionPanel({
         {/* Summary Cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           <div className="p-3 rounded-lg bg-muted/50">
-            <p className="text-xs text-muted-foreground">Variation carburant moy.</p>
+            <p className="text-xs text-muted-foreground">{t("Variation carburant moy.")}</p>
             <p className={cn(
               "text-lg font-bold",
               prediction.summary.averageFuelChange >= 0 ? "text-destructive" : "text-success"
@@ -132,7 +133,7 @@ export function CostPredictionPanel({
             </p>
           </div>
           <div className="p-3 rounded-lg bg-muted/50">
-            <p className="text-xs text-muted-foreground">Variation péages moy.</p>
+            <p className="text-xs text-muted-foreground">{t("Variation péages moy.")}</p>
             <p className={cn(
               "text-lg font-bold",
               prediction.summary.averageTollChange >= 0 ? "text-destructive" : "text-success"
@@ -141,13 +142,13 @@ export function CostPredictionPanel({
             </p>
           </div>
           <div className="p-3 rounded-lg bg-destructive/10">
-            <p className="text-xs text-muted-foreground">Scénario pessimiste</p>
+            <p className="text-xs text-muted-foreground">{t("Scénario pessimiste")}</p>
             <p className="text-lg font-bold text-destructive">
               {formatCurrency(prediction.summary.worstCaseScenario)}
             </p>
           </div>
           <div className="p-3 rounded-lg bg-success/10">
-            <p className="text-xs text-muted-foreground">Scénario optimiste</p>
+            <p className="text-xs text-muted-foreground">{t("Scénario optimiste")}</p>
             <p className="text-lg font-bold text-success">
               {formatCurrency(prediction.summary.bestCaseScenario)}
             </p>
@@ -156,7 +157,7 @@ export function CostPredictionPanel({
 
         {/* Monthly Predictions */}
         <div className="space-y-3">
-          <h4 className="text-sm font-medium">Prévisions mensuelles</h4>
+          <h4 className="text-sm font-medium">{t("Prévisions mensuelles")}</h4>
           <div className="space-y-2">
             {prediction.predictions.map((pred) => (
               <div
@@ -173,7 +174,7 @@ export function CostPredictionPanel({
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <div className="flex items-center gap-1">
-                        <span className="text-muted-foreground">Carburant:</span>
+                        <span className="text-muted-foreground">{t("Carburant:")}</span>
                         <span className="font-medium">{pred.fuelPrice.toFixed(3)} €/L</span>
                         <span className={cn(
                           "text-xs",
@@ -185,7 +186,7 @@ export function CostPredictionPanel({
                     </TooltipTrigger>
                     <TooltipContent>
                       <div className="space-y-1">
-                        <p className="font-medium">Facteurs:</p>
+                        <p className="font-medium">{t("Facteurs:")}</p>
                         <ul className="text-xs list-disc pl-4">
                           {pred.factors.map((f, i) => (
                             <li key={i}>{f}</li>
@@ -195,7 +196,7 @@ export function CostPredictionPanel({
                     </TooltipContent>
                   </Tooltip>
                   <div className="flex items-center gap-1">
-                    <span className="text-muted-foreground">Coût trajet:</span>
+                    <span className="text-muted-foreground">{t("Coût trajet:")}</span>
                     <span className="font-bold">{formatCurrency(pred.estimatedTripCost)}</span>
                   </div>
                 </div>
@@ -209,7 +210,7 @@ export function CostPredictionPanel({
           <div className="flex items-start gap-3">
             <Info className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
             <div>
-              <p className="font-medium text-sm mb-1">Recommandation IA</p>
+              <p className="font-medium text-sm mb-1">{t("Recommandation IA")}</p>
               <p className="text-sm text-muted-foreground">{prediction.summary.recommendation}</p>
             </div>
           </div>

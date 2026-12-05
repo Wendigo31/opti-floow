@@ -9,6 +9,7 @@ import { useTrips } from '@/hooks/useTrips';
 import { useFlowInvoices } from '@/hooks/useFlowInvoices';
 import { amountDueTTC, computeInvoiceTotals, isCreditNote } from '@/lib/invoices';
 import type { LateInvoice } from '@/lib/penalties';
+import { t } from '@/lib/i18n';
 
 const fr = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
 
@@ -48,8 +49,8 @@ export default function Penalties() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Pénalités</h1>
-        <p className="text-sm text-muted-foreground">Retenues des clients, retards de paiement, amendes et PV</p>
+        <h1 className="text-2xl font-bold">{t("Pénalités")}</h1>
+        <p className="text-sm text-muted-foreground">{t("Retenues des clients, retards de paiement, amendes et PV")}</p>
       </div>
       <PenaltiesPanel
         licenseId={licenseId}

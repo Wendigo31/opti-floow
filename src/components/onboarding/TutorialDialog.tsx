@@ -10,6 +10,7 @@ import type { NavCategoryId } from '@/config/appNavigation';
 import { useLicense } from '@/hooks/useLicense';
 import { planTutorialStep, visibleDetails, type TutorialDetail } from '@/lib/tutorialPlan';
 import { CreditCard } from 'lucide-react';
+import { t } from '@/lib/i18n';
 
 /**
  * Tutoriel de premier lancement : un pas par espace de l'accueil, dans l'ordre de
@@ -108,8 +109,8 @@ export function TutorialDialog({ open, onOpenChange }: TutorialDialogProps) {
   const steps: Step[] = [
     {
       icon: Sparkles,
-      title: 'Bienvenue sur OptiFlow',
-      description: 'Votre logiciel de gestion et de rentabilité pour la traction et la distribution. Voici en quelques étapes tout ce que vous pouvez y faire.',
+      title: t("Bienvenue sur OptiFlow"),
+      description: t("Votre logiciel de gestion et de rentabilité pour la traction et la distribution. Voici en quelques étapes tout ce que vous pouvez y faire."),
       details: [
         "Depuis l'accueil, chaque icône ouvre un espace",
         'Dans un espace, la barre à gauche donne accès à ses pages',
@@ -127,8 +128,8 @@ export function TutorialDialog({ open, onOpenChange }: TutorialDialogProps) {
     { icon: CreditCard, ...planStep, accent: BRAND_ACCENT },
     {
       icon: FileSpreadsheet,
-      title: 'Importez vos données',
-      description: 'Pas besoin de tout ressaisir : reprenez vos fichiers Excel existants.',
+      title: t("Importez vos données"),
+      description: t("Pas besoin de tout ressaisir : reprenez vos fichiers Excel existants."),
       details: [
         'Bouton « Importer Excel » sur les pages Conducteurs, Charges fixes, Tournées…',
         "N'importe quel tableau : les colonnes sont reconnues toutes seules",
@@ -138,8 +139,8 @@ export function TutorialDialog({ open, onOpenChange }: TutorialDialogProps) {
     },
     {
       icon: Settings,
-      title: 'Paramètres et connexion',
-      description: 'Les paramètres de votre société sont accessibles depuis la barre à gauche.',
+      title: t("Paramètres et connexion"),
+      description: t("Les paramètres de votre société sont accessibles depuis la barre à gauche."),
       details: [
         'Fiche société, logo et coordonnées affichés sur vos documents',
         'Pour revenir : opti-group.fr › Se connecter, avec votre adresse e-mail',
@@ -148,7 +149,7 @@ export function TutorialDialog({ open, onOpenChange }: TutorialDialogProps) {
     },
     {
       icon: CheckCircle2,
-      title: 'Vous êtes prêt !',
+      title: t("Vous êtes prêt !"),
       description: `Vous connaissez maintenant ${categories.length > 1 ? `vos ${categories.length} espaces` : 'votre espace'}. Vous pouvez relancer ce tutoriel depuis les paramètres à tout moment.`,
       details: ["Une question ? Le bouton Support, sur l'accueil ou en bas de la barre à gauche"],
       accent: DONE_ACCENT,
@@ -216,11 +217,11 @@ export function TutorialDialog({ open, onOpenChange }: TutorialDialogProps) {
 
         <div className="px-8 pb-6 flex items-center justify-between">
           {isFirst ? (
-            <Button variant="ghost" size="sm" onClick={close} className="text-muted-foreground">Passer</Button>
+            <Button variant="ghost" size="sm" onClick={close} className="text-muted-foreground">{t("Passer")}</Button>
           ) : (
             <Button variant="ghost" size="sm" onClick={() => setStep(safeStep - 1)}>
               <ChevronLeft className="w-4 h-4 mr-1" />
-              Précédent
+              {t("Précédent")}
             </Button>
           )}
           <Button onClick={() => (isLast ? close() : setStep(safeStep + 1))} size="sm">

@@ -2,6 +2,7 @@ import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { Users, User, Cloud, UserX } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n';
 
 interface SharedDataBadgeProps {
   isShared: boolean;
@@ -43,7 +44,7 @@ export function SharedDataBadge({
           </Badge>
         </TooltipTrigger>
         <TooltipContent>
-          <p>Donnée locale (non synchronisée)</p>
+          <p>{t("Donnée locale (non synchronisée)")}</p>
         </TooltipContent>
       </Tooltip>
     );
@@ -67,7 +68,7 @@ export function SharedDataBadge({
           </Badge>
         </TooltipTrigger>
         <TooltipContent>
-          <p>Créé par vous et partagé avec l'équipe</p>
+          <p>{t("Créé par vous et partagé avec l'équipe")}</p>
         </TooltipContent>
       </Tooltip>
     );
@@ -91,7 +92,7 @@ export function SharedDataBadge({
           </Badge>
         </TooltipTrigger>
         <TooltipContent>
-          <p className="font-medium">Créé par un ancien membre</p>
+          <p className="font-medium">{t("Créé par un ancien membre")}</p>
           {createdByEmail && (
             <p className="text-xs text-muted-foreground">{createdByEmail}</p>
           )}
@@ -99,7 +100,7 @@ export function SharedDataBadge({
             <p className="text-xs text-muted-foreground">{createdBy}</p>
           )}
           <p className="text-xs text-amber-600 dark:text-amber-400 mt-1">
-            Cet utilisateur ne fait plus partie de la société
+            {t("Cet utilisateur ne fait plus partie de la société")}
           </p>
         </TooltipContent>
       </Tooltip>
@@ -123,7 +124,7 @@ export function SharedDataBadge({
         </Badge>
       </TooltipTrigger>
       <TooltipContent>
-        <p className="font-medium">Partagé par l'équipe</p>
+        <p className="font-medium">{t("Partagé par l'équipe")}</p>
         {createdByEmail && (
           <p className="text-xs text-muted-foreground">{createdByEmail}</p>
         )}
@@ -153,7 +154,7 @@ export function SyncStatusBadge({ isSynced, lastSyncAt, compact = false }: SyncS
           </Badge>
         </TooltipTrigger>
         <TooltipContent>
-          <p>Donnée locale, non synchronisée avec le cloud</p>
+          <p>{t("Donnée locale, non synchronisée avec le cloud")}</p>
         </TooltipContent>
       </Tooltip>
     );
@@ -168,7 +169,7 @@ export function SyncStatusBadge({ isSynced, lastSyncAt, compact = false }: SyncS
         </Badge>
       </TooltipTrigger>
       <TooltipContent>
-        <p>Synchronisé avec le cloud</p>
+        <p>{t("Synchronisé avec le cloud")}</p>
         {lastSyncAt && (
           <p className="text-xs text-muted-foreground">
             {new Date(lastSyncAt).toLocaleString('fr-FR')}

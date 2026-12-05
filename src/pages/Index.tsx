@@ -3,14 +3,15 @@ import { useVisibleNavigation } from '@/hooks/useVisibleNavigation';
 import { CATEGORY_ACCENT } from '@/config/categoryAccent';
 import { useLicenseContext } from '@/context/LicenseContext';
 import { GettingStarted, type StartStep } from '@/components/onboarding/GettingStarted';
+import { t } from '@/lib/i18n';
 
 // Société vide : premières étapes pour obtenir un vrai coût de revient.
 const START_STEPS: StartStep[] = [
-  { key: 'vehicles', label: 'Ajouter un véhicule', table: 'user_vehicles', to: '/vehicles', cta: 'Ajouter' },
-  { key: 'drivers', label: 'Ajouter un conducteur', table: 'user_drivers', to: '/drivers', cta: 'Ajouter' },
-  { key: 'charges', label: 'Saisir les charges fixes', table: 'user_charges', to: '/charges', cta: 'Saisir' },
-  { key: 'clients', label: 'Ajouter un client', table: 'clients', to: '/clients', cta: 'Ajouter' },
-  { key: 'trips', label: 'Calculer un premier trajet', table: 'trips', to: '/calculator', cta: 'Calculer' },
+  { key: 'vehicles', label: t("Ajouter un véhicule"), table: 'user_vehicles', to: '/vehicles', cta: t("Ajouter") },
+  { key: 'drivers', label: t("Ajouter un conducteur"), table: 'user_drivers', to: '/drivers', cta: t("Ajouter") },
+  { key: 'charges', label: t("Saisir les charges fixes"), table: 'user_charges', to: '/charges', cta: t("Saisir") },
+  { key: 'clients', label: t("Ajouter un client"), table: 'clients', to: '/clients', cta: t("Ajouter") },
+  { key: 'trips', label: t("Calculer un premier trajet"), table: 'trips', to: '/calculator', cta: t("Calculer") },
 ];
 
 /** Accueil post-connexion : les icônes des catégories, centrées à l'écran. */
@@ -29,7 +30,7 @@ const Index = () => {
 
       <div className="flex -translate-y-16 flex-col items-center gap-10">
         <div className="flex flex-col items-center gap-2 text-center animate-in fade-in slide-in-from-top-2 duration-500">
-          <h1 className="text-2xl font-semibold text-foreground sm:text-3xl">Choisissez votre espace</h1>
+          <h1 className="text-2xl font-semibold text-foreground sm:text-3xl">{t("Choisissez votre espace")}</h1>
           <span className="h-1 w-14 rounded-full bg-gradient-to-r from-primary to-secondary" />
         </div>
 

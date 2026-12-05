@@ -15,6 +15,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import type { MontageResponse } from '@/types/lineMontage';
+import { t } from '@/lib/i18n';
 
 interface LineMontageResultsProps {
   loading: boolean;
@@ -42,7 +43,7 @@ export function LineMontageResults({
       {loading && (
         <div className="glass-card p-12 flex flex-col items-center gap-4">
           <Loader2 className="w-10 h-10 animate-spin text-primary" />
-          <p className="text-muted-foreground">L'IA analyse les rotations et le respect RSE…</p>
+          <p className="text-muted-foreground">{t("L'IA analyse les rotations et le respect RSE…")}</p>
         </div>
       )}
 
@@ -52,18 +53,18 @@ export function LineMontageResults({
           <div className="glass-card p-5 border-l-4 border-l-primary opacity-0 animate-slide-up" style={{ animationDelay: '50ms', animationFillMode: 'forwards' }}>
             <div className="flex items-center gap-2 mb-3">
               <CheckCircle2 className="w-5 h-5 text-primary" />
-              <h3 className="font-semibold">Recommandation</h3>
+              <h3 className="font-semibold">{t("Recommandation")}</h3>
             </div>
             <p className="text-sm text-muted-foreground mb-3">{result.recommendation.summary}</p>
             <div className="grid grid-cols-2 gap-3">
               <div className="p-3 rounded-lg bg-primary/10 text-center">
-                <p className="text-xs text-muted-foreground">Coût hebdo</p>
+                <p className="text-xs text-muted-foreground">{t("Coût hebdo")}</p>
                 <p className="text-lg font-bold text-primary">
                   {formatCurrency(result.recommendation.estimatedWeeklyCost)}
                 </p>
               </div>
               <div className="p-3 rounded-lg bg-primary/10 text-center">
-                <p className="text-xs text-muted-foreground">Coût mensuel</p>
+                <p className="text-xs text-muted-foreground">{t("Coût mensuel")}</p>
                 <p className="text-lg font-bold text-primary">
                   {formatCurrency(result.recommendation.estimatedMonthlyCost)}
                 </p>
@@ -86,7 +87,7 @@ export function LineMontageResults({
                 <div className="flex items-center gap-2">
                   <h4 className="font-semibold text-sm">{scenario.name}</h4>
                   {scenario.isRecommended && (
-                    <Badge variant="default" className="text-xs">Recommandé</Badge>
+                    <Badge variant="default" className="text-xs">{t("Recommandé")}</Badge>
                   )}
                 </div>
                 <div className="flex items-center gap-3">
@@ -104,9 +105,9 @@ export function LineMontageResults({
               {/* RSE status */}
               <div className="flex items-center gap-1 text-xs">
                 {scenario.rseCompliance?.valid ? (
-                  <><Shield className="w-3 h-3 text-green-500" /><span className="text-green-600">RSE conforme</span></>
+                  <><Shield className="w-3 h-3 text-green-500" /><span className="text-green-600">{t("RSE conforme")}</span></>
                 ) : (
-                  <><AlertTriangle className="w-3 h-3 text-amber-500" /><span className="text-amber-600">Attention RSE</span></>
+                  <><AlertTriangle className="w-3 h-3 text-amber-500" /><span className="text-amber-600">{t("Attention RSE")}</span></>
                 )}
               </div>
 
@@ -114,24 +115,24 @@ export function LineMontageResults({
                 <div className="mt-4 space-y-4 border-t pt-4">
                   {/* Cost breakdown */}
                   <div>
-                    <h5 className="text-xs font-semibold uppercase text-muted-foreground mb-2">Détail des coûts</h5>
+                    <h5 className="text-xs font-semibold uppercase text-muted-foreground mb-2">{t("Détail des coûts")}</h5>
                     <div className="grid grid-cols-2 gap-2 text-sm">
-                      <div className="flex justify-between"><span className="text-muted-foreground">Carburant</span><span>{formatCurrency(scenario.costBreakdown.fuel)}</span></div>
-                      <div className="flex justify-between"><span className="text-muted-foreground">Péages</span><span>{formatCurrency(scenario.costBreakdown.tolls)}</span></div>
-                      <div className="flex justify-between"><span className="text-muted-foreground">Conducteurs</span><span>{formatCurrency(scenario.costBreakdown.drivers)}</span></div>
-                      <div className="flex justify-between"><span className="text-muted-foreground">Repas</span><span>{formatCurrency(scenario.costBreakdown.meals)}</span></div>
+                      <div className="flex justify-between"><span className="text-muted-foreground">{t("Carburant")}</span><span>{formatCurrency(scenario.costBreakdown.fuel)}</span></div>
+                      <div className="flex justify-between"><span className="text-muted-foreground">{t("Péages")}</span><span>{formatCurrency(scenario.costBreakdown.tolls)}</span></div>
+                      <div className="flex justify-between"><span className="text-muted-foreground">{t("Conducteurs")}</span><span>{formatCurrency(scenario.costBreakdown.drivers)}</span></div>
+                      <div className="flex justify-between"><span className="text-muted-foreground">{t("Repas")}</span><span>{formatCurrency(scenario.costBreakdown.meals)}</span></div>
                       {scenario.overnightStays && (
-                        <div className="flex justify-between"><span className="text-muted-foreground">Découché</span><span>{formatCurrency(scenario.costBreakdown.overnight)}</span></div>
+                        <div className="flex justify-between"><span className="text-muted-foreground">{t("Découché")}</span><span>{formatCurrency(scenario.costBreakdown.overnight)}</span></div>
                       )}
-                      <div className="flex justify-between"><span className="text-muted-foreground">Véhicule</span><span>{formatCurrency(scenario.costBreakdown.vehicleCost)}</span></div>
-                      <div className="flex justify-between"><span className="text-muted-foreground">Structure</span><span>{formatCurrency(scenario.costBreakdown.structureCost)}</span></div>
+                      <div className="flex justify-between"><span className="text-muted-foreground">{t("Véhicule")}</span><span>{formatCurrency(scenario.costBreakdown.vehicleCost)}</span></div>
+                      <div className="flex justify-between"><span className="text-muted-foreground">{t("Structure")}</span><span>{formatCurrency(scenario.costBreakdown.structureCost)}</span></div>
                     </div>
                   </div>
 
                   {/* Weekly schedule */}
                   {scenario.weeklySchedule?.length > 0 && (
                     <div>
-                      <h5 className="text-xs font-semibold uppercase text-muted-foreground mb-2">Planning hebdomadaire</h5>
+                      <h5 className="text-xs font-semibold uppercase text-muted-foreground mb-2">{t("Planning hebdomadaire")}</h5>
                       <div className="space-y-2">
                         {scenario.weeklySchedule.map((day, dIdx) => (
                           <div key={dIdx} className="p-2 rounded bg-muted/30">
@@ -152,7 +153,7 @@ export function LineMontageResults({
                   {/* Pros / Cons */}
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <h5 className="text-xs font-semibold text-green-600 mb-1">Avantages</h5>
+                      <h5 className="text-xs font-semibold text-green-600 mb-1">{t("Avantages")}</h5>
                       {scenario.pros?.map((p, i) => (
                         <p key={i} className="text-xs text-muted-foreground flex items-start gap-1">
                           <CheckCircle2 className="w-3 h-3 text-green-500 mt-0.5 shrink-0" /> {p}
@@ -160,7 +161,7 @@ export function LineMontageResults({
                       ))}
                     </div>
                     <div>
-                      <h5 className="text-xs font-semibold text-amber-600 mb-1">Inconvénients</h5>
+                      <h5 className="text-xs font-semibold text-amber-600 mb-1">{t("Inconvénients")}</h5>
                       {scenario.cons?.map((c, i) => (
                         <p key={i} className="text-xs text-muted-foreground flex items-start gap-1">
                           <AlertTriangle className="w-3 h-3 text-amber-500 mt-0.5 shrink-0" /> {c}
@@ -173,7 +174,7 @@ export function LineMontageResults({
                   {scenario.rseCompliance?.notes?.length > 0 && (
                     <div>
                       <h5 className="text-xs font-semibold text-muted-foreground mb-1 flex items-center gap-1">
-                        <Shield className="w-3 h-3" /> Notes RSE
+                        <Shield className="w-3 h-3" /> {t("Notes RSE")}
                       </h5>
                       {scenario.rseCompliance.notes.map((n, i) => (
                         <p key={i} className="text-xs text-muted-foreground">• {n}</p>
@@ -189,7 +190,7 @@ export function LineMontageResults({
           {result.warnings?.length > 0 && (
             <div className="glass-card p-4 border-l-4 border-l-amber-500">
               <h4 className="text-sm font-semibold flex items-center gap-1 mb-2">
-                <AlertTriangle className="w-4 h-4 text-amber-500" /> Avertissements
+                <AlertTriangle className="w-4 h-4 text-amber-500" /> {t("Avertissements")}
               </h4>
               {result.warnings.map((w, i) => (
                 <p key={i} className="text-xs text-muted-foreground">• {w}</p>
@@ -201,7 +202,7 @@ export function LineMontageResults({
           {result.tips?.length > 0 && (
             <div className="glass-card p-4">
               <h4 className="text-sm font-semibold flex items-center gap-1 mb-2">
-                <Lightbulb className="w-4 h-4 text-primary" /> Conseils
+                <Lightbulb className="w-4 h-4 text-primary" /> {t("Conseils")}
               </h4>
               {result.tips.map((t, i) => (
                 <p key={i} className="text-xs text-muted-foreground">• {t}</p>
@@ -215,13 +216,12 @@ export function LineMontageResults({
         <div className="glass-card p-12 flex flex-col items-center gap-4 text-center">
           <Layers className="w-12 h-12 text-muted-foreground/30" />
           <div>
-            <h3 className="font-semibold text-foreground mb-1">Créez votre montage de ligne</h3>
+            <h3 className="font-semibold text-foreground mb-1">{t("Créez votre montage de ligne")}</h3>
             <p className="text-sm text-muted-foreground">
-              Configurez les paramètres à gauche puis cliquez sur "Générer le montage" pour obtenir
-              un plan optimisé avec rotations conducteurs et respect RSE.
+              {t("Configurez les paramètres à gauche puis cliquez sur \"Générer le montage\" pour obtenir un plan optimisé avec rotations conducteurs et respect RSE.")}
             </p>
             <p className="text-xs text-muted-foreground mt-2">
-              L'IA utilise vos données réelles : véhicules, conducteurs (CDI/CDD/Intérim), charges fixes et variables.
+              {t("L'IA utilise vos données réelles : véhicules, conducteurs (CDI/CDD/Intérim), charges fixes et variables.")}
             </p>
           </div>
         </div>

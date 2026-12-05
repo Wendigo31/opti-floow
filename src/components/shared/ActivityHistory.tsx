@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from '@/components/ui/skeleton';
 import { getUserLicenseId } from '@/hooks/useDataSync';
+import { t } from '@/lib/i18n';
 
 interface ActivityItem {
   id: string;
@@ -222,7 +223,7 @@ export function ActivityHistory() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <History className="w-5 h-5" />
-            Historique des modifications
+            {t("Historique des modifications")}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -249,10 +250,10 @@ export function ActivityHistory() {
           <div>
             <CardTitle className="flex items-center gap-2">
               <History className="w-5 h-5" />
-              Historique des modifications
+              {t("Historique des modifications")}
             </CardTitle>
             <CardDescription>
-              Dernières activités de l'équipe
+              {t("Dernières activités de l'équipe")}
             </CardDescription>
           </div>
           <Button variant="ghost" size="icon" onClick={fetchActivities}>
@@ -264,7 +265,7 @@ export function ActivityHistory() {
         {activities.length === 0 ? (
           <div className="text-center py-8 text-muted-foreground">
             <Clock className="w-10 h-10 mx-auto mb-3 opacity-50" />
-            <p>Aucune activité récente</p>
+            <p>{t("Aucune activité récente")}</p>
           </div>
         ) : (
           <ScrollArea className="h-[400px] pr-4">

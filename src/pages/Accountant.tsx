@@ -10,6 +10,7 @@ import { buildFec, DEFAULT_FEC_ACCOUNTS, fecFileName, type FecAccounts } from '@
 import { fecRows, invoiceFacturXBytes } from '@/lib/invoiceFacturX';
 import { computeInvoiceTotals, isCreditNote } from '@/lib/invoices';
 import type { ZipEntry } from '@/lib/zip';
+import { t } from '@/lib/i18n';
 
 const PERIOD_LABEL: Record<string, string> = { daily: 'par jour', monthly: 'par mois', yearly: 'par an' };
 
@@ -80,8 +81,8 @@ export default function Accountant() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Expert-comptable</h1>
-        <p className="text-sm text-muted-foreground">Dossier comptable du mois et accès de votre cabinet</p>
+        <h1 className="text-2xl font-bold">{t("Expert-comptable")}</h1>
+        <p className="text-sm text-muted-foreground">{t("Dossier comptable du mois et accès de votre cabinet")}</p>
       </div>
       <AccountantSpace licenseId={licenseId} companyName={companyName} appName="OptiFlow" buildFiles={buildFiles} />
     </div>

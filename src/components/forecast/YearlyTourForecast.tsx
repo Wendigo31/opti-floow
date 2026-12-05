@@ -6,6 +6,7 @@ import { useSavedTours } from '@/hooks/useSavedTours';
 import { useTourRealCosts } from '@/hooks/useTourRealCosts';
 import { buildYearlyTourForecast, type ForecastPlanningRow, type ForecastTourInfo } from '@/domain/forecast/yearlyTourForecast';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n';
 
 const MONTHS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
 const fmt = (v: number) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(v);
@@ -61,22 +62,22 @@ export function YearlyTourForecast() {
         </div>
         <div>
           <h2 className="text-lg font-semibold text-foreground">Prévisionnel {year} d'après les tournées planifiées</h2>
-          <p className="text-sm text-muted-foreground">Coût réel recalculé avec la flotte, les salaires et les charges actuels</p>
+          <p className="text-sm text-muted-foreground">{t("Coût réel recalculé avec la flotte, les salaires et les charges actuels")}</p>
         </div>
       </div>
       {loading ? (
-        <p className="text-sm text-muted-foreground">Chargement…</p>
+        <p className="text-sm text-muted-foreground">{t("Chargement…")}</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-border text-muted-foreground">
-                <th className="text-left p-2">Mois</th>
-                <th className="text-right p-2">Missions</th>
-                <th className="text-right p-2">Chiffre d'affaires</th>
-                <th className="text-right p-2">Coût réel</th>
-                <th className="text-right p-2">Marge</th>
-                <th className="text-right p-2">Marge %</th>
+                <th className="text-left p-2">{t("Mois")}</th>
+                <th className="text-right p-2">{t("Missions")}</th>
+                <th className="text-right p-2">{t("Chiffre d'affaires")}</th>
+                <th className="text-right p-2">{t("Coût réel")}</th>
+                <th className="text-right p-2">{t("Marge")}</th>
+                <th className="text-right p-2">{t("Marge %")}</th>
               </tr>
             </thead>
             <tbody>
@@ -93,7 +94,7 @@ export function YearlyTourForecast() {
             </tbody>
             <tfoot>
               <tr className="font-semibold">
-                <td className="p-2">Total</td>
+                <td className="p-2">{t("Total")}</td>
                 <td className="p-2 text-right">{total.missions}</td>
                 <td className="p-2 text-right">{fmt(total.revenue)}</td>
                 <td className="p-2 text-right">{fmt(total.realCost)}</td>
@@ -103,7 +104,7 @@ export function YearlyTourForecast() {
             </tfoot>
           </table>
           {total.missions === 0 && (
-            <p className="text-xs text-muted-foreground mt-3">Aucune mission liée à une tournée sauvegardée n'est planifiée cette année.</p>
+            <p className="text-xs text-muted-foreground mt-3">{t("Aucune mission liée à une tournée sauvegardée n'est planifiée cette année.")}</p>
           )}
         </div>
       )}

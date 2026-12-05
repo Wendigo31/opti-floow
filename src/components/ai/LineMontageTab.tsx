@@ -10,6 +10,7 @@ import { computeDriverDailyCost } from '@/lib/driverDailyCost';
 import type { Driver } from '@/types';
 import type { Position, StopWaypoint, MontageScenario, MontageResponse } from '@/types/lineMontage';
 import { userAccessToken } from '@/lib/userAccessToken';
+import { t } from '@/lib/i18n';
 
 export function LineMontageTab() {
   const { toast } = useToast();
@@ -103,24 +104,24 @@ export function LineMontageTab() {
     // Free-text mode: send raw text + minimal context
     if (inputMode === 'text') {
       if (!freeText.trim()) {
-        toast({ title: 'Texte requis', description: 'Décrivez votre besoin de ligne en texte libre', variant: 'destructive' });
+        toast({ title: t("Texte requis"), description: t("Décrivez votre besoin de ligne en texte libre"), variant: 'destructive' });
         return;
       }
       if (!selectedVehicle) {
-        toast({ title: 'Véhicule requis', description: 'Sélectionnez un véhicule', variant: 'destructive' });
+        toast({ title: t("Véhicule requis"), description: t("Sélectionnez un véhicule"), variant: 'destructive' });
         return;
       }
     } else {
       if (!origin || !destination) {
-        toast({ title: 'Champs requis', description: "Renseignez l'origine et la destination", variant: 'destructive' });
+        toast({ title: t("Champs requis"), description: t("Renseignez l'origine et la destination"), variant: 'destructive' });
         return;
       }
       if (!selectedVehicle) {
-        toast({ title: 'Véhicule requis', description: 'Sélectionnez un véhicule', variant: 'destructive' });
+        toast({ title: t("Véhicule requis"), description: t("Sélectionnez un véhicule"), variant: 'destructive' });
         return;
       }
       if (crossRoundTrip && (!returnOrigin || !returnDestination)) {
-        toast({ title: 'Retour requis', description: "Renseignez l'origine et la destination du retour", variant: 'destructive' });
+        toast({ title: t("Retour requis"), description: t("Renseignez l'origine et la destination du retour"), variant: 'destructive' });
         return;
       }
     }
@@ -233,11 +234,11 @@ export function LineMontageTab() {
 
       if (!response.ok) {
         if (response.status === 429) {
-          toast({ title: 'Limite atteinte', description: 'Trop de requêtes, réessayez plus tard', variant: 'destructive' });
+          toast({ title: t("Limite atteinte"), description: t("Trop de requêtes, réessayez plus tard"), variant: 'destructive' });
           return;
         }
         if (response.status === 402) {
-          toast({ title: 'Crédits insuffisants', description: 'Rechargez vos crédits IA', variant: 'destructive' });
+          toast({ title: t("Crédits insuffisants"), description: t("Rechargez vos crédits IA"), variant: 'destructive' });
           return;
         }
         const err = await response.json();
@@ -253,7 +254,7 @@ export function LineMontageTab() {
     } catch (error) {
       console.error('Montage error:', error);
       toast({
-        title: 'Erreur',
+        title: t("Erreur"),
         description: error instanceof Error ? error.message : "Impossible de générer le montage",
         variant: 'destructive',
       });

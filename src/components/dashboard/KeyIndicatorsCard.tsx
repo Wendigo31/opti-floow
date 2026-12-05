@@ -5,6 +5,7 @@
  */
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { KeyIndicators } from '@/lib/keyIndicators';
+import { t } from '@/lib/i18n';
 
 const eur = (n: number, digits = 0) =>
   n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -29,13 +30,13 @@ export function KeyIndicatorsCard({
 }) {
   const k = indicators;
   const tiles: Tile[] = [];
-  if (k.costPerKm != null) tiles.push({ label: 'Coût au km', value: eur(k.costPerKm, 2), hint: k.revenuePerKm != null ? `Vendu ${eur(k.revenuePerKm, 2)} / km` : 'Coût de revient' });
-  else if (k.revenuePerKm != null) tiles.push({ label: 'Prix au km', value: eur(k.revenuePerKm, 2), hint: 'Coût au km : coûts à renseigner' });
-  if (k.margin != null) tiles.push({ label: 'Marge', value: eur(k.margin), hint: k.marginRate != null ? `${pct(k.marginRate)} du CA` : '', tone: k.margin < 0 ? 'bad' : 'good' });
-  if (k.emptyKmRate != null) tiles.push({ label: 'Km à vide', value: pct(k.emptyKmRate), hint: 'Des kilomètres parcourus', tone: k.emptyKmRate > 0.25 ? 'bad' : undefined });
-  if (k.fillRate != null) tiles.push({ label: 'Remplissage', value: pct(k.fillRate), hint: 'Moyen des véhicules' });
-  if (k.deliveryRate != null) tiles.push({ label: 'Livrés au 1er passage', value: pct(k.deliveryRate), hint: `Sur ${k.deliverySample} arrêt${k.deliverySample > 1 ? 's' : ''}`, tone: k.deliveryRate < 0.95 ? 'bad' : 'good' });
-  if (k.punctuality != null) tiles.push({ label: 'Ponctualité', value: pct(k.punctuality), hint: `Sur ${k.punctualitySample} livraison${k.punctualitySample > 1 ? 's' : ''}`, tone: k.punctuality < 0.9 ? 'bad' : 'good' });
+  if (k.costPerKm != null) tiles.push({ label: t("Coût au km"), value: eur(k.costPerKm, 2), hint: k.revenuePerKm != null ? `Vendu ${eur(k.revenuePerKm, 2)} / km` : 'Coût de revient' });
+  else if (k.revenuePerKm != null) tiles.push({ label: t("Prix au km"), value: eur(k.revenuePerKm, 2), hint: t("Coût au km : coûts à renseigner") });
+  if (k.margin != null) tiles.push({ label: t("Marge"), value: eur(k.margin), hint: k.marginRate != null ? `${pct(k.marginRate)} du CA` : '', tone: k.margin < 0 ? 'bad' : 'good' });
+  if (k.emptyKmRate != null) tiles.push({ label: t("Km à vide"), value: pct(k.emptyKmRate), hint: t("Des kilomètres parcourus"), tone: k.emptyKmRate > 0.25 ? 'bad' : undefined });
+  if (k.fillRate != null) tiles.push({ label: t("Remplissage"), value: pct(k.fillRate), hint: t("Moyen des véhicules") });
+  if (k.deliveryRate != null) tiles.push({ label: t("Livrés au 1er passage"), value: pct(k.deliveryRate), hint: `Sur ${k.deliverySample} arrêt${k.deliverySample > 1 ? 's' : ''}`, tone: k.deliveryRate < 0.95 ? 'bad' : 'good' });
+  if (k.punctuality != null) tiles.push({ label: t("Ponctualité"), value: pct(k.punctuality), hint: `Sur ${k.punctualitySample} livraison${k.punctualitySample > 1 ? 's' : ''}`, tone: k.punctuality < 0.9 ? 'bad' : 'good' });
 
   const clients = k.clients.slice(0, 6);
   const toneClass = (t?: Tile['tone']) => (t === 'bad' ? 'text-destructive' : t === 'good' ? 'text-success' : '');
@@ -68,11 +69,11 @@ export function KeyIndicatorsCard({
             <table className="w-full text-sm">
               <thead>
                 <tr className="text-left text-xs text-muted-foreground">
-                  <th className="py-1 pr-3 font-medium">Client</th>
+                  <th className="py-1 pr-3 font-medium">{t("Client")}</th>
                   <th className="py-1 pr-3 text-right font-medium">{unitLabel.charAt(0).toUpperCase() + unitLabel.slice(1)}</th>
-                  <th className="py-1 pr-3 text-right font-medium">CA</th>
-                  <th className="py-1 pr-3 text-right font-medium">Marge</th>
-                  <th className="py-1 text-right font-medium">Taux</th>
+                  <th className="py-1 pr-3 text-right font-medium">{t("CA")}</th>
+                  <th className="py-1 pr-3 text-right font-medium">{t("Marge")}</th>
+                  <th className="py-1 text-right font-medium">{t("Taux")}</th>
                 </tr>
               </thead>
               <tbody>

@@ -6,6 +6,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { SharedDataBadge } from '@/components/shared/SharedDataBadge';
 import { cn } from '@/lib/utils';
 import type { DriverContractType, ExtendedDriver } from '@/types/driver';
+import { t } from '@/lib/i18n';
 
 interface SharedDriverInfo {
   licenseId?: string;
@@ -64,15 +65,15 @@ export function DriverTable({
                   checked={drivers.length > 0 && drivers.every(d => checkedDriverIds.has(d.id))}
                   onCheckedChange={(checked) => onToggleSelectAll(drivers.map(d => d.id), !!checked)}
                 />
-                Conducteur
+                {t("Conducteur")}
               </div>
             </TableHead>
             <TableHead>{isInterim ? 'Agence' : 'Contrat'}</TableHead>
-            <TableHead>Taux horaire</TableHead>
-            <TableHead>Heures/jour</TableHead>
-            <TableHead>Jours/mois</TableHead>
-            <TableHead className="text-right">Coût mensuel</TableHead>
-            <TableHead className="text-right">Actions</TableHead>
+            <TableHead>{t("Taux horaire")}</TableHead>
+            <TableHead>{t("Heures/jour")}</TableHead>
+            <TableHead>{t("Jours/mois")}</TableHead>
+            <TableHead className="text-right">{t("Coût mensuel")}</TableHead>
+            <TableHead className="text-right">{t("Actions")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -127,7 +128,7 @@ export function DriverTable({
                   {isInterim ? (
                     <span className="text-sm text-muted-foreground">{driver.interimAgency || 'Intérim'}</span>
                   ) : (
-                    <span className="text-sm">CDI</span>
+                    <span className="text-sm">{t("CDI")}</span>
                   )}
                 </TableCell>
                 <TableCell>

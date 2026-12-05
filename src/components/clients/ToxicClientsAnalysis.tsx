@@ -18,6 +18,7 @@ import {
   ChartTooltipContent,
 } from '@/components/ui/chart';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Cell, PieChart, Pie, Legend } from 'recharts';
+import { t } from '@/lib/i18n';
 
 type ClientCategory = 'profitable' | 'neutral' | 'toxic';
 
@@ -46,25 +47,25 @@ const categoryConfig: Record<ClientCategory, {
   description: string;
 }> = {
   profitable: { 
-    label: 'Rentable', 
+    label: t("Rentable"), 
     icon: Smile, 
     color: 'text-success', 
     bgColor: 'bg-success/10 border-success/30',
-    description: 'Marge > 15%'
+    description: t("Marge > 15%")
   },
   neutral: { 
-    label: 'Neutre', 
+    label: t("Neutre"), 
     icon: Meh, 
     color: 'text-warning', 
     bgColor: 'bg-warning/10 border-warning/30',
-    description: 'Marge 0-15%'
+    description: t("Marge 0-15%")
   },
   toxic: { 
-    label: 'Destructeur de marge', 
+    label: t("Destructeur de marge"), 
     icon: Skull, 
     color: 'text-destructive', 
     bgColor: 'bg-destructive/10 border-destructive/30',
-    description: 'Marge négative'
+    description: t("Marge négative")
   },
 };
 
@@ -181,8 +182,8 @@ export function ToxicClientsAnalysis() {
   ];
 
   const chartConfig = {
-    profit: { label: 'Profit', color: 'hsl(var(--primary))' },
-    count: { label: 'Clients', color: 'hsl(var(--success))' },
+    profit: { label: t("Profit"), color: 'hsl(var(--primary))' },
+    count: { label: t("Clients"), color: 'hsl(var(--success))' },
   };
 
   const formatCurrency = (value: number) => 
@@ -201,8 +202,8 @@ export function ToxicClientsAnalysis() {
     return (
       <div className="text-center py-12 text-muted-foreground">
         <Target className="w-12 h-12 mx-auto mb-3 opacity-30" />
-        <p className="font-medium">Aucune donnée d'analyse disponible</p>
-        <p className="text-sm">Créez des tournées avec revenus pour vos clients pour voir l'analyse de rentabilité</p>
+        <p className="font-medium">{t("Aucune donnée d'analyse disponible")}</p>
+        <p className="text-sm">{t("Créez des tournées avec revenus pour vos clients pour voir l'analyse de rentabilité")}</p>
       </div>
     );
   }
@@ -261,17 +262,17 @@ export function ToxicClientsAnalysis() {
                 </div>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">CA Total</span>
+                    <span className="text-muted-foreground">{t("CA Total")}</span>
                     <span className="font-medium">{formatCurrency(stats.revenue)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Profit/Perte</span>
+                    <span className="text-muted-foreground">{t("Profit/Perte")}</span>
                     <span className={cn("font-bold", stats.profit >= 0 ? "text-success" : "text-destructive")}>
                       {formatCurrency(stats.profit)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Temps estimé</span>
+                    <span className="text-muted-foreground">{t("Temps estimé")}</span>
                     <span className="font-medium">{formatHours(stats.timeHours)}</span>
                   </div>
                 </div>
@@ -291,7 +292,7 @@ export function ToxicClientsAnalysis() {
           <CardHeader className="pb-2">
             <CardTitle className="text-lg flex items-center gap-2">
               <Users className="w-5 h-5 text-primary" />
-              Répartition des clients
+              {t("Répartition des clients")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -319,7 +320,7 @@ export function ToxicClientsAnalysis() {
               </ChartContainer>
             ) : (
               <div className="h-[200px] flex items-center justify-center text-muted-foreground">
-                Aucune donnée disponible
+                {t("Aucune donnée disponible")}
               </div>
             )}
           </CardContent>
@@ -330,13 +331,13 @@ export function ToxicClientsAnalysis() {
           <CardHeader className="pb-2">
             <CardTitle className="text-lg flex items-center gap-2">
               <Clock className="w-5 h-5 text-primary" />
-              Rentabilité horaire
+              {t("Rentabilité horaire")}
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 gap-3">
               <div className="p-3 bg-success/10 rounded-lg">
-                <p className="text-xs text-muted-foreground">Rentables - €/h</p>
+                <p className="text-xs text-muted-foreground">{t("Rentables - €/h")}</p>
                 <p className="text-xl font-bold text-success">
                   {categoryStats.profitable.timeHours > 0 
                     ? formatCurrency(categoryStats.profitable.profit / categoryStats.profitable.timeHours) 
@@ -344,7 +345,7 @@ export function ToxicClientsAnalysis() {
                 </p>
               </div>
               <div className="p-3 bg-warning/10 rounded-lg">
-                <p className="text-xs text-muted-foreground">Neutres - €/h</p>
+                <p className="text-xs text-muted-foreground">{t("Neutres - €/h")}</p>
                 <p className="text-xl font-bold text-warning">
                   {categoryStats.neutral.timeHours > 0 
                     ? formatCurrency(categoryStats.neutral.profit / categoryStats.neutral.timeHours) 
@@ -352,7 +353,7 @@ export function ToxicClientsAnalysis() {
                 </p>
               </div>
               <div className="p-3 bg-destructive/10 rounded-lg">
-                <p className="text-xs text-muted-foreground">Toxiques - €/h</p>
+                <p className="text-xs text-muted-foreground">{t("Toxiques - €/h")}</p>
                 <p className="text-xl font-bold text-destructive">
                   {categoryStats.toxic.timeHours > 0 
                     ? formatCurrency(categoryStats.toxic.profit / categoryStats.toxic.timeHours) 
@@ -360,7 +361,7 @@ export function ToxicClientsAnalysis() {
                 </p>
               </div>
               <div className="p-3 bg-primary/10 rounded-lg">
-                <p className="text-xs text-muted-foreground">Temps perdu</p>
+                <p className="text-xs text-muted-foreground">{t("Temps perdu")}</p>
                 <p className="text-xl font-bold text-primary">
                   {formatHours(timeWastedOnToxic)}
                 </p>
@@ -406,14 +407,14 @@ export function ToxicClientsAnalysis() {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-border">
-                  <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">Client</th>
-                  <th className="text-center py-3 px-4 text-sm font-medium text-muted-foreground">Catégorie</th>
-                  <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">Tournées</th>
-                  <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">CA</th>
-                  <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">Profit</th>
-                  <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">Marge</th>
+                  <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">{t("Client")}</th>
+                  <th className="text-center py-3 px-4 text-sm font-medium text-muted-foreground">{t("Catégorie")}</th>
+                  <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">{t("Tournées")}</th>
+                  <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">{t("CA")}</th>
+                  <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">{t("Profit")}</th>
+                  <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">{t("Marge")}</th>
                   <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">€/h</th>
-                  <th className="text-center py-3 px-4 text-sm font-medium text-muted-foreground">Trend</th>
+                  <th className="text-center py-3 px-4 text-sm font-medium text-muted-foreground">{t("Trend")}</th>
                 </tr>
               </thead>
               <tbody>

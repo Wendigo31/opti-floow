@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell } from 'recharts';
 import { TrendingUp } from 'lucide-react';
 import type { SavedTour } from '@/types/savedTour';
+import { t } from '@/lib/i18n';
 
 interface TourComparisonChartProps {
   tours: SavedTour[];
@@ -116,11 +117,11 @@ export function TourComparisonChart({ tours }: TourComparisonChartProps) {
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-border">
-              <th className="text-left py-2 text-muted-foreground font-medium">Tournée</th>
-              <th className="text-right py-2 text-muted-foreground font-medium">Distance</th>
-              <th className="text-right py-2 text-muted-foreground font-medium">CA</th>
-              <th className="text-right py-2 text-muted-foreground font-medium">Bénéfice</th>
-              <th className="text-right py-2 text-muted-foreground font-medium">Marge</th>
+              <th className="text-left py-2 text-muted-foreground font-medium">{t("Tournée")}</th>
+              <th className="text-right py-2 text-muted-foreground font-medium">{t("Distance")}</th>
+              <th className="text-right py-2 text-muted-foreground font-medium">{t("CA")}</th>
+              <th className="text-right py-2 text-muted-foreground font-medium">{t("Bénéfice")}</th>
+              <th className="text-right py-2 text-muted-foreground font-medium">{t("Marge")}</th>
             </tr>
           </thead>
           <tbody>

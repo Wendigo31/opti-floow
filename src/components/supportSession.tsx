@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { LogoLoader, type LoaderApp } from '@/components/LogoLoader';
+import { t } from '@/lib/i18n';
 
 /**
  * Session support ouverte depuis OptiCentral (« Ouvrir sa session »).
@@ -101,12 +102,12 @@ export function SupportSessionStart({ app }: { app: LoaderApp }) {
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background p-6 text-center">
         <p className="max-w-md text-sm text-foreground">{error}</p>
         <a href="/" className="text-sm font-medium text-primary underline">
-          Retour à l'accueil
+          {t("Retour à l'accueil")}
         </a>
       </div>
     );
   }
-  return <LogoLoader app={app} label="Ouverture de la session support…" />;
+  return <LogoLoader app={app} label={t("Ouverture de la session support…")} />;
 }
 
 /**
@@ -173,7 +174,7 @@ export function SupportSessionBanner() {
     >
       <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-red-600" aria-hidden="true" />
       <span className="truncate">
-        Session support — vous êtes connecté en tant que <strong>{marker.email}</strong>
+        {t("Session support — vous êtes connecté en tant que")} <strong>{marker.email}</strong>
         {left && <span className="opacity-75"> · {left}</span>}
       </span>
       <button

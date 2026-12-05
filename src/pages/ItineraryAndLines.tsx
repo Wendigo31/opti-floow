@@ -5,6 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useLicense } from '@/hooks/useLicense';
 import { useLicenseContext } from '@/context/LicenseContext';
 import { isPathHidden, useCompanyAccess } from '@/lib/companyAccess';
+import { t } from '@/lib/i18n';
 
 const Itinerary = lazy(() => import('./Itinerary'));
 const LineMontage = lazy(() => import('./LineMontage'));
@@ -37,8 +38,8 @@ export default function ItineraryAndLines() {
   return (
     <Tabs value={view} onValueChange={setView} className="space-y-4">
       <TabsList>
-        <TabsTrigger value="itineraire" className="gap-1.5"><Navigation className="h-4 w-4" /> Itinéraire</TabsTrigger>
-        <TabsTrigger value="ligne" className="gap-1.5"><Layers className="h-4 w-4" /> Création de ligne</TabsTrigger>
+        <TabsTrigger value="itineraire" className="gap-1.5"><Navigation className="h-4 w-4" /> {t("Itinéraire")}</TabsTrigger>
+        <TabsTrigger value="ligne" className="gap-1.5"><Layers className="h-4 w-4" /> {t("Création de ligne")}</TabsTrigger>
       </TabsList>
       <TabsContent value="itineraire" className="mt-0">
         <Suspense fallback={fallback}><Itinerary /></Suspense>

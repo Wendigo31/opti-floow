@@ -16,6 +16,7 @@ import {
   ChartTooltipContent,
 } from '@/components/ui/chart';
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, LineChart, Line, CartesianGrid, Legend } from 'recharts';
+import { t } from '@/lib/i18n';
 
 interface ClientStats {
   client: LocalClient;
@@ -112,15 +113,15 @@ export function ClientsDashboard() {
 
   const chartConfig = {
     tours: {
-      label: 'Tournées',
+      label: t("Tournées"),
       color: 'hsl(var(--primary))',
     },
     distance: {
-      label: 'Distance (km)',
+      label: t("Distance (km)"),
       color: 'hsl(var(--success))',
     },
     cost: {
-      label: 'Coût (€)',
+      label: t("Coût (€)"),
       color: 'hsl(var(--warning))',
     },
   };
@@ -142,7 +143,7 @@ export function ClientsDashboard() {
                 <Users className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Clients actifs</p>
+                <p className="text-sm text-muted-foreground">{t("Clients actifs")}</p>
                 <p className="text-2xl font-bold">{globalStats.clientsWithTours}/{globalStats.totalClients}</p>
               </div>
             </div>
@@ -156,7 +157,7 @@ export function ClientsDashboard() {
                 <Route className="w-5 h-5 text-success" />
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Tournées totales</p>
+                <p className="text-sm text-muted-foreground">{t("Tournées totales")}</p>
                 <p className="text-2xl font-bold">{globalStats.totalTours}</p>
               </div>
             </div>
@@ -170,7 +171,7 @@ export function ClientsDashboard() {
                 <MapPin className="w-5 h-5 text-warning" />
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Distance totale</p>
+                <p className="text-sm text-muted-foreground">{t("Distance totale")}</p>
                 <p className="text-2xl font-bold">{globalStats.totalDistance.toLocaleString('fr-FR')} km</p>
               </div>
             </div>
@@ -184,7 +185,7 @@ export function ClientsDashboard() {
                 <Euro className="w-5 h-5 text-destructive" />
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Coûts totaux</p>
+                <p className="text-sm text-muted-foreground">{t("Coûts totaux")}</p>
                 <p className="text-2xl font-bold">{formatCurrency(globalStats.totalCost)}</p>
               </div>
             </div>
@@ -198,7 +199,7 @@ export function ClientsDashboard() {
                 <TrendingUp className="w-5 h-5 text-purple-500" />
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Coût moyen/km</p>
+                <p className="text-sm text-muted-foreground">{t("Coût moyen/km")}</p>
                 <p className="text-2xl font-bold">{globalStats.averageCostPerKm.toFixed(3)} €</p>
               </div>
             </div>
@@ -212,25 +213,25 @@ export function ClientsDashboard() {
           <CardHeader className="pb-2">
             <CardTitle className="text-lg flex items-center gap-2">
               <Fuel className="w-5 h-5 text-primary" />
-              Répartition des coûts
+              {t("Répartition des coûts")}
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
               <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Carburant</span>
+                <span className="text-muted-foreground">{t("Carburant")}</span>
                 <span className="font-medium">{formatCurrency(globalStats.totalFuelCost)}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Péages</span>
+                <span className="text-muted-foreground">{t("Péages")}</span>
                 <span className="font-medium">{formatCurrency(globalStats.totalTollCost)}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Autres (AdBlue, chauffeur, structure)</span>
+                <span className="text-muted-foreground">{t("Autres (AdBlue, chauffeur, structure)")}</span>
                 <span className="font-medium">{formatCurrency(globalStats.totalCost - globalStats.totalFuelCost - globalStats.totalTollCost)}</span>
               </div>
               <div className="pt-2 border-t border-border flex justify-between items-center">
-                <span className="font-medium">Total</span>
+                <span className="font-medium">{t("Total")}</span>
                 <span className="text-lg font-bold text-primary">{formatCurrency(globalStats.totalCost)}</span>
               </div>
             </div>
@@ -241,25 +242,25 @@ export function ClientsDashboard() {
           <CardHeader className="pb-2">
             <CardTitle className="text-lg flex items-center gap-2">
               <TrendingUp className="w-5 h-5 text-success" />
-              Moyennes
+              {t("Moyennes")}
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
               <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Tournées par client</span>
+                <span className="text-muted-foreground">{t("Tournées par client")}</span>
                 <span className="font-medium">{globalStats.averageToursPerClient.toFixed(1)}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Distance moyenne par tournée</span>
+                <span className="text-muted-foreground">{t("Distance moyenne par tournée")}</span>
                 <span className="font-medium">{globalStats.totalTours > 0 ? Math.round(globalStats.totalDistance / globalStats.totalTours) : 0} km</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Coût moyen par tournée</span>
+                <span className="text-muted-foreground">{t("Coût moyen par tournée")}</span>
                 <span className="font-medium">{globalStats.totalTours > 0 ? formatCurrency(globalStats.totalCost / globalStats.totalTours) : formatCurrency(0)}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Coût moyen au km</span>
+                <span className="text-muted-foreground">{t("Coût moyen au km")}</span>
                 <span className="font-medium">{globalStats.averageCostPerKm.toFixed(3)} €/km</span>
               </div>
             </div>
@@ -273,7 +274,7 @@ export function ClientsDashboard() {
           <CardHeader className="pb-2">
             <CardTitle className="text-lg flex items-center gap-2">
               <BarChart3 className="w-5 h-5 text-primary" />
-              Tournées par mois
+              {t("Tournées par mois")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -308,7 +309,7 @@ export function ClientsDashboard() {
           <CardHeader className="pb-2">
             <CardTitle className="text-lg flex items-center gap-2">
               <TrendingUp className="w-5 h-5 text-success" />
-              Évolution distance & coûts
+              {t("Évolution distance & coûts")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -365,28 +366,28 @@ export function ClientsDashboard() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Building2 className="w-5 h-5 text-primary" />
-            Statistiques par client
+            {t("Statistiques par client")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           {clientStats.length === 0 ? (
             <div className="text-center py-8 text-muted-foreground">
               <Users className="w-12 h-12 mx-auto mb-2 opacity-30" />
-              <p>Aucun client enregistré</p>
+              <p>{t("Aucun client enregistré")}</p>
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-border">
-                    <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">Client</th>
-                    <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">Tournées</th>
-                    <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">Distance</th>
-                    <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">Carburant</th>
-                    <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">Péages</th>
-                    <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">Coût total</th>
-                    <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">€/km</th>
-                    <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">Dernière tournée</th>
+                    <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">{t("Client")}</th>
+                    <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">{t("Tournées")}</th>
+                    <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">{t("Distance")}</th>
+                    <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">{t("Carburant")}</th>
+                    <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">{t("Péages")}</th>
+                    <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">{t("Coût total")}</th>
+                    <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">{t("€/km")}</th>
+                    <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">{t("Dernière tournée")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -430,7 +431,7 @@ export function ClientsDashboard() {
                 </tbody>
                 <tfoot>
                   <tr className="bg-muted/30">
-                    <td className="py-3 px-4 font-bold text-foreground">TOTAL</td>
+                    <td className="py-3 px-4 font-bold text-foreground">{t("TOTAL")}</td>
                     <td className="py-3 px-4 text-right font-bold">{globalStats.totalTours}</td>
                     <td className="py-3 px-4 text-right font-bold">{globalStats.totalDistance.toLocaleString('fr-FR')} km</td>
                     <td className="py-3 px-4 text-right font-bold">{formatCurrency(globalStats.totalFuelCost)}</td>

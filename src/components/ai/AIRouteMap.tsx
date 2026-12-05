@@ -3,6 +3,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { MapPin, Navigation, ArrowRightLeft, Flag, Loader2 } from 'lucide-react';
 import { useTomTom } from '@/hooks/useTomTom';
+import { t } from '@/lib/i18n';
 
 // Custom marker icons
 const startIcon = L.icon({
@@ -135,9 +136,9 @@ export function AIRouteMap({
         if (geocodeResults[0]) {
           markers.push({
             position: [geocodeResults[0].position.lat, geocodeResults[0].position.lon],
-            label: 'Départ',
+            label: t("Départ"),
             type: 'start',
-            popup: `<strong>🚀 Départ</strong><br/>${origin}`
+            popup: `<strong>{t("🚀 Départ")}</strong><br/>${origin}`
           });
         }
 
@@ -159,9 +160,9 @@ export function AIRouteMap({
         if (lastResult) {
           markers.push({
             position: [lastResult.position.lat, lastResult.position.lon],
-            label: 'Arrivée',
+            label: t("Arrivée"),
             type: 'end',
-            popup: `<strong>🏁 Arrivée</strong><br/>${destination}`
+            popup: `<strong>{t("🏁 Arrivée")}</strong><br/>${destination}`
           });
         }
 
@@ -186,10 +187,10 @@ export function AIRouteMap({
                 <strong>🔄 Relais ${idx + 1}: ${relay.location}</strong><br/>
                 <small>Km ${relay.km}</small><br/>
                 <hr style="margin: 5px 0;"/>
-                <strong>Sortant:</strong> ${relay.driverOut}<br/>
-                <strong>Entrant:</strong> ${relay.driverIn}<br/>
-                <strong>Heure:</strong> ${relay.estimatedTime}<br/>
-                <strong>Attente:</strong> ${relay.waitTime} min
+                <strong>{t("Sortant:")}</strong> ${relay.driverOut}<br/>
+                <strong>{t("Entrant:")}</strong> ${relay.driverIn}<br/>
+                <strong>{t("Heure:")}</strong> ${relay.estimatedTime}<br/>
+                <strong>{t("Attente:")}</strong> ${relay.waitTime} min
                 ${relay.notes ? `<br/><small>${relay.notes}</small>` : ''}
               `
             });
@@ -217,7 +218,7 @@ export function AIRouteMap({
     const leafletMap = L.map(mapRef).setView([46.603354, 1.888334], 6);
     
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">{t("OpenStreetMap")}</a>'
     }).addTo(leafletMap);
     
     setMap(leafletMap);
@@ -240,7 +241,7 @@ export function AIRouteMap({
 
     // Re-add tile layer
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">{t("OpenStreetMap")}</a>'
     }).addTo(map);
 
     // Add route polyline
@@ -287,27 +288,27 @@ export function AIRouteMap({
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-medium flex items-center gap-2">
             <Navigation className="w-4 h-4 text-primary" />
-            Carte du trajet
+            {t("Carte du trajet")}
           </h3>
           <div className="flex items-center gap-4 text-xs">
             <div className="flex items-center gap-1">
               <div className="w-3 h-3 rounded-full bg-green-500" />
-              <span>Départ</span>
+              <span>{t("Départ")}</span>
             </div>
             <div className="flex items-center gap-1">
               <div className="w-3 h-3 rounded-full bg-red-500" />
-              <span>Arrivée</span>
+              <span>{t("Arrivée")}</span>
             </div>
             {relayPoints.length > 0 && (
               <div className="flex items-center gap-1">
                 <div className="w-3 h-3 rounded-full bg-violet-500" />
-                <span>Relais</span>
+                <span>{t("Relais")}</span>
               </div>
             )}
             {stops.length > 0 && (
               <div className="flex items-center gap-1">
                 <div className="w-3 h-3 rounded-full bg-orange-500" />
-                <span>Étapes</span>
+                <span>{t("Étapes")}</span>
               </div>
             )}
           </div>
@@ -320,7 +321,7 @@ export function AIRouteMap({
           <div className="absolute inset-0 z-10 bg-background/80 flex items-center justify-center">
             <div className="flex items-center gap-2 text-muted-foreground">
               <Loader2 className="w-5 h-5 animate-spin" />
-              <span>Chargement de la carte...</span>
+              <span>{t("Chargement de la carte...")}</span>
             </div>
           </div>
         )}

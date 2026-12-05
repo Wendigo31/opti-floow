@@ -10,6 +10,7 @@ import type { useCalculations } from '@/hooks/useCalculations';
 import type { VehicleCostBreakdown, TrailerCostBreakdown } from '@/hooks/useVehicleCost';
 import type { Vehicle } from '@/types/vehicle';
 import type { Trailer } from '@/types/trailer';
+import { t } from '@/lib/i18n';
 
 interface CalculatorResultsSummaryProps {
   costs: ReturnType<typeof useCalculations>;
@@ -60,13 +61,13 @@ export function CalculatorResultsSummary({
       <div className="glass-card p-5 sticky top-6 opacity-0 animate-slide-up" style={{ animationDelay: '200ms', animationFillMode: 'forwards' }}>
         <div className="flex items-center gap-2 mb-4">
           <CalculatorIcon className="w-5 h-5 text-primary" />
-          <h2 className="text-lg font-semibold text-foreground">Récapitulatif</h2>
+          <h2 className="text-lg font-semibold text-foreground">{t("Récapitulatif")}</h2>
         </div>
 
         {!selectedVehicle && (
           <div className="mb-4 p-3 bg-warning/10 border border-warning/30 rounded-lg text-center">
             <AlertTriangle className="w-5 h-5 text-warning mx-auto mb-1" />
-            <p className="text-xs text-warning">Sélectionnez un véhicule pour un calcul complet</p>
+            <p className="text-xs text-warning">{t("Sélectionnez un véhicule pour un calcul complet")}</p>
           </div>
         )}
 
@@ -76,24 +77,24 @@ export function CalculatorResultsSummary({
             {(isDirection || canExploitationView('can_view_fuel_cost')) && (
               <>
                 <div className="flex justify-between py-1 border-b border-border/30">
-                  <span className="text-muted-foreground">Gazole</span>
+                  <span className="text-muted-foreground">{t("Gazole")}</span>
                   <span className="font-medium">{formatCurrency(costs.fuel)}</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-border/30">
-                  <span className="text-muted-foreground">AdBlue</span>
+                  <span className="text-muted-foreground">{t("AdBlue")}</span>
                   <span className="font-medium">{formatCurrency(costs.adBlue)}</span>
                 </div>
               </>
             )}
             {(isDirection || canExploitationView('can_view_toll_cost')) && (
               <div className="flex justify-between py-1 border-b border-border/30">
-                <span className="text-muted-foreground">Péages</span>
+                <span className="text-muted-foreground">{t("Péages")}</span>
                 <span className="font-medium">{formatCurrency(costs.tolls)}</span>
               </div>
             )}
             {(isDirection || canExploitationView('can_view_driver_cost')) && (
               <div className="flex justify-between py-1 border-b border-border/30">
-                <span className="text-muted-foreground">Conducteur(s)</span>
+                <span className="text-muted-foreground">{t("Conducteur(s)")}</span>
                 <span className="font-medium">{formatCurrency(costs.driverCost)}</span>
               </div>
             )}
@@ -102,13 +103,13 @@ export function CalculatorResultsSummary({
             {(isDirection || canExploitationView('can_view_driver_cost')) &&
               (costs.driverBonuses || 0) + (costs.driverAllowances || 0) > 0 && (
               <div className="flex justify-between py-1 border-b border-border/30">
-                <span className="text-muted-foreground">Primes et indemnités</span>
+                <span className="text-muted-foreground">{t("Primes et indemnités")}</span>
                 <span className="font-medium">{formatCurrency((costs.driverBonuses || 0) + (costs.driverAllowances || 0))}</span>
               </div>
             )}
             {(isDirection || canExploitationView('can_view_structure_cost')) && (
               <div className="flex justify-between py-1 border-b border-border/30">
-                <span className="text-muted-foreground">Structure</span>
+                <span className="text-muted-foreground">{t("Structure")}</span>
                 <span className="font-medium">{formatCurrency(costs.structureCost)}</span>
               </div>
             )}
@@ -116,15 +117,15 @@ export function CalculatorResultsSummary({
             {selectedVehicle && vehicleCostBreakdown && (isDirection || canExploitationView('can_view_fuel_cost')) && (
               <>
                 <div className="flex justify-between py-1 border-b border-border/30">
-                  <span className="text-muted-foreground">Entretien véhicule</span>
+                  <span className="text-muted-foreground">{t("Entretien véhicule")}</span>
                   <span className="font-medium">{formatCurrency(vehicleCostBreakdown.maintenanceCostPerKm * trip.distance)}</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-border/30">
-                  <span className="text-muted-foreground">Pneus</span>
+                  <span className="text-muted-foreground">{t("Pneus")}</span>
                   <span className="font-medium">{formatCurrency(vehicleCostBreakdown.tireCostPerKm * trip.distance)}</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-border/30">
-                  <span className="text-muted-foreground">Charges véhicule</span>
+                  <span className="text-muted-foreground">{t("Charges véhicule")}</span>
                   <span className="font-medium">{formatCurrency(vehicleCostBreakdown.fixedCostPerKm * trip.distance)}</span>
                 </div>
               </>
@@ -132,14 +133,14 @@ export function CalculatorResultsSummary({
 
             {selectedTrailer && trailerCostBreakdown && (isDirection || canExploitationView('can_view_fuel_cost')) && (
               <div className="flex justify-between py-1 border-b border-border/30">
-                <span className="text-muted-foreground">Semi-remorque</span>
+                <span className="text-muted-foreground">{t("Semi-remorque")}</span>
                 <span className="font-medium">{formatCurrency(trailerCostForTrip)}</span>
               </div>
             )}
 
             {(isDirection || canExploitationView('can_view_total_cost')) && (
               <div className="flex justify-between py-2 bg-primary/10 rounded-lg px-3 mt-2">
-                <span className="font-semibold text-foreground">Coût Total</span>
+                <span className="font-semibold text-foreground">{t("Coût Total")}</span>
                 <span className="font-bold text-primary">{formatCurrency(totalCostWithVehicle)}</span>
               </div>
             )}
@@ -147,8 +148,8 @@ export function CalculatorResultsSummary({
         ) : (
           <div className="p-4 bg-muted/30 rounded-lg text-center">
             <Lock className="w-6 h-6 text-muted-foreground mx-auto mb-2" />
-            <p className="text-sm text-muted-foreground">Détail des coûts réservé à la Direction</p>
-            <p className="text-xs text-muted-foreground mt-1">Les calculs utilisent les données de structure</p>
+            <p className="text-sm text-muted-foreground">{t("Détail des coûts réservé à la Direction")}</p>
+            <p className="text-xs text-muted-foreground mt-1">{t("Les calculs utilisent les données de structure")}</p>
           </div>
         )}
 
@@ -156,7 +157,7 @@ export function CalculatorResultsSummary({
         {canViewPricing && (
           <div className="mt-4 p-4 bg-primary/10 rounded-lg">
             <div className="flex justify-between items-center">
-              <span className="font-semibold text-foreground">Prix suggéré</span>
+              <span className="font-semibold text-foreground">{t("Prix suggéré")}</span>
               <span className="text-xl font-bold text-primary">{formatCurrency(suggestedPriceWithVehicle)}</span>
             </div>
             {trip.distance > 0 && (
@@ -172,19 +173,19 @@ export function CalculatorResultsSummary({
           <div className="mt-4 pt-3 border-t border-border space-y-2 text-sm">
             {(isDirection || canExploitationView('can_view_price_per_km')) && (
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Coût/km</span>
+                <span className="text-muted-foreground">{t("Coût/km")}</span>
                 <span className="font-medium">{totalCostPerKmWithVehicle.toFixed(3)} €</span>
               </div>
             )}
             {(isDirection || canExploitationView('can_view_revenue')) && (
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Chiffre d'affaires</span>
+                <span className="text-muted-foreground">{t("Chiffre d'affaires")}</span>
                 <span className="font-medium text-success">{formatCurrency(revenueWithVehicle)}</span>
               </div>
             )}
             {(isDirection || canExploitationView('can_view_profit')) && (
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Bénéfice</span>
+                <span className="text-muted-foreground">{t("Bénéfice")}</span>
                 <span className={cn("font-bold", profitWithVehicle >= 0 ? "text-success" : "text-destructive")}>
                   {formatCurrency(profitWithVehicle)}
                 </span>
@@ -195,7 +196,7 @@ export function CalculatorResultsSummary({
           <div className="mt-4 pt-3 border-t border-border">
             <div className="p-3 bg-muted/30 rounded-lg text-center">
               <EyeOff className="w-5 h-5 text-muted-foreground mx-auto mb-1" />
-              <p className="text-xs text-muted-foreground">Données financières réservées</p>
+              <p className="text-xs text-muted-foreground">{t("Données financières réservées")}</p>
             </div>
           </div>
         ) : null}
@@ -208,7 +209,7 @@ export function CalculatorResultsSummary({
             profitMarginWithVehicle >= 0 ? "bg-warning/20" :
             "bg-destructive/20"
           )}>
-            <p className="text-xs text-muted-foreground mb-1">Marge réelle</p>
+            <p className="text-xs text-muted-foreground mb-1">{t("Marge réelle")}</p>
             <p className={cn(
               "text-2xl font-bold",
               profitMarginWithVehicle >= 15 ? "text-success" :
@@ -241,7 +242,7 @@ export function CalculatorResultsSummary({
             onClick={() => setSaveDialogOpen(true)}
           >
             <Save className="w-4 h-4 mr-2" />
-            Sauvegarder cette tournée
+            {t("Sauvegarder cette tournée")}
           </Button>
         )}
       </div>

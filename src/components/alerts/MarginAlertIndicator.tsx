@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useMarginAlerts, type MarginAlertSettings } from '@/hooks/useMarginAlerts';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n';
 
 interface MarginAlertIndicatorProps {
   currentMargin: number;
@@ -107,8 +108,8 @@ export function MarginAlertSettingsPanel({ settings, onUpdate }: MarginAlertSett
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h4 className="font-medium">Alertes de marge</h4>
-          <p className="text-xs text-muted-foreground">Configurez vos seuils d'alerte</p>
+          <h4 className="font-medium">{t("Alertes de marge")}</h4>
+          <p className="text-xs text-muted-foreground">{t("Configurez vos seuils d'alerte")}</p>
         </div>
         <Switch
           checked={settings.enabled}
@@ -119,7 +120,7 @@ export function MarginAlertSettingsPanel({ settings, onUpdate }: MarginAlertSett
       {settings.enabled && (
         <>
           <div className="space-y-2">
-            <Label htmlFor="minMargin">Seuil minimal de marge (%)</Label>
+            <Label htmlFor="minMargin">{t("Seuil minimal de marge (%)")}</Label>
             <Input
               id="minMargin"
               type="number"
@@ -133,7 +134,7 @@ export function MarginAlertSettingsPanel({ settings, onUpdate }: MarginAlertSett
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <Label htmlFor="alertNegative" className="cursor-pointer">
-                Alerter si perte
+                {t("Alerter si perte")}
               </Label>
               <Switch
                 id="alertNegative"
@@ -144,7 +145,7 @@ export function MarginAlertSettingsPanel({ settings, onUpdate }: MarginAlertSett
 
             <div className="flex items-center justify-between">
               <Label htmlFor="alertThreshold" className="cursor-pointer">
-                Alerter sous le seuil
+                {t("Alerter sous le seuil")}
               </Label>
               <Switch
                 id="alertThreshold"
@@ -155,7 +156,7 @@ export function MarginAlertSettingsPanel({ settings, onUpdate }: MarginAlertSett
 
             <div className="flex items-center justify-between">
               <Label htmlFor="showCalculator" className="cursor-pointer">
-                Afficher dans le calculateur
+                {t("Afficher dans le calculateur")}
               </Label>
               <Switch
                 id="showCalculator"
@@ -166,7 +167,7 @@ export function MarginAlertSettingsPanel({ settings, onUpdate }: MarginAlertSett
 
             <div className="flex items-center justify-between">
               <Label htmlFor="showDashboard" className="cursor-pointer">
-                Afficher dans le dashboard
+                {t("Afficher dans le dashboard")}
               </Label>
               <Switch
                 id="showDashboard"
@@ -200,10 +201,10 @@ export function MarginAlertsList({ maxItems = 5 }: MarginAlertsListProps) {
         <div className="flex items-center justify-between">
           <CardTitle className="text-sm flex items-center gap-2">
             <Bell className="h-4 w-4" />
-            Alertes récentes
+            {t("Alertes récentes")}
           </CardTitle>
           <Button variant="ghost" size="sm" onClick={clearAlerts} className="h-6 text-xs">
-            Tout effacer
+            {t("Tout effacer")}
           </Button>
         </div>
       </CardHeader>

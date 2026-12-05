@@ -1,4 +1,5 @@
 import { ExternalLink, FileText, Scale, ShieldCheck } from 'lucide-react';
+import { t } from '@/lib/i18n';
 
 /**
  * Documents juridiques — identiques dans OptiFret, OptiFlow et OptiXpress. Les textes complets
@@ -8,10 +9,10 @@ import { ExternalLink, FileText, Scale, ShieldCheck } from 'lucide-react';
 const SITE = 'https://opti-group.fr';
 
 const DOCS = [
-  { href: `${SITE}/cgu`, title: "Conditions générales d'utilisation", hint: 'Compte, bon usage, applis conducteur, support', icon: FileText },
-  { href: `${SITE}/cgv`, title: 'Conditions générales de vente', hint: 'Abonnement, prélèvement mensuel, résiliation, données', icon: Scale },
-  { href: `${SITE}/confidentialite`, title: 'Politique de confidentialité', hint: 'Données personnelles et vos droits', icon: ShieldCheck },
-  { href: `${SITE}/mentions-legales`, title: 'Mentions légales', hint: 'Éditeur et hébergement', icon: FileText },
+  { href: `${SITE}/cgu`, title: t("Conditions générales d'utilisation"), hint: t("Compte, bon usage, applis conducteur, support"), icon: FileText },
+  { href: `${SITE}/cgv`, title: t("Conditions générales de vente"), hint: t("Abonnement, prélèvement mensuel, résiliation, données"), icon: Scale },
+  { href: `${SITE}/confidentialite`, title: t("Politique de confidentialité"), hint: t("Données personnelles et vos droits"), icon: ShieldCheck },
+  { href: `${SITE}/mentions-legales`, title: t("Mentions légales"), hint: t("Éditeur et hébergement"), icon: FileText },
 ];
 
 const POINTS = [
@@ -47,14 +48,14 @@ export function LegalSummary() {
         ))}
       </div>
       <div className="rounded-xl border bg-muted/40 p-4">
-        <p className="mb-2 text-sm font-semibold">L'essentiel</p>
+        <p className="mb-2 text-sm font-semibold">{t("L'essentiel")}</p>
         <ul className="list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
           {POINTS.map((p) => (
             <li key={p}>{p}</li>
           ))}
         </ul>
         <p className="mt-3 text-xs text-muted-foreground">
-          Seuls les textes publiés sur opti-group.fr font foi. Une question : contact@opti-group.fr.
+          {t("Seuls les textes publiés sur opti-group.fr font foi. Une question : contact@opti-group.fr.")}
         </p>
       </div>
     </div>
@@ -67,7 +68,7 @@ export function LegalRedirect({ to }: { to: 'cgu' | 'cgv' | 'confidentialite' | 
   return (
     <div className="flex min-h-screen items-center justify-center p-6 text-sm text-muted-foreground">
       <a href={`${SITE}/${to}`} className="text-primary underline">
-        Ouvrir le document sur opti-group.fr
+        {t("Ouvrir le document sur opti-group.fr")}
       </a>
     </div>
   );

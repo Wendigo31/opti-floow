@@ -4,6 +4,7 @@ import { useExploitationMetrics } from '@/hooks/useExploitationMetrics';
 import { cn } from '@/lib/utils';
 import type { useCalculations } from '@/hooks/useCalculations';
 import type { SavedTour } from '@/types/savedTour';
+import { t } from '@/lib/i18n';
 
 interface CalculatorLoadedTourCardProps {
   loadedTour: SavedTour;
@@ -59,7 +60,7 @@ export function CalculatorLoadedTourCard({
             return (
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-muted text-muted-foreground text-sm">
                 <Check className="w-4 h-4" />
-                <span>Aucun changement</span>
+                <span>{t("Aucun changement")}</span>
               </div>
             );
           }
@@ -114,7 +115,7 @@ export function CalculatorLoadedTourCard({
             <span className="text-xs font-bold text-success">A</span>
           </div>
           <div>
-            <p className="text-xs text-muted-foreground">Départ</p>
+            <p className="text-xs text-muted-foreground">{t("Départ")}</p>
             <p className="font-medium text-foreground">{loadedTour.origin_address}</p>
           </div>
         </div>
@@ -123,7 +124,7 @@ export function CalculatorLoadedTourCard({
             <span className="text-xs font-bold text-destructive">B</span>
           </div>
           <div>
-            <p className="text-xs text-muted-foreground">Arrivée</p>
+            <p className="text-xs text-muted-foreground">{t("Arrivée")}</p>
             <p className="font-medium text-foreground">{loadedTour.destination_address}</p>
           </div>
         </div>
@@ -132,7 +133,7 @@ export function CalculatorLoadedTourCard({
       {/* Stops if any */}
       {loadedTour.stops.length > 0 && (
         <div className="text-sm">
-          <p className="text-xs text-muted-foreground mb-1">Étapes intermédiaires</p>
+          <p className="text-xs text-muted-foreground mb-1">{t("Étapes intermédiaires")}</p>
           <div className="flex flex-wrap gap-1">
             {loadedTour.stops.map((stop, idx) => (
               <span key={idx} className="px-2 py-1 bg-secondary rounded text-xs">
@@ -148,23 +149,23 @@ export function CalculatorLoadedTourCard({
       <div className="border-t pt-4">
         <h4 className="text-sm font-medium mb-3 flex items-center gap-2">
           <CalculatorIcon className="w-4 h-4" />
-          Comparaison: Ancien vs Nouveau calcul
+          {t("Comparaison: Ancien vs Nouveau calcul")}
         </h4>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b">
-                <th className="text-left py-2 font-medium">Élément</th>
-                <th className="text-right py-2 font-medium text-muted-foreground">Ancien</th>
-                <th className="text-right py-2 font-medium text-primary">Nouveau</th>
-                <th className="text-right py-2 font-medium">Écart</th>
+                <th className="text-left py-2 font-medium">{t("Élément")}</th>
+                <th className="text-right py-2 font-medium text-muted-foreground">{t("Ancien")}</th>
+                <th className="text-right py-2 font-medium text-primary">{t("Nouveau")}</th>
+                <th className="text-right py-2 font-medium">{t("Écart")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border/50">
               {(isDirection || canExploitationView('can_view_fuel_cost')) && (
               <>
               <tr>
-                <td className="py-2">Coût carburant</td>
+                <td className="py-2">{t("Coût carburant")}</td>
                 <td className="text-right text-muted-foreground">{formatCurrency(loadedTour.fuel_cost)}</td>
                 <td className="text-right font-medium">{formatCurrency(costs.fuel)}</td>
                 <td className={cn("text-right", costs.fuel - loadedTour.fuel_cost > 0 ? "text-destructive" : "text-success")}>
@@ -172,7 +173,7 @@ export function CalculatorLoadedTourCard({
                 </td>
               </tr>
               <tr>
-                <td className="py-2">Coût AdBlue</td>
+                <td className="py-2">{t("Coût AdBlue")}</td>
                 <td className="text-right text-muted-foreground">{formatCurrency(loadedTour.adblue_cost)}</td>
                 <td className="text-right font-medium">{formatCurrency(costs.adBlue)}</td>
                 <td className={cn("text-right", costs.adBlue - loadedTour.adblue_cost > 0 ? "text-destructive" : "text-success")}>
@@ -183,7 +184,7 @@ export function CalculatorLoadedTourCard({
               )}
               {(isDirection || canExploitationView('can_view_toll_cost')) && (
               <tr>
-                <td className="py-2">Péages</td>
+                <td className="py-2">{t("Péages")}</td>
                 <td className="text-right text-muted-foreground">{formatCurrency(loadedTour.toll_cost)}</td>
                 <td className="text-right font-medium">{formatCurrency(costs.tolls)}</td>
                 <td className={cn("text-right", costs.tolls - loadedTour.toll_cost > 0 ? "text-destructive" : "text-success")}>
@@ -193,7 +194,7 @@ export function CalculatorLoadedTourCard({
               )}
               {(isDirection || canExploitationView('can_view_driver_cost')) && (
               <tr>
-                <td className="py-2">Coût chauffeur</td>
+                <td className="py-2">{t("Coût chauffeur")}</td>
                 <td className="text-right text-muted-foreground">{formatCurrency(loadedTour.driver_cost)}</td>
                 <td className="text-right font-medium">{formatCurrency(costs.driverCost)}</td>
                 <td className={cn("text-right", costs.driverCost - loadedTour.driver_cost > 0 ? "text-destructive" : "text-success")}>
@@ -203,7 +204,7 @@ export function CalculatorLoadedTourCard({
               )}
               {(isDirection || canExploitationView('can_view_structure_cost')) && (
               <tr>
-                <td className="py-2">Charges structure</td>
+                <td className="py-2">{t("Charges structure")}</td>
                 <td className="text-right text-muted-foreground">{formatCurrency(loadedTour.structure_cost)}</td>
                 <td className="text-right font-medium">{formatCurrency(costs.structureCost)}</td>
                 <td className={cn("text-right", costs.structureCost - loadedTour.structure_cost > 0 ? "text-destructive" : "text-success")}>
@@ -212,7 +213,7 @@ export function CalculatorLoadedTourCard({
               </tr>
               )}
               <tr>
-                <td className="py-2">Coût véhicule</td>
+                <td className="py-2">{t("Coût véhicule")}</td>
                 <td className="text-right text-muted-foreground">{formatCurrency(loadedTour.vehicle_cost)}</td>
                 <td className="text-right font-medium">{formatCurrency(vehicleCostForTrip)}</td>
                 <td className={cn("text-right", vehicleCostForTrip - loadedTour.vehicle_cost > 0 ? "text-destructive" : "text-success")}>
@@ -220,7 +221,7 @@ export function CalculatorLoadedTourCard({
                 </td>
               </tr>
               <tr className="font-bold border-t-2">
-                <td className="py-2">Coût total</td>
+                <td className="py-2">{t("Coût total")}</td>
                 <td className="text-right text-muted-foreground">{formatCurrency(loadedTour.total_cost)}</td>
                 <td className="text-right text-primary">{formatCurrency(totalCostWithVehicle)}</td>
                 <td className={cn("text-right", totalCostWithVehicle - loadedTour.total_cost > 0 ? "text-destructive" : "text-success")}>
@@ -229,7 +230,7 @@ export function CalculatorLoadedTourCard({
               </tr>
               {(isDirection || canExploitationView('can_view_revenue')) && (
               <tr className="font-bold">
-                <td className="py-2">Chiffre d'affaires</td>
+                <td className="py-2">{t("Chiffre d'affaires")}</td>
                 <td className="text-right text-muted-foreground">{formatCurrency(loadedTour.revenue)}</td>
                 <td className="text-right text-primary">{formatCurrency(revenueWithVehicle)}</td>
                 <td className={cn("text-right", revenueWithVehicle - loadedTour.revenue > 0 ? "text-success" : "text-destructive")}>
@@ -239,7 +240,7 @@ export function CalculatorLoadedTourCard({
               )}
               {(isDirection || canExploitationView('can_view_profit')) && (
               <tr className="font-bold">
-                <td className="py-2">Bénéfice</td>
+                <td className="py-2">{t("Bénéfice")}</td>
                 <td className="text-right text-muted-foreground">{formatCurrency(loadedTour.profit)}</td>
                 <td className="text-right text-primary">{formatCurrency(profitWithVehicle)}</td>
                 <td className={cn("text-right", profitWithVehicle - loadedTour.profit > 0 ? "text-success" : "text-destructive")}>
@@ -249,7 +250,7 @@ export function CalculatorLoadedTourCard({
               )}
               {(isDirection || canExploitationView('can_view_margin')) && (
               <tr className="font-bold">
-                <td className="py-2">Marge</td>
+                <td className="py-2">{t("Marge")}</td>
                 <td className="text-right text-muted-foreground">{loadedTour.profit_margin.toFixed(1)}%</td>
                 <td className="text-right text-primary">{profitMarginWithVehicle.toFixed(1)}%</td>
                 <td className={cn("text-right", profitMarginWithVehicle - loadedTour.profit_margin > 0 ? "text-success" : "text-destructive")}>

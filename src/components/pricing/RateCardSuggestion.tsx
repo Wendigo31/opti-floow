@@ -3,6 +3,7 @@ import { Tags } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { priceFromRateCard, type RateCard, type RateLine, type RateQuery } from '@/lib/rateCard';
+import { t } from '@/lib/i18n';
 
 const eur = (n: number) => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
 
@@ -29,7 +30,7 @@ export function RateCardSuggestion({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="flex items-center gap-2 font-medium">
           <Tags className="h-4 w-4 text-primary" />
-          Grille tarifaire du client
+          {t("Grille tarifaire du client")}
         </span>
         {result.ok ? (
           <span className="flex items-center gap-2">
@@ -57,7 +58,7 @@ export function RateCardSuggestion({
           ))}
         </div>
       )}
-      {card.fuelIndexed !== false && result.ok && <p className="text-xs text-muted-foreground">Indexation gazole en plus, selon vos réglages.</p>}
+      {card.fuelIndexed !== false && result.ok && <p className="text-xs text-muted-foreground">{t("Indexation gazole en plus, selon vos réglages.")}</p>}
     </div>
   );
 }

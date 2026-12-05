@@ -1,6 +1,7 @@
 import { Component, ReactNode, ErrorInfo } from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { t } from '@/lib/i18n';
 
 interface Props {
   children: ReactNode;
@@ -49,10 +50,10 @@ export class ErrorBoundary extends Component<Props, State> {
             
             <div className="space-y-2">
               <h1 className="text-2xl font-bold text-foreground">
-                Une erreur est survenue
+                {t("Une erreur est survenue")}
               </h1>
               <p className="text-muted-foreground">
-                L'application a rencontré un problème inattendu. Veuillez réessayer.
+                {t("L'application a rencontré un problème inattendu. Veuillez réessayer.")}
               </p>
             </div>
 
@@ -66,11 +67,11 @@ export class ErrorBoundary extends Component<Props, State> {
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button onClick={this.handleReset} variant="outline">
-                Réessayer
+                {t("Réessayer")}
               </Button>
               <Button onClick={this.handleReload} className="gap-2">
                 <RefreshCw className="w-4 h-4" />
-                Recharger la page
+                {t("Recharger la page")}
               </Button>
             </div>
           </div>

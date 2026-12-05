@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n';
 
 export interface SearchableSelectOption {
   value: string;
@@ -133,7 +134,7 @@ export function SearchableSelect({
 
           {filtered.length === 0 ? (
             <div className="py-4 text-center text-sm text-muted-foreground">
-              Aucun résultat
+              {t("Aucun résultat")}
             </div>
           ) : (
             filtered.map((opt) => {

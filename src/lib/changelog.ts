@@ -12,6 +12,15 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.24.0",
+    date: "2026-12-05",
+    title: "Langues : derniers écrans",
+    changes: [
+      "Anglais, espagnol et italien : les derniers écrans traduits (installation de l'application, cookies, présentation, aides, graphiques, alertes…), environ 900 textes de plus",
+      "La langue se règle par chaque utilisateur dans Paramètres",
+    ],
+  },
+  {
     version: "2.23.0",
     date: "2026-12-05",
     title: "Menus allégés",

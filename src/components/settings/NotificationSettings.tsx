@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
+import { t } from '@/lib/i18n';
 
 export interface NotificationPreferences {
   enabled: boolean;
@@ -50,10 +51,10 @@ export function NotificationSettings() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Bell className="w-5 h-5" />
-          Notifications temps réel
+          {t("Notifications temps réel")}
         </CardTitle>
         <CardDescription>
-          Configurez les notifications lorsqu'un collègue modifie des données
+          {t("Configurez les notifications lorsqu'un collègue modifie des données")}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
@@ -67,10 +68,10 @@ export function NotificationSettings() {
             )}
             <div>
               <Label htmlFor="notifications-enabled" className="text-base font-medium">
-                Activer les notifications
+                {t("Activer les notifications")}
               </Label>
               <p className="text-sm text-muted-foreground">
-                Recevoir des alertes pour les modifications de l'équipe
+                {t("Recevoir des alertes pour les modifications de l'équipe")}
               </p>
             </div>
           </div>
@@ -83,12 +84,12 @@ export function NotificationSettings() {
 
         {/* Category toggles */}
         <div className={preferences.enabled ? '' : 'opacity-50 pointer-events-none'}>
-          <h4 className="text-sm font-medium text-muted-foreground mb-3">Catégories</h4>
+          <h4 className="text-sm font-medium text-muted-foreground mb-3">{t("Catégories")}</h4>
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <Truck className="w-4 h-4 text-muted-foreground" />
-                <Label htmlFor="notif-vehicles">Véhicules</Label>
+                <Label htmlFor="notif-vehicles">{t("Véhicules")}</Label>
               </div>
               <Switch
                 id="notif-vehicles"
@@ -100,7 +101,7 @@ export function NotificationSettings() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <Container className="w-4 h-4 text-muted-foreground" />
-                <Label htmlFor="notif-trailers">Remorques</Label>
+                <Label htmlFor="notif-trailers">{t("Remorques")}</Label>
               </div>
               <Switch
                 id="notif-trailers"
@@ -112,7 +113,7 @@ export function NotificationSettings() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <Route className="w-4 h-4 text-muted-foreground" />
-                <Label htmlFor="notif-tours">Tournées</Label>
+                <Label htmlFor="notif-tours">{t("Tournées")}</Label>
               </div>
               <Switch
                 id="notif-tours"
@@ -124,7 +125,7 @@ export function NotificationSettings() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <Users className="w-4 h-4 text-muted-foreground" />
-                <Label htmlFor="notif-drivers">Conducteurs</Label>
+                <Label htmlFor="notif-drivers">{t("Conducteurs")}</Label>
               </div>
               <Switch
                 id="notif-drivers"
@@ -136,7 +137,7 @@ export function NotificationSettings() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <Building2 className="w-4 h-4 text-muted-foreground" />
-                <Label htmlFor="notif-clients">Clients</Label>
+                <Label htmlFor="notif-clients">{t("Clients")}</Label>
               </div>
               <Switch
                 id="notif-clients"
@@ -148,7 +149,7 @@ export function NotificationSettings() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <FileText className="w-4 h-4 text-muted-foreground" />
-                <Label htmlFor="notif-quotes">Devis</Label>
+                <Label htmlFor="notif-quotes">{t("Devis")}</Label>
               </div>
               <Switch
                 id="notif-quotes"
@@ -160,7 +161,7 @@ export function NotificationSettings() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <MapPin className="w-4 h-4 text-muted-foreground" />
-                <Label htmlFor="notif-trips">Trajets</Label>
+                <Label htmlFor="notif-trips">{t("Trajets")}</Label>
               </div>
               <Switch
                 id="notif-trips"
@@ -176,10 +177,10 @@ export function NotificationSettings() {
           <div className="flex items-center justify-between">
             <div>
               <Label htmlFor="show-own-actions" className="text-sm font-medium">
-                Afficher mes propres actions
+                {t("Afficher mes propres actions")}
               </Label>
               <p className="text-xs text-muted-foreground">
-                Voir les notifications pour vos propres modifications
+                {t("Voir les notifications pour vos propres modifications")}
               </p>
             </div>
             <Switch

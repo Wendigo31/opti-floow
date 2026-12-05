@@ -25,6 +25,7 @@ import { cn } from '@/lib/utils';
 import type { Vehicle, VehicleMaintenance, VehicleTire } from '@/types/vehicle';
 import { maintenanceTypes, vehicleAvailabilityStatuses, getVehicleAvailabilityStatus, vehicleTypeLabel } from '@/types/vehicle';
 import { formatCostPerKm, getCostPerKmColor, type VehicleCostBreakdown } from '@/hooks/useVehicleCost';
+import { t } from '@/lib/i18n';
 
 interface SharedVehicleInfo {
   licenseId?: string;
@@ -154,7 +155,7 @@ export function VehicleCard({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Calculator className="w-5 h-5 text-primary" />
-                <span className="font-medium">Coût kilométrique total</span>
+                <span className="font-medium">{t("Coût kilométrique total")}</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className={cn(
@@ -169,30 +170,30 @@ export function VehicleCard({
             </div>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-2 mt-3 text-xs">
               <div className="text-center p-2 rounded bg-background/50">
-                <p className="text-muted-foreground">Carburant</p>
+                <p className="text-muted-foreground">{t("Carburant")}</p>
                 <p className="font-medium">{formatCostPerKm(costBreakdown.fuelCostPerKm)}</p>
               </div>
               <div className="text-center p-2 rounded bg-background/50">
-                <p className="text-muted-foreground">AdBlue</p>
+                <p className="text-muted-foreground">{t("AdBlue")}</p>
                 <p className="font-medium">{formatCostPerKm(costBreakdown.adBlueCostPerKm)}</p>
               </div>
               <div className="text-center p-2 rounded bg-background/50">
-                <p className="text-muted-foreground">Entretien</p>
+                <p className="text-muted-foreground">{t("Entretien")}</p>
                 <p className="font-medium">{formatCostPerKm(costBreakdown.maintenanceCostPerKm)}</p>
               </div>
               <div className="text-center p-2 rounded bg-background/50">
-                <p className="text-muted-foreground">Pneus</p>
+                <p className="text-muted-foreground">{t("Pneus")}</p>
                 <p className="font-medium">{formatCostPerKm(costBreakdown.tireCostPerKm)}</p>
               </div>
               <div className="text-center p-2 rounded bg-background/50">
-                <p className="text-muted-foreground">Fixes</p>
+                <p className="text-muted-foreground">{t("Fixes")}</p>
                 <p className="font-medium">{formatCostPerKm(costBreakdown.fixedCostPerKm)}</p>
               </div>
             </div>
             {/* Depreciation per km */}
             {costBreakdown.depreciation && (
               <div className="text-center p-2 rounded bg-background/50">
-                <p className="text-muted-foreground">Amort.</p>
+                <p className="text-muted-foreground">{t("Amort.")}</p>
                 <p className="font-medium">{formatCostPerKm(costBreakdown.depreciationCostPerKm)}</p>
               </div>
             )}
@@ -202,28 +203,28 @@ export function VehicleCard({
             <div className="flex items-center gap-2">
               <Gauge className="w-4 h-4 text-muted-foreground" />
               <div>
-                <p className="text-muted-foreground">Kilométrage</p>
+                <p className="text-muted-foreground">{t("Kilométrage")}</p>
                 <p className="font-medium">{formatNumber(vehicle.currentKm)} km</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
               <Fuel className="w-4 h-4 text-muted-foreground" />
               <div>
-                <p className="text-muted-foreground">Consommation</p>
+                <p className="text-muted-foreground">{t("Consommation")}</p>
                 <p className="font-medium">{vehicle.fuelConsumption} L/100km</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-muted-foreground" />
               <div>
-                <p className="text-muted-foreground">Coûts annuels</p>
+                <p className="text-muted-foreground">{t("Coûts annuels")}</p>
                 <p className="font-medium">{formatCurrency(costBreakdown.totalAnnualFixedCost)}</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
               <Settings2 className="w-4 h-4 text-muted-foreground" />
               <div>
-                <p className="text-muted-foreground">Type</p>
+                <p className="text-muted-foreground">{t("Type")}</p>
                 <p className="font-medium">{vehicleTypeLabel(vehicle)}</p>
               </div>
             </div>
@@ -234,26 +235,26 @@ export function VehicleCard({
             <div className="mb-4 p-3 rounded-lg bg-primary/5 border border-primary/20">
               <div className="flex items-center gap-2 mb-3">
                 <TrendingDown className="w-4 h-4 text-primary" />
-                <span className="font-medium text-sm">Amortissement</span>
+                <span className="font-medium text-sm">{t("Amortissement")}</span>
                 {costBreakdown.depreciation.isFullyDepreciated && (
-                  <Badge variant="outline" className="text-xs">Amorti</Badge>
+                  <Badge variant="outline" className="text-xs">{t("Amorti")}</Badge>
                 )}
               </div>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
                 <div>
-                  <p className="text-xs text-muted-foreground">Valeur comptable</p>
+                  <p className="text-xs text-muted-foreground">{t("Valeur comptable")}</p>
                   <p className="font-semibold text-primary">
                     {formatCurrency(costBreakdown.depreciation.currentBookValue)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Amort. annuel</p>
+                  <p className="text-xs text-muted-foreground">{t("Amort. annuel")}</p>
                   <p className="font-medium">
                     {formatCurrency(costBreakdown.depreciation.annualDepreciation)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Amort. mensuel</p>
+                  <p className="text-xs text-muted-foreground">{t("Amort. mensuel")}</p>
                   <p className="font-medium">
                     {formatCurrency(costBreakdown.depreciation.monthlyDepreciation)}
                   </p>
@@ -261,7 +262,7 @@ export function VehicleCard({
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-muted-foreground" />
                   <div>
-                    <p className="text-xs text-muted-foreground">Années restantes</p>
+                    <p className="text-xs text-muted-foreground">{t("Années restantes")}</p>
                     <p className="font-medium">
                       {costBreakdown.depreciation.remainingYears} an(s)
                     </p>
@@ -271,7 +272,7 @@ export function VehicleCard({
               {/* Progress bar */}
               <div className="mt-3">
                 <div className="flex justify-between text-xs text-muted-foreground mb-1">
-                  <span>Progression</span>
+                  <span>{t("Progression")}</span>
                   <span>
                     {Math.round((costBreakdown.depreciation.totalDepreciated / (vehicle.purchasePrice - (vehicle.residualValue || 0))) * 100)}%
                   </span>
@@ -301,7 +302,7 @@ export function VehicleCard({
               <div>
                 <h4 className="text-sm font-medium mb-3 flex items-center gap-2">
                   <Wrench className="w-4 h-4" />
-                  Entretiens
+                  {t("Entretiens")}
                 </h4>
                 <div className="space-y-3">
                   {vehicle.maintenances.map((m) => {
@@ -343,7 +344,7 @@ export function VehicleCard({
                 <div>
                   <h4 className="text-sm font-medium mb-3 flex items-center gap-2">
                     <Calendar className="w-4 h-4" />
-                    Pneumatiques
+                    {t("Pneumatiques")}
                   </h4>
                   <div className="space-y-3">
                     {vehicle.tires.map((tire, idx) => {

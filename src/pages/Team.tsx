@@ -8,6 +8,7 @@ import { useLicense } from '@/hooks/useLicense';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Users, Settings, UserCog, Shield, Lock } from 'lucide-react';
 import { Loader2 } from 'lucide-react';
+import { t } from '@/lib/i18n';
 
 export default function Team() {
   // Seule la source serveur (company_users, via useTeam) fait foi pour le rôle :
@@ -38,9 +39,9 @@ export default function Team() {
           <Lock className="w-8 h-8 text-muted-foreground" />
         </div>
         <div>
-          <h2 className="text-lg font-semibold text-foreground">Accès réservé</h2>
+          <h2 className="text-lg font-semibold text-foreground">{t("Accès réservé")}</h2>
           <p className="text-muted-foreground max-w-sm">
-            La gestion de l'équipe est réservée à la Direction et à la RH.
+            {t("La gestion de l'équipe est réservée à la Direction et à la RH.")}
           </p>
         </div>
       </div>
@@ -54,19 +55,19 @@ export default function Team() {
           <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="team" className="flex items-center gap-2">
               <Users className="h-4 w-4" />
-              <span className="hidden sm:inline">Équipe</span>
+              <span className="hidden sm:inline">{t("Équipe")}</span>
             </TabsTrigger>
             <TabsTrigger value="roles" className="flex items-center gap-2">
               <UserCog className="h-4 w-4" />
-              <span className="hidden sm:inline">Rôles</span>
+              <span className="hidden sm:inline">{t("Rôles")}</span>
             </TabsTrigger>
             <TabsTrigger value="permissions" className="flex items-center gap-2">
               <Shield className="h-4 w-4" />
-              <span className="hidden sm:inline">Permissions</span>
+              <span className="hidden sm:inline">{t("Permissions")}</span>
             </TabsTrigger>
             <TabsTrigger value="metrics" className="flex items-center gap-2">
               <Settings className="h-4 w-4" />
-              <span className="hidden sm:inline">Métriques</span>
+              <span className="hidden sm:inline">{t("Métriques")}</span>
             </TabsTrigger>
           </TabsList>
 

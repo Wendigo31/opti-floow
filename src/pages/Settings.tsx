@@ -21,27 +21,27 @@ import { isPathHidden, useCompanyAccess } from '@/lib/companyAccess';
 
 /** Onglets d'OptiFlow (même liste que dans OptiCentral). */
 const FLOW_PAGES = [
-  { path: '/planning', label: 'Planning', space: 'Exploitation' },
-  { path: '/tours', label: 'Tournées', space: 'Exploitation' },
-  { path: '/line-montage', label: 'Création de ligne', space: 'Exploitation' },
-  { path: '/itinerary', label: 'Itinéraire', space: 'Exploitation' },
-  { path: '/calculator', label: 'Calculateur', space: 'Exploitation' },
-  { path: '/history', label: 'Historique des trajets', space: 'Exploitation' },
-  { path: '/clients', label: 'Clients', space: 'Exploitation' },
-  { path: '/pallets', label: 'Palettes', space: 'Exploitation' },
-  { path: '/ai-analysis', label: 'Analyse par IA', space: 'Géoloc' },
-  { path: '/vehicles', label: 'Véhicules', space: 'Gestion de parc' },
-  { path: '/vehicle-reports', label: 'Rapports véhicules', space: 'Gestion de parc' },
-  { path: '/drivers', label: 'Conducteurs', space: 'RH' },
-  { path: '/driver-activity', label: 'Remontées conducteurs', space: 'RH' },
-  { path: '/team', label: 'Équipe', space: 'RH' },
-  { path: '/tenders', label: 'Devis par client', space: "Appels d'offres" },
-  { path: '/invoices', label: 'Factures', space: 'Comptabilité' },
-  { path: '/penalties', label: 'Pénalités', space: 'Comptabilité' },
-  { path: '/accountant', label: 'Expert-comptable', space: 'Comptabilité' },
-  { path: '/charges', label: 'Charges fixes', space: 'Comptabilité' },
-  { path: '/dashboard', label: 'Analyse', space: 'Pilotage' },
-  { path: '/forecast', label: 'Prévisionnel', space: 'Pilotage' },
+  { path: '/planning', label: t("Planning"), space: 'Exploitation' },
+  { path: '/tours', label: t("Tournées"), space: 'Exploitation' },
+  { path: '/line-montage', label: t("Création de ligne"), space: 'Exploitation' },
+  { path: '/itinerary', label: t("Itinéraire"), space: 'Exploitation' },
+  { path: '/calculator', label: t("Calculateur"), space: 'Exploitation' },
+  { path: '/history', label: t("Historique des trajets"), space: 'Exploitation' },
+  { path: '/clients', label: t("Clients"), space: 'Exploitation' },
+  { path: '/pallets', label: t("Palettes"), space: 'Exploitation' },
+  { path: '/ai-analysis', label: t("Analyse par IA"), space: 'Géoloc' },
+  { path: '/vehicles', label: t("Véhicules"), space: 'Gestion de parc' },
+  { path: '/vehicle-reports', label: t("Rapports véhicules"), space: 'Gestion de parc' },
+  { path: '/drivers', label: t("Conducteurs"), space: 'RH' },
+  { path: '/driver-activity', label: t("Remontées conducteurs"), space: 'RH' },
+  { path: '/team', label: t("Équipe"), space: 'RH' },
+  { path: '/tenders', label: t("Devis par client"), space: "Appels d'offres" },
+  { path: '/invoices', label: t("Factures"), space: 'Comptabilité' },
+  { path: '/penalties', label: t("Pénalités"), space: 'Comptabilité' },
+  { path: '/accountant', label: t("Expert-comptable"), space: 'Comptabilité' },
+  { path: '/charges', label: t("Charges fixes"), space: 'Comptabilité' },
+  { path: '/dashboard', label: t("Analyse"), space: 'Pilotage' },
+  { path: '/forecast', label: t("Prévisionnel"), space: 'Pilotage' },
 ];
 
 const FAQ = [
@@ -69,14 +69,14 @@ export default function Settings() {
   const documents = (
     <Card>
       <CardHeader className="pb-2">
-        <CardTitle className="text-base flex items-center gap-2"><FileText className="w-4 h-4 text-primary" /> Documents légaux</CardTitle>
-        <CardDescription>Extrait Kbis et licence de transport de la société.</CardDescription>
+        <CardTitle className="text-base flex items-center gap-2"><FileText className="w-4 h-4 text-primary" /> {t("Documents légaux")}</CardTitle>
+        <CardDescription>{t("Extrait Kbis et licence de transport de la société.")}</CardDescription>
       </CardHeader>
       <CardContent>
         {licenseId && (
           <>
             <Button variant="outline" className="h-auto whitespace-normal text-left gap-2" onClick={() => setDocsOpen(true)}>
-              <FileText className="w-4 h-4" /> Mettre en ligne / voir les documents légaux
+              <FileText className="w-4 h-4" /> {t("Mettre en ligne / voir les documents légaux")}
             </Button>
             <CompanyDocumentsDialog licenseId={licenseId} open={docsOpen} onOpenChange={setDocsOpen} />
           </>
@@ -100,25 +100,25 @@ export default function Settings() {
       </Card>
       <Card>
         <CardHeader className="pb-2">
-          <CardTitle className="text-base flex items-center gap-2"><HardDrive className="w-4 h-4 text-primary" /> Téléchargements</CardTitle>
+          <CardTitle className="text-base flex items-center gap-2"><HardDrive className="w-4 h-4 text-primary" /> {t("Téléchargements")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="flex items-center justify-between gap-4">
             <div className="space-y-1">
-              <Label htmlFor="ask-location">Toujours demander l'emplacement</Label>
-              <p className="text-sm text-muted-foreground">Affiche le choix du dossier à chaque téléchargement (PDF, Excel…).</p>
+              <Label htmlFor="ask-location">{t("Toujours demander l'emplacement")}</Label>
+              <p className="text-sm text-muted-foreground">{t("Affiche le choix du dossier à chaque téléchargement (PDF, Excel…).")}</p>
             </div>
             <Switch id="ask-location" checked={alwaysAskLocation} onCheckedChange={setAlwaysAskLocation} />
           </div>
           <p className="flex items-start gap-2 text-xs text-muted-foreground">
-            <InfoIcon className="h-4 w-4 shrink-0" /> Désactivé, les fichiers vont dans le dossier Téléchargements de votre navigateur.
+            <InfoIcon className="h-4 w-4 shrink-0" /> {t("Désactivé, les fichiers vont dans le dossier Téléchargements de votre navigateur.")}
           </p>
         </CardContent>
       </Card>
       <AddonMarketplace />
       <Card>
         <CardHeader className="pb-2">
-          <CardTitle className="text-base flex items-center gap-2"><HelpCircle className="w-4 h-4 text-primary" /> Questions fréquentes</CardTitle>
+          <CardTitle className="text-base flex items-center gap-2"><HelpCircle className="w-4 h-4 text-primary" /> {t("Questions fréquentes")}</CardTitle>
         </CardHeader>
         <CardContent>
           <Accordion type="single" collapsible className="w-full">
@@ -142,8 +142,8 @@ export default function Settings() {
             <SettingsIcon className="w-6 h-6 text-primary" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold text-foreground">Paramètres</h1>
-            <p className="text-muted-foreground">Votre société, votre application, vos données et les informations légales</p>
+            <h1 className="text-3xl font-bold text-foreground">{t("Paramètres")}</h1>
+            <p className="text-muted-foreground">{t("Votre société, votre application, vos données et les informations légales")}</p>
           </div>
         </div>
         <ContactDialog

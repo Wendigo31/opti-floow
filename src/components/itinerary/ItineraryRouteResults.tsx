@@ -16,6 +16,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { RouteItineraryListing } from '@/components/itinerary/RouteItineraryListing';
 import type { RouteResult, Waypoint } from '@/types/itinerary';
+import { t } from '@/lib/i18n';
 
 interface ItineraryRouteResultsProps {
   hasResults: boolean;
@@ -76,7 +77,7 @@ export function ItineraryRouteResults({
     <div className="space-y-4 pt-3">
       <h3 className="font-semibold text-sm text-foreground flex items-center gap-2">
         <Route className="w-4 h-4 text-primary" />
-        Résultats de l'itinéraire
+        {t("Résultats de l'itinéraire")}
       </h3>
 
       {/* Highway */}
@@ -101,44 +102,44 @@ export function ItineraryRouteResults({
                 <Zap className={cn("w-5 h-5 transition-colors", selectedRoute === 'highway' ? "text-primary-foreground" : "text-primary")} />
               </div>
               <div>
-                <h4 className="font-bold text-base">Autoroute</h4>
+                <h4 className="font-bold text-base">{t("Autoroute")}</h4>
                 <p className="text-xs text-muted-foreground flex items-center gap-1">
-                  <Clock className="w-3 h-3" /> Plus rapide
+                  <Clock className="w-3 h-3" /> {t("Plus rapide")}
                 </p>
               </div>
             </div>
             {selectedRoute === 'highway' && (
               <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 text-primary text-xs font-medium">
                 <CheckCircle2 className="w-4 h-4" />
-                Sélectionné
+                {t("Sélectionné")}
               </div>
             )}
           </div>
           <div className="grid grid-cols-4 gap-3 text-center">
             <div className="p-2 rounded-xl bg-muted/30">
-              <p className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">Distance</p>
-              <p className="font-bold text-lg">{highwayRoute.distance} <span className="text-xs font-normal">km</span></p>
+              <p className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">{t("Distance")}</p>
+              <p className="font-bold text-lg">{highwayRoute.distance} <span className="text-xs font-normal">{t("km")}</span></p>
             </div>
             <div className="p-2 rounded-xl bg-muted/30">
-              <p className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">Durée</p>
+              <p className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">{t("Durée")}</p>
               <p className="font-bold text-lg">{formatDuration(highwayRoute.duration)}</p>
             </div>
             <div className="p-2 rounded-xl bg-warning/10">
-              <p className="text-[10px] uppercase tracking-wide text-warning mb-1">Péages</p>
+              <p className="text-[10px] uppercase tracking-wide text-warning mb-1">{t("Péages")}</p>
               <p className="font-bold text-lg text-warning">{formatCurrency(highwayRoute.tollCost)}</p>
             </div>
             <div className="p-2 rounded-xl bg-primary/10">
-              <p className="text-[10px] uppercase tracking-wide text-primary mb-1">Gazole</p>
+              <p className="text-[10px] uppercase tracking-wide text-primary mb-1">{t("Gazole")}</p>
               <p className="font-bold text-lg text-primary">{formatCurrency(highwayRoute.fuelCost)}</p>
             </div>
           </div>
           <div className="flex items-center justify-between mt-4 pt-4 border-t border-border/50">
-            <span className="text-sm font-medium text-muted-foreground">Total énergie</span>
+            <span className="text-sm font-medium text-muted-foreground">{t("Total énergie")}</span>
             <span className="text-xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text">{formatCurrency(highwayRoute.tollCost + highwayRoute.fuelCost)}</span>
           </div>
           <div className="flex gap-2 mt-4">
             <Button size="sm" className="flex-1 h-10" variant="gradient" onClick={(e) => { e.stopPropagation(); handleOpenSaveItinerary(highwayRoute); }}>
-              <Save className="w-4 h-4 mr-1.5" /> Sauvegarder
+              <Save className="w-4 h-4 mr-1.5" /> {t("Sauvegarder")}
             </Button>
             <Button size="sm" variant="outline" className="h-10 w-10" onClick={(e) => { e.stopPropagation(); handleSaveToHistory(highwayRoute); }}>
               <History className="w-4 h-4" />
@@ -170,44 +171,44 @@ export function ItineraryRouteResults({
                 <TreePine className={cn("w-5 h-5 transition-colors", selectedRoute === 'national' ? "text-success-foreground" : "text-success")} />
               </div>
               <div>
-                <h4 className="font-bold text-base">Nationale</h4>
+                <h4 className="font-bold text-base">{t("Nationale")}</h4>
                 <p className="text-xs text-muted-foreground flex items-center gap-1">
-                  <Euro className="w-3 h-3" /> Plus économique
+                  <Euro className="w-3 h-3" /> {t("Plus économique")}
                 </p>
               </div>
             </div>
             {selectedRoute === 'national' && (
               <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-success/20 text-success text-xs font-medium">
                 <CheckCircle2 className="w-4 h-4" />
-                Sélectionné
+                {t("Sélectionné")}
               </div>
             )}
           </div>
           <div className="grid grid-cols-4 gap-3 text-center">
             <div className="p-2 rounded-xl bg-muted/30">
-              <p className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">Distance</p>
-              <p className="font-bold text-lg">{nationalRoute.distance} <span className="text-xs font-normal">km</span></p>
+              <p className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">{t("Distance")}</p>
+              <p className="font-bold text-lg">{nationalRoute.distance} <span className="text-xs font-normal">{t("km")}</span></p>
             </div>
             <div className="p-2 rounded-xl bg-muted/30">
-              <p className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">Durée</p>
+              <p className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">{t("Durée")}</p>
               <p className="font-bold text-lg">{formatDuration(nationalRoute.duration)}</p>
             </div>
             <div className="p-2 rounded-xl bg-success/10">
-              <p className="text-[10px] uppercase tracking-wide text-success mb-1">Péages</p>
+              <p className="text-[10px] uppercase tracking-wide text-success mb-1">{t("Péages")}</p>
               <p className="font-bold text-lg text-success">{formatCurrency(nationalRoute.tollCost)}</p>
             </div>
             <div className="p-2 rounded-xl bg-primary/10">
-              <p className="text-[10px] uppercase tracking-wide text-primary mb-1">Gazole</p>
+              <p className="text-[10px] uppercase tracking-wide text-primary mb-1">{t("Gazole")}</p>
               <p className="font-bold text-lg text-primary">{formatCurrency(nationalRoute.fuelCost)}</p>
             </div>
           </div>
           <div className="flex items-center justify-between mt-4 pt-4 border-t border-border/50">
-            <span className="text-sm font-medium text-muted-foreground">Total énergie</span>
+            <span className="text-sm font-medium text-muted-foreground">{t("Total énergie")}</span>
             <span className="text-xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text">{formatCurrency(nationalRoute.tollCost + nationalRoute.fuelCost)}</span>
           </div>
           <div className="flex gap-2 mt-4">
             <Button size="sm" className="flex-1 h-10 bg-success hover:bg-success/90" onClick={(e) => { e.stopPropagation(); handleOpenSaveItinerary(nationalRoute); }}>
-              <Save className="w-4 h-4 mr-1.5" /> Sauvegarder
+              <Save className="w-4 h-4 mr-1.5" /> {t("Sauvegarder")}
             </Button>
             <Button size="sm" variant="outline" className="h-10 w-10" onClick={(e) => { e.stopPropagation(); handleSaveToHistory(nationalRoute); }}>
               <History className="w-4 h-4" />
@@ -221,18 +222,18 @@ export function ItineraryRouteResults({
         <div className="p-4 rounded-2xl bg-gradient-to-r from-muted/50 to-muted/30 border border-border/30 text-center animate-fade-in" style={{ animationDelay: '0.2s' }}>
           <div className="flex items-center justify-center gap-2 mb-2">
             <TrendingUp className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium">Comparaison</span>
+            <span className="text-sm font-medium">{t("Comparaison")}</span>
           </div>
           {highwayRoute.tollCost + highwayRoute.fuelCost < nationalRoute.tollCost + nationalRoute.fuelCost ? (
             <p className="text-sm">
-              <span className="text-primary font-semibold">Autoroute</span> économise{' '}
+              <span className="text-primary font-semibold">{t("Autoroute")}</span> économise{' '}
               <span className="text-success font-bold">{formatCurrency((nationalRoute.tollCost + nationalRoute.fuelCost) - (highwayRoute.tollCost + highwayRoute.fuelCost))}</span>
               {' '}et{' '}
               <span className="font-semibold">{formatDuration(nationalRoute.duration - highwayRoute.duration)}</span>
             </p>
           ) : (
             <p className="text-sm">
-              <span className="text-success font-semibold">Nationale</span> économise{' '}
+              <span className="text-success font-semibold">{t("Nationale")}</span> économise{' '}
               <span className="text-success font-bold">{formatCurrency((highwayRoute.tollCost + highwayRoute.fuelCost) - (nationalRoute.tollCost + nationalRoute.fuelCost))}</span>
               {' '}mais{' '}
               <span className="text-warning font-semibold">+{formatDuration(nationalRoute.duration - highwayRoute.duration)}</span>
@@ -245,7 +246,7 @@ export function ItineraryRouteResults({
       {displayedRoute && (
         <>
           <Button className="w-full gap-2 h-11" onClick={() => setGpsOpen(true)}>
-            <Navigation className="w-4 h-4" /> Lancer le GPS poids lourd
+            <Navigation className="w-4 h-4" /> {t("Lancer le GPS poids lourd")}
           </Button>
           <TruckGpsDialog
             open={gpsOpen}
@@ -253,9 +254,9 @@ export function ItineraryRouteResults({
             title={vehicleName ?? undefined}
             truck={truckSpecs}
             stops={[
-              { label: 'Chargement', address: originAddress, lat: originPosition?.lat, lon: originPosition?.lon },
+              { label: t("Chargement"), address: originAddress, lat: originPosition?.lat, lon: originPosition?.lon },
               ...stops.filter((w) => w.address.trim()).map((w, i) => ({ label: `Étape ${i + 1}`, address: w.address, lat: w.position?.lat, lon: w.position?.lon })),
-              { label: 'Livraison', address: destinationAddress, lat: destinationPosition?.lat, lon: destinationPosition?.lon },
+              { label: t("Livraison"), address: destinationAddress, lat: destinationPosition?.lat, lon: destinationPosition?.lon },
             ].filter((w) => w.address.trim())}
           />
         </>
