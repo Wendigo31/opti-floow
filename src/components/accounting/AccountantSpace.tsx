@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAccountantAccess } from '@/hooks/useAccountantAccess';
 import { makeZip, type ZipEntry } from '@/lib/zip';
-import { PennylaneCard, type PurchaseDoc } from '@/components/accounting/PennylaneCard';
+import { PennylaneCard, PENNYLANE_ENABLED, type PurchaseDoc } from '@/components/accounting/PennylaneCard';
 import { t } from '@/lib/i18n';
 
 /**
@@ -129,7 +129,7 @@ export function AccountantSpace({
         </CardContent>
       </Card>
 
-      <PennylaneCard licenseId={licenseId} period={period} periodLabel={/^\d{4}-\d{2}$/.test(period) ? monthLabel(period) : period} buildFiles={buildFiles} buildPurchases={buildPurchases} />
+      {PENNYLANE_ENABLED && <PennylaneCard licenseId={licenseId} period={period} periodLabel={/^\d{4}-\d{2}$/.test(period) ? monthLabel(period) : period} buildFiles={buildFiles} buildPurchases={buildPurchases} />}
 
       <Card>
         <CardHeader>

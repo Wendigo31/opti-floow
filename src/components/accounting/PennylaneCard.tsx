@@ -30,6 +30,9 @@ const toBase64 = (d: ZipEntry['data']) => {
 const fr = (iso?: string | null) => (iso ? new Date(iso).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) : '—');
 
 /** Facture d'achat avec son PDF d'origine (ex. facture d'un transporteur sous-traitant). */
+/** Pennylane retiré pour le moment (décision de Yanis, 6/12/2026) : passer à true pour le remettre. */
+export const PENNYLANE_ENABLED = false;
+
 export interface PurchaseDoc {
   key: string; pdf: Uint8Array; fileName: string; supplier: string; supplierSiren?: string | null;
   number: string; date: string; deadline: string; ht: number; tax: number; ttc: number;

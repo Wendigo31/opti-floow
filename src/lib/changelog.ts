@@ -12,6 +12,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.26.1",
+    date: "2026-12-06",
+    title: "Pennylane retiré pour le moment",
+    changes: [
+      "Espace expert-comptable : la carte Pennylane est masquée ; le dossier mensuel (factures, FEC, fiches de paie) reste disponible",
+    ],
+  },
+  {
     version: "2.26.0",
     date: "2026-12-06",
     title: "Traduction complète des écrans",
