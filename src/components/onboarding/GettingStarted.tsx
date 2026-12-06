@@ -35,7 +35,7 @@ export function GettingStarted({ licenseId, steps }: { licenseId: string | null 
     if (!licenseId || hidden || steps.length === 0) return;
     let cancelled = false;
     const client = supabase as unknown as {
-      from: (t: string) => { select: (c: string, o: { count: 'exact'; head: true }) => { eq: (c: string, v: string) => PromiseLike<{ count: number | null; error: unknown }> } };
+      from: (tt: string) => { select: (c: string, o: { count: 'exact'; head: true }) => { eq: (c: string, v: string) => PromiseLike<{ count: number | null; error: unknown }> } };
     };
     void Promise.all(
       steps.map(async (s) => {
@@ -65,7 +65,7 @@ export function GettingStarted({ licenseId, steps }: { licenseId: string | null 
         <Rocket className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
         <div className="min-w-0 flex-1">
           <h2 className="font-semibold">{t("Pour démarrer")}</h2>
-          <p className="text-xs text-muted-foreground">{count} / {steps.length} étapes faites — tout le logiciel se remplit à partir de là.</p>
+          <p className="text-xs text-muted-foreground">{count} / {steps.length} {t("étapes faites — tout le logiciel se remplit à partir de là.")}</p>
         </div>
         <button
           type="button"

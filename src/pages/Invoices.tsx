@@ -81,7 +81,7 @@ export default function Invoices() {
       (!i.addressStreet?.trim() || !i.addressPostalCode?.trim() || !i.addressCity?.trim()) && 'adresse',
     ].filter(Boolean);
     if (missing.length) {
-      toast.error(`Complétez votre société avant d'émettre : ${missing.join(', ')} (onglet « Ma société »)`);
+      toast.error(t("Complétez votre société avant d'émettre : {0} (onglet « Ma société »)", missing.join(', ')));
       setTab('issuer');
       return false;
     }
@@ -107,11 +107,11 @@ export default function Invoices() {
   const mail = async (i: FlowInvoice, kind: 'invoice' | 'reminder') => {
     if (!ensureIssuer()) return;
     const isCredit = i.kind === 'credit_note';
-    const t = computeInvoiceTotals(i.lines, i.taxRate);
+    const tt = computeInvoiceTotals(i.lines, i.taxRate);
     const subject = isCredit ? `Avoir ${i.number}` : kind === 'invoice' ? `Facture ${i.number}` : `Relance — facture ${i.number}`;
     const body = kind === 'reminder'
       ? `Bonjour,\n\nSauf erreur de notre part, la facture ${i.number} de ${formatEuro(amountDueTTC(i, inv.invoices))} TTC, échue le ${formatDateFr(i.dueDate)}, reste impayée. Merci de procéder à son règlement.\n\nCordialement,\n${inv.issuer.companyName}`
-      : `Bonjour,\n\nVeuillez trouver ci-joint ${isCredit ? "l'avoir" : 'la facture'} ${i.number} de ${formatEuro(Math.abs(t.total))} TTC${i.periodStart ? ` (période du ${formatDateFr(i.periodStart)} au ${formatDateFr(i.periodEnd)})` : ''}.${isCredit ? '' : `\nÉchéance : ${formatDateFr(i.dueDate)}.`}\n\nCordialement,\n${inv.issuer.companyName}`;
+      : `Bonjour,\n\nVeuillez trouver ci-joint ${isCredit ? "l'avoir" : 'la facture'} ${i.number} de ${formatEuro(Math.abs(tt.total))} TTC${i.periodStart ? ` (période du ${formatDateFr(i.periodStart)} au ${formatDateFr(i.periodEnd)})` : ''}.${isCredit ? '' : `\nÉchéance : ${formatDateFr(i.dueDate)}.`}\n\nCordialement,\n${inv.issuer.companyName}`;
     await pdf(i);
     window.open(`mailto:${encodeURIComponent(i.clientEmail || '')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, '_blank');
     await run(() => (kind === 'invoice' ? inv.markSent(i.id) : inv.markReminded(i)));
@@ -194,7 +194,7 @@ export default function Invoices() {
                   {inv.loading ? (
                     <TableRow><TableCell colSpan={7} className="py-10 text-center text-muted-foreground">{t("Chargement…")}</TableCell></TableRow>
                   ) : !rows.length ? (
-                    <TableRow><TableCell colSpan={7} className="py-10 text-center text-muted-foreground">{inv.error ? inv.error.message : 'Aucune facture. Créez la facture du mois d\'un client à partir de ses tournées.'}</TableCell></TableRow>
+                    <TableRow><TableCell colSpan={7} className="py-10 text-center text-muted-foreground">{inv.error ? inv.error.message : t("Aucune facture. Créez la facture du mois d'un client à partir de ses tournées.")}</TableCell></TableRow>
                   ) : rows.map((i) => {
                     const v = viewOf(i);
                     const tot = computeInvoiceTotals(i.lines, i.taxRate);
@@ -222,11 +222,11 @@ export default function Invoices() {
                               <>
                                 <Button size="icon" variant="ghost" title={t("Modifier")} aria-label={t("Modifier le brouillon")} onClick={() => { setEditing(i); setFormOpen(true); }}><Pencil className="h-4 w-4" /></Button>
                                 <Button size="sm" variant="ghost" className="gap-1" onClick={() => ensureIssuer() && void run(() => inv.issue(i.id), 'Facture émise et numérotée')}><Stamp className="h-4 w-4" /> {t("Émettre")}</Button>
-                                <Button size="icon" variant="ghost" title={t("Supprimer")} aria-label={t("Supprimer le brouillon")} onClick={() => window.confirm('Supprimer ce brouillon ?') && void run(() => inv.deleteDraft(i.id), 'Brouillon supprimé')}><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                                <Button size="icon" variant="ghost" title={t("Supprimer")} aria-label={t("Supprimer le brouillon")} onClick={() => window.confirm(t("Supprimer ce brouillon ?")) && void run(() => inv.deleteDraft(i.id), 'Brouillon supprimé')}><Trash2 className="h-4 w-4 text-destructive" /></Button>
                               </>
                             ) : (
                               <>
-                                <Button size="icon" variant="ghost" title={t("PDF (Factur-X)")} aria-label={`PDF de ${i.number}`} onClick={() => void pdf(i)}><Download className="h-4 w-4" /></Button>
+                                <Button size="icon" variant="ghost" title={t("PDF (Factur-X)")} aria-label={t("PDF de {0}", i.number)} onClick={() => void pdf(i)}><Download className="h-4 w-4" /></Button>
                                 <Button size="icon" variant="ghost" title={t("Envoyer par e-mail")} aria-label={`Envoyer ${i.number}`} onClick={() => void mail(i, 'invoice')}><Mail className="h-4 w-4" /></Button>
                                 {(v === 'sent' || v === 'overdue') && (
                                   <>
@@ -235,7 +235,7 @@ export default function Invoices() {
                                   </>
                                 )}
                                 {i.kind === 'invoice' && i.status !== 'cancelled' && (
-                                  <Button size="icon" variant="ghost" title={t("Créer un avoir")} aria-label={`Créer un avoir sur ${i.number}`} onClick={() => setCreditFor(i)}><FileMinus className="h-4 w-4 text-amber-600" /></Button>
+                                  <Button size="icon" variant="ghost" title={t("Créer un avoir")} aria-label={t("Créer un avoir sur {0}", i.number)} onClick={() => setCreditFor(i)}><FileMinus className="h-4 w-4 text-amber-600" /></Button>
                                 )}
                               </>
                             )}
@@ -270,11 +270,11 @@ export default function Invoices() {
           leftHT={creditableHT(creditFor, inv.invoices)}
           open={!!creditFor}
           onOpenChange={(o) => !o && setCreditFor(null)}
-          rebillHint="la facture passe « annulée » et ses tournées peuvent être refacturées."
+          rebillHint={t("la facture passe « annulée » et ses tournées peuvent être refacturées.")}
           onConfirm={async (reason, amountHT) => {
             try {
               const cn = await inv.creditNote(creditFor.id, reason, amountHT);
-              toast.success(`Avoir ${cn?.number ?? ''} créé`);
+              toast.success(t("Avoir {0} créé", cn?.number ?? ''));
             } catch (e) {
               toast.error((e as Error).message);
               throw e;

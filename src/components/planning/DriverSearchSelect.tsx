@@ -46,8 +46,8 @@ export function DriverSearchSelect({
   const contractCounts = useMemo(() => {
     const counts: Record<string, number> = { all: availableDrivers.length };
     for (const d of availableDrivers) {
-      const t = d.contractType || 'autre';
-      counts[t] = (counts[t] || 0) + 1;
+      const tt = d.contractType || 'autre';
+      counts[tt] = (counts[tt] || 0) + 1;
     }
     return counts;
   }, [availableDrivers]);
@@ -77,7 +77,7 @@ export function DriverSearchSelect({
   const getDriverDisplayName = (d: Driver) => {
     return d.firstName && d.lastName
       ? `${d.firstName} ${d.lastName}`
-      : d.name || 'Sans nom';
+      : d.name || t("Sans nom");
   };
 
   useEffect(() => {

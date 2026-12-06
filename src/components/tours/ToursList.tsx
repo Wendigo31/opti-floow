@@ -147,7 +147,7 @@ export function ToursList({ onExportPDF, onLoadTour, clientFilter }: ToursListPr
                   <div className="flex items-center gap-4 text-sm">
                     <span>{tour.distance_km} km</span>
                     <span className="text-muted-foreground">|</span>
-                    <span>Coût: {formatCurrency(tour.total_cost)}</span>
+                    <span>{t("Coût:")} {formatCurrency(tour.total_cost)}</span>
                     <span className="text-muted-foreground">|</span>
                     <span className={tour.profit >= 0 ? 'text-success' : 'text-destructive'}>
                       {formatCurrency(tour.profit)} ({tour.profit_margin.toFixed(1)}%)

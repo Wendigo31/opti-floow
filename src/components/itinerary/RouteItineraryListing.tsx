@@ -62,7 +62,7 @@ export function RouteItineraryListing({
   // Build the ordered list of points with positions (for distance estimation)
   const points: { label: string; address: string; position: Position | null; type: 'start' | 'stop' | 'end' }[] = [
     { label: t("Départ"), address: originAddress || '—', position: null, type: 'start' },
-    ...stops.map((s, i) => ({ label: `Arrêt ${i + 1}`, address: s.address || '—', position: s.position, type: 'stop' as const })),
+    ...stops.map((s, i) => ({ label: t("Arrêt {0}", i + 1), address: s.address || '—', position: s.position, type: 'stop' as const })),
     { label: t("Arrivée"), address: destinationAddress || '—', position: null, type: 'end' as const },
   ];
 
@@ -119,7 +119,7 @@ export function RouteItineraryListing({
         clientName,
         mapElement,
       });
-      toast({ title: t("PDF généré"), description: 'Le détail de l\'itinéraire a été exporté.' });
+      toast({ title: t("PDF généré"), description: t("Le détail de l'itinéraire a été exporté.") });
     } catch (e) {
       console.error(e);
       toast({ title: t("Erreur"), description: t("Impossible de générer le PDF."), variant: 'destructive' });
@@ -230,9 +230,9 @@ export function RouteItineraryListing({
           <div className="flex-1 min-w-0">
             <p className="text-sm font-semibold text-foreground">{t("Proposition : créer une ligne régulière")}</p>
             <p className="text-xs text-muted-foreground">
-              Sauvegardez ce trajet comme tournée récurrente
+              {t("Sauvegardez ce trajet comme tournée récurrente")}
               {lineCode && (
-                <> sous la référence <span className="font-mono font-semibold text-primary">{lineCode}</span></>
+                <> {t("sous la référence")} <span className="font-mono font-semibold text-primary">{lineCode}</span></>
               )}.
             </p>
           </div>
@@ -240,7 +240,7 @@ export function RouteItineraryListing({
         <div className="flex items-center justify-between gap-3 text-xs text-muted-foreground bg-card/60 rounded-lg px-3 py-2 border border-border/40">
           <span className="flex items-center gap-1.5">
             <Building2 className="w-3.5 h-3.5" />
-            {stops.length > 0 ? `${stops.length} arrêt${stops.length > 1 ? 's' : ''} intermédiaire${stops.length > 1 ? 's' : ''}` : 'Trajet direct'}
+            {stops.length > 0 ? t("{0} arrêt{1} intermédiaire{2}", stops.length, stops.length > 1 ? 's' : '', stops.length > 1 ? 's' : '') : 'Trajet direct'}
           </span>
           <span className="flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5" />

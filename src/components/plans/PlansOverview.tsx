@@ -47,7 +47,7 @@ export function PlansOverview({
               <p className="text-xs font-medium">{includedText(p)}</p>
               <ul className="space-y-1.5 text-sm">
                 {i > 0 && (
-                  <li className="text-xs text-muted-foreground">Tout le forfait {PLAN_INFO[PLAN_ORDER[i - 1]].label}, plus :</li>
+                  <li className="text-xs text-muted-foreground">{t("Tout le forfait")} {PLAN_INFO[PLAN_ORDER[i - 1]].label}{t(", plus :")}</li>
                 )}
                 {p.adds.map((a) => (
                   <li key={a} className="flex gap-2">
@@ -63,12 +63,11 @@ export function PlansOverview({
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
         <span>
-          Véhicules et accès au-delà de ceux inclus : facturés à l'unité, sans blocage dans {appName}.
-          Abonnement prélevé chaque mois.
+          {t("Véhicules et accès au-delà de ceux inclus : facturés à l'unité, sans blocage dans")} {appName}{t(". Abonnement prélevé chaque mois.")}
         </span>
         <Button asChild size="sm" variant={cur ? 'outline' : 'default'}>
           <a href={contactUrl} target="_blank" rel="noopener noreferrer">
-            {cur ? 'Changer de forfait' : 'Demander un devis'}
+            {cur ? t("Changer de forfait") : t("Demander un devis")}
           </a>
         </Button>
       </div>

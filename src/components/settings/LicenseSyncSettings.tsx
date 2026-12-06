@@ -57,7 +57,7 @@ const FEATURE_CATEGORIES = [
     icon: Calculator,
     features: [
       { key: 'basic_calculator', label: t("Calculateur de coûts"), description: t("Calcul des coûts de transport"), plans: ['optiflow'] },
-      { key: 'itinerary_planning', label: t("Planification itinéraire"), description: 'Création d\'itinéraires avec arrêts', plans: ['optiflow'] },
+      { key: 'itinerary_planning', label: t("Planification itinéraire"), description: t("Création d'itinéraires avec arrêts"), plans: ['optiflow'] },
       { key: 'saved_tours', label: t("Tournées sauvegardées"), description: t("Enregistrement des tournées"), plans: ['optiflow'] },
       { key: 'auto_pricing_basic', label: t("Tarification automatique"), description: t("Calcul automatique des prix"), plans: ['optiflow'] },
       { key: 'auto_pricing', label: t("Tarification avancée"), description: t("Marges dynamiques et prix clients"), plans: ['optiflow'] },
@@ -67,7 +67,7 @@ const FEATURE_CATEGORIES = [
     name: 'Dashboard & Analytics',
     icon: BarChart3,
     features: [
-      { key: 'dashboard_basic', label: t("Dashboard basique"), description: 'Vue d\'ensemble des activités', plans: ['optiflow'] },
+      { key: 'dashboard_basic', label: t("Dashboard basique"), description: t("Vue d'ensemble des activités"), plans: ['optiflow'] },
       { key: 'dashboard_analytics', label: t("Analytics avancés"), description: t("Graphiques et statistiques détaillés"), plans: ['optiflow'] },
       { key: 'dynamic_charts', label: t("Graphiques dynamiques"), description: t("Visualisations interactives"), plans: ['optiflow'] },
       { key: 'forecast', label: t("Prévisionnel"), description: t("Projections et tendances"), plans: ['optiflow'] },
@@ -213,7 +213,7 @@ export function LicenseSyncSettings() {
       
       toast({
         title: t("Synchronisation entreprise"),
-        description: `${data?.syncedCount || 0} utilisateurs notifiés de la mise à jour`,
+        description: t("{0} utilisateurs notifiés de la mise à jour", data?.syncedCount || 0),
       });
     } catch (error) {
       console.error('Company sync error:', error);
@@ -265,7 +265,7 @@ export function LicenseSyncSettings() {
       console.error('Error sending request:', err);
       toast({
         title: t("Erreur"),
-        description: err.message || "Impossible d'envoyer la demande",
+        description: err.message || t("Impossible d'envoyer la demande"),
         variant: "destructive",
       });
     } finally {
@@ -377,7 +377,7 @@ export function LicenseSyncSettings() {
 
           {lastSync && (
             <p className="text-xs text-muted-foreground text-center">
-              Dernière synchronisation : {lastSync.toLocaleTimeString('fr-FR')}
+              {t("Dernière synchronisation :")} {lastSync.toLocaleTimeString('fr-FR')}
             </p>
           )}
         </CardContent>
@@ -560,7 +560,7 @@ export function LicenseSyncSettings() {
               onClick={() => setRequestDialogOpen(false)}
               disabled={sendingRequest}
             >
-              Annuler
+              {t("Annuler")}
             </Button>
             <Button
               onClick={handleSendAccessRequest}

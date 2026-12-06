@@ -131,10 +131,10 @@ export function PenaltiesPanel({
     <div className="space-y-6">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
-          { label: t("Retenues des clients ce mois"), value: eur(totals.withheld), hint: `dont ${eur(all.withheldOpen)} à vérifier ou contester`, icon: Receipt },
-          { label: t("Pénalités de retard réclamées"), value: eur(all.lateClaimed), hint: `${eur(all.lateCollected)} encaissées`, icon: Wallet },
-          { label: t("Factures en retard"), value: String(late.filter((l) => !l.invoice.paidAt).length), hint: `taux ${lateRate} % + 40 € par facture`, icon: AlertTriangle },
-          { label: t("PV : conducteur à désigner"), value: String(all.finesToDesignate), hint: `${eur(all.finesOpen)} d'amendes en cours`, icon: Gavel },
+          { label: t("Retenues des clients ce mois"), value: eur(totals.withheld), hint: t("dont {0} à vérifier ou contester", eur(all.withheldOpen)), icon: Receipt },
+          { label: t("Pénalités de retard réclamées"), value: eur(all.lateClaimed), hint: t("{0} encaissées", eur(all.lateCollected)), icon: Wallet },
+          { label: t("Factures en retard"), value: String(late.filter((l) => !l.invoice.paidAt).length), hint: t("taux {0} % + 40 € par facture", lateRate), icon: AlertTriangle },
+          { label: t("PV : conducteur à désigner"), value: String(all.finesToDesignate), hint: t("{0} d'amendes en cours", eur(all.finesOpen)), icon: Gavel },
         ].map((s) => (
           <Card key={s.label}>
             <CardContent className="flex items-start gap-3 p-4">
@@ -163,14 +163,14 @@ export function PenaltiesPanel({
             <p className="text-sm text-muted-foreground">{t("Ce que vos donneurs d'ordre retiennent sur vos paiements (retard, colis perdu ou abîmé…). Contestez dans les délais de votre contrat.")}</p>
             <Button size="sm" className="gap-1.5" onClick={() => startNew('client_withholding')}><Plus className="h-4 w-4" /> {t("Nouvelle retenue")}</Button>
           </div>
-          {withholdings.length === 0 ? <Empty text="Aucune retenue enregistrée." /> : (
+          {withholdings.length === 0 ? <Empty text={t("Aucune retenue enregistrée.")} /> : (
             <ul className="divide-y rounded-lg border">
               {withholdings.map((p) => (
                 <li key={p.id} className="flex flex-wrap items-center gap-3 p-3">
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium">{fr(p.occurred_on)} · {nameOf(clients, p.client_id)} · {eur(p.amount)}</p>
                     <p className="text-xs text-muted-foreground">
-                      {p.reason}{p.route_id ? ` · ${workLabel} : ${nameOf(works, p.route_id)}` : ''}{p.reference ? ` · réf. ${p.reference}` : ''}
+                      {p.reason}{p.route_id ? ` · ${workLabel} : ${nameOf(works, p.route_id)}` : ''}{p.reference ? t(" · réf. {0}", p.reference) : ''}
                     </p>
                     {p.notes && <p className="text-xs text-muted-foreground">{p.notes}</p>}
                   </div>
@@ -201,7 +201,7 @@ export function PenaltiesPanel({
               )}
             </div>
           </div>
-          {late.length === 0 ? <Empty text="Aucune facture en retard : tout est réglé à l'échéance." /> : (
+          {late.length === 0 ? <Empty text={t("Aucune facture en retard : tout est réglé à l'échéance.")} /> : (
             <ul className="divide-y rounded-lg border">
               {late.map(({ invoice, calc }) => {
                 const c = claimOf(invoice.id);
@@ -210,13 +210,13 @@ export function PenaltiesPanel({
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-medium">{invoice.number} · {invoice.clientName} · {eur(invoice.amountTTC)} TTC</p>
                       <p className="text-xs text-muted-foreground">
-                        Échue le {fr(invoice.dueDate)} · {invoice.paidAt ? `payée le ${fr(invoice.paidAt)}` : 'non payée'} · {calc.days} jours de retard
-                        {' '}· pénalités {eur(calc.interest)} + 40 € = <span className="font-medium text-foreground">{eur(calc.total)}</span>
+                        {t("Échue le")} {fr(invoice.dueDate)} · {invoice.paidAt ? t("payée le {0}", fr(invoice.paidAt)) : t("non payée")} · {calc.days} {t("jours de retard")}
+                        {' '}{t("· pénalités")} {eur(calc.interest)} + 40 € = <span className="font-medium text-foreground">{eur(calc.total)}</span>
                       </p>
                     </div>
                     {c ? statusSelect(c, LATE_STATUS) : null}
                     <Button size="sm" variant={c ? 'ghost' : 'outline'} className="gap-1.5" onClick={() => void claim(invoice)}>
-                      <FileDown className="h-4 w-4" /> {c ? 'Décompte PDF' : 'Réclamer (PDF)'}
+                      <FileDown className="h-4 w-4" /> {c ? t("Décompte PDF") : t("Réclamer (PDF)")}
                     </Button>
                   </li>
                 );
@@ -228,12 +228,11 @@ export function PenaltiesPanel({
         <TabsContent value="fines" className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="max-w-2xl text-sm text-muted-foreground">
-              Une société doit désigner le conducteur sous {DESIGNATION_DAYS} jours après l'envoi de l'avis (sinon amende pouvant aller jusqu'à 750 €).
-              Une amende ne peut pas être retenue sur le salaire (art. L1331-2 du Code du travail).
+              {t("Une société doit désigner le conducteur sous")} {DESIGNATION_DAYS} {t("jours après l'envoi de l'avis (sinon amende pouvant aller jusqu'à 750 €). Une amende ne peut pas être retenue sur le salaire (art. L1331-2 du Code du travail).")}
             </p>
             <Button size="sm" className="gap-1.5" onClick={() => startNew('fine')}><Plus className="h-4 w-4" /> {t("Nouveau PV")}</Button>
           </div>
-          {fines.length === 0 ? <Empty text="Aucune amende enregistrée." /> : (
+          {fines.length === 0 ? <Empty text={t("Aucune amende enregistrée.")} /> : (
             <ul className="divide-y rounded-lg border">
               {fines.map((p) => {
                 const left = designationDaysLeft(p, asOf);
@@ -246,7 +245,7 @@ export function PenaltiesPanel({
                       </p>
                       {p.status === 'open' && (
                         <p className={`text-xs ${left < 7 ? 'text-destructive' : 'text-amber-600 dark:text-amber-400'}`}>
-                          {left >= 0 ? `Désignation avant le ${fr(p.due_on || addDaysIso(p.occurred_on, DESIGNATION_DAYS))} (${left} j)` : `Délai de désignation dépassé de ${-left} j`}
+                          {left >= 0 ? t("Désignation avant le {0} ({1} j)", fr(p.due_on || addDaysIso(p.occurred_on, DESIGNATION_DAYS)), left) : t("Délai de désignation dépassé de {0} j", -left)}
                         </p>
                       )}
                     </div>
@@ -263,15 +262,15 @@ export function PenaltiesPanel({
       <Dialog open={!!edit} onOpenChange={(o) => !o && setEdit(null)}>
         <DialogContent className="max-h-[90dvh] max-w-lg overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>{edit?.kind === 'fine' ? 'Amende / PV' : 'Retenue d\'un client'}</DialogTitle>
-            <DialogDescription>{edit?.kind === 'fine' ? 'Reportez les informations de l\'avis de contravention.' : 'Montant retenu par le donneur d\'ordre sur votre paiement.'}</DialogDescription>
+            <DialogTitle>{edit?.kind === 'fine' ? 'Amende / PV' : t("Retenue d'un client")}</DialogTitle>
+            <DialogDescription>{edit?.kind === 'fine' ? t("Reportez les informations de l'avis de contravention.") : t("Montant retenu par le donneur d'ordre sur votre paiement.")}</DialogDescription>
           </DialogHeader>
           {edit && (
             <div className="grid gap-3 sm:grid-cols-2">
-              <Field label={edit.kind === 'fine' ? 'Date de l\'infraction' : 'Date'}>
+              <Field label={edit.kind === 'fine' ? t("Date de l'infraction") : 'Date'}>
                 <Input type="date" value={edit.occurred_on ?? ''} onChange={(e) => setEdit({ ...edit, occurred_on: e.target.value })} />
               </Field>
-              <Field label={edit.kind === 'fine' ? 'Montant de l\'amende (€)' : 'Montant retenu (€ HT)'}>
+              <Field label={edit.kind === 'fine' ? t("Montant de l'amende (€)") : 'Montant retenu (€ HT)'}>
                 <Input inputMode="decimal" value={edit.amount ?? ''} onChange={(e) => setEdit({ ...edit, amount: Number(e.target.value.replace(',', '.')) || 0 })} />
               </Field>
               {edit.kind === 'client_withholding' ? (
@@ -286,7 +285,7 @@ export function PenaltiesPanel({
                     </Select>
                   </Field>
                   {works.length > 0 && (
-                    <Field label={`${workLabel} concernée`} wide>
+                    <Field label={t("{0} concernée", workLabel)} wide>
                       <Pick value={edit.route_id} options={works} onChange={(v) => setEdit({ ...edit, route_id: v })} placeholder={t("Aucune")} />
                     </Field>
                   )}
@@ -321,7 +320,7 @@ export function PenaltiesPanel({
           <DialogFooter>
             <Button variant="outline" onClick={() => setEdit(null)} disabled={busy}>{t("Annuler")}</Button>
             <Button onClick={() => void submit()} disabled={busy || !edit?.occurred_on || !(Number(edit?.amount) >= 0)}>
-              {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Enregistrer
+              {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}{t("Enregistrer")}
             </Button>
           </DialogFooter>
         </DialogContent>

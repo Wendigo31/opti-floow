@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 /**
  * Lecture des fichiers de carte conducteur de chronotachygraphe (.ddd, .C1B, .tgd, .esm),
  * format européen (règlement UE 2016/799, annexe IC). Fichier identique dans OptiFret et OptiFlow.
@@ -177,10 +178,10 @@ export const hm = (min: number) => `${Math.floor(min / 60)} h ${String(Math.roun
 export function checkRules(days: TachoDay[]): TachoAlert[] {
   const alerts: TachoAlert[] = [];
   const weekKey = (d: string) => {
-    const t = new Date(`${d}T00:00:00Z`);
-    const day = (t.getUTCDay() + 6) % 7;
-    t.setUTCDate(t.getUTCDate() - day);
-    return t.toISOString().slice(0, 10);
+    const tt = new Date(`${d}T00:00:00Z`);
+    const day = (tt.getUTCDay() + 6) % 7;
+    tt.setUTCDate(tt.getUTCDate() - day);
+    return tt.toISOString().slice(0, 10);
   };
   const weeks = new Map<string, { driving: number; over9: string[] }>();
   for (const d of days) {
@@ -189,17 +190,17 @@ export function checkRules(days: TachoDay[]): TachoAlert[] {
     w.driving += drv;
     if (drv > 9 * 60) w.over9.push(d.date);
     weeks.set(weekKey(d.date), w);
-    if (drv > 10 * 60) alerts.push({ date: d.date, level: 'infraction', message: `Conduite journalière de ${hm(drv)} (maximum 10 h)` });
+    if (drv > 10 * 60) alerts.push({ date: d.date, level: 'infraction', message: t("Conduite journalière de {0} (maximum 10 h)", hm(drv)) });
     if (d.longestContinuousDriving > 4.5 * 60) {
-      alerts.push({ date: d.date, level: 'infraction', message: `Conduite continue de ${hm(d.longestContinuousDriving)} sans pause de 45 min (maximum 4 h 30)` });
+      alerts.push({ date: d.date, level: 'infraction', message: t("Conduite continue de {0} sans pause de 45 min (maximum 4 h 30)", hm(d.longestContinuousDriving)) });
     }
   }
   const sortedWeeks = [...weeks.entries()].sort(([a], [b]) => a.localeCompare(b));
   sortedWeeks.forEach(([week, w], i) => {
-    if (w.over9.length > 2) alerts.push({ date: w.over9[2], level: 'infraction', message: `Plus de 2 journées de conduite au-delà de 9 h dans la semaine du ${week.split('-').reverse().join('/')}` });
-    if (w.driving > 56 * 60) alerts.push({ date: week, level: 'infraction', message: `Conduite hebdomadaire de ${hm(w.driving)} (maximum 56 h)` });
+    if (w.over9.length > 2) alerts.push({ date: w.over9[2], level: 'infraction', message: t("Plus de 2 journées de conduite au-delà de 9 h dans la semaine du {0}", week.split('-').reverse().join('/')) });
+    if (w.driving > 56 * 60) alerts.push({ date: week, level: 'infraction', message: t("Conduite hebdomadaire de {0} (maximum 56 h)", hm(w.driving)) });
     const prev = sortedWeeks[i - 1];
-    if (prev && prev[1].driving + w.driving > 90 * 60) alerts.push({ date: week, level: 'infraction', message: `Conduite sur deux semaines de ${hm(prev[1].driving + w.driving)} (maximum 90 h)` });
+    if (prev && prev[1].driving + w.driving > 90 * 60) alerts.push({ date: week, level: 'infraction', message: t("Conduite sur deux semaines de {0} (maximum 90 h)", hm(prev[1].driving + w.driving)) });
   });
   for (let i = 1; i < days.length; i++) {
     const a = days[i - 1];
@@ -211,8 +212,8 @@ export function checkRules(days: TachoDay[]): TachoAlert[] {
     const tailRest = trailing(a, 'rest');
     const headRest = leading(b, 'rest');
     const rest = tailRest + headRest;
-    if (rest < 9 * 60) alerts.push({ date: b.date, level: 'infraction', message: `Repos journalier de ${hm(rest)} entre le ${fr(a.date)} et le ${fr(b.date)} (minimum 9 h réduit, 11 h normal)` });
-    else if (rest < 11 * 60) alerts.push({ date: b.date, level: 'warning', message: `Repos journalier réduit (${hm(rest)}) : 3 au maximum entre deux repos hebdomadaires` });
+    if (rest < 9 * 60) alerts.push({ date: b.date, level: 'infraction', message: t("Repos journalier de {0} entre le {1} et le {2} (minimum 9 h réduit, 11 h normal)", hm(rest), fr(a.date), fr(b.date)) });
+    else if (rest < 11 * 60) alerts.push({ date: b.date, level: 'warning', message: t("Repos journalier réduit ({0}) : 3 au maximum entre deux repos hebdomadaires", hm(rest)) });
   }
   return alerts.sort((x, y) => x.date.localeCompare(y.date));
 }

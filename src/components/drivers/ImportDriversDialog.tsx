@@ -49,14 +49,14 @@ import { t } from '@/lib/i18n';
        const data = parseDriversExcel(workbook);
        
        if (data.length === 0) {
-         setError('Aucun conducteur/chauffeur trouvé dans le fichier. Vérifiez que le fichier contient des lignes avec "chauffeur", "conducteur" ou "routier" dans la colonne fonction.');
+         setError(t("Aucun conducteur/chauffeur trouvé dans le fichier. Vérifiez que le fichier contient des lignes avec \"chauffeur\", \"conducteur\" ou \"routier\" dans la colonne fonction."));
          setPreview([]);
        } else {
          setPreview(data);
        }
      } catch (err) {
        console.error('Error parsing file:', err);
-       setError(err instanceof Error ? err.message : 'Erreur de lecture du fichier');
+       setError(err instanceof Error ? err.message : t("Erreur de lecture du fichier"));
        setPreview([]);
      } finally {
        setLoading(false);
@@ -144,7 +144,7 @@ import { t } from '@/lib/i18n';
                <Upload className="w-10 h-10 mx-auto mb-3 text-muted-foreground" />
              )}
              <p className="text-sm font-medium text-foreground">
-               {file ? file.name : 'Cliquez pour sélectionner un fichier'}
+               {file ? file.name : t("Cliquez pour sélectionner un fichier")}
              </p>
              <p className="text-xs text-muted-foreground mt-1">
                {t("Liste du personnel au format Excel (.xlsx, .xls)")}
@@ -165,14 +165,14 @@ import { t } from '@/lib/i18n';
                <div className="flex items-center justify-between">
                  <div className="flex items-center gap-3">
                    <p className="text-sm font-medium">
-                     {preview.length} conducteur(s) trouvé(s)
+                     {preview.length} {t("conducteur(s) trouvé(s)")}
                    </p>
                    <div className="flex gap-2">
                      <Badge variant="secondary">
                        CDI/CDD: {cdiCount}
                      </Badge>
                      <Badge variant="outline">
-                       Intérim: {interimCount}
+                       {t("Intérim:")} {interimCount}
                      </Badge>
                    </div>
                  </div>

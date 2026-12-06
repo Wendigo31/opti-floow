@@ -45,7 +45,7 @@ export function AddonMarketplace() {
       setSent(true);
       toast.success(t("Demande envoyée : OptiGroup active les options et les ajoute à votre prochain prélèvement."));
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Erreur lors de l'envoi de la demande");
+      toast.error(e instanceof Error ? e.message : t("Erreur lors de l'envoi de la demande"));
     } finally {
       setLoading(false);
     }
@@ -55,7 +55,7 @@ export function AddonMarketplace() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <CreditCard className="w-4 h-4 text-primary" /> Votre forfait : {plan.label}
+          <CreditCard className="w-4 h-4 text-primary" /> {t("Votre forfait :")} {plan.label}
         </CardTitle>
         <CardDescription>{plan.description} — {includedText(plan)}</CardDescription>
       </CardHeader>
@@ -88,7 +88,7 @@ export function AddonMarketplace() {
                     <p className="text-xs text-muted-foreground mt-0.5">{o.description}</p>
                     <div className="mt-2 flex items-center justify-between text-sm">
                       <span className="font-bold">{eur(o.monthly)} € <span className="text-muted-foreground font-normal text-xs">{t("HT/mois")}</span></span>
-                      {!owned && <span className={`text-xs ${inCart ? 'text-primary font-medium' : 'text-muted-foreground'}`}>{inCart ? '✓ Sélectionnée' : 'Ajouter'}</span>}
+                      {!owned && <span className={`text-xs ${inCart ? 'text-primary font-medium' : 'text-muted-foreground'}`}>{inCart ? t("✓ Sélectionnée") : t("Ajouter")}</span>}
                     </div>
                   </button>
                 );
@@ -97,7 +97,7 @@ export function AddonMarketplace() {
             {chosen.length > 0 && (
               <Button onClick={request} className="w-full gap-2" disabled={loading}>
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShoppingCart className="h-4 w-4" />}
-                Demander {chosen.length > 1 ? 'ces options' : 'cette option'} ({eur(total)} € HT/mois)
+                Demander {chosen.length > 1 ? t("ces options") : t("cette option")} ({eur(total)} {t("€ HT/mois)")}
               </Button>
             )}
           </>

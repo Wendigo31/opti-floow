@@ -4,6 +4,7 @@ import { GripVertical, Building2, X } from 'lucide-react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import type { Position, Waypoint } from '@/types/itinerary';
+import { t } from '@/lib/i18n';
 
 interface SortableStopProps {
   stop: Waypoint;
@@ -52,7 +53,7 @@ export function SortableStop({ stop, index, onUpdate, onRemove, onSwap, isLast, 
             onChange={(value) => onUpdate(stop.id, value, stop.position)}
             onSelect={(address, position) => onUpdate(stop.id, address, position)}
             label=""
-            placeholder={`Arrêt ${index + 1}`}
+            placeholder={t("Arrêt {0}", index + 1)}
             icon="start"
           />
         </div>

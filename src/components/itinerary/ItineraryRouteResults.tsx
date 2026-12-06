@@ -226,14 +226,14 @@ export function ItineraryRouteResults({
           </div>
           {highwayRoute.tollCost + highwayRoute.fuelCost < nationalRoute.tollCost + nationalRoute.fuelCost ? (
             <p className="text-sm">
-              <span className="text-primary font-semibold">{t("Autoroute")}</span> économise{' '}
+              <span className="text-primary font-semibold">{t("Autoroute")}</span> {t("économise")}{' '}
               <span className="text-success font-bold">{formatCurrency((nationalRoute.tollCost + nationalRoute.fuelCost) - (highwayRoute.tollCost + highwayRoute.fuelCost))}</span>
               {' '}et{' '}
               <span className="font-semibold">{formatDuration(nationalRoute.duration - highwayRoute.duration)}</span>
             </p>
           ) : (
             <p className="text-sm">
-              <span className="text-success font-semibold">{t("Nationale")}</span> économise{' '}
+              <span className="text-success font-semibold">{t("Nationale")}</span> {t("économise")}{' '}
               <span className="text-success font-bold">{formatCurrency((highwayRoute.tollCost + highwayRoute.fuelCost) - (nationalRoute.tollCost + nationalRoute.fuelCost))}</span>
               {' '}mais{' '}
               <span className="text-warning font-semibold">+{formatDuration(nationalRoute.duration - highwayRoute.duration)}</span>
@@ -255,7 +255,7 @@ export function ItineraryRouteResults({
             truck={truckSpecs}
             stops={[
               { label: t("Chargement"), address: originAddress, lat: originPosition?.lat, lon: originPosition?.lon },
-              ...stops.filter((w) => w.address.trim()).map((w, i) => ({ label: `Étape ${i + 1}`, address: w.address, lat: w.position?.lat, lon: w.position?.lon })),
+              ...stops.filter((w) => w.address.trim()).map((w, i) => ({ label: t("Étape {0}", i + 1), address: w.address, lat: w.position?.lat, lon: w.position?.lon })),
               { label: t("Livraison"), address: destinationAddress, lat: destinationPosition?.lat, lon: destinationPosition?.lon },
             ].filter((w) => w.address.trim())}
           />

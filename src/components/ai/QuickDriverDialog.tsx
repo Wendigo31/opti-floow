@@ -143,7 +143,7 @@ export function QuickDriverDialog({
     try {
       const ok = await createDriver(driver, contractType);
       if (ok) {
-        toast({ title: t("Conducteur créé"), description: `${name} ajouté avec forfait synchronisé` });
+        toast({ title: t("Conducteur créé"), description: t("{0} ajouté avec forfait synchronisé", name) });
         onCreated?.(driver.id);
         // Reset
         setName('');
@@ -269,7 +269,7 @@ export function QuickDriverDialog({
                   onChange={e => setInterimCoeff(Number(e.target.value))}
                 />
                 <p className="text-xs text-muted-foreground mt-1">
-                  Coût horaire facturé = {hourlyRate}€ × {interimCoeff} = {(hourlyRate * interimCoeff).toFixed(2)}€/h
+                  {t("Coût horaire facturé =")} {hourlyRate}€ × {interimCoeff} = {(hourlyRate * interimCoeff).toFixed(2)}€/h
                 </p>
               </div>
             </>
@@ -290,7 +290,7 @@ export function QuickDriverDialog({
           </Button>
           <Button onClick={handleCreate} disabled={saving || !name.trim()}>
             {saving ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <UserPlus className="w-4 h-4 mr-2" />}
-            Créer et sélectionner
+            {t("Créer et sélectionner")}
           </Button>
         </DialogFooter>
       </DialogContent>

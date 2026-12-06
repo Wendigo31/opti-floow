@@ -95,12 +95,12 @@ export function MergeDialog({
       <DialogContent className="w-[95vw] max-w-[95vw] h-[90vh] max-h-[90vh] overflow-hidden flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Merge className="h-5 w-5" /> Fusionner des {entityLabel}
+            <Merge className="h-5 w-5" /> {t("Fusionner des")} {entityLabel}
           </DialogTitle>
           <DialogDescription>
             {items.length >= 2
-              ? `Choisissez le ${entityLabel.slice(0, -1)} à conserver. Les autres seront fusionnés (données réassignées).`
-              : `Détectez et fusionnez les ${entityLabel} en double.`}
+              ? t("Choisissez le {0} à conserver. Les autres seront fusionnés (données réassignées).", entityLabel.slice(0, -1))
+              : t("Détectez et fusionnez les {0} en double.", entityLabel)}
           </DialogDescription>
         </DialogHeader>
 

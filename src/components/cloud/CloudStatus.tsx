@@ -45,8 +45,8 @@ export function CloudStatus({
   const { online, connected, me } = useCloudPresenceState();
   const [, tick] = useState(0);
   useEffect(() => {
-    const t = setInterval(() => tick((n) => n + 1), 30_000);
-    return () => clearInterval(t);
+    const tt = setInterval(() => tick((n) => n + 1), 30_000);
+    return () => clearInterval(tt);
   }, []);
 
   const kind: Kind = !s.online ? 'offline' : s.sessionLost ? 'session' : s.pending > 0 ? 'syncing' : s.error ? 'error' : 'ok';
@@ -55,7 +55,7 @@ export function CloudStatus({
   const label = {
     offline: 'Hors ligne',
     session: 'Session expirée',
-    error: 'À vérifier',
+    error: t("À vérifier"),
     syncing: 'Synchronisation…',
     ok: 'Synchronisé',
   }[kind];
@@ -115,17 +115,17 @@ export function CloudStatus({
           </p>
           <p className="text-xs text-muted-foreground">
             {kind === 'offline'
-              ? "Pas de connexion internet. Vos modifications sont gardées et envoyées automatiquement au retour du réseau : gardez l'application ouverte."
+              ? t("Pas de connexion internet. Vos modifications sont gardées et envoyées automatiquement au retour du réseau : gardez l'application ouverte.")
               : kind === 'session'
-                ? 'Votre session a expiré : reconnectez-vous pour que vos modifications soient de nouveau enregistrées dans le cloud.'
+                ? t("Votre session a expiré : reconnectez-vous pour que vos modifications soient de nouveau enregistrées dans le cloud.")
                 : kind === 'error'
                   ? s.error
-                  : "Les données de la société sont enregistrées dans le cloud et partagées en direct avec toute l'équipe."}
+                  : t("Les données de la société sont enregistrées dans le cloud et partagées en direct avec toute l'équipe.")}
           </p>
-          <p className="text-xs text-muted-foreground">Dernière synchronisation : {sinceText(s.lastSyncAt)}</p>
+          <p className="text-xs text-muted-foreground">{t("Dernière synchronisation :")} {sinceText(s.lastSyncAt)}</p>
           {s.waiting > 0 && (
             <p className="text-xs font-medium text-warning">
-              {s.waiting} modification{s.waiting > 1 ? 's' : ''} en attente d'envoi
+              {s.waiting} modification{s.waiting > 1 ? 's' : ''} {t("en attente d'envoi")}
             </p>
           )}
           <div className="flex gap-2 pt-1">
@@ -148,7 +148,7 @@ export function CloudStatus({
         {me && (
           <>
             <p className="px-3 pt-2 text-xs font-medium text-muted-foreground">
-              Connectés en ce moment {connected ? `(${online.length})` : ''}
+              {t("Connectés en ce moment")} {connected ? `(${online.length})` : ''}
             </p>
             <ul className="max-h-64 divide-y divide-border overflow-auto">
               {online.map((u) => (
@@ -194,8 +194,8 @@ export function CloudBanner({ loginPath = '/login', onReconnect }: { loginPath?:
       <CloudOff className="h-3.5 w-3.5 shrink-0" />
       {offline ? (
         <span>
-          Hors ligne — vos modifications sont gardées et seront envoyées au retour de la connexion
-          {s.waiting > 0 ? ` (${s.waiting} en attente)` : ''}. Gardez l'application ouverte.
+          {t("Hors ligne — vos modifications sont gardées et seront envoyées au retour de la connexion")}
+          {s.waiting > 0 ? t(" ({0} en attente)", s.waiting) : ''}. Gardez l'application ouverte.
         </span>
       ) : (
         <>

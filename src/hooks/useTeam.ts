@@ -5,6 +5,7 @@ import { MAX_USERS_PER_PLAN } from '@/types/team';
 import type { PlanType } from '@/hooks/useLicense';
 import { useLicense } from '@/hooks/useLicense';
 import { useLicenseContext } from '@/context/LicenseContext';
+import { t } from '@/lib/i18n';
 
 // Current user info for session isolation
 interface CurrentUserInfo {
@@ -143,7 +144,7 @@ export function useTeam(): UseTeamReturn {
 
       if (usersError) {
         console.error('Error fetching team members:', usersError);
-        setError('Erreur lors du chargement de l\'équipe');
+        setError(t("Erreur lors du chargement de l'équipe"));
       } else {
         const teamMembers: TeamMember[] = (companyUsers || []).map(cu => ({
           ...cu,
@@ -173,24 +174,24 @@ export function useTeam(): UseTeamReturn {
   // code de licence partagé de la société.
   const addMember = useCallback(async (email: string, role: TeamRole, displayName?: string): Promise<{ success: boolean; error?: string }> => {
     if (!canInviteMembers) {
-      return { success: false, error: 'Vous n\'avez pas les permissions pour ajouter des membres' };
+      return { success: false, error: t("Vous n'avez pas les permissions pour ajouter des membres") };
     }
 
     if (!canAddMore) {
-      return { success: false, error: `Limite de ${maxUsers} utilisateur(s) atteinte pour votre forfait` };
+      return { success: false, error: t("Limite de {0} utilisateur(s) atteinte pour votre forfait", maxUsers) };
     }
 
     // Direction et RH peuvent ajouter exploitation/comptabilite/rh, mais jamais un autre compte Direction
     if (role === 'direction') {
-      return { success: false, error: 'Seul l\'administrateur système peut créer un compte Direction' };
+      return { success: false, error: t("Seul l'administrateur système peut créer un compte Direction") };
     }
 
     if (!licenseId) {
-      return { success: false, error: 'Aucune licence trouvée' };
+      return { success: false, error: t("Aucune licence trouvée") };
     }
 
     if (!authUserId) {
-      return { success: false, error: 'Non authentifié' };
+      return { success: false, error: t("Non authentifié") };
     }
 
     try {
@@ -220,10 +221,10 @@ export function useTeam(): UseTeamReturn {
             /* réponse non JSON */
           }
         }
-        return { success: false, error: reason || 'Erreur lors de l\'invitation' };
+        return { success: false, error: reason || t("Erreur lors de l'invitation") };
       }
       if (!data?.success) {
-        return { success: false, error: data?.error || 'Erreur lors de l\'invitation' };
+        return { success: false, error: data?.error || t("Erreur lors de l'invitation") };
       }
 
       await fetchTeam();
@@ -236,21 +237,21 @@ export function useTeam(): UseTeamReturn {
 
   const updateMemberRole = useCallback(async (memberId: string, role: TeamRole): Promise<{ success: boolean; error?: string }> => {
     if (!canManageTeam) {
-      return { success: false, error: 'Vous n\'avez pas les permissions' };
+      return { success: false, error: t("Vous n'avez pas les permissions") };
     }
 
     if (role === 'direction') {
-      return { success: false, error: 'Impossible de définir comme Direction' };
+      return { success: false, error: t("Impossible de définir comme Direction") };
     }
 
     try {
       const member = members.find(m => m.id === memberId);
       if (!member) {
-        return { success: false, error: 'Membre non trouvé' };
+        return { success: false, error: t("Membre non trouvé") };
       }
 
       if (member.role === 'direction') {
-        return { success: false, error: 'Impossible de modifier le rôle de la Direction' };
+        return { success: false, error: t("Impossible de modifier le rôle de la Direction") };
       }
 
       const { error: updateError } = await supabase
@@ -260,7 +261,7 @@ export function useTeam(): UseTeamReturn {
 
       if (updateError) {
         console.error('Error updating member role:', updateError);
-        return { success: false, error: 'Erreur lors de la mise à jour' };
+        return { success: false, error: t("Erreur lors de la mise à jour") };
       }
 
       await fetchTeam();
@@ -273,17 +274,17 @@ export function useTeam(): UseTeamReturn {
 
   const removeMember = useCallback(async (memberId: string): Promise<{ success: boolean; error?: string }> => {
     if (!isOwner) {
-      return { success: false, error: 'Seule la direction peut supprimer des membres' };
+      return { success: false, error: t("Seule la direction peut supprimer des membres") };
     }
 
     try {
       const member = members.find(m => m.id === memberId);
       if (!member) {
-        return { success: false, error: 'Membre non trouvé' };
+        return { success: false, error: t("Membre non trouvé") };
       }
 
       if (member.role === 'direction') {
-        return { success: false, error: 'Impossible de supprimer la Direction' };
+        return { success: false, error: t("Impossible de supprimer la Direction") };
       }
 
       const { error: deleteError } = await supabase
@@ -293,7 +294,7 @@ export function useTeam(): UseTeamReturn {
 
       if (deleteError) {
         console.error('Error removing member:', deleteError);
-        return { success: false, error: 'Erreur lors de la suppression' };
+        return { success: false, error: t("Erreur lors de la suppression") };
       }
 
       await fetchTeam();

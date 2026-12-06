@@ -25,14 +25,14 @@ const BRAND_ACCENT = { from: 'hsl(var(--primary))', to: 'hsl(var(--secondary))' 
 const DONE_ACCENT = { from: 'hsl(152 65% 42%)', to: 'hsl(152 65% 30%)' };
 
 const CATEGORY_TEXT: Record<NavCategoryId, string> = {
-  exploitation: 'Le quotidien : vos tournées, vos lignes et vos clients.',
-  geoloc: 'Des itinéraires adaptés aux poids lourds.',
-  parc: 'Votre flotte et ceux qui la conduisent.',
-  palettes: 'Le compte palettes de chaque client et les bons à faire signer.',
-  rh: 'Vos conducteurs, votre équipe et leurs accès.',
-  'appels-offres': 'Gagnez de nouveaux contrats au bon prix.',
-  comptabilite: 'Facturer vos donneurs d\'ordre et suivre vos charges.',
-  rentabilite: 'Votre marge, en un coup d\'œil.',
+  exploitation: t("Le quotidien : vos tournées, vos lignes et vos clients."),
+  geoloc: t("Des itinéraires adaptés aux poids lourds."),
+  parc: t("Votre flotte et ceux qui la conduisent."),
+  palettes: t("Le compte palettes de chaque client et les bons à faire signer."),
+  rh: t("Vos conducteurs, votre équipe et leurs accès."),
+  'appels-offres': t("Gagnez de nouveaux contrats au bon prix."),
+  comptabilite: t("Facturer vos donneurs d'ordre et suivre vos charges."),
+  rentabilite: t("Votre marge, en un coup d'œil."),
 };
 
 const CATEGORY_DETAILS: Record<NavCategoryId, TutorialDetail[]> = {
@@ -112,9 +112,9 @@ export function TutorialDialog({ open, onOpenChange }: TutorialDialogProps) {
       title: t("Bienvenue sur OptiFlow"),
       description: t("Votre logiciel de gestion et de rentabilité pour la traction et la distribution. Voici en quelques étapes tout ce que vous pouvez y faire."),
       details: [
-        "Depuis l'accueil, chaque icône ouvre un espace",
-        'Dans un espace, la barre à gauche donne accès à ses pages',
-        "La maison en haut vous ramène à l'accueil",
+        t("Depuis l'accueil, chaque icône ouvre un espace"),
+        t("Dans un espace, la barre à gauche donne accès à ses pages"),
+        t("La maison en haut vous ramène à l'accueil"),
       ],
       accent: BRAND_ACCENT,
     },
@@ -131,9 +131,9 @@ export function TutorialDialog({ open, onOpenChange }: TutorialDialogProps) {
       title: t("Importez vos données"),
       description: t("Pas besoin de tout ressaisir : reprenez vos fichiers Excel existants."),
       details: [
-        'Bouton « Importer Excel » sur les pages Conducteurs, Charges fixes, Tournées…',
-        "N'importe quel tableau : les colonnes sont reconnues toutes seules",
-        'Ou partez du modèle Excel à télécharger, puis importez-le',
+        t("Bouton « Importer Excel » sur les pages Conducteurs, Charges fixes, Tournées…"),
+        t("N'importe quel tableau : les colonnes sont reconnues toutes seules"),
+        t("Ou partez du modèle Excel à télécharger, puis importez-le"),
       ],
       accent: BRAND_ACCENT,
     },
@@ -142,16 +142,16 @@ export function TutorialDialog({ open, onOpenChange }: TutorialDialogProps) {
       title: t("Paramètres et connexion"),
       description: t("Les paramètres de votre société sont accessibles depuis la barre à gauche."),
       details: [
-        'Fiche société, logo et coordonnées affichés sur vos documents',
-        'Pour revenir : opti-group.fr › Se connecter, avec votre adresse e-mail',
+        t("Fiche société, logo et coordonnées affichés sur vos documents"),
+        t("Pour revenir : opti-group.fr › Se connecter, avec votre adresse e-mail"),
       ],
       accent: BRAND_ACCENT,
     },
     {
       icon: CheckCircle2,
       title: t("Vous êtes prêt !"),
-      description: `Vous connaissez maintenant ${categories.length > 1 ? `vos ${categories.length} espaces` : 'votre espace'}. Vous pouvez relancer ce tutoriel depuis les paramètres à tout moment.`,
-      details: ["Une question ? Le bouton Support, sur l'accueil ou en bas de la barre à gauche"],
+      description: t("Vous connaissez maintenant {0}. Vous pouvez relancer ce tutoriel depuis les paramètres à tout moment.", categories.length > 1 ? `vos ${categories.length} espaces` : 'votre espace'),
+      details: [t("Une question ? Le bouton Support, sur l'accueil ou en bas de la barre à gauche")],
       accent: DONE_ACCENT,
     },
   ];
@@ -206,7 +206,7 @@ export function TutorialDialog({ open, onOpenChange }: TutorialDialogProps) {
             <button
               key={s.title}
               onClick={() => setStep(i)}
-              aria-label={`Étape ${i + 1}`}
+              aria-label={t("Étape {0}", i + 1)}
               className={cn(
                 'w-2 h-2 rounded-full transition-all duration-300',
                 i === safeStep ? 'bg-primary w-6' : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'

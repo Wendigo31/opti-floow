@@ -51,11 +51,11 @@ export function TourComparisonChart({ tours }: TourComparisonChartProps) {
           <p className="font-semibold text-foreground mb-2">{data?.fullName}</p>
           <div className="space-y-1 text-sm">
             <p className="text-primary">CA: {formatCurrency(data?.['CA'])}</p>
-            <p className="text-destructive">Coût: {formatCurrency(data?.['Coût'])}</p>
+            <p className="text-destructive">{t("Coût:")} {formatCurrency(data?.['Coût'])}</p>
             <p className={data?.['Bénéfice'] >= 0 ? "text-success" : "text-destructive"}>
-              Bénéfice: {formatCurrency(data?.['Bénéfice'])}
+              {t("Bénéfice:")} {formatCurrency(data?.['Bénéfice'])}
             </p>
-            <p className="text-muted-foreground">{data?.distance} km | Marge: {data?.margin}%</p>
+            <p className="text-muted-foreground">{data?.distance} {t("km | Marge:")} {data?.margin}%</p>
           </div>
         </div>
       );
@@ -72,7 +72,7 @@ export function TourComparisonChart({ tours }: TourComparisonChartProps) {
       <div className="flex items-center gap-3 mb-4">
         <TrendingUp className="w-5 h-5 text-primary" />
         <h3 className="text-lg font-semibold text-foreground">
-          Comparaison des tournées ({tours.length})
+          {t("Comparaison des tournées (")}{tours.length})
         </h3>
       </div>
       
@@ -99,8 +99,8 @@ export function TourComparisonChart({ tours }: TourComparisonChartProps) {
               formatter={(value) => <span className="text-foreground text-sm">{value}</span>}
             />
             <Bar dataKey="CA" fill={COLORS.revenue} radius={[4, 4, 0, 0]} />
-            <Bar dataKey="Coût" fill={COLORS.cost} radius={[4, 4, 0, 0]} />
-            <Bar dataKey="Bénéfice" radius={[4, 4, 0, 0]}>
+            <Bar dataKey={t("Coût")} fill={COLORS.cost} radius={[4, 4, 0, 0]} />
+            <Bar dataKey={t("Bénéfice")} radius={[4, 4, 0, 0]}>
               {chartData.map((entry, index) => (
                 <Cell 
                   key={`cell-${index}`} 

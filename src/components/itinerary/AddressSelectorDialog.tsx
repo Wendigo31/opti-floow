@@ -40,7 +40,7 @@ const categoryIcons: Record<string, any> = {
 const FRENCH_REGIONS: Record<string, { label: string; departments: string[] }> = {
   'idf': { label: t("Île-de-France"), departments: ['75', '77', '78', '91', '92', '93', '94', '95'] },
   'aura': { label: t("Auvergne-Rhône-Alpes"), departments: ['01', '03', '07', '15', '26', '38', '42', '43', '63', '69', '73', '74'] },
-  'paca': { label: 'Provence-Alpes-Côte d\'Azur', departments: ['04', '05', '06', '13', '83', '84'] },
+  'paca': { label: t("Provence-Alpes-Côte d'Azur"), departments: ['04', '05', '06', '13', '83', '84'] },
   'occitanie': { label: t("Occitanie"), departments: ['09', '11', '12', '30', '31', '32', '34', '46', '48', '65', '66', '81', '82'] },
   'nouvelle-aquitaine': { label: t("Nouvelle-Aquitaine"), departments: ['16', '17', '19', '23', '24', '33', '40', '47', '64', '79', '86', '87'] },
   'bretagne': { label: t("Bretagne"), departments: ['22', '29', '35', '56'] },
@@ -302,7 +302,7 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
                     onClick={() => setSelectedRegions([])}
                     className="h-6 px-2 text-xs"
                   >
-                    Réinitialiser
+                    {t("Réinitialiser")}
                   </Button>
                 )}
               </div>
@@ -407,8 +407,8 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
                 {filteredCompanies.length === 0 && (
                   <div className="text-center py-8 text-muted-foreground">
                     {isPostalCodeSearch 
-                      ? `Aucune entreprise trouvée dans le ${search}` 
-                      : 'Aucune entreprise trouvée'}
+                      ? t("Aucune entreprise trouvée dans le {0}", search) 
+                      : t("Aucune entreprise trouvée")}
                   </div>
                 )}
               </div>
@@ -470,7 +470,7 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
                         size="sm"
                         onClick={() => setSelectedClientId(null)}
                       >
-                        ← Retour aux clients
+                        {t("← Retour aux clients")}
                       </Button>
                       <span className="text-sm font-medium">
                         {clients.find(c => c.id === selectedClientId)?.name}

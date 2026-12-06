@@ -76,7 +76,7 @@ export function CalculatorLoadedTourCard({
                 <TrendingDown className="w-4 h-4" />
               )}
               <span>
-                {isImproved ? '+' : ''}{formatCurrency(profitDiff)} de bénéfice
+                {isImproved ? '+' : ''}{formatCurrency(profitDiff)} {t("de bénéfice")}
               </span>
             </div>
           );
@@ -95,7 +95,7 @@ export function CalculatorLoadedTourCard({
             ) : (
               <Save className="w-3 h-3" />
             )}
-            Mettre à jour la tournée
+            {t("Mettre à jour la tournée")}
           </Button>
           <Button
             variant="ghost"

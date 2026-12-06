@@ -43,7 +43,7 @@ export function CalculatorDriverSection({ formatCurrency, costs }: CalculatorDri
         </div>
         <div className="flex-1">
           <h2 className="text-lg font-semibold text-foreground">{t("Conducteurs")}</h2>
-          <p className="text-xs text-muted-foreground">{selectedDriverIds.length} sélectionné(s)</p>
+          <p className="text-xs text-muted-foreground">{selectedDriverIds.length} {t("sélectionné(s)")}</p>
         </div>
         {selectedDriverIds.length > 0 && (
           <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => setSelectedDriverIds([])}>
@@ -75,8 +75,8 @@ export function CalculatorDriverSection({ formatCurrency, costs }: CalculatorDri
                 sublabel: d.contractType?.toUpperCase() || 'CDI',
               }))}
             placeholder={t("+ Ajouter un conducteur...")}
-            emptyLabel="Aucun"
-            searchPlaceholder="Rechercher un conducteur..."
+            emptyLabel={t("Aucun")}
+            searchPlaceholder={t("Rechercher un conducteur...")}
             allowClear={false}
           />
 

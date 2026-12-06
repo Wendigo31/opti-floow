@@ -10,6 +10,7 @@
 import { Crown, Star, Zap, Users, Truck, type LucideIcon } from 'lucide-react';
 import { PLAN_INFO, PLAN_ORDER } from '@/lib/planCatalog';
 import type { PlanKey } from '@/lib/plans';
+import { t } from '@/lib/i18n';
 
 export interface PublicPlanLimit {
   icon: LucideIcon;
@@ -39,7 +40,7 @@ export interface PublicPlan {
   features: PublicPlanFeature[];
 }
 
-export const PUBLIC_PRICE_LABEL = 'Sur devis';
+export const PUBLIC_PRICE_LABEL = t("Sur devis");
 export const PUBLIC_PRICE_HELPER = 'Tarif communiqué sur demande';
 export const PUBLIC_CTA_LABEL = 'Nous contacter';
 
@@ -57,7 +58,7 @@ export const PUBLIC_PLANS: PublicPlan[] = PLAN_ORDER.map((key, i) => {
   return {
     id: key,
     name: p.label,
-    subtitle: i === 0 ? "L'essentiel pour démarrer" : i === 1 ? 'Pour les PME' : 'Tout inclus',
+    subtitle: i === 0 ? t("L'essentiel pour démarrer") : i === 1 ? t("Pour les PME") : 'Tout inclus',
     description: p.description,
     priceLabel: PUBLIC_PRICE_LABEL,
     priceHelper: PUBLIC_PRICE_HELPER,
@@ -66,8 +67,8 @@ export const PUBLIC_PLANS: PublicPlan[] = PLAN_ORDER.map((key, i) => {
     color: COLORS[key],
     bestValue: key === 'enterprise',
     limits: [
-      { icon: Truck, label: p.vehicles == null ? 'Véhicules illimités' : `${p.vehicles} véhicules inclus` },
-      { icon: Users, label: p.users == null ? 'Accès illimités' : `${p.users} accès inclus` },
+      { icon: Truck, label: p.vehicles == null ? t("Véhicules illimités") : t("{0} véhicules inclus", p.vehicles) },
+      { icon: Users, label: p.users == null ? t("Accès illimités") : t("{0} accès inclus", p.users) },
     ],
     features: allAdds.map((a) => ({
       label: a.label,

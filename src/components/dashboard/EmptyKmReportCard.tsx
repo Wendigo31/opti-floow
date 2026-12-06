@@ -33,7 +33,7 @@ export function EmptyKmReportCard({ entries, periodLabel, loading, howTo }: {
     <Card>
       <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0">
         <div className="space-y-1">
-          <CardTitle className="flex items-center gap-2 text-base"><Gauge className="h-4 w-4 text-primary" /> Km à vide — {periodLabel}</CardTitle>
+          <CardTitle className="flex items-center gap-2 text-base"><Gauge className="h-4 w-4 text-primary" /> {t("Km à vide —")} {periodLabel}</CardTitle>
           <CardDescription>{t("Kilomètres roulés sans marchandise, par conducteur et véhicule.")}</CardDescription>
         </div>
         <Button variant="outline" size="sm" className="gap-1.5" disabled={!lines.length} onClick={download}>
@@ -44,7 +44,7 @@ export function EmptyKmReportCard({ entries, periodLabel, loading, howTo }: {
         {loading ? (
           <p className="text-sm text-muted-foreground">{t("Calcul en cours…")}</p>
         ) : !lines.length ? (
-          <p className="text-sm text-muted-foreground">Rien de mesuré sur cette période. {howTo}</p>
+          <p className="text-sm text-muted-foreground">{t("Rien de mesuré sur cette période.")} {howTo}</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">

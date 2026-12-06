@@ -122,7 +122,7 @@ export function LoadTourDialog({ open, onOpenChange, onSelect }: LoadTourDialogP
 
                     {tour.stops.length > 0 && (
                       <div className="flex items-center gap-1 text-xs text-muted-foreground mb-2">
-                        <span className="text-primary">{tour.stops.length} arrêt{tour.stops.length > 1 ? 's' : ''}</span>
+                        <span className="text-primary">{tour.stops.length} {t("arrêt")}{tour.stops.length > 1 ? 's' : ''}</span>
                         <span>•</span>
                         <span>{tour.stops.map(s => s.address.split(',')[0]).join(' → ')}</span>
                       </div>
@@ -133,7 +133,7 @@ export function LoadTourDialog({ open, onOpenChange, onSelect }: LoadTourDialogP
                         {format(new Date(tour.created_at), 'dd MMM yyyy', { locale: fr })}
                       </span>
                       <div className="flex items-center gap-3">
-                        <span>Coût: {formatCurrency(tour.total_cost)}</span>
+                        <span>{t("Coût:")} {formatCurrency(tour.total_cost)}</span>
                         <span className={cn(
                           tour.profit >= 0 ? 'text-success' : 'text-destructive'
                         )}>

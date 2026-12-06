@@ -21,7 +21,7 @@ import { t } from '@/lib/i18n';
  * pleins et frais, check-lists et pannes, documents et preuves.
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const db = supabase as unknown as { from: (t: string) => any };
+const db = supabase as unknown as { from: (tt: string) => any };
 interface TimeRow extends ClockEntry { driver_id: string; work_date: string; odometer: number | null }
 interface ReportRow { driver_id: string; work_date: string; meals: number; overnight: boolean; notes: string | null }
 interface LogRow { id: string; driver_id: string; work_date: string; vehicle_id: string | null; kind: string; amount: number | null; liters: number | null; odometer: number | null; data: Record<string, unknown>; doc_path: string | null; status: string; created_at: string }
@@ -57,7 +57,7 @@ export default function DriverActivity() {
     const [y, m] = month.split('-').map(Number);
     const from = `${month}-01`;
     const to = `${month}-${String(new Date(y, m, 0).getDate()).padStart(2, '0')}`;
-    const q = (t: string, cols: string, dateCol = 'work_date') => db.from(t).select(cols).eq('license_id', licenseId).gte(dateCol, from).lte(dateCol, to);
+    const q = (tt: string, cols: string, dateCol = 'work_date') => db.from(tt).select(cols).eq('license_id', licenseId).gte(dateCol, from).lte(dateCol, to);
     const [a, b, c, d, e] = await Promise.all([
       q('driver_time_entries', 'driver_id, work_date, kind, at, odometer').order('at'),
       q('driver_day_reports', 'driver_id, work_date, meals, overnight, notes'),
@@ -81,8 +81,8 @@ export default function DriverActivity() {
     const keys = new Set([...keep(times), ...keep(reports)].map((r) => `${r.driver_id}|${r.work_date}`));
     return [...keys].map((k) => {
       const [driverId, date] = k.split('|');
-      const entries = times.filter((t) => t.driver_id === driverId && t.work_date === date);
-      const odos = entries.map((t) => t.odometer).filter((x): x is number => x != null);
+      const entries = times.filter((tt) => tt.driver_id === driverId && tt.work_date === date);
+      const odos = entries.map((tt) => tt.odometer).filter((x): x is number => x != null);
       return {
         driverId, date,
         h: computeDayHours(entries),
@@ -138,10 +138,10 @@ export default function DriverActivity() {
 
       <div className="grid gap-3 sm:grid-cols-4">
         {[
-          ['Heures de travail', fmtMinutes(totals.work), Clock],
-          ['Heures de nuit', fmtMinutes(totals.night), Clock],
-          ['Repas · découchers', `${totals.meals} · ${totals.overnight}`, Receipt],
-          ['Pannes et défauts à traiter', String(openIssues), AlertTriangle],
+          [t("Heures de travail"), fmtMinutes(totals.work), Clock],
+          [t("Heures de nuit"), fmtMinutes(totals.night), Clock],
+          [t("Repas · découchers"), `${totals.meals} · ${totals.overnight}`, Receipt],
+          [t("Pannes et défauts à traiter"), String(openIssues), AlertTriangle],
         ].map(([label, value, Icon]) => {
           const I = Icon as typeof Clock;
           return <Card key={label as string}><CardContent className="flex items-center gap-3 p-4"><I className="h-5 w-5 text-primary" /><div><p className="text-xs text-muted-foreground">{label as string}</p><p className="text-xl font-semibold">{value as string}</p></div></CardContent></Card>;
@@ -153,7 +153,7 @@ export default function DriverActivity() {
           <TabsList className="flex h-auto flex-wrap">
             <TabsTrigger value="hours" className="gap-1.5"><Clock className="h-4 w-4" /> {t("Heures")}</TabsTrigger>
             <TabsTrigger value="money" className="gap-1.5"><Fuel className="h-4 w-4" /> {t("Pleins et frais")}</TabsTrigger>
-            <TabsTrigger value="checks" className="gap-1.5"><ClipboardCheck className="h-4 w-4" /> Contrôles et pannes{openIssues ? ` (${openIssues})` : ''}</TabsTrigger>
+            <TabsTrigger value="checks" className="gap-1.5"><ClipboardCheck className="h-4 w-4" /> {t("Contrôles et pannes")}{openIssues ? ` (${openIssues})` : ''}</TabsTrigger>
             <TabsTrigger value="docs" className="gap-1.5"><FileText className="h-4 w-4" /> {t("Documents")}</TabsTrigger>
           </TabsList>
 
@@ -210,9 +210,9 @@ export default function DriverActivity() {
                   return (
                     <li key={l.id} className="flex flex-wrap items-center gap-3 p-3 text-sm">
                       <div className="min-w-0 flex-1">
-                        <p className="font-medium">{fr(l.work_date)} · {name(l.driver_id)} · {LOG[l.kind]}{l.kind === 'breakdown' && l.data.immobilized ? ' · véhicule immobilisé' : ''}</p>
+                        <p className="font-medium">{fr(l.work_date)} · {name(l.driver_id)} · {LOG[l.kind]}{l.kind === 'breakdown' && l.data.immobilized ? t(" · véhicule immobilisé") : ''}</p>
                         <p className={`text-xs ${issue ? 'text-destructive' : 'text-muted-foreground'}`}>
-                          {l.kind === 'breakdown' ? String(l.data.description ?? '') : defects.length ? `Défauts : ${defects.join(', ')}` : 'Tout est conforme'}
+                          {l.kind === 'breakdown' ? String(l.data.description ?? '') : defects.length ? t("Défauts : {0}", defects.join(', ')) : t("Tout est conforme")}
                           {l.kind === 'checklist' && l.data.comment ? ` — ${String(l.data.comment)}` : ''}
                         </p>
                       </div>

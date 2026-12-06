@@ -265,7 +265,7 @@ export function AIAnalysisInputPanel({
           </div>
           {inputMode !== 'manual' && (
             <Badge variant="secondary" className="text-xs">
-              {inputMode === 'itinerary' ? 'Depuis itinéraire' : 'Depuis tournée'}
+              {inputMode === 'itinerary' ? t("Depuis itinéraire") : t("Depuis tournée")}
             </Badge>
           )}
         </div>
@@ -345,7 +345,7 @@ export function AIAnalysisInputPanel({
                       value={stop.address}
                       onChange={(value) => updateStop(stop.id, value, null)}
                       onSelect={(address, position) => updateStop(stop.id, address, { lat: position.lat, lon: position.lon })}
-                      label={`Arrêt ${index + 1}`}
+                      label={t("Arrêt {0}", index + 1)}
                       placeholder={t("Adresse de l'arrêt...")}
                       icon="start"
                     />
@@ -419,7 +419,7 @@ export function AIAnalysisInputPanel({
           <Users className="w-5 h-5 text-primary" />
           <h2 className="font-semibold text-foreground">{t("Conducteurs pour relais")}</h2>
           <Badge variant="outline" className="ml-auto text-xs">
-            {selectedDriverIds.length} sélectionné(s)
+            {selectedDriverIds.length} {t("sélectionné(s)")}
           </Badge>
         </div>
         <p className="text-xs text-muted-foreground mb-3">

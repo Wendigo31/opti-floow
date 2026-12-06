@@ -47,7 +47,7 @@ export function SupportSessionStart({ app }: { app: LoaderApp }) {
     // Le jeton ne doit pas rester dans l'historique ni dans la barre d'adresse.
     window.history.replaceState(null, '', '/');
     if (!/^[0-9a-f]{64}$/.test(token)) {
-      setError('Lien de session invalide. Relancez « Ouvrir sa session » depuis OptiCentral.');
+      setError(t("Lien de session invalide. Relancez « Ouvrir sa session » depuis OptiCentral."));
       return;
     }
     (async () => {
@@ -91,7 +91,7 @@ export function SupportSessionStart({ app }: { app: LoaderApp }) {
         window.location.replace('/');
       } catch (e) {
         setError(
-          `${(e as Error).message || 'Ouverture impossible.'} Relancez « Ouvrir sa session » depuis OptiCentral (le lien n'est valable que 3 minutes et une seule fois).`,
+          t("{0} Relancez « Ouvrir sa session » depuis OptiCentral (le lien n'est valable que 3 minutes et une seule fois).", (e as Error).message || 'Ouverture impossible.'),
         );
       }
     })();

@@ -116,7 +116,7 @@ export function AIAnalysisResultsPanel({
                         {result.recommendation.strategy}
                       </Badge>
                     )}
-                    Économie: {formatCurrency(result.recommendation.savings)} ({result.recommendation.savingsPercent?.toFixed(0) || 0}%)
+                    {t("Économie:")} {formatCurrency(result.recommendation.savings)} ({result.recommendation.savingsPercent?.toFixed(0) || 0}%)
                   </p>
                 </div>
               </div>
@@ -190,7 +190,7 @@ export function AIAnalysisResultsPanel({
                 <p className="text-sm text-muted-foreground">{result.recommendation.summary}</p>
                 {result.recommendation.comparedTo && (
                   <p className="text-xs text-muted-foreground bg-secondary/50 p-2 rounded">
-                    Comparé à: {result.recommendation.comparedTo}
+                    {t("Comparé à:")} {result.recommendation.comparedTo}
                   </p>
                 )}
                 <div className="grid grid-cols-2 gap-3">
@@ -522,7 +522,7 @@ export function AIAnalysisResultsPanel({
                             </Badge>
                           )}
                         </div>
-                        <p className="text-xs text-success">Économie: {formatCurrency(opt.savings)}</p>
+                        <p className="text-xs text-success">{t("Économie:")} {formatCurrency(opt.savings)}</p>
                       </div>
                     </div>
                   ))}

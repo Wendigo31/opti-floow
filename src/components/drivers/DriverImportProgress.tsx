@@ -1,6 +1,7 @@
 import { Progress } from '@/components/ui/progress';
 import { Loader2, Check, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { t } from '@/lib/i18n';
 
 export interface DriverImportProgressState {
   active: boolean;
@@ -44,7 +45,7 @@ export function DriverImportProgress({ progress, onDismiss }: DriverImportProgre
       </div>
       <Progress value={pct} className="h-2" />
       <p className="text-xs text-muted-foreground">
-        {progress.done} / {progress.total} conducteur(s) {progress.finished ? '✓' : '...'}
+        {progress.done} / {progress.total} {t("conducteur(s)")} {progress.finished ? '✓' : '...'}
       </p>
       {progress.error && (
         <p className="text-xs text-destructive">{progress.error}</p>

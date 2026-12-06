@@ -130,7 +130,7 @@ export function useSavedTours() {
             const newTour = mapDbToSavedTour(payload.new);
             setTours(prev => {
               // Avoid duplicates
-              if (prev.find(t => t.id === newTour.id)) return prev;
+              if (prev.find(tt => tt.id === newTour.id)) return prev;
               const updated = [newTour, ...prev];
               toursRef.current = updated;
               return updated;
@@ -138,14 +138,14 @@ export function useSavedTours() {
           } else if (payload.eventType === 'UPDATE') {
             const updatedTour = mapDbToSavedTour(payload.new);
             setTours(prev => {
-              const updated = prev.map(t => t.id === updatedTour.id ? updatedTour : t);
+              const updated = prev.map(tt => tt.id === updatedTour.id ? updatedTour : tt);
               toursRef.current = updated;
               return updated;
             });
           } else if (payload.eventType === 'DELETE') {
             const deletedId = payload.old.id;
             setTours(prev => {
-              const updated = prev.filter(t => t.id !== deletedId);
+              const updated = prev.filter(tt => tt.id !== deletedId);
               toursRef.current = updated;
               return updated;
             });
@@ -232,7 +232,7 @@ export function useSavedTours() {
 
       const newTour = mapDbToSavedTour(data);
       setTours(prev => [newTour, ...prev]);
-      toast.success('Tournée sauvegardée ! Retrouvez-la dans l\'onglet Tournées.');
+      toast.success(t("Tournée sauvegardée ! Retrouvez-la dans l'onglet Tournées."));
       return newTour;
     } catch (error) {
       console.error('Error saving tour:', error);
@@ -269,7 +269,7 @@ export function useSavedTours() {
 
       if (error) throw error;
 
-      setTours(prev => prev.map(t => t.id === id ? { ...t, ...updates } as SavedTour : t));
+      setTours(prev => prev.map(tt => tt.id === id ? { ...tt, ...updates } as SavedTour : tt));
       toast.success(t("Tournée mise à jour"));
       return true;
     } catch (error) {
@@ -289,7 +289,7 @@ export function useSavedTours() {
 
       if (error) throw error;
 
-      setTours(prev => prev.filter(t => t.id !== id));
+      setTours(prev => prev.filter(tt => tt.id !== id));
       toast.success(t("Tournée supprimée"));
       return true;
     } catch (error) {
@@ -300,7 +300,7 @@ export function useSavedTours() {
   }, []);
 
   const toggleFavorite = useCallback(async (id: string): Promise<boolean> => {
-    const tour = tours.find(t => t.id === id);
+    const tour = tours.find(tt => tt.id === id);
     if (!tour) return false;
 
     try {
@@ -312,8 +312,8 @@ export function useSavedTours() {
 
       if (error) throw error;
 
-      setTours(prev => prev.map(t => 
-        t.id === id ? { ...t, is_favorite: !t.is_favorite } : t
+      setTours(prev => prev.map(tt => 
+        tt.id === id ? { ...tt, is_favorite: !tt.is_favorite } : tt
       ));
       return true;
     } catch (error) {
@@ -323,11 +323,11 @@ export function useSavedTours() {
   }, [tours]);
 
   const getToursByClient = useCallback((clientId: string) => {
-    return tours.filter(t => t.client_id === clientId);
+    return tours.filter(tt => tt.client_id === clientId);
   }, [tours]);
 
   const getFavorites = useCallback(() => {
-    return tours.filter(t => t.is_favorite);
+    return tours.filter(tt => tt.is_favorite);
   }, [tours]);
 
   return {

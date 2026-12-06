@@ -178,7 +178,7 @@ export function TruckGpsDialog({ open, onOpenChange, stops, title, truck }: Prop
     if (!open) return;
     void start();
     if ('wakeLock' in navigator) {
-      (navigator as unknown as { wakeLock: { request: (t: string) => Promise<{ release: () => Promise<void> }> } }).wakeLock
+      (navigator as unknown as { wakeLock: { request: (tt: string) => Promise<{ release: () => Promise<void> }> } }).wakeLock
         .request('screen').then((w) => { wakeLock.current = w; }).catch(() => {});
     }
     return () => {
@@ -308,13 +308,13 @@ export function TruckGpsDialog({ open, onOpenChange, stops, title, truck }: Prop
                 <p className="text-base leading-snug line-clamp-2">{currentStep.instruction}</p>
               </>
             ) : phase === 'arrived' ? (
-              <p className="text-xl font-bold">Arrivé : {points[points.length - 1]?.label}</p>
+              <p className="text-xl font-bold">{t("Arrivé :")} {points[points.length - 1]?.label}</p>
             ) : phase === 'error' ? (
               <p className="text-base font-medium">{error}</p>
             ) : (
               <p className="text-base font-medium flex items-center gap-2">
                 <Loader2 className="w-4 h-4 animate-spin" />
-                {phase === 'locating' ? 'Localisation du camion…' : 'Calcul du trajet poids lourd…'}
+                {phase === 'locating' ? t("Localisation du camion…") : t("Calcul du trajet poids lourd…")}
               </p>
             )}
           </div>
@@ -327,7 +327,7 @@ export function TruckGpsDialog({ open, onOpenChange, stops, title, truck }: Prop
         <div className="relative flex-1 min-h-0">
           <div ref={mapEl} className="absolute inset-0 z-0" />
           <div className="absolute right-3 top-3 z-[400] flex flex-col gap-2">
-            <Button size="icon" variant="secondary" className="shadow-lg" onClick={() => setVoice((v) => !v)} aria-label={voice ? 'Couper la voix' : 'Activer la voix'}>
+            <Button size="icon" variant="secondary" className="shadow-lg" onClick={() => setVoice((v) => !v)} aria-label={voice ? t("Couper la voix") : t("Activer la voix")}>
               {voice ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}
             </Button>
             <Button size="icon" variant="secondary" className={cn('shadow-lg', follow && 'ring-2 ring-primary')} onClick={() => { setFollow(true); if (me) map.current?.setView(me, 17); }} aria-label={t("Recentrer sur le camion")}>
@@ -347,7 +347,7 @@ export function TruckGpsDialog({ open, onOpenChange, stops, title, truck }: Prop
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
             <span className="flex items-center gap-1.5 font-medium"><Truck className="w-4 h-4 text-primary" /> {Math.round(specs.weight / 1000)} t · h {specs.height.toLocaleString('fr-FR')} m</span>
             {route && <span><strong>{formatDistance(remaining)}</strong> {t("restants")}</span>}
-            {remainingS > 0 && <span><strong>{formatDuration(remainingS)}</strong>{eta ? ` · arrivée ${eta}` : ''}</span>}
+            {remainingS > 0 && <span><strong>{formatDuration(remainingS)}</strong>{eta ? t(" · arrivée {0}", eta) : ''}</span>}
             {points[target] && phase === 'guiding' && (
               <span className="flex items-center gap-1 text-muted-foreground"><MapPin className="w-4 h-4" /> Vers : {points[target].label}</span>
             )}

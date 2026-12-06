@@ -14,7 +14,7 @@ import { t } from '@/lib/i18n';
 
 function withTimeout<T>(work: () => Promise<T>, ms: number, label: string): Promise<T> {
   return new Promise<T>((resolve, reject) => {
-    const t = setTimeout(() => {
+    const tt = setTimeout(() => {
       reject(new Error(`${label} : délai dépassé (${Math.round(ms / 1000)}s)`));
     }, ms);
 
@@ -22,11 +22,11 @@ function withTimeout<T>(work: () => Promise<T>, ms: number, label: string): Prom
     Promise.resolve()
       .then(work)
       .then((v) => {
-        clearTimeout(t);
+        clearTimeout(tt);
         resolve(v);
       })
       .catch((e) => {
-        clearTimeout(t);
+        clearTimeout(tt);
         reject(e);
       });
   });
@@ -490,7 +490,7 @@ export function usePlanning() {
        
        if (error) throw error;
        
-       toast.success(`Tournée créée avec ${datesToCreate.length} entrées`);
+       toast.success(t("Tournée créée avec {0} entrées", datesToCreate.length));
        return true;
      } catch (error) {
        console.error('Error creating tour:', error);
@@ -655,47 +655,47 @@ export function usePlanning() {
             const weekMonday = addDays(monday, w * 7);
             const weekStartStr = format(weekMonday, 'yyyy-MM-dd');
 
-            const weekRows = tours.flatMap((t) => {
-              const recurring = Array.isArray(t.recurring_days) ? t.recurring_days : [];
+            const weekRows = tours.flatMap((tt) => {
+              const recurring = Array.isArray(tt.recurring_days) ? tt.recurring_days : [];
               const validDays = recurring.filter((d) => Number.isInteger(d) && d >= 0 && d <= 6);
 
               // Extract addresses from ODM if origin/destination are empty
-              let entryOrigin = t.origin_address || null;
-              let entryDestination = t.destination_address || null;
-              if ((!entryOrigin || !entryDestination) && t.mission_order) {
-                const odmAddr = parseOdmAddresses(t.mission_order);
+              let entryOrigin = tt.origin_address || null;
+              let entryDestination = tt.destination_address || null;
+              if ((!entryOrigin || !entryDestination) && tt.mission_order) {
+                const odmAddr = parseOdmAddresses(tt.mission_order);
                 if (!entryOrigin && odmAddr.origin) entryOrigin = odmAddr.origin;
                 if (!entryDestination && odmAddr.destination) entryDestination = odmAddr.destination;
               }
 
               return validDays.map((dayIdx) => {
                 const date = addDays(weekMonday, dayIdx);
-                const driverForDay = t.day_driver_ids?.[dayIdx] || t.driver_id || null;
-                const notesForDay = t.day_notes?.[dayIdx] ?? t.notes ?? null;
+                const driverForDay = tt.day_driver_ids?.[dayIdx] || tt.driver_id || null;
+                const notesForDay = tt.day_notes?.[dayIdx] ?? tt.notes ?? null;
                 return {
                   user_id: uid,
                   license_id: lid,
                   planning_date: format(date, 'yyyy-MM-dd'),
-                  start_time: t.start_time || null,
-                  end_time: t.end_time || null,
-                  client_id: t.client_id || null,
+                  start_time: tt.start_time || null,
+                  end_time: tt.end_time || null,
+                  client_id: tt.client_id || null,
                   driver_id: driverForDay,
-                  vehicle_id: t.vehicle_id || null,
-                  mission_order: t.mission_order || null,
+                  vehicle_id: tt.vehicle_id || null,
+                  mission_order: tt.mission_order || null,
                   origin_address: entryOrigin,
                   destination_address: entryDestination,
                   notes: notesForDay,
                   status: 'planned' as const,
-                  tour_name: t.tour_name,
+                  tour_name: tt.tour_name,
                   recurring_days: validDays,
                   is_all_year: false,
                   start_date: weekStartStr,
                   end_date: null,
-                  relay_driver_id: t.relay_driver_id || null,
-                  relay_location: t.relay_location || null,
-                  relay_time: t.relay_time || null,
+                  relay_driver_id: tt.relay_driver_id || null,
+                  relay_location: tt.relay_location || null,
+                  relay_time: tt.relay_time || null,
                   parent_tour_id: null,
-                  sector_manager: t.sector_manager || null,
+                  sector_manager: tt.sector_manager || null,
                 };
               });
             });
@@ -732,7 +732,7 @@ export function usePlanning() {
             await new Promise((r) => setTimeout(r, 50));
           }
 
-          toast.success(`${rows.length} missions importées avec succès`);
+          toast.success(t("{0} missions importées avec succès", rows.length));
 
           // Force refetch after import to ensure UI is up-to-date
           // Use force=true to bypass fetchInProgressRef guard
@@ -759,8 +759,8 @@ export function usePlanning() {
           const dbDetails = error?.details || error?.hint || error?.code || '';
           const dbMessage = error?.message || '';
           console.error('[import] DB details:', { message: dbMessage, details: dbDetails, code: error?.code });
-          const errMsg = dbMessage || "Erreur lors de l'import Excel";
-          toast.error(`Import échoué: ${errMsg}${dbDetails ? ` (${dbDetails})` : ''}`);
+          const errMsg = dbMessage || t("Erreur lors de l'import Excel");
+          toast.error(t("Import échoué: {0}{1}", errMsg, dbDetails ? ` (${dbDetails})` : ''));
           return false;
         } finally {
           suspendRealtimeRef.current = false;
@@ -797,7 +797,7 @@ export function usePlanning() {
           return e.planning_date < startStr || e.planning_date > endStr;
         }));
 
-        toast.success(`Traction "${tourName}" supprimée sur la semaine`);
+        toast.success(t("Traction \"{0}\" supprimée sur la semaine", tourName));
         return true;
       } catch (e) {
         console.error('Error deleting tour in week:', e);
@@ -862,7 +862,7 @@ export function usePlanning() {
        
        if (error) throw error;
        
-       toast.success(`${newEntries.length} entrées dupliquées sur ${numWeeks} semaine(s)`);
+       toast.success(t("{0} entrées dupliquées sur {1} semaine(s)", newEntries.length, numWeeks));
        return true;
      } catch (error) {
        console.error('Error duplicating entries:', error);
@@ -907,11 +907,11 @@ export function usePlanning() {
           e.tour_name === tourName ? { ...e, vehicle_id: vehicleId, updated_at: new Date().toISOString() } : e
         ));
 
-        toast.success(`Véhicule appliqué à toutes les missions "${tourName}"`);
+        toast.success(t("Véhicule appliqué à toutes les missions \"{0}\"", tourName));
         return true;
       } catch (error) {
         console.error('Error applying vehicle to tour:', error);
-        toast.error('Erreur lors de l\'application du véhicule');
+        toast.error(t("Erreur lors de l'application du véhicule"));
         return false;
       }
     },

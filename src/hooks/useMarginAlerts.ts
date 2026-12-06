@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
 import { toast } from 'sonner';
+import { t } from '@/lib/i18n';
 
 export interface MarginAlertSettings {
   enabled: boolean;
@@ -59,7 +60,7 @@ export function useMarginAlerts() {
       alert = {
         id: alertId,
         type: 'critical',
-        message: `Attention : Ce trajet génère une perte de ${Math.abs(profit).toFixed(2)} €`,
+        message: t("Attention : Ce trajet génère une perte de {0} €", Math.abs(profit).toFixed(2)),
         currentMargin,
         threshold: 0,
         tripName,
@@ -72,7 +73,7 @@ export function useMarginAlerts() {
       alert = {
         id: alertId,
         type: currentMargin < settings.minMarginPercent / 2 ? 'critical' : 'below_threshold',
-        message: `Marge faible : ${currentMargin.toFixed(1)}% (seuil: ${settings.minMarginPercent}%)`,
+        message: t("Marge faible : {0}% (seuil: {1}%)", currentMargin.toFixed(1), settings.minMarginPercent),
         currentMargin,
         threshold: settings.minMarginPercent,
         tripName,
@@ -85,7 +86,7 @@ export function useMarginAlerts() {
       alert = {
         id: alertId,
         type: 'negative',
-        message: `Marge négative : ${currentMargin.toFixed(1)}%`,
+        message: t("Marge négative : {0}%", currentMargin.toFixed(1)),
         currentMargin,
         threshold: 0,
         tripName,
@@ -104,12 +105,12 @@ export function useMarginAlerts() {
         // Show toast notification
         if (alert.type === 'critical' || alert.type === 'negative') {
           toast.error(alert.message, {
-            description: tripName ? `Trajet: ${tripName}` : 'Trajet en cours',
+            description: tripName ? `Trajet: ${tripName}` : t("Trajet en cours"),
             duration: 5000,
           });
         } else {
           toast.warning(alert.message, {
-            description: tripName ? `Trajet: ${tripName}` : 'Trajet en cours',
+            description: tripName ? `Trajet: ${tripName}` : t("Trajet en cours"),
             duration: 4000,
           });
         }

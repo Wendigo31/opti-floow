@@ -111,7 +111,7 @@ function CompanyCard({ company, appName }: { company: CompanySummary; appName: s
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="flex items-center gap-2 text-base"><Building2 className="h-4 w-4 text-primary" /> {t("Votre société")}</CardTitle>
-        <CardDescription>Récapitulatif de la fiche société dans {appName}.</CardDescription>
+        <CardDescription>{t("Récapitulatif de la fiche société dans")} {appName}.</CardDescription>
       </CardHeader>
       <CardContent className="divide-y">
         <Row label={t("Raison sociale")} value={company.name} />
@@ -137,7 +137,7 @@ function VatCard({ s, onSaved }: { s: OptiSettings; onSaved: (rate: number) => v
     try {
       const saved = await setVatRate(rate);
       onSaved(Number(saved));
-      toast.success(`Taux de TVA enregistré : ${String(saved).replace('.', ',')} %`);
+      toast.success(t("Taux de TVA enregistré : {0} %", String(saved).replace('.', ',')));
     } catch (e) {
       toast.error(e instanceof Error ? e.message : 'Enregistrement impossible');
     } finally {
@@ -158,13 +158,13 @@ function VatCard({ s, onSaved }: { s: OptiSettings; onSaved: (rate: number) => v
           </div>
           {s.can_edit_company && (
             <Button onClick={() => void save()} disabled={busy}>
-              {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Enregistrer
+              {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}{t("Enregistrer")}
             </Button>
           )}
         </div>
         <p className="text-xs text-muted-foreground">
-          {s.can_edit_company ? 'Modifiable par la Direction et la Comptabilité.' : 'Seules la Direction et la Comptabilité peuvent le modifier.'}
-          {s.vat_updated_by && ` Dernière modification : ${s.vat_updated_by}, le ${fr(s.vat_updated_at)}.`}
+          {s.can_edit_company ? t("Modifiable par la Direction et la Comptabilité.") : t("Seules la Direction et la Comptabilité peuvent le modifier.")}
+          {s.vat_updated_by && t(" Dernière modification : {0}, le {1}.", s.vat_updated_by, fr(s.vat_updated_at))}
         </p>
       </CardContent>
     </Card>
@@ -197,7 +197,7 @@ function NotifyCard({ s, onChange }: { s: OptiSettings; onChange: (v: boolean) =
     try {
       await setMemberPreferences({ notify_team_changes: v });
       onChange(v);
-      toast.success(v ? 'Vous serez prévenu des modifications de l’équipe.' : 'Notifications des modifications désactivées.');
+      toast.success(v ? t("Vous serez prévenu des modifications de l’équipe.") : t("Notifications des modifications désactivées."));
     } catch (e) {
       toast.error(e instanceof Error ? e.message : 'Enregistrement impossible');
     } finally {
@@ -316,8 +316,8 @@ function ExportCard({ app, isDirection }: { app: OptiSettingsPageProps['app']; i
         name = oppFileName(app, companyName);
         downloadText(await buildOpp(data), name);
       }
-      const total = Object.values(data.tables ?? {}).reduce((n, t) => n + (Array.isArray(t) ? t.length : 0), 0);
-      toast.success(`Export terminé : ${name} (${total} élément(s))`);
+      const total = Object.values(data.tables ?? {}).reduce((n, tt) => n + (Array.isArray(tt) ? tt.length : 0), 0);
+      toast.success(t("Export terminé : {0} ({1} élément(s))", name, total));
     } catch (e) {
       toast.error(e instanceof Error ? e.message : 'Export impossible');
     } finally {
@@ -336,11 +336,11 @@ function ExportCard({ app, isDirection }: { app: OptiSettingsPageProps['app']; i
         <div className="flex flex-wrap gap-2">
           <Button onClick={() => void run('xlsx')} disabled={!isDirection || busy !== null} className="gap-2">
             {busy === 'xlsx' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
-            Exporter en Excel
+            {t("Exporter en Excel")}
           </Button>
           <Button variant="outline" onClick={() => void run('opp')} disabled={!isDirection || busy !== null} className="gap-2">
             {busy === 'opp' ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileArchive className="h-4 w-4" />}
-            Exporter au format .opp
+            {t("Exporter au format .opp")}
           </Button>
         </div>
         {!isDirection && <p className="text-xs text-muted-foreground">{t("L'export des données est réservé à la Direction.")}</p>}
@@ -420,7 +420,7 @@ function VersionCard({ appName, changelog }: { appName: string; changelog: Relea
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogContent className="max-h-[85dvh] max-w-2xl overflow-y-auto">
             <DialogHeader>
-              <DialogTitle>Historique des versions de {appName}</DialogTitle>
+              <DialogTitle>{t("Historique des versions de")} {appName}</DialogTitle>
               <DialogDescription>{t("Toutes les évolutions du logiciel, de la plus récente à la première.")}</DialogDescription>
             </DialogHeader>
             <ol className="space-y-5">
@@ -456,7 +456,7 @@ function FeaturesCard({ features, plan }: { features: PlanFeature[]; plan?: stri
       <CardHeader className="pb-2">
         <CardTitle className="flex items-center gap-2 text-base"><Settings2 className="h-4 w-4 text-primary" /> {t("Fonctionnalités de votre forfait")}</CardTitle>
         <CardDescription>
-          {plan ? `Forfait ${plan} : ` : ''}{active} sur {features.length} actives. Pour en activer une autre, contactez le support.
+          {plan ? `Forfait ${plan} : ` : ''}{active} sur {features.length} {t("actives. Pour en activer une autre, contactez le support.")}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">

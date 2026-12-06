@@ -25,15 +25,15 @@ const FEATURE_LABELS: Record<string, { label: string; description: string; categ
   // Navigation
   page_dashboard: { label: t("Tableau de bord"), description: t("Accès à la page tableau de bord analytique"), category: 'Navigation' },
   page_calculator: { label: t("Calculateur"), description: t("Accès au calculateur de rentabilité"), category: 'Navigation' },
-  page_itinerary: { label: t("Itinéraire"), description: 'Accès à la planification d\'itinéraire', category: 'Navigation' },
+  page_itinerary: { label: t("Itinéraire"), description: t("Accès à la planification d'itinéraire"), category: 'Navigation' },
   page_tours: { label: t("Tournées"), description: t("Accès à la gestion des tournées"), category: 'Navigation' },
   page_clients: { label: t("Clients"), description: t("Accès à la gestion des clients"), category: 'Navigation' },
   page_vehicles: { label: t("Véhicules"), description: t("Accès à la gestion de la flotte"), category: 'Navigation' },
   page_drivers: { label: t("Conducteurs"), description: t("Accès à la gestion des conducteurs"), category: 'Navigation' },
   page_charges: { label: t("Charges"), description: t("Accès à la gestion des charges"), category: 'Navigation' },
   page_forecast: { label: t("Prévisionnel"), description: t("Accès aux prévisions financières"), category: 'Navigation' },
-  page_ai_analysis: { label: t("Analyse IA"), description: 'Accès à l\'analyse par intelligence artificielle', category: 'Navigation' },
-  page_settings: { label: t("Paramètres"), description: 'Accès aux paramètres de l\'application', category: 'Navigation' },
+  page_ai_analysis: { label: t("Analyse IA"), description: t("Accès à l'analyse par intelligence artificielle"), category: 'Navigation' },
+  page_settings: { label: t("Paramètres"), description: t("Accès aux paramètres de l'application"), category: 'Navigation' },
   
   // Fonctionnalités IA
   ai_optimization: { label: t("Optimisation IA"), description: t("Optimisation des trajets par IA"), category: 'Intelligence Artificielle' },
@@ -44,17 +44,17 @@ const FEATURE_LABELS: Record<string, { label: string; description: string; categ
   btn_export_excel: { label: t("Export Excel"), description: t("Exporter les données en Excel"), category: 'Export' },
   
   // Autres fonctionnalités
-  multi_drivers: { label: t("Multi-conducteurs"), description: t("Gérer plusieurs conducteurs"), category: 'Fonctionnalités' },
-  multi_users: { label: t("Multi-utilisateurs"), description: t("Plusieurs utilisateurs par société"), category: 'Fonctionnalités' },
-  saved_tours: { label: t("Tournées sauvegardées"), description: t("Sauvegarder et réutiliser des tournées"), category: 'Fonctionnalités' },
-  client_analysis: { label: t("Analyse clients"), description: t("Analyser la rentabilité par client"), category: 'Fonctionnalités' },
-  forecast: { label: t("Prévisionnel"), description: t("Prévisions financières détaillées"), category: 'Fonctionnalités' },
+  multi_drivers: { label: t("Multi-conducteurs"), description: t("Gérer plusieurs conducteurs"), category: t("Fonctionnalités") },
+  multi_users: { label: t("Multi-utilisateurs"), description: t("Plusieurs utilisateurs par société"), category: t("Fonctionnalités") },
+  saved_tours: { label: t("Tournées sauvegardées"), description: t("Sauvegarder et réutiliser des tournées"), category: t("Fonctionnalités") },
+  client_analysis: { label: t("Analyse clients"), description: t("Analyser la rentabilité par client"), category: t("Fonctionnalités") },
+  forecast: { label: t("Prévisionnel"), description: t("Prévisions financières détaillées"), category: t("Fonctionnalités") },
   
   // Gestion société
-  company_invite_members: { label: t("Inviter des membres"), description: t("Inviter de nouveaux membres"), category: 'Gestion d\'équipe' },
-  company_remove_members: { label: t("Supprimer des membres"), description: 'Retirer des membres de l\'équipe', category: 'Gestion d\'équipe' },
-  company_change_roles: { label: t("Modifier les rôles"), description: t("Changer les rôles des membres"), category: 'Gestion d\'équipe' },
-  company_view_activity: { label: 'Voir l\'activité', description: 'Consulter l\'historique d\'activité', category: 'Gestion d\'équipe' },
+  company_invite_members: { label: t("Inviter des membres"), description: t("Inviter de nouveaux membres"), category: t("Gestion d'équipe") },
+  company_remove_members: { label: t("Supprimer des membres"), description: t("Retirer des membres de l'équipe"), category: t("Gestion d'équipe") },
+  company_change_roles: { label: t("Modifier les rôles"), description: t("Changer les rôles des membres"), category: t("Gestion d'équipe") },
+  company_view_activity: { label: t("Voir l'activité"), description: t("Consulter l'historique d'activité"), category: t("Gestion d'équipe") },
 };
 
 export default function MyRestrictions() {
@@ -122,7 +122,7 @@ export default function MyRestrictions() {
     } catch (err: any) {
       console.error('Error sending request:', err);
       toast.error(t("Erreur"), {
-        description: err.message || 'Impossible d\'envoyer la demande'
+        description: err.message || t("Impossible d'envoyer la demande")
       });
     }
     
@@ -130,7 +130,7 @@ export default function MyRestrictions() {
   };
 
   const getTitle = () => 'Mes Restrictions';
-  const getSubtitle = () => 'Consultez les fonctionnalités restreintes pour votre compte';
+  const getSubtitle = () => t("Consultez les fonctionnalités restreintes pour votre compte");
 
   return (
     <div className="space-y-6">
@@ -167,7 +167,7 @@ export default function MyRestrictions() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-destructive">
                   <EyeOff className="w-5 h-5" />
-                  Fonctionnalités restreintes ({restrictedFeatures.length})
+                  {t("Fonctionnalités restreintes (")}{restrictedFeatures.length})
                 </CardTitle>
                 <CardDescription>
                   {t("Ces fonctionnalités ont été désactivées par votre administrateur")}
@@ -235,7 +235,7 @@ export default function MyRestrictions() {
                 {selectedFeatures.length > 0 && (
                   <div className="p-3 rounded-lg bg-primary/5 border border-primary/20">
                     <p className="text-sm font-medium text-primary mb-2">
-                      Fonctionnalités demandées ({selectedFeatures.length})
+                      {t("Fonctionnalités demandées (")}{selectedFeatures.length})
                     </p>
                     <div className="flex flex-wrap gap-1">
                       {selectedFeatures.map(key => (

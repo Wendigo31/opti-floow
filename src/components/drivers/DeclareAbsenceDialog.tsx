@@ -161,14 +161,14 @@ export function DeclareAbsenceDialog({ open, onOpenChange, allDrivers, initialDr
 
             await broadcast({
               event_type: 'driver_absence_unreplaced',
-              title: `⚠️ ${driverName} non remplacé(e) sur ${affected.length} traction(s)`,
+              title: t("⚠️ {0} non remplacé(e) sur {1} traction(s)", driverName, affected.length),
               message: `${typeLabel} ${periodLabel}\n${lines}${more}`,
               link_url: '/planning',
               entity_id: formData.driver_id,
             });
 
-            toast.warning(`${affected.length} traction(s) non remplacée(s) pendant l'absence`, {
-              description: 'Une notification a été envoyée à l\'équipe.',
+            toast.warning(t("{0} traction(s) non remplacée(s) pendant l'absence", affected.length), {
+              description: t("Une notification a été envoyée à l'équipe."),
               duration: 6000,
             });
           }
@@ -211,19 +211,19 @@ export function DeclareAbsenceDialog({ open, onOpenChange, allDrivers, initialDr
               />
             </div>
             <div className="flex flex-wrap gap-1.5">
-              {contractTypes.map(t => (
+              {contractTypes.map(tt => (
                 <button
-                  key={t.value}
+                  key={tt.value}
                   type="button"
-                  onClick={() => setContractFilter(t.value)}
+                  onClick={() => setContractFilter(tt.value)}
                   className={cn(
                     'px-2.5 py-1 rounded-full text-xs border transition-colors',
-                    contractFilter === t.value
+                    contractFilter === tt.value
                       ? 'bg-primary text-primary-foreground border-primary'
                       : 'bg-background hover:bg-accent border-border'
                   )}
                 >
-                  {t.label}
+                  {tt.label}
                 </button>
               ))}
             </div>
@@ -349,7 +349,7 @@ export function DeclareAbsenceDialog({ open, onOpenChange, allDrivers, initialDr
           <Button variant="outline" onClick={() => onOpenChange(false)}>{t("Annuler")}</Button>
           <Button onClick={handleSave} disabled={saving || !formData.driver_id || !formData.start_date} className="gap-2">
             {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-            Enregistrer
+            {t("Enregistrer")}
           </Button>
         </DialogFooter>
       </DialogContent>

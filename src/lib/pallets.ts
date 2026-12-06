@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 /**
  * Palettes échangées — modèle et calculs communs aux 3 logiciels
  * (fichier partagé : bridge/shared/pallets).
@@ -42,4 +43,4 @@ export function palletBalances(moves: PalletMovement[]): PalletBalance[] {
 }
 
 export const balanceText = (n: number) =>
-  n === 0 ? 'À jour' : n > 0 ? `Le client nous doit ${n} palette${n > 1 ? 's' : ''}` : `Nous devons ${-n} palette${n < -1 ? 's' : ''} au client`;
+  n === 0 ? t("À jour") : n > 0 ? t("Le client nous doit {0} palette{1}", n, n > 1 ? 's' : '') : t("Nous devons {0} palette{1} au client", -n, n < -1 ? 's' : '');

@@ -56,7 +56,7 @@ export function PlanningDayCellEditor({ date, lineName, entry, defaultDriverId, 
           type="button"
           className={className}
           onClick={(e) => e.stopPropagation()}
-          aria-label={`${lineName} — ${format(date, 'EEEE d MMMM', { locale: fr })} : modifier`}
+          aria-label={t("{0} — {1} : modifier", lineName, format(date, 'EEEE d MMMM', { locale: fr }))}
         >
           {children}
         </button>
@@ -88,7 +88,7 @@ export function PlanningDayCellEditor({ date, lineName, entry, defaultDriverId, 
             <span />
           )}
           <Button type="button" size="sm" disabled={busy} onClick={() => run(() => onSave(driverId || null, note.trim() || null))}>
-            {entry ? 'Enregistrer' : 'Ajouter ce jour'}
+            {entry ? t("Enregistrer") : t("Ajouter ce jour")}
           </Button>
         </div>
       </PopoverContent>

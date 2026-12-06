@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { t } from '@/lib/i18n';
 
 // French toll rates per km for trucks (Class 4 - 40T semi-trailer, 5+ axles)
 // Based on 2024 rates from major French toll operators
@@ -182,7 +183,7 @@ export function useTomTom() {
     } = {}
   ): Promise<RouteResult | null> => {
     if (waypoints.length < 2) {
-      setError('Au moins 2 points sont nécessaires');
+      setError(t("Au moins 2 points sont nécessaires"));
       return null;
     }
 
@@ -266,7 +267,7 @@ export function useTomTom() {
     waypoints: GeocodingResult[];
   } | null> => {
     if (addresses.length < 2) {
-      setError('Au moins 2 adresses sont nécessaires');
+      setError(t("Au moins 2 adresses sont nécessaires"));
       return null;
     }
 

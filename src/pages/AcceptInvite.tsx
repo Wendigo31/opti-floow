@@ -47,7 +47,7 @@ export default function AcceptInvite() {
         return;
       }
       setStep('error');
-      setErrorMessage("Ce lien d'invitation est invalide ou a expiré. Demandez à votre entreprise de vous envoyer une nouvelle invitation.");
+      setErrorMessage(t("Ce lien d'invitation est invalide ou a expiré. Demandez à votre entreprise de vous envoyer une nouvelle invitation."));
     };
 
     void check();
@@ -70,15 +70,15 @@ export default function AcceptInvite() {
     setErrorMessage(null);
 
     if (password.length < 8) {
-      setErrorMessage('Le mot de passe doit contenir au moins 8 caractères.');
+      setErrorMessage(t("Le mot de passe doit contenir au moins 8 caractères."));
       return;
     }
     if (password !== confirmPassword) {
-      setErrorMessage('Les mots de passe ne correspondent pas.');
+      setErrorMessage(t("Les mots de passe ne correspondent pas."));
       return;
     }
     if (!licenseCode) {
-      setErrorMessage("Lien d'invitation incomplet (code de licence manquant). Demandez à votre entreprise de vous envoyer une nouvelle invitation.");
+      setErrorMessage(t("Lien d'invitation incomplet (code de licence manquant). Demandez à votre entreprise de vous envoyer une nouvelle invitation."));
       return;
     }
 
@@ -86,7 +86,7 @@ export default function AcceptInvite() {
     try {
       const { data: { user }, error: updateError } = await supabase.auth.updateUser({ password });
       if (updateError || !user?.email) {
-        setErrorMessage("Impossible de définir le mot de passe. Réessayez ou demandez une nouvelle invitation.");
+        setErrorMessage(t("Impossible de définir le mot de passe. Réessayez ou demandez une nouvelle invitation."));
         setSubmitting(false);
         return;
       }
@@ -94,7 +94,7 @@ export default function AcceptInvite() {
       setStep('activating');
       const result = await validateLicense(licenseCode, user.email);
       if (!result.success) {
-        setErrorMessage(result.error || "Votre mot de passe a été défini, mais l'activation de votre accès a échoué. Contactez votre entreprise.");
+        setErrorMessage(result.error || t("Votre mot de passe a été défini, mais l'activation de votre accès a échoué. Contactez votre entreprise."));
         setStep('form');
         setSubmitting(false);
         return;
@@ -108,7 +108,7 @@ export default function AcceptInvite() {
         window.location.href = '/';
       }, 1200);
     } catch {
-      setErrorMessage('Erreur inattendue. Réessayez.');
+      setErrorMessage(t("Erreur inattendue. Réessayez."));
       setStep('form');
       setSubmitting(false);
     }
@@ -174,7 +174,7 @@ export default function AcceptInvite() {
               )}
 
               <Button type="submit" className="w-full" disabled={submitting}>
-                {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Activer mon accès'}
+                {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : t("Activer mon accès")}
               </Button>
             </form>
           )}

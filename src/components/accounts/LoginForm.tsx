@@ -26,11 +26,11 @@ const BRAND: Record<
   { tagline: string; points: string[]; from: string; to: string; glowA: string; glowB: string }
 > = {
   fret: {
-    tagline: 'Le logiciel des transporteurs affrétés',
+    tagline: t("Le logiciel des transporteurs affrétés"),
     points: [
-      'La marge de chaque transport, avant de l’accepter',
-      'Vos donneurs d’ordre suivent en direct',
-      'La facture part le jour de la livraison',
+      t("La marge de chaque transport, avant de l’accepter"),
+      t("Vos donneurs d’ordre suivent en direct"),
+      t("La facture part le jour de la livraison"),
     ],
     from: '#22C55E',
     to: '#157A46',
@@ -38,11 +38,11 @@ const BRAND: Record<
     glowB: 'rgba(212,164,67,0.28)',
   },
   flow: {
-    tagline: 'Traction, distribution et messagerie',
+    tagline: t("Traction, distribution et messagerie"),
     points: [
-      'Le coût de revient réel de chaque ligne',
-      'Tournées, conducteurs et véhicules au même endroit',
-      'Les clients qui font baisser la marge, repérés',
+      t("Le coût de revient réel de chaque ligne"),
+      t("Tournées, conducteurs et véhicules au même endroit"),
+      t("Les clients qui font baisser la marge, repérés"),
     ],
     from: '#18A8A8',
     to: '#0E7C7C',
@@ -50,11 +50,11 @@ const BRAND: Record<
     glowB: 'rgba(216,120,24,0.30)',
   },
   xpress: {
-    tagline: 'Le logiciel des sociétés de livraison de colis',
+    tagline: t("Le logiciel des sociétés de livraison de colis"),
     points: [
-      'Les tournées suivies en direct',
+      t("Les tournées suivies en direct"),
       'L’application livreur incluse',
-      'Facturation et paie intégrées',
+      t("Facturation et paie intégrées"),
     ],
     from: '#F07800',
     to: '#D83A30',
@@ -96,7 +96,7 @@ export function LoginForm({
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!login.trim() || !password) {
-      setError('Saisissez votre email (ou identifiant) et votre mot de passe.');
+      setError(t("Saisissez votre email (ou identifiant) et votre mot de passe."));
       return;
     }
     setBusy(true);
@@ -153,7 +153,7 @@ export function LoginForm({
             {b.tagline}
           </p>
           <h2 className="text-4xl font-bold leading-tight tracking-tight xl:text-5xl">
-            Organisation et rentabilité,{' '}
+            {t("Organisation et rentabilité,")}{' '}
             <span className="bg-clip-text text-transparent" style={{ backgroundImage: gradient }}>
               {t("au même endroit.")}
             </span>
@@ -169,7 +169,7 @@ export function LoginForm({
         </div>
 
         <p className="relative pl-[104px] text-xs text-white/50">
-          Un logiciel OptiGroup ·{' '}
+          {t("Un logiciel OptiGroup ·")}{' '}
           <a href="https://opti-group.fr" target="_blank" rel="noreferrer" className="underline hover:text-white">
             {t("opti-group.fr")}
           </a>
@@ -233,7 +233,7 @@ export function LoginForm({
                   }}
                   className="text-xs font-medium text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
                 >
-                  Mot de passe oublié ?
+                  {t("Mot de passe oublié ?")}
                 </button>
               </div>
               <div className="relative">
@@ -252,7 +252,7 @@ export function LoginForm({
                   type="button"
                   onClick={() => setShow((s) => !s)}
                   className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground"
-                  aria-label={show ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                  aria-label={show ? t("Masquer le mot de passe") : t("Afficher le mot de passe")}
                 >
                   {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -330,7 +330,7 @@ export function LoginForm({
                   <div className="flex gap-2">
                     <Button type="submit" size="sm" disabled={forgotBusy || !forgotLogin.trim()}>
                       {forgotBusy ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <Mail className="mr-1.5 h-3.5 w-3.5" />}
-                      Recevoir un mot de passe provisoire par email
+                      {t("Recevoir un mot de passe provisoire par email")}
                     </Button>
                     <Button type="button" size="sm" variant="ghost" onClick={() => setForgot(false)}>
                       {t("Annuler")}

@@ -72,12 +72,12 @@ export function PurchaseOrderImportDialog({ open, onOpenChange, licenseId, onRea
       const { data, error } = await supabase.functions.invoke('read-purchase-order', { body: { license_id: licenseId, file_name: f.name, data_url } });
       const res = data as { ok?: boolean; error?: string; order?: PurchaseOrder; warnings?: string[] } | null;
       if (error || !res?.ok || !res.order) {
-        const msg = res?.error || (error ? 'La lecture automatique n\'est pas encore disponible.' : 'Lecture impossible');
+        const msg = res?.error || (error ? t("La lecture automatique n'est pas encore disponible.") : 'Lecture impossible');
         toast.error(msg);
         return;
       }
       (res.warnings ?? []).forEach((w) => toast.warning(w));
-      toast.success('Bon de commande lu : vérifiez les champs avant d\'enregistrer');
+      toast.success(t("Bon de commande lu : vérifiez les champs avant d'enregistrer"));
       onOpenChange(false);
       onRead(res.order);
     } catch (e) {
@@ -93,7 +93,7 @@ export function PurchaseOrderImportDialog({ open, onOpenChange, licenseId, onRea
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary" /> {t("Depuis un bon de commande")}</DialogTitle>
-          <DialogDescription>Déposez le bon de commande reçu du client (PDF ou photo). Il est lu automatiquement et {target} s'ouvre prérempli : vous vérifiez, puis vous enregistrez.</DialogDescription>
+          <DialogDescription>{t("Déposez le bon de commande reçu du client (PDF ou photo). Il est lu automatiquement et")} {target} {t("s'ouvre prérempli : vous vérifiez, puis vous enregistrez.")}</DialogDescription>
         </DialogHeader>
         <button
           type="button"
@@ -104,7 +104,7 @@ export function PurchaseOrderImportDialog({ open, onOpenChange, licenseId, onRea
           className="flex w-full flex-col items-center gap-2 rounded-lg border-2 border-dashed p-8 text-sm text-muted-foreground hover:bg-muted/40 disabled:opacity-60"
         >
           {busy ? <Loader2 className="h-6 w-6 animate-spin" /> : <FileUp className="h-6 w-6" />}
-          {busy ? 'Lecture en cours (quelques secondes)…' : 'Cliquez ou déposez le fichier ici'}
+          {busy ? t("Lecture en cours (quelques secondes)…") : t("Cliquez ou déposez le fichier ici")}
         </button>
         <input ref={input} type="file" accept="application/pdf,image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => void pick(e.target.files?.[0])} />
         <p className="text-[11px] text-muted-foreground">{t("Rien n'est enregistré sans votre validation. Un champ illisible reste vide.")}</p>

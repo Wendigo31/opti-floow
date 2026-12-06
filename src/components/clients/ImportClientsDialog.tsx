@@ -97,7 +97,7 @@ import { t } from '@/lib/i18n';
      setImporting(true);
      try {
        await onImport(parsedClients);
-       toast.success(`${parsedClients.length} client(s) importé(s) avec succès`);
+       toast.success(t("{0} client(s) importé(s) avec succès", parsedClients.length));
        onOpenChange(false);
        // Reset state
        setFile(null);
@@ -105,7 +105,7 @@ import { t } from '@/lib/i18n';
        setParseError(null);
      } catch (error) {
        console.error('Import error:', error);
-       toast.error('Erreur lors de l\'import');
+       toast.error(t("Erreur lors de l'import"));
      } finally {
        setImporting(false);
      }
@@ -170,7 +170,7 @@ import { t } from '@/lib/i18n';
              <div className="space-y-2">
                <div className="flex items-center gap-2 text-sm text-success">
                  <CheckCircle2 className="w-4 h-4" />
-                 {parsedClients.length} client(s) détecté(s)
+                 {parsedClients.length} {t("client(s) détecté(s)")}
                </div>
                <ScrollArea className="h-[200px] border rounded-lg">
                  <table className="w-full text-sm">
@@ -208,7 +208,7 @@ import { t } from '@/lib/i18n';
                className="btn-primary"
              >
                <Upload className="w-4 h-4 mr-2" />
-               {importing ? 'Import en cours...' : `Importer ${parsedClients.length} client(s)`}
+               {importing ? t("Import en cours...") : t("Importer {0} client(s)", parsedClients.length)}
              </Button>
            </div>
          </div>

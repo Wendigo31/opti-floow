@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 // Team/Company Users Types
 // 4 rôles métier : direction, exploitation, comptabilite, rh.
 // (L'ancien rôle générique 'membre' a été retiré — migré vers 'exploitation'
@@ -26,15 +27,15 @@ export interface TeamMember extends CompanyUser {
 export const ROLE_LABELS: Record<TeamRole, string> = {
   direction: 'Direction',
   exploitation: 'Exploitation',
-  comptabilite: 'Comptabilité',
+  comptabilite: t("Comptabilité"),
   rh: 'RH',
 };
 
 export const ROLE_DESCRIPTIONS: Record<TeamRole, string> = {
-  direction: 'Accès complet : gestion de l\'équipe, des charges et de la licence',
-  exploitation: 'Le quotidien opérationnel (tournées, itinéraires, calculs) — pas d\'accès à la Comptabilité ni à la RH',
-  comptabilite: 'Charges fixes, prévisionnel et rentabilité — pas d\'accès aux espaces opérationnels ni à la RH',
-  rh: 'Équipe, accès et conducteurs — peut créer de nouveaux accès pour l\'entreprise',
+  direction: t("Accès complet : gestion de l'équipe, des charges et de la licence"),
+  exploitation: t("Le quotidien opérationnel (tournées, itinéraires, calculs) — pas d'accès à la Comptabilité ni à la RH"),
+  comptabilite: t("Charges fixes, prévisionnel et rentabilité — pas d'accès aux espaces opérationnels ni à la RH"),
+  rh: t("Équipe, accès et conducteurs — peut créer de nouveaux accès pour l'entreprise"),
 };
 
 // Maximum users per plan - SYNCHRONIZED WITH PricingSection.tsx and shared.ts

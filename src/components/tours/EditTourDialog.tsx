@@ -118,7 +118,7 @@ export function EditTourDialog({
   const calculatedCosts = useMemo(() => {
     const selectedVehicles = vehicles.filter(v => selectedVehicleIds.includes(v.id));
     const selectedDriversList = drivers.filter(d => selectedDriverIds.includes(d.id));
-    const selectedTrailer = trailers.find(t => t.id === trailerId) || null;
+    const selectedTrailer = trailers.find(tt => tt.id === trailerId) || null;
 
     return calculateTourCosts({
       distance: tour.distance_km,
@@ -145,7 +145,7 @@ export function EditTourDialog({
   };
 
   const handleRemoveTag = (tag: string) => {
-    setTags(tags.filter(t => t !== tag));
+    setTags(tags.filter(tt => tt !== tag));
   };
 
   const toggleDriver = (driverId: string) => {
@@ -170,7 +170,7 @@ export function EditTourDialog({
 
     const driversData = drivers.filter(d => selectedDriverIds.includes(d.id));
     const vehiclesData = vehicles.filter(v => selectedVehicleIds.includes(v.id));
-    const trailerData = trailers.find(t => t.id === trailerId) || null;
+    const trailerData = trailers.find(tt => tt.id === trailerId) || null;
 
     // Keep backward compat: vehicle_id = first vehicle
     const primaryVehicleId = selectedVehicleIds[0] || null;
@@ -289,8 +289,8 @@ export function EditTourDialog({
                     sublabel: clientSublabel(client),
                   }))}
                   placeholder={t("Sélectionnez un client")}
-                  emptyLabel="Aucun client"
-                  searchPlaceholder="Rechercher un client..."
+                  emptyLabel={t("Aucun client")}
+                  searchPlaceholder={t("Rechercher un client...")}
                 />
               </div>
 
@@ -355,13 +355,13 @@ export function EditTourDialog({
                 <SearchableSelect
                   value={trailerId || ''}
                   onValueChange={(val) => setTrailerId(val || '')}
-                  options={trailers.filter(t => t.id).map((trailer) => ({
+                  options={trailers.filter(tt => tt.id).map((trailer) => ({
                     value: trailer.id,
                     label: `${trailer.name} (${trailer.licensePlate})`,
                   }))}
                   placeholder={t("Sélectionnez une remorque")}
-                  emptyLabel="Aucune remorque"
-                  searchPlaceholder="Rechercher une remorque..."
+                  emptyLabel={t("Aucune remorque")}
+                  searchPlaceholder={t("Rechercher une remorque...")}
                 />
               </div>
 
@@ -376,7 +376,7 @@ export function EditTourDialog({
                 ) : (
                   <div className="border rounded-lg p-2 space-y-1 max-h-40 overflow-y-auto">
                     {drivers.map((driver) => {
-                      const typeLabel = driver.contractType === 'interim' ? 'Intérim'
+                      const typeLabel = driver.contractType === 'interim' ? t("Intérim")
                         : driver.contractType === 'cdd' ? 'CDD'
                         : driver.contractType === 'autre' ? 'Autre'
                         : driver.contractType === 'joker' ? 'Joker'
@@ -493,7 +493,7 @@ export function EditTourDialog({
                   )}
                 </div>
                 <div className="text-xs text-muted-foreground">
-                  Distance : {tour.distance_km.toFixed(0)} km · {selectedVehicleIds.length} véhicule(s) · {selectedDriverIds.length} conducteur(s)
+                  Distance : {tour.distance_km.toFixed(0)} km · {selectedVehicleIds.length} {t("véhicule(s) ·")} {selectedDriverIds.length} {t("conducteur(s)")}
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 text-sm">
@@ -616,7 +616,7 @@ export function EditTourDialog({
             {t("Annuler")}
           </Button>
           <Button onClick={handleSave} disabled={!name.trim() || saving}>
-            {saving ? 'Enregistrement...' : 'Enregistrer les modifications'}
+            {saving ? 'Enregistrement...' : t("Enregistrer les modifications")}
           </Button>
         </DialogFooter>
       </DialogContent>

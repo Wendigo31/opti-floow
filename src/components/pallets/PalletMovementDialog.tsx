@@ -108,7 +108,7 @@ export function PalletMovementDialog({
           <Button variant="outline" onClick={() => onOpenChange(false)} disabled={busy}>{t("Annuler")}</Button>
           <Button onClick={() => void submit()} disabled={!valid || busy} className="gap-2">
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-            Enregistrer
+            {t("Enregistrer")}
           </Button>
         </DialogFooter>
       </DialogContent>

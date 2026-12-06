@@ -70,7 +70,7 @@ export function useSavePayslip(licenseId: string | null | undefined, currentUser
     },
     onSuccess: (row) => {
       qc.invalidateQueries({ queryKey: ['payslips'] });
-      toast.success(row.status === 'validated' ? 'Fiche de paie validée' : 'Brouillon enregistré');
+      toast.success(row.status === 'validated' ? t("Fiche de paie validée") : t("Brouillon enregistré"));
     },
     onError: (e: Error) => toast.error(e.message),
   });

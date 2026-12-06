@@ -78,7 +78,7 @@ export function SearchHistoryDialog({
           {entry.stops.length > 0 && (
             <div className="flex items-center gap-2 text-muted-foreground">
               <span className="w-3.5 flex-shrink-0 text-center text-xs">+{entry.stops.length}</span>
-              <span className="text-xs">arrêt{entry.stops.length > 1 ? 's' : ''}</span>
+              <span className="text-xs">{t("arrêt")}{entry.stops.length > 1 ? 's' : ''}</span>
             </div>
           )}
           
@@ -193,7 +193,7 @@ export function SearchHistoryDialog({
           <Tabs value={activeTab} onValueChange={setActiveTab}>
             <TabsList className="w-full">
               <TabsTrigger value="uncalculated" className="flex-1 gap-1">
-                Non calculés
+                {t("Non calculés")}
                 {uncalculatedSearches.length > 0 && (
                   <Badge variant="secondary" className="h-5 px-1.5 text-xs">
                     {uncalculatedSearches.length}
@@ -211,7 +211,7 @@ export function SearchHistoryDialog({
             <TabsContent value="uncalculated" className="mt-4">
               <ScrollArea className="h-[300px] pr-4">
                 {filteredUncalculated.length === 0 ? (
-                  <EmptyState message={searchQuery ? "Aucun résultat" : "Aucune recherche non calculée"} />
+                  <EmptyState message={searchQuery ? t("Aucun résultat") : t("Aucune recherche non calculée")} />
                 ) : (
                   <div className="space-y-2">
                     {filteredUncalculated.map(entry => (
@@ -225,7 +225,7 @@ export function SearchHistoryDialog({
             <TabsContent value="all" className="mt-4">
               <ScrollArea className="h-[300px] pr-4">
                 {filteredHistory.length === 0 ? (
-                  <EmptyState message={searchQuery ? "Aucun résultat" : "Aucun historique"} />
+                  <EmptyState message={searchQuery ? t("Aucun résultat") : t("Aucun historique")} />
                 ) : (
                   <div className="space-y-2">
                     {filteredHistory.map(entry => (

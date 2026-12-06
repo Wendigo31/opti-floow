@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { signInWithPassword, myCompanies, type MyCompany } from '@/lib/accounts';
 import type { LicenseFeatures } from '@/types/features';
 import { setVisibleInterval } from '@/lib/visibleInterval';
+import { t } from '@/lib/i18n';
 
 // Flag to prevent re-validation loops
 let isRevalidating = false;
@@ -707,11 +708,11 @@ export function useLicense(): UseLicenseReturn {
         } catch {
           // Ignore parsing errors
         }
-        return { success: false, error: 'Erreur de connexion au serveur' };
+        return { success: false, error: t("Erreur de connexion au serveur") };
       }
 
       if (!response?.success) {
-        return { success: false, error: response?.error || 'Erreur de validation' };
+        return { success: false, error: response?.error || t("Erreur de validation") };
       }
 
       // If we received an auth session, set it in Supabase client
@@ -785,7 +786,7 @@ export function useLicense(): UseLicenseReturn {
       return { success: true };
     } catch (e) {
       console.error('License validation error:', e);
-      return { success: false, error: 'Erreur lors de la validation' };
+      return { success: false, error: t("Erreur lors de la validation") };
     }
   }, []);
 
@@ -982,7 +983,7 @@ export function useLicense(): UseLicenseReturn {
   const refreshLicense = useCallback(async (): Promise<{ success: boolean; error?: string }> => {
     const stored = localStorage.getItem(LICENSE_STORAGE_KEY);
     if (!stored) {
-      return { success: false, error: 'Aucune licence stockée' };
+      return { success: false, error: t("Aucune licence stockée") };
     }
 
     try {
@@ -996,7 +997,7 @@ export function useLicense(): UseLicenseReturn {
 
       if (checkError) {
         console.error('[refreshLicense] License refresh error:', checkError);
-        return { success: false, error: checkError.message || 'Erreur de connexion au serveur' };
+        return { success: false, error: checkError.message || t("Erreur de connexion au serveur") };
       }
 
       console.log('[refreshLicense] Response:', checkResponse);
@@ -1056,11 +1057,11 @@ export function useLicense(): UseLicenseReturn {
         setIsLicensed(false);
         setLicenseData(null);
         broadcastLicenseUpdate(null);
-        return { success: false, error: 'Licence désactivée ou invalide' };
+        return { success: false, error: t("Licence désactivée ou invalide") };
       }
     } catch (e) {
       console.error('[refreshLicense] Error refreshing license:', e);
-      return { success: false, error: 'Erreur lors de la synchronisation' };
+      return { success: false, error: t("Erreur lors de la synchronisation") };
     }
   }, []);
 

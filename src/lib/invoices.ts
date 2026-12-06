@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 // Facturation OptiXpress — modèle de données et calculs.
 // L'émetteur de la facture est toujours la société détentrice de la licence
 // (voir InvoiceIssuer, préremplie depuis les infos de licence puis éditable).
@@ -111,9 +112,9 @@ export const DEFAULT_INVOICE_ISSUER: InvoiceIssuer = {
 
 export const INVOICE_STATUS_LABELS: Record<InvoiceStatus, string> = {
   draft: "Brouillon",
-  sent: "Envoyée",
-  paid: "Payée",
-  cancelled: "Annulée",
+  sent: t("Envoyée"),
+  paid: t("Payée"),
+  cancelled: t("Annulée"),
 };
 
 export interface InvoiceTotals {

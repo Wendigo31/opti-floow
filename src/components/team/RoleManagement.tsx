@@ -31,13 +31,13 @@ const ROLE_CONFIG: Record<SimpleRole, {
 }> = {
   exploitation: {
     label: t("Exploitation"),
-    description: 'Le quotidien opérationnel — pas d\'accès à la Comptabilité ni à la RH',
+    description: t("Le quotidien opérationnel — pas d'accès à la Comptabilité ni à la RH"),
     icon: Truck,
     color: 'bg-blue-500/20 text-blue-600 border-blue-500/30',
   },
   comptabilite: {
     label: t("Comptabilité"),
-    description: 'Charges, prévisionnel et rentabilité — pas d\'accès aux espaces opérationnels ni à la RH',
+    description: t("Charges, prévisionnel et rentabilité — pas d'accès aux espaces opérationnels ni à la RH"),
     icon: Building2,
     color: 'bg-orange-500/20 text-orange-600 border-orange-500/30',
   },

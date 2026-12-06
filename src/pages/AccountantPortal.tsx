@@ -26,11 +26,11 @@ export default function AccountantPortal() {
 
   useEffect(() => {
     const token = new URLSearchParams(window.location.hash.slice(1)).get('t');
-    if (!token) { setError('Lien incomplet : demandez un nouveau lien à votre client.'); return; }
+    if (!token) { setError(t("Lien incomplet : demandez un nouveau lien à votre client.")); return; }
     // Fonction de la base (sans Edge Function) : vérifie le jeton et renvoie les dossiers.
     const rpc = supabase.rpc as unknown as (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: unknown }>;
     void rpc.call(supabase, 'accountant_portal', { p_token: token }).then(({ data: d, error: e }) => {
-      if (e || !d || (d as { error?: string }).error) setError((d as { error?: string })?.error || 'Lien invalide, expiré ou révoqué. Demandez un nouveau lien à votre client.');
+      if (e || !d || (d as { error?: string }).error) setError((d as { error?: string })?.error || t("Lien invalide, expiré ou révoqué. Demandez un nouveau lien à votre client."));
       else setData(d as PortalData);
     });
   }, []);
@@ -52,8 +52,7 @@ export default function AccountantPortal() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2"><FolderArchive className="h-5 w-5" /> Dossiers comptables — {data.company}</CardTitle>
               <CardDescription>
-                Accès {data.label} en lecture seule{data.expires_at ? `, valable jusqu'au ${new Date(data.expires_at).toLocaleDateString('fr-FR')}` : ''}.
-                Chaque dossier contient les factures et avoirs Factur-X, le FEC des ventes, les fiches de paie validées et les récapitulatifs.
+                {t("Accès")} {data.label} {t("en lecture seule")}{data.expires_at ? t(", valable jusqu'au {0}", new Date(data.expires_at).toLocaleDateString('fr-FR')) : ''}{t(". Chaque dossier contient les factures et avoirs Factur-X, le FEC des ventes, les fiches de paie validées et les récapitulatifs.")}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -66,7 +65,7 @@ export default function AccountantPortal() {
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-medium capitalize">{monthLabel(e.period)}</p>
                         <p className="text-xs text-muted-foreground">
-                          Préparé le {new Date(e.created_at).toLocaleDateString('fr-FR')}
+                          {t("Préparé le")} {new Date(e.created_at).toLocaleDateString('fr-FR')}
                           {e.contents?.length ? ` · ${e.contents.map((c) => `${c.count} ${c.label}`).join(', ')}` : ''}
                         </p>
                       </div>

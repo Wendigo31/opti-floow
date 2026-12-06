@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 /**
  * Comparaison avec le coût de revient de référence du CNR (Comité national routier),
  * formule « trinôme » : coût = CK × km + CC × heures + CJ × jours.
@@ -18,7 +19,7 @@ export interface CnrReference {
 }
 
 export const CNR_DEFAULT: CnrReference = {
-  label: 'CNR longue distance ensemble articulé gazole — décembre 2025',
+  label: t("CNR longue distance ensemble articulé gazole — décembre 2025"),
   ck: 0.572,
   cc: 30.39,
   cj: 255.42,

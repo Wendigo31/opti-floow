@@ -12,7 +12,7 @@ import { computeInvoiceTotals, isCreditNote } from '@/lib/invoices';
 import type { ZipEntry } from '@/lib/zip';
 import { t } from '@/lib/i18n';
 
-const PERIOD_LABEL: Record<string, string> = { daily: 'par jour', monthly: 'par mois', yearly: 'par an' };
+const PERIOD_LABEL: Record<string, string> = { daily: t("par jour"), monthly: t("par mois"), yearly: t("par an") };
 
 /** Comptabilité › Expert-comptable : dossier du mois et accès du cabinet (OptiFlow). */
 export default function Accountant() {
@@ -36,8 +36,8 @@ export default function Accountant() {
       files.push({
         name: `factures/recapitulatif-factures-${period}.csv`,
         data: toCsv(['Numéro', 'Type', 'Date', 'Échéance', 'Client', 'HT', 'TVA', 'TTC', 'Statut', 'Payée le'], issued.map((i) => {
-          const t = computeInvoiceTotals(i.lines, i.taxRate);
-          return [i.number, isCreditNote(i) ? 'Avoir' : 'Facture', i.issueDate, i.dueDate, i.clientName, t.subtotal, t.tax, t.total, i.status, i.paidAt?.slice(0, 10) ?? ''];
+          const tt = computeInvoiceTotals(i.lines, i.taxRate);
+          return [i.number, isCreditNote(i) ? 'Avoir' : 'Facture', i.issueDate, i.dueDate, i.clientName, tt.subtotal, tt.tax, tt.total, i.status, i.paidAt?.slice(0, 10) ?? ''];
         })),
       });
     }
@@ -68,11 +68,11 @@ export default function Accountant() {
       company: companyName,
       period,
       lines: [
-        `${invCount} facture(s) et ${creditCount} avoir(s) Factur-X (dossiers factures/ et avoirs/), avec un récapitulatif CSV`,
-        fec.lines > 0 ? 'FEC des ventes du mois' : 'Pas de FEC : aucune écriture de vente ce mois-ci',
-        `${pay.count} fiche(s) de paie validée(s) (dossier fiches-de-paie/)`,
-        pen.count ? `${pen.count} pénalité(s) : retenues des clients, retards de paiement, amendes (CSV)` : 'Aucune pénalité ce mois-ci',
-        list.length ? 'Charges fixes déclarées (CSV)' : 'Aucune charge fixe déclarée',
+        t("{0} facture(s) et {1} avoir(s) Factur-X (dossiers factures/ et avoirs/), avec un récapitulatif CSV", invCount, creditCount),
+        fec.lines > 0 ? t("FEC des ventes du mois") : t("Pas de FEC : aucune écriture de vente ce mois-ci"),
+        t("{0} fiche(s) de paie validée(s) (dossier fiches-de-paie/)", pay.count),
+        pen.count ? t("{0} pénalité(s) : retenues des clients, retards de paiement, amendes (CSV)", pen.count) : t("Aucune pénalité ce mois-ci"),
+        list.length ? t("Charges fixes déclarées (CSV)") : t("Aucune charge fixe déclarée"),
       ],
     }));
     return { files, contents };

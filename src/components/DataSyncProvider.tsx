@@ -9,6 +9,7 @@ import { useTrips } from '@/hooks/useTrips';
 import { useQuotes } from '@/hooks/useQuotes';
 import { useLicenseContext } from '@/context/LicenseContext';
 import { setVisibleInterval } from '@/lib/visibleInterval';
+import { t } from '@/lib/i18n';
 
 // Sync interval in ms (5 minutes - reduced frequency since we have realtime)
 const SYNC_INTERVAL = 5 * 60 * 1000;
@@ -108,7 +109,7 @@ export function DataSyncProvider({ children }: { children: React.ReactNode }) {
         if (result.status === 'rejected') {
           errors.push({
             table: tableNames[index],
-            message: result.reason?.message || 'Erreur de synchronisation',
+            message: result.reason?.message || t("Erreur de synchronisation"),
             timestamp: new Date(),
           });
         }
@@ -127,7 +128,7 @@ export function DataSyncProvider({ children }: { children: React.ReactNode }) {
       if (isMountedRef.current) {
         setSyncErrors(prev => [...prev.slice(-4), {
           table: 'global',
-          message: error?.message || 'Erreur de synchronisation',
+          message: error?.message || t("Erreur de synchronisation"),
           timestamp: new Date(),
         }]);
       }

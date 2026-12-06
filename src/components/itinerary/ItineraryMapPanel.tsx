@@ -2,6 +2,7 @@ import { AlertCircle, Zap, TreePine } from 'lucide-react';
 import { MapPreview, type RestrictionMarker } from '@/components/map/MapPreview';
 import { cn } from '@/lib/utils';
 import type { RouteResult } from '@/types/itinerary';
+import { t } from '@/lib/i18n';
 
 interface MapMarker {
   position: [number, number];
@@ -112,7 +113,7 @@ export function ItineraryMapPanel({
               </div>
               <div className="text-right">
                 <p className="text-lg font-bold">{formatCurrency(displayedRoute.tollCost + displayedRoute.fuelCost)}</p>
-                <p className="text-xs text-muted-foreground">Total</p>
+                <p className="text-xs text-muted-foreground">{t("Total")}</p>
               </div>
             </div>
           </div>

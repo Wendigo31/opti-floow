@@ -30,36 +30,36 @@ export function KeyIndicatorsCard({
 }) {
   const k = indicators;
   const tiles: Tile[] = [];
-  if (k.costPerKm != null) tiles.push({ label: t("Coût au km"), value: eur(k.costPerKm, 2), hint: k.revenuePerKm != null ? `Vendu ${eur(k.revenuePerKm, 2)} / km` : 'Coût de revient' });
+  if (k.costPerKm != null) tiles.push({ label: t("Coût au km"), value: eur(k.costPerKm, 2), hint: k.revenuePerKm != null ? `Vendu ${eur(k.revenuePerKm, 2)} / km` : t("Coût de revient") });
   else if (k.revenuePerKm != null) tiles.push({ label: t("Prix au km"), value: eur(k.revenuePerKm, 2), hint: t("Coût au km : coûts à renseigner") });
-  if (k.margin != null) tiles.push({ label: t("Marge"), value: eur(k.margin), hint: k.marginRate != null ? `${pct(k.marginRate)} du CA` : '', tone: k.margin < 0 ? 'bad' : 'good' });
+  if (k.margin != null) tiles.push({ label: t("Marge"), value: eur(k.margin), hint: k.marginRate != null ? t("{0} du CA", pct(k.marginRate)) : '', tone: k.margin < 0 ? 'bad' : 'good' });
   if (k.emptyKmRate != null) tiles.push({ label: t("Km à vide"), value: pct(k.emptyKmRate), hint: t("Des kilomètres parcourus"), tone: k.emptyKmRate > 0.25 ? 'bad' : undefined });
   if (k.fillRate != null) tiles.push({ label: t("Remplissage"), value: pct(k.fillRate), hint: t("Moyen des véhicules") });
-  if (k.deliveryRate != null) tiles.push({ label: t("Livrés au 1er passage"), value: pct(k.deliveryRate), hint: `Sur ${k.deliverySample} arrêt${k.deliverySample > 1 ? 's' : ''}`, tone: k.deliveryRate < 0.95 ? 'bad' : 'good' });
-  if (k.punctuality != null) tiles.push({ label: t("Ponctualité"), value: pct(k.punctuality), hint: `Sur ${k.punctualitySample} livraison${k.punctualitySample > 1 ? 's' : ''}`, tone: k.punctuality < 0.9 ? 'bad' : 'good' });
+  if (k.deliveryRate != null) tiles.push({ label: t("Livrés au 1er passage"), value: pct(k.deliveryRate), hint: t("Sur {0} arrêt{1}", k.deliverySample, k.deliverySample > 1 ? 's' : ''), tone: k.deliveryRate < 0.95 ? 'bad' : 'good' });
+  if (k.punctuality != null) tiles.push({ label: t("Ponctualité"), value: pct(k.punctuality), hint: t("Sur {0} livraison{1}", k.punctualitySample, k.punctualitySample > 1 ? 's' : ''), tone: k.punctuality < 0.9 ? 'bad' : 'good' });
 
   const clients = k.clients.slice(0, 6);
-  const toneClass = (t?: Tile['tone']) => (t === 'bad' ? 'text-destructive' : t === 'good' ? 'text-success' : '');
+  const toneClass = (tt?: Tile['tone']) => (tt === 'bad' ? 'text-destructive' : tt === 'good' ? 'text-success' : '');
 
   return (
     <Card data-testid="key-indicators">
       <CardHeader className="pb-2">
-        <CardTitle className="text-base">Indicateurs clés — {periodLabel}</CardTitle>
+        <CardTitle className="text-base">{t("Indicateurs clés —")} {periodLabel}</CardTitle>
         <p className="text-xs text-muted-foreground">
-          {loading ? 'Calcul en cours…' : `${k.count} ${unitLabel} · CA ${eur(k.revenue)}`}
+          {loading ? t("Calcul en cours…") : `${k.count} ${unitLabel} · CA ${eur(k.revenue)}`}
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
         {!loading && k.count === 0 && (
-          <p className="text-sm text-muted-foreground">Aucune {unitLabel.replace(/s$/, '')} ce mois-ci : les indicateurs apparaîtront avec les premières.</p>
+          <p className="text-sm text-muted-foreground">{t("Aucune")} {unitLabel.replace(/s$/, '')} {t("ce mois-ci : les indicateurs apparaîtront avec les premières.")}</p>
         )}
         {tiles.length > 0 && (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {tiles.map((t) => (
-              <div key={t.label} className="rounded-lg border bg-muted/30 p-3">
-                <p className="text-xs text-muted-foreground">{t.label}</p>
-                <p className={`text-lg font-semibold ${toneClass(t.tone)}`}>{t.value}</p>
-                {t.hint && <p className="text-[11px] text-muted-foreground">{t.hint}</p>}
+            {tiles.map((tt) => (
+              <div key={tt.label} className="rounded-lg border bg-muted/30 p-3">
+                <p className="text-xs text-muted-foreground">{tt.label}</p>
+                <p className={`text-lg font-semibold ${toneClass(tt.tone)}`}>{tt.value}</p>
+                {tt.hint && <p className="text-[11px] text-muted-foreground">{tt.hint}</p>}
               </div>
             ))}
           </div>
@@ -89,12 +89,12 @@ export function KeyIndicatorsCard({
               </tbody>
             </table>
             {k.clients.length > clients.length && (
-              <p className="mt-1 text-[11px] text-muted-foreground">Les {clients.length} premiers clients par chiffre d'affaires, sur {k.clients.length}.</p>
+              <p className="mt-1 text-[11px] text-muted-foreground">{t("Les")} {clients.length} {t("premiers clients par chiffre d'affaires, sur")} {k.clients.length}.</p>
             )}
           </div>
         )}
         {notTracked.length > 0 && (
-          <p className="text-[11px] text-muted-foreground">Pas encore mesuré ici : {notTracked.join(', ')}.</p>
+          <p className="text-[11px] text-muted-foreground">{t("Pas encore mesuré ici :")} {notTracked.join(', ')}.</p>
         )}
       </CardContent>
     </Card>

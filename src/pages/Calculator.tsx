@@ -83,7 +83,7 @@ export default function Calculator() {
     
     // Set trailer if available
     if (tour.trailer_id) {
-      const trailerExists = trailers.find(t => t.id === tour.trailer_id);
+      const trailerExists = trailers.find(tt => tt.id === tour.trailer_id);
       if (trailerExists) {
         setSelectedTrailerId(tour.trailer_id);
       }
@@ -96,7 +96,7 @@ export default function Calculator() {
     }
     
     setLoadedTour(tour);
-    toast.success(`Tournée "${tour.name}" chargée`);
+    toast.success(t("Tournée \"{0}\" chargée", tour.name));
   };
   
   // Clear loaded tour
@@ -163,7 +163,7 @@ export default function Calculator() {
   [vehicles, selectedVehicleId]);
   
   const selectedTrailer = useMemo(() => 
-    trailers.find(t => t.id === selectedTrailerId) || null,
+    trailers.find(tt => tt.id === selectedTrailerId) || null,
   [trailers, selectedTrailerId]);
   
   // Calculate vehicle costs when vehicle is selected

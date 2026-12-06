@@ -4,6 +4,7 @@ import { History, Plus } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Calculator from './Calculator';
 import TripHistory from './TripHistory';
+import { t } from '@/lib/i18n';
 
 export default function CalculatorWithHistory() {
   // /calculator et /history partagent ce même composant (voir App.tsx) : comme React ne
@@ -23,7 +24,7 @@ export default function CalculatorWithHistory() {
         <TabsList className="grid w-full max-w-md grid-cols-2">
           <TabsTrigger value="calculator" className="gap-2">
             <Plus className="w-4 h-4" />
-            Nouveau calcul
+            {t("Nouveau calcul")}
           </TabsTrigger>
           <TabsTrigger value="history" className="gap-2">
             <History className="w-4 h-4" />

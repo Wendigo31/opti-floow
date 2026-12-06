@@ -93,8 +93,8 @@ export function installCloudStatus(queryClient: QueryClient, supabase: SupabaseC
     toast.success(t("Connexion rétablie"), {
       id: 'opti-cloud-online',
       description: waiting
-        ? `Envoi de ${waiting} modification${waiting > 1 ? 's' : ''} restée${waiting > 1 ? 's' : ''} en attente…`
-        : 'Les données sont de nouveau synchronisées.',
+        ? t("Envoi de {0} modification{1} restée{2} en attente…", waiting, waiting > 1 ? 's' : '', waiting > 1 ? 's' : '')
+        : t("Les données sont de nouveau synchronisées."),
     });
     void queryClient.resumePausedMutations();
     void queryClient.invalidateQueries();
@@ -111,7 +111,7 @@ export function installCloudStatus(queryClient: QueryClient, supabase: SupabaseC
     recount();
     if (e.type !== 'updated') return;
     if (e.action.type === 'success') cloudActivity.synced();
-    if (e.action.type === 'error') set({ error: 'Une modification n’a pas pu être enregistrée.' });
+    if (e.action.type === 'error') set({ error: t("Une modification n’a pas pu être enregistrée.") });
   });
   queryClient.getQueryCache().subscribe((e) => {
     recount();
@@ -135,7 +135,7 @@ export function installCloudStatus(queryClient: QueryClient, supabase: SupabaseC
           const who = session.user.email ? session.user.email.split('@')[0] : '';
           toast.success(t("Session restaurée"), {
             id: 'opti-session-restored',
-            description: `Reconnecté automatiquement${who ? ` (${who})` : ''} : vos données arrivent depuis le cloud.`,
+            description: t("Reconnecté automatiquement{0} : vos données arrivent depuis le cloud.", who ? ` (${who})` : ''),
             duration: 3500,
           });
         }
@@ -156,9 +156,9 @@ export function installCloudStatus(queryClient: QueryClient, supabase: SupabaseC
 
 /** « il y a 2 min » */
 export function sinceText(at: number | null, now = Date.now()): string {
-  if (!at) return 'pas encore';
+  if (!at) return t("pas encore");
   const s = Math.max(0, Math.round((now - at) / 1000));
-  if (s < 10) return "à l'instant";
+  if (s < 10) return t("à l'instant");
   if (s < 60) return `il y a ${s} s`;
   const m = Math.round(s / 60);
   if (m < 60) return `il y a ${m} min`;

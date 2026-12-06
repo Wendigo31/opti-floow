@@ -40,7 +40,7 @@ export function PlanningFilters({
         onValueChange={v => onSectorChange(v || null)}
         options={sectorManagers.map(s => ({ value: s, label: s }))}
         placeholder={t("Resp. secteur")}
-        emptyLabel="Tous les resp."
+        emptyLabel={t("Tous les resp.")}
         searchPlaceholder="Rechercher..."
         triggerClassName="w-[180px] h-8 text-xs"
       />
@@ -50,8 +50,8 @@ export function PlanningFilters({
         onValueChange={v => onClientChange(v || null)}
         options={clients.map(c => ({ value: c.id, label: clientLabel(c) }))}
         placeholder={t("Client")}
-        emptyLabel="Tous les clients"
-        searchPlaceholder="Rechercher un client..."
+        emptyLabel={t("Tous les clients")}
+        searchPlaceholder={t("Rechercher un client...")}
         triggerClassName="w-[180px] h-8 text-xs"
       />
 

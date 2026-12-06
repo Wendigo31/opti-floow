@@ -89,8 +89,8 @@ export function FuelIndexCard({ value, onSave }: { value: FuelIndexSettings; onS
           />
           <p className="text-sm text-muted-foreground">
             {form.refIndex && form.currentIndex
-              ? `Exemple : pour 1 000 € HT de transport, l'indexation ajoute ${formatEuro(example)} HT.`
-              : "Saisissez l'indice du contrat et celui du mois pour calculer l'indexation."}
+              ? t("Exemple : pour 1 000 € HT de transport, l'indexation ajoute {0} HT.", formatEuro(example))
+              : t("Saisissez l'indice du contrat et celui du mois pour calculer l'indexation.")}
           </p>
         </CardContent>
       )}

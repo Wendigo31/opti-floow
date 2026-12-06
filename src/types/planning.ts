@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
  // Planning types for the interactive planning feature
  
  export interface PlanningEntry {
@@ -100,10 +101,10 @@
  }
  
  export const planningStatusLabels: Record<PlanningEntry['status'], string> = {
-   planned: 'Planifié',
-   in_progress: 'En cours',
-   completed: 'Terminé',
-   cancelled: 'Annulé',
+   planned: t("Planifié"),
+   in_progress: t("En cours"),
+   completed: t("Terminé"),
+   cancelled: t("Annulé"),
  };
  
  export const planningStatusColors: Record<PlanningEntry['status'], string> = {

@@ -6,10 +6,11 @@
 import { supabase } from '@/integrations/supabase/client';
 import { buildPayslipPDF, periodLabel, type PayslipPDFData } from '@/lib/pdfPayslip';
 import type { ZipEntry } from '@/lib/zip';
+import { t } from '@/lib/i18n';
 
 // Tables hors des types générés : accès non typé.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const db = supabase as unknown as { from: (t: string) => any };
+const db = supabase as unknown as { from: (tt: string) => any };
 
 /** Bornes d'un mois (AAAA-MM) : premier et dernier jour. */
 export function monthBounds(period: string): { from: string; to: string } {
@@ -32,7 +33,7 @@ export function toCsv(header: string[], rows: (string | number | null | undefine
 
 export const safeName = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'document';
 
-const pdfBytes = (doc: { output: (t: 'arraybuffer') => ArrayBuffer }) => new Uint8Array(doc.output('arraybuffer'));
+const pdfBytes = (doc: { output: (tt: 'arraybuffer') => ArrayBuffer }) => new Uint8Array(doc.output('arraybuffer'));
 
 /** Fiches de paie validées du mois (PDF) + récapitulatif CSV. */
 export async function payslipEntries(licenseId: string, period: string, employer: PayslipPDFData['employer']): Promise<{ entries: ZipEntry[]; count: number }> {
@@ -59,7 +60,7 @@ export async function payslipEntries(licenseId: string, period: string, employer
   return { entries, count: rows.length };
 }
 
-const KIND_LABEL: Record<string, string> = { client_withholding: 'Retenue client', late_payment: 'Pénalités de retard réclamées', fine: 'Amende / PV' };
+const KIND_LABEL: Record<string, string> = { client_withholding: t("Retenue client"), late_payment: t("Pénalités de retard réclamées"), fine: 'Amende / PV' };
 
 /** Pénalités du mois (CSV). */
 export async function penaltyEntries(licenseId: string, period: string, names: { clients?: Map<string, string> } = {}): Promise<{ entries: ZipEntry[]; count: number }> {

@@ -417,7 +417,7 @@ export default function Itinerary() {
         } catch {}
       }
       if (typeof anyErr?.message === 'string' && anyErr.message.trim()) return anyErr.message;
-      return 'Erreur de calcul de route';
+      return t("Erreur de calcul de route");
     };
 
     const withTimeout = async <T,>(promise: Promise<T>, ms: number, timeoutMessage: string): Promise<T> => {
@@ -500,12 +500,12 @@ export default function Itinerary() {
 
   const handleCalculateRoutes = async () => {
     if (!originPosition || !destinationPosition) {
-      setError('Veuillez sélectionner les adresses de départ et d\'arrivée');
+      setError(t("Veuillez sélectionner les adresses de départ et d'arrivée"));
       return;
     }
     const invalidStops = stops.filter(s => s.address && !s.position);
     if (invalidStops.length > 0) {
-      setError('Veuillez sélectionner une adresse valide pour tous les arrêts');
+      setError(t("Veuillez sélectionner une adresse valide pour tous les arrêts"));
       return;
     }
 
@@ -597,7 +597,7 @@ export default function Itinerary() {
       updated_at: new Date().toISOString(),
     };
     setTrips(prev => [newTrip, ...prev]);
-    toast({ title: "Enregistré dans l'historique" });
+    toast({ title: t("Enregistré dans l'historique") });
   };
 
   const handleOpenSaveToClient = (route: RouteResult) => {
@@ -653,7 +653,7 @@ export default function Itinerary() {
     setReports(prev => [newReport, ...prev]);
     setSaveDialogOpen(false);
     setRouteToSave(null);
-    toast({ title: `Tournée "${saveFormData.title}" sauvegardée` });
+    toast({ title: t("Tournée \"{0}\" sauvegardée", saveFormData.title) });
   };
 
   const toggleDriverSelection = (driverId: string) => {
@@ -682,11 +682,11 @@ export default function Itinerary() {
   // and appear to "disappear" a few seconds after calculation).
   const markers = useMemo(() => {
     const m: { position: [number, number]; label: string; type: 'start' | 'end' | 'stop' }[] = [];
-    if (originPosition) m.push({ position: [originPosition.lat, originPosition.lon], label: originAddress || 'Départ', type: 'start' });
+    if (originPosition) m.push({ position: [originPosition.lat, originPosition.lon], label: originAddress || t("Départ"), type: 'start' });
     stops.forEach((stop, index) => {
-      if (stop.position) m.push({ position: [stop.position.lat, stop.position.lon], label: stop.address || `Arrêt ${index + 1}`, type: 'stop' });
+      if (stop.position) m.push({ position: [stop.position.lat, stop.position.lon], label: stop.address || t("Arrêt {0}", index + 1), type: 'stop' });
     });
-    if (destinationPosition) m.push({ position: [destinationPosition.lat, destinationPosition.lon], label: destinationAddress || 'Arrivée', type: 'end' });
+    if (destinationPosition) m.push({ position: [destinationPosition.lat, destinationPosition.lon], label: destinationAddress || t("Arrivée"), type: 'end' });
     return m;
   // Only depend on positions (lat/lon) so typing an address character does
   // NOT rebuild markers and tear down the HERE map layer on every keystroke.
@@ -850,7 +850,7 @@ export default function Itinerary() {
                 onValueChange={(v) => setSaveFormData(prev => ({ ...prev, selectedClientId: v }))}
                 options={clients.map(c => ({ value: c.id, label: clientLabel(c) }))}
                 placeholder={t("Sélectionner un client")}
-                searchPlaceholder="Rechercher un client..."
+                searchPlaceholder={t("Rechercher un client...")}
               />
             </div>
             <div className="flex items-center justify-between p-3 bg-muted/30 rounded-lg">

@@ -57,7 +57,7 @@ const roleConfig: Record<string, { label: string; icon: React.ElementType; color
 
 const pageLabel = (path: string) => {
   if (path === '/') return 'Accueil';
-  if (path === '/settings') return 'Paramètres';
+  if (path === '/settings') return t("Paramètres");
   for (const c of NAV_CATEGORIES) for (const p of c.pages) if (p.to === path) return p.label;
   return '';
 };

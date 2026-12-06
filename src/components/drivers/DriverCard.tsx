@@ -114,7 +114,7 @@ export function DriverCard({
                   {documentsNeedingAttention.length > 0 && (
                     <Badge variant="destructive" className="gap-1" title={documentsNeedingAttention.map(d => d.label).join(', ')}>
                       <AlertTriangle className="w-3 h-3" />
-                      {documentsNeedingAttention.length} échéance(s)
+                      {documentsNeedingAttention.length} {t("échéance(s)")}
                     </Badge>
                   )}
                   {isCompanyMember && (
@@ -151,7 +151,7 @@ export function DriverCard({
               </div>
             </div>
             <div className="flex gap-2">
-              <Button size="icon" variant="ghost" title={t("Application conducteur")} aria-label={`Application conducteur de ${driver.name}`} onClick={(e) => { e.stopPropagation(); setLinkOpen(true); }}>
+              <Button size="icon" variant="ghost" title={t("Application conducteur")} aria-label={t("Application conducteur de {0}", driver.name)} onClick={(e) => { e.stopPropagation(); setLinkOpen(true); }}>
                 <Smartphone className="w-4 h-4" />
               </Button>
               {/* Les clics dans la fenêtre (portail React) ne doivent pas sélectionner la carte. */}
@@ -238,7 +238,7 @@ export function DriverCard({
           <div className="mt-4 pt-4 border-t border-border/50">
             <div className="flex justify-between items-center">
               <span className="text-sm text-muted-foreground">
-                {isInterim ? 'Coût agence mensuel' : 'Coût employeur mensuel'}
+                {isInterim ? t("Coût agence mensuel") : t("Coût employeur mensuel")}
               </span>
               <span className="font-bold text-primary">
                 {formatCurrency(calculateEmployerCost(driver))}

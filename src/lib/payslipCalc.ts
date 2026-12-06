@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 /**
  * Bulletin de paie — calcul (salarié non cadre, transport routier, CCN 16).
  *
@@ -259,13 +260,13 @@ export function computePayslip(input: PayslipInput, rates: PayrollRates = DEFAUL
     const covered = new Set(['maladie', 'vieillesse-plaf', 'vieillesse-deplaf', 'alloc', 'fnal', 'csa', 'chomage', 'retraite-t1', 'ceg-t1']);
     const eligible = lines.filter((l) => covered.has(l.key)).reduce((a, l) => a + l.employerAmount, 0) + pct(gross, Math.min(rates.atmpEmployer, 0.5));
     const reduction = r2(Math.min(gross * rgduCoef, eligible));
-    lines.push({ key: 'rgdu', section: 'autres', label: 'Réduction générale des cotisations patronales', base: gross, employeeRate: null, employeeAmount: 0, employerRate: -r2(rgduCoef * 100), employerAmount: -reduction });
+    lines.push({ key: 'rgdu', section: 'autres', label: t("Réduction générale des cotisations patronales"), base: gross, employeeRate: null, employeeAmount: 0, employerRate: -r2(rgduCoef * 100), employerAmount: -reduction });
   }
 
   // Réduction salariale sur heures supplémentaires (dans la limite des cotisations vieillesse)
   const otReduction = overtimePay ? r2(Math.min(pct(overtimePay, rates.overtimeEmployeeReduction), pct(overtimePay, rates.vieillessePlafSalarie + rates.vieillesseDeplafSalarie + rates.retraiteT1Salarie + rates.cegT1Salarie))) : 0;
   if (otReduction) {
-    lines.push({ key: 'ot-reduction', section: 'retraite', label: 'Réduction de cotisations sur heures supplémentaires', base: overtimePay, employeeRate: -rates.overtimeEmployeeReduction, employeeAmount: -otReduction, employerRate: null, employerAmount: 0 });
+    lines.push({ key: 'ot-reduction', section: 'retraite', label: t("Réduction de cotisations sur heures supplémentaires"), base: overtimePay, employeeRate: -rates.overtimeEmployeeReduction, employeeAmount: -otReduction, employerRate: null, employerAmount: 0 });
   }
 
   // CSG / CRDS (98,25 % du brut + part patronale prévoyance / mutuelle)
@@ -284,7 +285,7 @@ export function computePayslip(input: PayslipInput, rates: PayrollRates = DEFAUL
   const netTaxable = r2(netBeforeTax + csgNonDed + rates.mutuelleEmployer - otExempt);
   const withholdingTax = pct(Math.max(0, netTaxable), input.withholdingRatePct || 0);
   if (withholdingTax) {
-    lines.push({ key: 'pas', section: 'impot', label: `Impôt sur le revenu prélevé à la source (${input.withholdingRatePct} %)`, base: netTaxable, employeeRate: input.withholdingRatePct, employeeAmount: withholdingTax, employerRate: null, employerAmount: 0 });
+    lines.push({ key: 'pas', section: 'impot', label: t("Impôt sur le revenu prélevé à la source ({0} %)", input.withholdingRatePct), base: netTaxable, employeeRate: input.withholdingRatePct, employeeAmount: withholdingTax, employerRate: null, employerAmount: 0 });
   }
 
   // Montant net social : brut − cotisations salariales obligatoires hors CSG/CRDS
@@ -293,9 +294,9 @@ export function computePayslip(input: PayslipInput, rates: PayrollRates = DEFAUL
   const meals = r2((input.mealAllowanceCount || 0) * (input.mealAllowanceUnit || 0));
   const nights = r2((input.overnightCount || 0) * (input.overnightUnit || 0));
   const allowances = r2(meals + nights + (input.otherAllowances || 0));
-  if (meals) lines.push({ key: 'meals', section: 'non-soumis', label: 'Indemnités de repas', base: input.mealAllowanceCount, employeeRate: input.mealAllowanceUnit, employeeAmount: meals, employerRate: null, employerAmount: 0 });
-  if (nights) lines.push({ key: 'overnight', section: 'non-soumis', label: 'Indemnités de grand déplacement (découchés)', base: input.overnightCount, employeeRate: input.overnightUnit, employeeAmount: nights, employerRate: null, employerAmount: 0 });
-  if (input.otherAllowances) lines.push({ key: 'other', section: 'non-soumis', label: 'Autres frais remboursés', base: null, employeeRate: null, employeeAmount: r2(input.otherAllowances), employerRate: null, employerAmount: 0 });
+  if (meals) lines.push({ key: 'meals', section: 'non-soumis', label: t("Indemnités de repas"), base: input.mealAllowanceCount, employeeRate: input.mealAllowanceUnit, employeeAmount: meals, employerRate: null, employerAmount: 0 });
+  if (nights) lines.push({ key: 'overnight', section: 'non-soumis', label: t("Indemnités de grand déplacement (découchés)"), base: input.overnightCount, employeeRate: input.overnightUnit, employeeAmount: nights, employerRate: null, employerAmount: 0 });
+  if (input.otherAllowances) lines.push({ key: 'other', section: 'non-soumis', label: t("Autres frais remboursés"), base: null, employeeRate: null, employeeAmount: r2(input.otherAllowances), employerRate: null, employerAmount: 0 });
 
   const netToPay = r2(netBeforeTax - withholdingTax + allowances);
   // Ordre du bulletin : brut, santé, retraite, famille, chômage, autres, CSG, impôt, frais.

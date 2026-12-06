@@ -46,7 +46,7 @@ export function SignaturePad({ onChange }: { onChange: (png: Blob | null) => voi
         aria-label={t("Zone de signature")}
       />
       <div className="flex items-center justify-between text-xs text-muted-foreground">
-        <span>{empty ? 'Faites signer le destinataire avec le doigt' : 'Signature enregistrée'}</span>
+        <span>{empty ? t("Faites signer le destinataire avec le doigt") : t("Signature enregistrée")}</span>
         <Button type="button" size="sm" variant="ghost" className="gap-1" onClick={clear}><Eraser className="h-3.5 w-3.5" /> {t("Effacer")}</Button>
       </div>
     </div>

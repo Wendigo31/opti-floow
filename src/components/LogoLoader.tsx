@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { t } from '@/lib/i18n';
 
 /**
  * Animation de chargement aux couleurs du logo de l'application.
@@ -179,7 +180,7 @@ export function LogoLoader({ app, size, label = 'Chargement…', variant = 'page
     <div
       role="status"
       aria-live="polite"
-      aria-label={label ?? `Chargement de ${NAMES[app]}`}
+      aria-label={label ?? t("Chargement de {0}", NAMES[app])}
       className={`${wrap} flex flex-col items-center justify-center gap-5 ${className}`}
     >
       <LogoMarkAnimated app={app} size={px} />

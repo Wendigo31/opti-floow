@@ -104,7 +104,7 @@ export function SaveTourDialog({
   };
 
   const handleRemoveTag = (tag: string) => {
-    setTags(tags.filter(t => t !== tag));
+    setTags(tags.filter(tt => tt !== tag));
   };
 
   const toggleDriver = (driverId: string) => {
@@ -131,7 +131,7 @@ export function SaveTourDialog({
     const vehiclesData = vehicles.filter(v => selectedVehicleIds.includes(v.id));
     const primaryVehicleId = selectedVehicleIds[0] || null;
     const primaryVehicleData = primaryVehicleId ? vehicles.find(v => v.id === primaryVehicleId) || null : null;
-    const trailerData = trailers.find(t => t.id === trailerId) || null;
+    const trailerData = trailers.find(tt => tt.id === trailerId) || null;
 
     await onSave({
       ...tourData,
@@ -167,7 +167,7 @@ export function SaveTourDialog({
   }).format(value);
 
   const selectedClient = clients.find(c => c.id === clientId);
-  const selectedTrailer = trailers.find(t => t.id === trailerId);
+  const selectedTrailer = trailers.find(tt => tt.id === trailerId);
   const selectedDriversList = drivers.filter(d => selectedDriverIds.includes(d.id));
   const selectedVehiclesList = vehicles.filter(v => selectedVehicleIds.includes(v.id));
 
@@ -192,13 +192,13 @@ export function SaveTourDialog({
                 <MapPin className="w-4 h-4 text-primary" />
                 <span className="text-muted-foreground truncate">
                   {needsAddresses
-                    ? (origin || destination ? `${origin || '?'} → ${destination || '?'}` : 'Trajet du calculateur')
+                    ? (origin || destination ? `${origin || '?'} → ${destination || '?'}` : t("Trajet du calculateur"))
                     : `${tourData.origin_address} → ${tourData.destination_address}`}
                 </span>
               </div>
               <div className="flex items-center gap-4 text-xs text-muted-foreground flex-wrap">
                 <span>{tourData.distance_km} km</span>
-                <span>Coût: {formatCurrency(tourData.total_cost)}</span>
+                <span>{t("Coût:")} {formatCurrency(tourData.total_cost)}</span>
                 <span>CA: {formatCurrency(tourData.revenue)}</span>
                 <span className={tourData.profit >= 0 ? 'text-success' : 'text-destructive'}>
                   Profit: {formatCurrency(tourData.profit)}
@@ -245,8 +245,8 @@ export function SaveTourDialog({
                   sublabel: clientSublabel(client),
                 }))}
                 placeholder={t("Sélectionnez un client (optionnel)")}
-                emptyLabel="Aucun client"
-                searchPlaceholder="Rechercher un client..."
+                emptyLabel={t("Aucun client")}
+                searchPlaceholder={t("Rechercher un client...")}
               />
             </div>
 
@@ -308,14 +308,14 @@ export function SaveTourDialog({
               <SearchableSelect
                 value={trailerId || ''}
                 onValueChange={(val) => setTrailerId(val || '')}
-                options={trailers.filter(t => t.id).map((trailer) => ({
+                options={trailers.filter(tt => tt.id).map((trailer) => ({
                   value: trailer.id,
                   label: trailer.name,
                   sublabel: trailer.licensePlate || undefined,
                 }))}
                 placeholder={t("Sélectionnez une remorque (optionnel)")}
-                emptyLabel="Aucune remorque"
-                searchPlaceholder="Rechercher une remorque..."
+                emptyLabel={t("Aucune remorque")}
+                searchPlaceholder={t("Rechercher une remorque...")}
               />
             </div>
 
@@ -331,7 +331,7 @@ export function SaveTourDialog({
               ) : (
                 <div className="border rounded-lg p-2 space-y-1 max-h-32 overflow-y-auto">
                   {drivers.map((driver) => {
-                    const typeLabel = driver.contractType === 'interim' ? 'Intérim'
+                    const typeLabel = driver.contractType === 'interim' ? t("Intérim")
                       : driver.contractType === 'cdd' ? 'CDD'
                       : driver.contractType === 'autre' ? 'Autre'
                       : driver.contractType === 'joker' ? 'Joker'

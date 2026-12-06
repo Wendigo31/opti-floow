@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { getUserLicenseId } from '@/hooks/useDataSync';
 import type { NotificationPreferences } from '@/components/settings/NotificationSettings';
+import { t } from '@/lib/i18n';
 
 interface RealtimePayload {
   eventType: 'INSERT' | 'UPDATE' | 'DELETE';
@@ -76,20 +77,20 @@ export function useRealtimeNotifications() {
     }
     
     const actionLabels = {
-      INSERT: 'ajouté',
-      UPDATE: 'modifié',
-      DELETE: 'supprimé',
+      INSERT: t("ajouté"),
+      UPDATE: t("modifié"),
+      DELETE: t("supprimé"),
     };
 
     const typeLabels = {
-      vehicle: 'véhicule',
-      tour: 'tournée',
+      vehicle: t("véhicule"),
+      tour: t("tournée"),
       trailer: 'remorque',
       driver: 'conducteur',
       client: 'client',
       quote: 'devis',
       trip: 'trajet',
-      absence: 'absence conducteur',
+      absence: t("absence conducteur"),
     };
 
     const icons = {

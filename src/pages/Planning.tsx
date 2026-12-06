@@ -33,7 +33,7 @@ import { usePlanningImport } from '@/context/PlanningImportContext';
 import { UncreatedDriversBanner } from '@/components/planning/UncreatedDriversBanner';
 import { PlanningDayCellEditor } from '@/components/planning/PlanningDayCellEditor';
 import type { Driver } from '@/types';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 
 const DAY_COLUMNS = [
   { label: t("Lundi"), idx: 0 },
@@ -251,7 +251,7 @@ function VirtualizedGrid({ filteredGroups, weekDays, getDriverDisplay, getClient
                                 cellDriverType === 'autre' && 'bg-gray-500/10 text-gray-700 border-gray-500/30',
                                 cellDriverType === 'cdi' && 'bg-blue-500/10 text-blue-700 border-blue-500/30'
                               )}>
-                                {cellDriverType === 'joker' ? 'Joker' : cellDriverType === 'interim' ? 'Intérim' : cellDriverType === 'cdd' ? 'CDD' : cellDriverType === 'autre' ? 'Autre' : cellDriverType === 'cdi' ? 'CDI' : cellDriverType}
+                                {cellDriverType === 'joker' ? 'Joker' : cellDriverType === 'interim' ? t("Intérim") : cellDriverType === 'cdd' ? 'CDD' : cellDriverType === 'autre' ? 'Autre' : cellDriverType === 'cdi' ? 'CDI' : cellDriverType}
                               </Badge>
                             )}
                           </div>
@@ -608,7 +608,7 @@ export default function Planning() {
           <div className="min-w-[200px] text-center font-medium">
             <span className="flex items-center justify-center gap-2 text-sm">
               <CalendarIcon className="h-4 w-4" />
-              {format(currentWeekStart, "'Semaine du' d MMMM yyyy", { locale: fr })}
+              {t("Semaine du")} {currentWeekStart.toLocaleDateString(dateLocale(), { day: 'numeric', month: 'long', year: 'numeric' })}
             </span>
           </div>
           <Button variant="outline" size="icon" onClick={handleNextWeek}>
@@ -666,7 +666,7 @@ export default function Planning() {
           <div className="flex items-center gap-2 p-3 bg-destructive/10 border border-destructive/30 rounded-lg text-sm">
             <AlertCircle className="h-4 w-4 text-destructive flex-shrink-0" />
             <span className="flex-1">
-              <strong>{total}</strong> traction{total > 1 ? 's' : ''} sans conducteur assigné :{' '}
+              <strong>{total}</strong> traction{total > 1 ? 's' : ''} {t("sans conducteur assigné :")}{' '}
               {unassignedDays.map((d, i) => (
                 <span key={d.dayIdx}>
                   {i > 0 && ', '}
@@ -724,8 +724,8 @@ export default function Planning() {
               <Filter className="h-10 w-10 text-muted-foreground/50" />
               <p>
                 {searchQuery || filterSector || filterClient || filterDay
-                  ? 'Aucun résultat pour cette recherche/ce filtre.'
-                  : 'Aucune tournée planifiée cette semaine.'}
+                  ? t("Aucun résultat pour cette recherche/ce filtre.")
+                  : t("Aucune tournée planifiée cette semaine.")}
               </p>
               <div className="flex gap-2">
                 <Button variant="outline" size="sm" onClick={() => setIsTourDialogOpen(true)}>

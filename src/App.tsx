@@ -27,6 +27,7 @@ import { useSchemaSync } from "./hooks/useSchemaSync";
 import { useRealtimeNotifications } from "./hooks/useRealtimeNotifications";
 import { useDataPrefetch } from "./hooks/useDataPrefetch";
 import { LogoLoader } from '@/components/LogoLoader';
+import { t } from '@/lib/i18n';
 
 // Lazy-loaded routes for code-splitting (reduces main bundle size)
 const Index = lazy(() => import("./pages/Index"));
@@ -105,7 +106,7 @@ function RealtimeNotificationsWrapper({ children }: { children: React.ReactNode 
 // Loading screen component - extracted to avoid hook issues
 function LoadingScreen() {
   return (
-    <LogoLoader app="flow" label="Vérification de la licence…" />
+    <LogoLoader app="flow" label={t("Vérification de la licence…")} />
   );
 }
 

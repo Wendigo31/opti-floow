@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 /**
  * Pénalités — modèle et calculs communs aux 3 logiciels (fichier partagé :
  * bridge/shared/penalties, copie identique dans OptiFret, OptiFlow, OptiXpress).
@@ -42,23 +43,23 @@ export const WITHHOLDING_REASONS = [
 ] as const;
 
 export const WITHHOLDING_STATUS: Record<string, { label: string; tone: 'warn' | 'ok' | 'muted' | 'bad' }> = {
-  open: { label: 'À vérifier', tone: 'warn' },
-  contested: { label: 'Contestée', tone: 'warn' },
-  accepted: { label: 'Acceptée', tone: 'bad' },
-  refunded: { label: 'Annulée / remboursée', tone: 'ok' },
+  open: { label: t("À vérifier"), tone: 'warn' },
+  contested: { label: t("Contestée"), tone: 'warn' },
+  accepted: { label: t("Acceptée"), tone: 'bad' },
+  refunded: { label: t("Annulée / remboursée"), tone: 'ok' },
 };
 
 export const LATE_STATUS: Record<string, { label: string; tone: 'warn' | 'ok' | 'muted' | 'bad' }> = {
-  open: { label: 'Réclamées', tone: 'warn' },
-  paid: { label: 'Payées', tone: 'ok' },
-  waived: { label: 'Abandonnées', tone: 'muted' },
+  open: { label: t("Réclamées"), tone: 'warn' },
+  paid: { label: t("Payées"), tone: 'ok' },
+  waived: { label: t("Abandonnées"), tone: 'muted' },
 };
 
 export const FINE_STATUS: Record<string, { label: string; tone: 'warn' | 'ok' | 'muted' | 'bad' }> = {
-  open: { label: 'Conducteur à désigner', tone: 'bad' },
-  designated: { label: 'Conducteur désigné', tone: 'ok' },
-  paid: { label: 'Payée par la société', tone: 'muted' },
-  contested: { label: 'Contestée', tone: 'warn' },
+  open: { label: t("Conducteur à désigner"), tone: 'bad' },
+  designated: { label: t("Conducteur désigné"), tone: 'ok' },
+  paid: { label: t("Payée par la société"), tone: 'muted' },
+  contested: { label: t("Contestée"), tone: 'warn' },
 };
 
 /** Délai légal de désignation du conducteur (art. L121-6 du Code de la route). */

@@ -220,14 +220,14 @@ export function ToxicClientsAnalysis() {
               </div>
               <div className="flex-1">
                 <h3 className="font-semibold text-destructive">
-                  ⚠️ {categoryStats.toxic.count} client(s) destructeur(s) de marge détecté(s)
+                  ⚠️ {categoryStats.toxic.count} {t("client(s) destructeur(s) de marge détecté(s)")}
                 </h3>
                 <p className="text-sm text-muted-foreground mt-1">
-                  Ces clients vous coûtent{' '}
+                  {t("Ces clients vous coûtent")}{' '}
                   <span className="font-bold text-destructive">{formatCurrency(Math.abs(toxicImpact))}</span>
                   {' '}pour{' '}
                   <span className="font-bold">{formatHours(timeWastedOnToxic)}</span>
-                  {' '}de travail estimé.
+                  {' '}{t("de travail estimé.")}
                 </p>
               </div>
             </div>
@@ -376,7 +376,7 @@ export function ToxicClientsAnalysis() {
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="flex items-center gap-2">
             <FileText className="w-5 h-5 text-primary" />
-            Classement ({filteredClients.length} clients)
+            Classement ({filteredClients.length} {t("clients)")}
           </CardTitle>
           <div className="flex gap-2">
             <Button

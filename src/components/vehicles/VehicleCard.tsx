@@ -291,7 +291,7 @@ export function VehicleCard({
             onClick={onToggleExpand}
           >
             <span className="text-sm text-muted-foreground">
-              {vehicle.maintenances.length} entretien(s) • {vehicle.tires.length} groupe(s) de pneus
+              {vehicle.maintenances.length} entretien(s) • {vehicle.tires.length} {t("groupe(s) de pneus")}
             </span>
             {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </Button>
@@ -314,14 +314,14 @@ export function VehicleCard({
                       <div key={m.id} className="flex items-center gap-3">
                         <div className="flex-1">
                           <div className="flex justify-between items-center mb-1">
-                            <span className="text-sm font-medium">{m.name || maintenanceTypes.find(t => t.value === m.type)?.label}</span>
+                            <span className="text-sm font-medium">{m.name || maintenanceTypes.find(tt => tt.value === m.type)?.label}</span>
                             <span className={cn(
                               "text-xs",
                               status === 'ok' && "text-success",
                               status === 'warning' && "text-warning",
                               status === 'danger' && "text-destructive"
                             )}>
-                              {kmRemaining > 0 ? `${formatNumber(kmRemaining)} km restants` : 'À effectuer'}
+                              {kmRemaining > 0 ? `${formatNumber(kmRemaining)} km restants` : t("À effectuer")}
                             </span>
                           </div>
                           <Progress
@@ -359,7 +359,7 @@ export function VehicleCard({
                                 {tire.brand} {tire.model} ({tire.position}) - {tire.quantity}x
                               </span>
                               <span className="text-xs text-muted-foreground">
-                                {kmRemaining > 0 ? `${formatNumber(kmRemaining)} km restants` : 'À changer'}
+                                {kmRemaining > 0 ? `${formatNumber(kmRemaining)} km restants` : t("À changer")}
                               </span>
                             </div>
                             <Progress
@@ -371,7 +371,7 @@ export function VehicleCard({
                               )}
                             />
                             <p className="text-xs text-muted-foreground mt-1">
-                              Coût: {formatCurrency(tire.pricePerUnit * tire.quantity)}
+                              {t("Coût:")} {formatCurrency(tire.pricePerUnit * tire.quantity)}
                             </p>
                           </div>
                         </div>

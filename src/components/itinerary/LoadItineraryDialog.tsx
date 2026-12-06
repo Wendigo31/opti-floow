@@ -116,8 +116,8 @@ export function LoadItineraryDialog({
             ) : filteredTours.length === 0 ? (
               <div className="text-center py-12 text-muted-foreground">
                 {tours.length === 0 
-                  ? 'Aucune tournée sauvegardée'
-                  : 'Aucun résultat pour cette recherche'}
+                  ? t("Aucune tournée sauvegardée")
+                  : t("Aucun résultat pour cette recherche")}
               </div>
             ) : (
               <div className="space-y-3">
@@ -179,7 +179,7 @@ export function LoadItineraryDialog({
                       </div>
                       {tour.stops.length > 0 && (
                         <div className="ml-5 text-xs text-muted-foreground">
-                          + {tour.stops.length} étape(s)
+                          + {tour.stops.length} {t("étape(s)")}
                         </div>
                       )}
                       <div className="flex items-center gap-2 text-sm">
@@ -228,8 +228,7 @@ export function LoadItineraryDialog({
           <AlertDialogHeader>
             <AlertDialogTitle>{t("Supprimer cette tournée ?")}</AlertDialogTitle>
             <AlertDialogDescription>
-              La tournée "{tourToDelete?.name}" sera définitivement supprimée. 
-              Cette action est irréversible.
+              {t("La tournée \"")}{tourToDelete?.name}{t("\" sera définitivement supprimée. Cette action est irréversible.")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

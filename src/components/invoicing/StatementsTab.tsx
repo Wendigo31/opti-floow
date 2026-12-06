@@ -30,7 +30,7 @@ interface Statement {
 
 type Res<T> = Promise<{ data: T | null; error: { message: string } | null }>;
 const db = supabase as unknown as {
-  from: (t: string) => {
+  from: (tt: string) => {
     select: (c: string) => { eq: (k: string, v: string) => { order: (k: string, o: { ascending: boolean }) => Res<Statement[]> } };
     insert: (row: Record<string, unknown>) => { select: (c: string) => { single: () => Res<Statement> } };
   };
@@ -97,7 +97,7 @@ export function StatementsTab() {
       period_start: start, period_end: end, lines, total_ht: total,
     }).select('id, client_id, client_name, period_start, period_end, total_ht, token, status, answer_name, answer_comment, answered_at, created_at').single();
     setBusy(false);
-    if (error || !data) return toast.error(missing ? 'Les relevés arrivent avec la prochaine mise à jour de la base.' : error?.message || 'Échec');
+    if (error || !data) return toast.error(missing ? t("Les relevés arrivent avec la prochaine mise à jour de la base.") : error?.message || t("Échec"));
     toast.success(t("Relevé créé, lien copié"));
     send(data, client.email);
     void load();
@@ -125,13 +125,13 @@ export function StatementsTab() {
             </div>
             <div className="flex items-end">
               <Button className="w-full gap-2" disabled={busy || !clientId || !lines.length} onClick={() => void create()}>
-                {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} Envoyer le relevé ({lines.length})
+                {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} {t("Envoyer le relevé (")}{lines.length})
               </Button>
             </div>
           </div>
           {clientId && (
             <p className="text-sm text-muted-foreground">
-              {work.isLoading ? 'Chargement des tournées…' : `${lines.length} tournée(s) réalisée(s) · ${formatEuro(total)} HT`}
+              {work.isLoading ? t("Chargement des tournées…") : t("{0} tournée(s) réalisée(s) · {1} HT", lines.length, formatEuro(total))}
             </p>
           )}
         </CardContent>
@@ -145,7 +145,7 @@ export function StatementsTab() {
             </TableHeader>
             <TableBody>
               {missing || !list?.length ? (
-                <TableRow><TableCell colSpan={5} className="py-6 text-center text-sm text-muted-foreground">{missing ? 'Les relevés arrivent avec la prochaine mise à jour de la base.' : 'Aucun relevé envoyé pour le moment.'}</TableCell></TableRow>
+                <TableRow><TableCell colSpan={5} className="py-6 text-center text-sm text-muted-foreground">{missing ? t("Les relevés arrivent avec la prochaine mise à jour de la base.") : t("Aucun relevé envoyé pour le moment.")}</TableCell></TableRow>
               ) : list.map((s) => (
                 <TableRow key={s.id}>
                   <TableCell className="font-medium">{s.client_name}</TableCell>

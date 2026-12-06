@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 // Vehicle types for the fleet management
 export interface VehicleMaintenance {
   id: string;
@@ -117,17 +118,17 @@ export const defaultVehicle: Omit<Vehicle, 'id' | 'createdAt' | 'updatedAt'> = {
 };
 
 export const depreciationMethods = [
-  { value: 'linear', label: 'Linéaire', description: 'Amortissement constant chaque année' },
-  { value: 'degressive', label: 'Dégressif', description: 'Amortissement plus élevé les premières années' },
-  { value: 'km', label: 'Par kilomètre', description: 'Basé sur le kilométrage parcouru' },
+  { value: 'linear', label: t("Linéaire"), description: t("Amortissement constant chaque année") },
+  { value: 'degressive', label: t("Dégressif"), description: t("Amortissement plus élevé les premières années") },
+  { value: 'km', label: t("Par kilomètre"), description: t("Basé sur le kilométrage parcouru") },
 ] as const;
 
 export const maintenanceTypes = [
-  { value: 'mines', label: 'Contrôle technique (MINES)' },
-  { value: 'revision', label: 'Révision complète' },
+  { value: 'mines', label: t("Contrôle technique (MINES)") },
+  { value: 'revision', label: t("Révision complète") },
   { value: 'vidange', label: 'Vidange moteur' },
   { value: 'pneumatiques', label: 'Pneumatiques' },
-  { value: 'freinage', label: 'Système de freinage' },
+  { value: 'freinage', label: t("Système de freinage") },
   { value: 'other', label: 'Autre' },
 ] as const;
 
@@ -139,7 +140,7 @@ export const vehicleTypes = [
   { value: 'tracteur_6x4', label: 'Tracteur 6x4 (TP / lourd)' },
   { value: 'tracteur_8x4', label: 'Tracteur 8x4 (convoi exceptionnel)' },
   { value: 'tracteur_gnv', label: 'Tracteur GNV / bioGNV' },
-  { value: 'tracteur_electrique', label: 'Tracteur électrique' },
+  { value: 'tracteur_electrique', label: t("Tracteur électrique") },
   { value: 'porteur', label: 'Porteur 19 t' },
   { value: 'porteur_26t', label: 'Porteur 26 t' },
   { value: 'porteur_32t', label: 'Porteur 32 t (8x4)' },
@@ -148,19 +149,19 @@ export const vehicleTypes = [
   { value: 'porteur_plateau', label: 'Porteur plateau / grue' },
   { value: 'porteur_benne', label: 'Porteur benne' },
   { value: 'porteur_citerne', label: 'Porteur citerne' },
-  { value: 'porteur_toupie', label: 'Porteur toupie / malaxeur béton' },
+  { value: 'porteur_toupie', label: t("Porteur toupie / malaxeur béton") },
   { value: 'porteur_fond_mouvant', label: 'Porteur fond mouvant' },
   { value: 'porteur_ampliroll', label: 'Porteur ampliroll / multibenne' },
   { value: 'porteur_hydrocureur', label: 'Porteur hydrocureur / aspiratrice' },
   { value: 'porteur_4x4_chantier', label: 'Porteur 4x4 / 6x6 chantier' },
-  { value: 'porteur_12t', label: 'Porteur 7,5 à 12 t' },
-  { value: 'fourgon', label: 'Fourgon / VUL (moins de 3,5 t)' },
-  { value: 'other', label: 'Sur mesure / autre' },
+  { value: 'porteur_12t', label: t("Porteur 7,5 à 12 t") },
+  { value: 'fourgon', label: t("Fourgon / VUL (moins de 3,5 t)") },
+  { value: 'other', label: t("Sur mesure / autre") },
 ] as const;
 export type VehicleTypeValue = (typeof vehicleTypes)[number]['value'];
 /** Libellé à afficher (le libellé libre pour un véhicule sur mesure). */
 export const vehicleTypeLabel = (v: { type?: string; customType?: string }) =>
-  (v.type === 'other' && v.customType?.trim()) || vehicleTypes.find((x) => x.value === v.type)?.label || 'Véhicule';
+  (v.type === 'other' && v.customType?.trim()) || vehicleTypes.find((x) => x.value === v.type)?.label || t("Véhicule");
 
 export const vehicleAvailabilityStatuses: readonly {
   value: VehicleAvailabilityStatus;
@@ -168,8 +169,8 @@ export const vehicleAvailabilityStatuses: readonly {
   colorClass: string; // classes Tailwind pour un badge (texte+fond+bordure)
 }[] = [
   { value: 'disponible', label: 'Disponible', colorClass: 'bg-emerald-500/15 text-emerald-600 border-emerald-500/30' },
-  { value: 'entretien', label: 'En entretien', colorClass: 'bg-amber-500/15 text-amber-600 border-amber-500/30' },
-  { value: 'accidente', label: 'Accidenté', colorClass: 'bg-destructive/15 text-destructive border-destructive/30' },
+  { value: 'entretien', label: t("En entretien"), colorClass: 'bg-amber-500/15 text-amber-600 border-amber-500/30' },
+  { value: 'accidente', label: t("Accidenté"), colorClass: 'bg-destructive/15 text-destructive border-destructive/30' },
   { value: 'indisponible', label: 'Indisponible', colorClass: 'bg-muted text-muted-foreground border-border' },
 ] as const;
 
@@ -182,12 +183,12 @@ export const fuelTypes = [
   { value: 'diesel', label: 'Gazole' },
   { value: 'b100', label: 'Bio-Gazole (B100)' },
   { value: 'gnv', label: 'GNV (Gaz)' },
-  { value: 'electric', label: 'Électrique' },
+  { value: 'electric', label: t("Électrique") },
 ] as const;
 
 export const tirePositions = [
   { value: 'avant', label: 'Essieu avant' },
-  { value: 'arriere', label: 'Essieux arrière' },
+  { value: 'arriere', label: t("Essieux arrière") },
   { value: 'remorque', label: 'Remorque' },
 ] as const;
 

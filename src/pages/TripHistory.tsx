@@ -73,7 +73,7 @@ export default function TripHistory() {
         imported++;
       }
     }
-    toast({ title: `${imported} tournée(s) importée(s)` });
+    toast({ title: t("{0} tournée(s) importée(s)", imported) });
     fetchTours();
   };
   
@@ -84,7 +84,7 @@ export default function TripHistory() {
   }, [fetchTours]);
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Supprimer cette tournée ?')) return;
+    if (!confirm(t("Supprimer cette tournée ?"))) return;
     const success = await deleteTour(id);
     if (success) {
       toast({ title: t("Tournée supprimée") });
@@ -93,7 +93,7 @@ export default function TripHistory() {
 
   const toggleSelect = (id: string) => {
     setSelectedTours(prev => 
-      prev.includes(id) ? prev.filter(t => t !== id) : [...prev, id]
+      prev.includes(id) ? prev.filter(tt => tt !== id) : [...prev, id]
     );
   };
 
@@ -153,7 +153,7 @@ export default function TripHistory() {
     return matchesSearch && matchesClient;
   });
 
-  const comparedTours = tours.filter(t => selectedTours.includes(t.id));
+  const comparedTours = tours.filter(tt => selectedTours.includes(tt.id));
 
   const getClientName = (clientId: string | null) => {
     if (!clientId) return null;
@@ -229,8 +229,8 @@ export default function TripHistory() {
             onValueChange={(v) => setClientFilter(v || 'all')}
             options={clients.map(c => ({ value: c.id, label: clientLabel(c) }))}
             placeholder={t("Filtrer par client")}
-            emptyLabel="Tous les clients"
-            searchPlaceholder="Rechercher un client..."
+            emptyLabel={t("Tous les clients")}
+            searchPlaceholder={t("Rechercher un client...")}
             triggerClassName="w-full sm:w-[200px]"
           />
         </div>
@@ -241,7 +241,7 @@ export default function TripHistory() {
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 <Scale className="w-5 h-5 text-primary" />
-                Comparaison de {selectedTours.length} tournées
+                {t("Comparaison de")} {selectedTours.length} {t("tournées")}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -289,22 +289,22 @@ export default function TripHistory() {
                     <tr className="font-medium bg-muted/30">
                       <td className="py-2 px-2">{t("Moyenne")}</td>
                       <td className="text-right py-2 px-2">
-                        {(comparedTours.reduce((s, t) => s + t.distance_km, 0) / comparedTours.length).toFixed(0)} km
+                        {(comparedTours.reduce((s, tt) => s + tt.distance_km, 0) / comparedTours.length).toFixed(0)} km
                       </td>
                       <td className="text-right py-2 px-2">
-                        {(comparedTours.reduce((s, t) => s + t.total_cost, 0) / comparedTours.length).toFixed(2)} €
+                        {(comparedTours.reduce((s, tt) => s + tt.total_cost, 0) / comparedTours.length).toFixed(2)} €
                       </td>
                       <td className="text-right py-2 px-2">
-                        {(comparedTours.reduce((s, t) => s + t.total_cost / t.distance_km, 0) / comparedTours.length).toFixed(2)} €
+                        {(comparedTours.reduce((s, tt) => s + tt.total_cost / tt.distance_km, 0) / comparedTours.length).toFixed(2)} €
                       </td>
                       <td className="text-right py-2 px-2">
-                        {comparedTours.filter(t => t.revenue).length > 0 
-                          ? (comparedTours.filter(t => t.revenue).reduce((s, t) => s + (t.revenue || 0), 0) / comparedTours.filter(t => t.revenue).length).toFixed(2) 
+                        {comparedTours.filter(tt => tt.revenue).length > 0 
+                          ? (comparedTours.filter(tt => tt.revenue).reduce((s, tt) => s + (tt.revenue || 0), 0) / comparedTours.filter(tt => tt.revenue).length).toFixed(2) 
                           : '-'} €
                       </td>
                       <td className="text-right py-2 px-2">
-                        {comparedTours.filter(t => t.profit_margin !== null).length > 0
-                          ? (comparedTours.filter(t => t.profit_margin !== null).reduce((s, t) => s + (t.profit_margin || 0), 0) / comparedTours.filter(t => t.profit_margin !== null).length).toFixed(1)
+                        {comparedTours.filter(tt => tt.profit_margin !== null).length > 0
+                          ? (comparedTours.filter(tt => tt.profit_margin !== null).reduce((s, tt) => s + (tt.profit_margin || 0), 0) / comparedTours.filter(tt => tt.profit_margin !== null).length).toFixed(1)
                           : '-'}%
                       </td>
                     </tr>
@@ -326,8 +326,8 @@ export default function TripHistory() {
           <Card>
             <CardContent className="py-12 text-center text-muted-foreground">
               {searchTerm || clientFilter !== 'all' 
-                ? 'Aucune tournée trouvée' 
-                : (<>Aucune tournée enregistrée. <Link to="/itinerary" className="font-medium text-primary underline underline-offset-2">{t("Sauvegardez vos calculs depuis l'Itinéraire")}</Link>.</>)}
+                ? t("Aucune tournée trouvée") 
+                : (<>{t("Aucune tournée enregistrée.")} <Link to="/itinerary" className="font-medium text-primary underline underline-offset-2">{t("Sauvegardez vos calculs depuis l'Itinéraire")}</Link>.</>)}
             </CardContent>
           </Card>
         ) : (
@@ -424,7 +424,7 @@ export default function TripHistory() {
                             </span>
                           )}
                           {tour.toll_cost > 0 && (
-                            <span>Péages: {tour.toll_cost.toFixed(2)}€</span>
+                            <span>{t("Péages:")} {tour.toll_cost.toFixed(2)}€</span>
                           )}
                           {tour.driver_cost > 0 && (
                             <span>Conducteur: {tour.driver_cost.toFixed(2)}€</span>

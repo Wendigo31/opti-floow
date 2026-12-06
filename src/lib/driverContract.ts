@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 /**
  * Contrat d'un conducteur routier de marchandises — convention collective des
  * transports routiers (IDCC 16). Fichier identique dans OptiFret, OptiFlow et OptiXpress.
@@ -20,9 +21,9 @@
 export type DriverCategory = 'longue_distance' | 'courte_distance' | 'messagerie';
 
 export const CATEGORY_INFO: Record<DriverCategory, { label: string; hint: string; weeklyHours: number; monthlyHours: number }> = {
-  longue_distance: { label: 'Longue distance (grand routier)', hint: 'Au moins 6 repos journaliers par mois hors du domicile', weeklyHours: 43, monthlyHours: 186.33 },
-  courte_distance: { label: 'Courte distance', hint: 'Rentre chez lui la plupart des soirs', weeklyHours: 39, monthlyHours: 169 },
-  messagerie: { label: 'Messagerie / 35 h', hint: 'Messagerie, fonds et valeurs, véhicules légers : 35 h', weeklyHours: 35, monthlyHours: 151.67 },
+  longue_distance: { label: 'Longue distance (grand routier)', hint: t("Au moins 6 repos journaliers par mois hors du domicile"), weeklyHours: 43, monthlyHours: 186.33 },
+  courte_distance: { label: 'Courte distance', hint: t("Rentre chez lui la plupart des soirs"), weeklyHours: 39, monthlyHours: 169 },
+  messagerie: { label: 'Messagerie / 35 h', hint: t("Messagerie, fonds et valeurs, véhicules légers : 35 h"), weeklyHours: 35, monthlyHours: 151.67 },
 };
 
 export const LEGAL_MONTHLY_HOURS = 151.67;
@@ -33,8 +34,8 @@ export type Coefficient = '128M' | '138M' | '150M';
 
 export const COEFFICIENTS: Record<Coefficient, { label: string; hiringRate: number }> = {
   '128M': { label: '128M — groupe 5 (porteur)', hiringRate: 12.12 },
-  '138M': { label: '138M — groupe 6 (porteur de plus de 19 t)', hiringRate: 12.14 },
-  '150M': { label: '150M — groupe 7 (ensemble articulé / SPL, hautement qualifié)', hiringRate: 12.43 },
+  '138M': { label: t("138M — groupe 6 (porteur de plus de 19 t)"), hiringRate: 12.14 },
+  '150M': { label: t("150M — groupe 7 (ensemble articulé / SPL, hautement qualifié)"), hiringRate: 12.43 },
 };
 
 export const SMIC_HOURLY_2026 = 12.31;

@@ -92,7 +92,7 @@ export function LiveDriversDialog({ open, onOpenChange, names }: { open: boolean
           <p className="text-sm text-muted-foreground">{t("Aucun conducteur en tournée pour le moment. La position apparaît dès qu'un conducteur démarre sa tournée dans son appli.")}</p>
         ) : (
           <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-            {list.map((p) => <span key={p.driver_id}><b className="text-foreground">{names[p.driver_id] || 'Conducteur'}</b> · {ago(p.updated_at)}</span>)}
+            {list.map((p) => <span key={p.driver_id}><b className="text-foreground">{names[p.driver_id] || t("Conducteur")}</b> · {ago(p.updated_at)}</span>)}
           </div>
         )}
       </DialogContent>

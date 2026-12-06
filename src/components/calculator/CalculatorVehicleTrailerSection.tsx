@@ -79,8 +79,8 @@ export function CalculatorVehicleTrailerSection({
               sublabel: `${v.fuelConsumption}L/100km`,
             }))}
             placeholder={t("Sélectionnez un véhicule...")}
-            emptyLabel="-- Aucun véhicule --"
-            searchPlaceholder="Rechercher un véhicule..."
+            emptyLabel={t("-- Aucun véhicule --")}
+            searchPlaceholder={t("Rechercher un véhicule...")}
           />
         )}
 
@@ -147,14 +147,14 @@ export function CalculatorVehicleTrailerSection({
             <SearchableSelect
               value={selectedTrailerId || ''}
               onValueChange={(v) => setSelectedTrailerId(v || null)}
-              options={trailers.map((t) => ({
-                value: t.id,
-                label: `${t.name} (${t.licensePlate})`,
-                sublabel: t.type,
+              options={trailers.map((tt) => ({
+                value: tt.id,
+                label: `${tt.name} (${tt.licensePlate})`,
+                sublabel: tt.type,
               }))}
               placeholder={t("Sélectionnez une remorque...")}
-              emptyLabel="-- Sans remorque --"
-              searchPlaceholder="Rechercher une remorque..."
+              emptyLabel={t("-- Sans remorque --")}
+              searchPlaceholder={t("Rechercher une remorque...")}
             />
           )}
 

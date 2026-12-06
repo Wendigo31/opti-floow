@@ -428,7 +428,7 @@ export default function Forecast() {
                 <tr className="border-b border-border">
                   <th className="text-left py-3 px-4 font-medium text-muted-foreground">{t("Mois")}</th>
                   <th className="text-right py-3 px-4 font-medium text-muted-foreground">
-                    {useCustomDays ? 'Jours (éditable)' : 'Trajets'}
+                    {useCustomDays ? t("Jours (éditable)") : 'Trajets'}
                   </th>
                   <th className="text-right py-3 px-4 font-medium text-muted-foreground">{t("Distance")}</th>
                   <th className="text-right py-3 px-4 font-medium text-muted-foreground">{t("CA")}</th>

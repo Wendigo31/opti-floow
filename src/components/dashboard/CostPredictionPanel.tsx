@@ -85,7 +85,7 @@ export function CostPredictionPanel({
             ) : (
               <Sparkles className="h-4 w-4" />
             )}
-            Générer les prédictions
+            {t("Générer les prédictions")}
           </Button>
           {distanceKm <= 0 && (
             <p className="text-sm text-muted-foreground mt-2">
@@ -107,7 +107,7 @@ export function CostPredictionPanel({
               {t("Prédiction IA des coûts")}
             </CardTitle>
             <CardDescription>
-              Projection sur {months} mois basée sur les tendances actuelles
+              {t("Projection sur")} {months} {t("mois basée sur les tendances actuelles")}
             </CardDescription>
           </div>
           <div className="flex gap-2">

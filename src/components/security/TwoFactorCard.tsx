@@ -30,7 +30,7 @@ export function TwoFactorCard() {
       <CardHeader className="pb-2">
         <CardTitle className="text-base flex items-center gap-2">
           <ShieldCheck className="h-4 w-4 text-primary" /> Double authentification
-          {factors && <Badge variant={active ? 'default' : 'outline'}>{active ? 'Activée' : 'Désactivée'}</Badge>}
+          {factors && <Badge variant={active ? 'default' : 'outline'}>{active ? t("Activée") : t("Désactivée")}</Badge>}
         </CardTitle>
         <CardDescription>
           {t("En plus du mot de passe, un code à 6 chiffres donné par une appli sur votre téléphone (Google Authenticator, Microsoft Authenticator, Authy…) est demandé à chaque connexion. Recommandé pour la Direction et la Comptabilité.")}
@@ -74,7 +74,7 @@ export function TwoFactorCard() {
           </div>
         ) : (
           <Button className="gap-2" disabled={busy} onClick={() => void run(async () => setEnroll(await startMfaEnrollment()))}>
-            {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />} Activer la double authentification
+            {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />} {t("Activer la double authentification")}
           </Button>
         )}
       </CardContent>

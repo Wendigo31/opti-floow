@@ -53,9 +53,9 @@ export function ContractPresetPicker({ onApply, defaultCategory = 'longue_distan
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
         <span>
-          {CATEGORY_INFO[category].hint} · {preset.weeklyHours} h/semaine ({preset.monthlyHours} h/mois
-          {preset.equivalenceHours ? `, dont ${preset.equivalenceHours} h d'équivalence à +25 %` : ''}) · taux minimum <b className="text-foreground">{preset.hourlyRate.toFixed(2)} €/h</b>
-          {preset.usesSmic ? ' (SMIC)' : preset.seniorityYears >= 2 ? ` (ancienneté ${preset.seniorityYears} ans)` : ''} · salaire minimum <b className="text-foreground">{eur(preset.baseSalary)}</b> {t("brut")}
+          {CATEGORY_INFO[category].hint} · {preset.weeklyHours} {t("h/semaine (")}{preset.monthlyHours} h/mois
+          {preset.equivalenceHours ? t(", dont {0} h d'équivalence à +25 %", preset.equivalenceHours) : ''}) · taux minimum <b className="text-foreground">{preset.hourlyRate.toFixed(2)} €/h</b>
+          {preset.usesSmic ? ' (SMIC)' : preset.seniorityYears >= 2 ? t(" (ancienneté {0} ans)", preset.seniorityYears) : ''} · salaire minimum <b className="text-foreground">{eur(preset.baseSalary)}</b> {t("brut")}
         </span>
         <Button type="button" size="sm" variant="outline" onClick={() => onApply(preset, hireDate)}>{t("Appliquer au contrat")}</Button>
       </div>

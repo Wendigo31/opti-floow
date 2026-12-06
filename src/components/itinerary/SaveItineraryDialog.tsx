@@ -106,7 +106,7 @@ export function SaveItineraryDialog({
   [vehicles, selectedVehicleId]);
   
   const selectedTrailer = useMemo(() => 
-    trailers.find(t => t.id === selectedTrailerId) || null,
+    trailers.find(tt => tt.id === selectedTrailerId) || null,
   [trailers, selectedTrailerId]);
   
   // Calculate costs
@@ -287,7 +287,7 @@ export function SaveItineraryDialog({
           </div>
           {stops.filter(s => s.position).length > 0 && (
             <div className="ml-6 text-xs text-muted-foreground">
-              {stops.filter(s => s.position).length} étape(s)
+              {stops.filter(s => s.position).length} {t("étape(s)")}
             </div>
           )}
           <div className="flex items-center gap-2">
@@ -297,7 +297,7 @@ export function SaveItineraryDialog({
           <div className="flex items-center gap-4 mt-3 pt-3 border-t border-border text-sm">
             <span><strong>{route.distance}</strong> {t("km")}</span>
             <span><strong>{formatDuration(route.duration)}</strong></span>
-            <span className="text-warning">{formatCurrency(route.tollCost)} péages</span>
+            <span className="text-warning">{formatCurrency(route.tollCost)} {t("péages")}</span>
             <span className="text-primary">{formatCurrency(route.fuelCost)} carburant</span>
           </div>
         </div>
@@ -362,7 +362,7 @@ export function SaveItineraryDialog({
                   <SelectItem value="">{t("Aucune remorque")}</SelectItem>
                   {trailers.map(trailer => (
                     <SelectItem key={trailer.id} value={trailer.id}>
-                      {trailer.name} - {trailer.licensePlate || 'Sans immat.'}
+                      {trailer.name} - {trailer.licensePlate || t("Sans immat.")}
                     </SelectItem>
                   ))}
                 </SelectContent>

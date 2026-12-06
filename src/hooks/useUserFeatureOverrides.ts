@@ -2,6 +2,7 @@ import { toast } from 'sonner';
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useLicenseContext } from '@/context/LicenseContext';
+import { t } from '@/lib/i18n';
 
 /**
  * Feature override types for granular permissions
@@ -173,9 +174,9 @@ export function useUserFeatureOverrides(): UseUserFeatureOverridesReturn {
 export function useCanManage(entity: 'vehicles' | 'drivers' | 'clients' | 'tours') {
   const { canAccess, isLoading } = useUserFeatureOverrides();
   const allowed = isLoading ? true : canAccess(`crud_${entity}` as FeatureKey);
-  const LABEL = { vehicles: 'les véhicules', drivers: 'les conducteurs', clients: 'les clients', tours: 'les tournées' } as const;
+  const LABEL = { vehicles: t("les véhicules"), drivers: t("les conducteurs"), clients: t("les clients"), tours: t("les tournées") } as const;
   const deny = useCallback(() => {
-    toast.error(`Votre compte ne permet pas de modifier ${LABEL[entity]}`, { description: 'Réglage fait par la Direction (Équipe › Permissions).' });
+    toast.error(t("Votre compte ne permet pas de modifier {0}", LABEL[entity]), { description: t("Réglage fait par la Direction (Équipe › Permissions).") });
   }, [entity]);
   return { canManage: allowed, deny };
 }

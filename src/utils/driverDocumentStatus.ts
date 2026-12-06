@@ -1,16 +1,17 @@
 import type { DriverDocument, DriverDocumentType } from '@/types';
+import { t } from '@/lib/i18n';
 
 export const driverDocumentTypes: readonly { value: DriverDocumentType; label: string }[] = [
-  { value: 'permis', label: 'Permis de conduire' },
-  { value: 'carte_conducteur', label: 'Carte conducteur (tachygraphe)' },
+  { value: 'permis', label: t("Permis de conduire") },
+  { value: 'carte_conducteur', label: t("Carte conducteur (tachygraphe)") },
   { value: 'fimo_fco', label: 'FIMO/FCO' },
-  { value: 'visite_medicale', label: 'Visite médicale' },
-  { value: 'contrat_cdd', label: 'Fin de CDD' },
+  { value: 'visite_medicale', label: t("Visite médicale") },
+  { value: 'contrat_cdd', label: t("Fin de CDD") },
   { value: 'other', label: 'Autre document' },
 ] as const;
 
 export function getDriverDocumentTypeLabel(type: DriverDocumentType): string {
-  return driverDocumentTypes.find(t => t.value === type)?.label ?? 'Autre document';
+  return driverDocumentTypes.find(tt => tt.value === type)?.label ?? 'Autre document';
 }
 
 export type DocumentUrgency = 'ok' | 'warning' | 'danger';

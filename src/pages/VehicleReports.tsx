@@ -104,9 +104,9 @@ export default function VehicleReports() {
 
   // Calculate cost breakdown for all trailers
   const trailerCosts = useMemo(() => {
-    return trailers.map(t => {
-      const costs = calculateTrailerCosts(t, {});
-      return { trailer: t, costs };
+    return trailers.map(tt => {
+      const costs = calculateTrailerCosts(tt, {});
+      return { trailer: tt, costs };
     });
   }, [trailers]);
 
@@ -483,7 +483,7 @@ export default function VehicleReports() {
                     <div>
                       <p className="font-medium text-foreground">{alert.name}</p>
                       <p className="text-xs text-muted-foreground">
-                        {alert.licensePlate} • {alert.type === 'vehicle' ? 'Véhicule' : 'Remorque'}
+                        {alert.licensePlate} • {alert.type === 'vehicle' ? t("Véhicule") : 'Remorque'}
                       </p>
                     </div>
                   </div>

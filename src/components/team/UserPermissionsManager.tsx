@@ -379,7 +379,7 @@ export function UserPermissionsManager() {
                       ) : (
                         <Save className="h-4 w-4 mr-2" />
                       )}
-                      Enregistrer
+                      {t("Enregistrer")}
                     </Button>
                   </div>
                 </div>

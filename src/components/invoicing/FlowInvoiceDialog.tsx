@@ -21,7 +21,7 @@ import { useCnrIndex } from '@/hooks/useCnrIndex';
 import type { FlowInvoice, InvoiceDraft } from '@/hooks/useFlowInvoices';
 import { t } from '@/lib/i18n';
 
-const STATUS_LABEL: Record<string, string> = { completed: 'réalisée', in_progress: 'en cours', planned: 'planifiée' };
+const STATUS_LABEL: Record<string, string> = { completed: t("réalisée"), in_progress: t("en cours"), planned: t("planifiée") };
 
 function monthBounds(ym: string) {
   const [y, m] = ym.split('-').map(Number);
@@ -109,7 +109,7 @@ export function FlowInvoiceDialog({
     if (!add.length) return toast.info(t("Ces prestations sont déjà sur la facture"));
     setLines([...lines.filter((l) => !l.fuel), ...add, ...lines.filter((l) => l.fuel)]);
     setPicked([]);
-    toast.success(`${add.length} prestation(s) ajoutée(s)`);
+    toast.success(t("{0} prestation(s) ajoutée(s)", add.length));
   };
 
   const setLine = (id: string, patch: Partial<InvoiceLine>) => setLines(lines.map((l) => (l.id === id ? { ...l, ...patch } : l)));
@@ -147,8 +147,8 @@ export function FlowInvoiceDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] max-w-3xl overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{invoice ? 'Modifier le brouillon' : 'Nouvelle facture'}</DialogTitle>
-          <DialogDescription>Brouillon modifiable ; le numéro est attribué quand vous l'émettez.</DialogDescription>
+          <DialogTitle>{invoice ? t("Modifier le brouillon") : t("Nouvelle facture")}</DialogTitle>
+          <DialogDescription>{t("Brouillon modifiable ; le numéro est attribué quand vous l'émettez.")}</DialogDescription>
         </DialogHeader>
 
         <div className="space-y-5">
@@ -176,7 +176,7 @@ export function FlowInvoiceDialog({
               <div className="flex items-center justify-between gap-2">
                 <Label>{t("Prestations du mois")}</Label>
                 <Button type="button" size="sm" variant="outline" className="gap-1.5" onClick={addPicked} disabled={!picked.length}>
-                  <Download className="h-4 w-4" /> Ajouter ({picked.length})
+                  <Download className="h-4 w-4" /> {t("Ajouter (")}{picked.length})
                 </Button>
               </div>
               {work.isLoading ? (
@@ -184,8 +184,8 @@ export function FlowInvoiceDialog({
               ) : !available.length ? (
                 <p className="text-sm text-muted-foreground">
                   {(work.data?.length ?? 0) > 0
-                    ? `Les ${work.data?.length} prestation(s) de ce mois sont déjà sur une autre facture. Pour refacturer, créez d'abord un avoir total sur celle-ci.`
-                    : 'Aucune tournée ni trajet à facturer pour ce client ce mois-ci. Sont facturés les jours du Planning et les trajets de l\'Historique : une tournée seulement sauvegardée doit d\'abord être planifiée.'}
+                    ? t("Les {0} prestation(s) de ce mois sont déjà sur une autre facture. Pour refacturer, créez d'abord un avoir total sur celle-ci.", work.data?.length)
+                    : t("Aucune tournée ni trajet à facturer pour ce client ce mois-ci. Sont facturés les jours du Planning et les trajets de l'Historique : une tournée seulement sauvegardée doit d'abord être planifiée.")}
                 </p>
               ) : (
                 <>
@@ -280,7 +280,7 @@ export function FlowInvoiceDialog({
           <Button variant="outline" onClick={() => onOpenChange(false)} disabled={busy}>{t("Annuler")}</Button>
           <Button onClick={() => void submit()} disabled={busy} className="gap-2">
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-            Enregistrer le brouillon
+            {t("Enregistrer le brouillon")}
           </Button>
         </DialogFooter>
       </DialogContent>

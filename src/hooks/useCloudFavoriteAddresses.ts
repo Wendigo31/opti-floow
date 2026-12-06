@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from './use-toast';
 import { useLicenseContext } from '@/context/LicenseContext';
+import { t } from '@/lib/i18n';
 
 export interface CloudFavoriteAddress {
   id: string;
@@ -112,7 +113,7 @@ export function useCloudFavoriteAddresses() {
 
   const addFavorite = async (address: Omit<CloudFavoriteAddress, 'id' | 'created_at' | 'license_id' | 'user_id' | 'created_by_name'>) => {
     if (!licenseId || !userId) {
-      toast({ title: "Vous devez être connecté", variant: "destructive" });
+      toast({ title: t("Vous devez être connecté"), variant: "destructive" });
       return null;
     }
 
@@ -129,11 +130,11 @@ export function useCloudFavoriteAddresses() {
         .single();
 
       if (error) throw error;
-      toast({ title: "Adresse ajoutée aux favoris" });
+      toast({ title: t("Adresse ajoutée aux favoris") });
       return data;
     } catch (error) {
       console.error('Error adding favorite:', error);
-      toast({ title: "Erreur lors de l'ajout", variant: "destructive" });
+      toast({ title: t("Erreur lors de l'ajout"), variant: "destructive" });
       return null;
     }
   };
@@ -146,10 +147,10 @@ export function useCloudFavoriteAddresses() {
         .eq('id', id);
 
       if (error) throw error;
-      toast({ title: "Adresse supprimée" });
+      toast({ title: t("Adresse supprimée") });
     } catch (error) {
       console.error('Error removing favorite:', error);
-      toast({ title: "Erreur lors de la suppression", variant: "destructive" });
+      toast({ title: t("Erreur lors de la suppression"), variant: "destructive" });
     }
   };
 
@@ -161,10 +162,10 @@ export function useCloudFavoriteAddresses() {
         .eq('id', id);
 
       if (error) throw error;
-      toast({ title: "Adresse mise à jour" });
+      toast({ title: t("Adresse mise à jour") });
     } catch (error) {
       console.error('Error updating favorite:', error);
-      toast({ title: "Erreur lors de la mise à jour", variant: "destructive" });
+      toast({ title: t("Erreur lors de la mise à jour"), variant: "destructive" });
     }
   };
 

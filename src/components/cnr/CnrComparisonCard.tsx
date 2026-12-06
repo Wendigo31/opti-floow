@@ -38,7 +38,7 @@ export function CnrComparisonCard({ operations, licenseId, periodLabel }: { oper
           <div>
             <CardTitle className="text-base flex items-center gap-2"><Scale className="h-4 w-4 text-primary" /> {t("Vos prix face au coût de revient CNR")}</CardTitle>
             <CardDescription>
-              {periodLabel ? `${periodLabel} · ` : ''}{ref.label} : {ref.ck.toLocaleString('fr-FR')} €/km, {ref.cc.toLocaleString('fr-FR')} €/h, {ref.cj.toLocaleString('fr-FR')} €/jour ({ref.hoursPerDay} h).
+              {periodLabel ? `${periodLabel} · ` : ''}{ref.label} : {ref.ck.toLocaleString('fr-FR')} €/km, {ref.cc.toLocaleString('fr-FR')} €/h, {ref.cj.toLocaleString('fr-FR')} {t("€/jour (")}{ref.hoursPerDay} h).
             </CardDescription>
           </div>
           <Button size="sm" variant="ghost" className="gap-1" onClick={() => setEdit((v) => !v)}><Settings2 className="h-4 w-4" /> {t("Référence")}</Button>

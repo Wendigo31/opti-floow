@@ -35,17 +35,17 @@ export function TeamAccounts({ licenseId }: { licenseId: string }) {
 
   const load = useCallback(async () => {
     try {
-      const t = await companyTeam(licenseId);
-      setUsers(t.users);
-      setMaxUsers(t.max_users);
-      setMyRole(t.my_role);
-      setMyUserId(t.my_user_id ?? null);
+      const tt = await companyTeam(licenseId);
+      setUsers(tt.users);
+      setMaxUsers(tt.max_users);
+      setMyRole(tt.my_role);
+      setMyUserId(tt.my_user_id ?? null);
       setError(null);
     } catch (e) {
       const m = e instanceof Error ? e.message : 'Chargement impossible';
       setError(
         /Accès refusé|JWT|not authenticated|permission/i.test(m)
-          ? 'Connectez-vous avec votre email (ou identifiant) et votre mot de passe personnel pour gérer les accès de la société.'
+          ? t("Connectez-vous avec votre email (ou identifiant) et votre mot de passe personnel pour gérer les accès de la société.")
           : m,
       );
     } finally {
@@ -108,8 +108,8 @@ export function TeamAccounts({ licenseId }: { licenseId: string }) {
         <div className="flex-1">
           <h2 className="text-base font-semibold">{t("Accès de la société")}</h2>
           <p className="text-sm text-muted-foreground">
-            {activeCount} accès actif{activeCount > 1 ? 's' : ''}
-            {maxUsers && maxUsers < 999 ? ` sur ${maxUsers} prévus par votre forfait` : ''}
+            {activeCount} {t("accès actif")}{activeCount > 1 ? 's' : ''}
+            {maxUsers && maxUsers < 999 ? t(" sur {0} prévus par votre forfait", maxUsers) : ''}
           </p>
         </div>
       </div>
@@ -117,7 +117,7 @@ export function TeamAccounts({ licenseId }: { licenseId: string }) {
       {secret && (
         <div className="space-y-2 rounded-lg border border-primary/40 bg-primary/5 p-3 text-sm">
           <p>
-            <strong>Mot de passe provisoire de {secret.who}</strong> {t("— à lui transmettre maintenant, il ne sera plus affiché. Il devra choisir son propre mot de passe à sa première connexion.")}
+            <strong>{t("Mot de passe provisoire de")} {secret.who}</strong> {t("— à lui transmettre maintenant, il ne sera plus affiché. Il devra choisir son propre mot de passe à sa première connexion.")}
           </p>
           <p>
             {t("Identifiant :")} <span className="font-mono">{secret.login}</span>
@@ -133,7 +133,7 @@ export function TeamAccounts({ licenseId }: { licenseId: string }) {
                 setCopied(true);
               }}
             >
-              <Copy className="mr-1 h-3.5 w-3.5" /> {copied ? 'Copié' : 'Copier'}
+              <Copy className="mr-1 h-3.5 w-3.5" /> {copied ? t("Copié") : 'Copier'}
             </Button>
             <Button type="button" size="sm" variant="ghost" onClick={() => setSecret(null)}>
               {t("Fermer")}
@@ -155,7 +155,7 @@ export function TeamAccounts({ licenseId }: { licenseId: string }) {
                   <span className="truncate text-sm font-medium">{u.display_name || u.email}</span>
                   {canChangeRole(u) ? (
                     <select
-                      aria-label={`Rôle de ${u.display_name || u.email}`}
+                      aria-label={t("Rôle de {0}", u.display_name || u.email)}
                       className="h-7 rounded-md border bg-background px-2 text-xs"
                       value={u.role}
                       disabled={busy !== null}
@@ -190,7 +190,7 @@ export function TeamAccounts({ licenseId }: { licenseId: string }) {
                 <div className="flex flex-wrap gap-2">
                   <Button type="button" size="sm" variant="outline" disabled={busy !== null} onClick={() => reset(u)}>
                     {busy === u.id ? <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" /> : <KeyRound className="mr-1 h-3.5 w-3.5" />}
-                    Mot de passe provisoire
+                    {t("Mot de passe provisoire")}
                   </Button>
                   <Button
                     type="button"
@@ -199,7 +199,7 @@ export function TeamAccounts({ licenseId }: { licenseId: string }) {
                     disabled={busy !== null}
                     onClick={() => void run(u.id + ':a', () => setUserActive(u.id, !u.is_active).then(() => undefined))}
                   >
-                    {u.is_active ? 'Désactiver' : 'Réactiver'}
+                    {u.is_active ? t("Désactiver") : t("Réactiver")}
                   </Button>
                   <Button
                     type="button"
@@ -208,11 +208,11 @@ export function TeamAccounts({ licenseId }: { licenseId: string }) {
                     className="text-destructive hover:text-destructive"
                     disabled={busy !== null}
                     onClick={() => {
-                      if (window.confirm(`Supprimer définitivement l'accès de ${u.display_name || u.email} ?`))
+                      if (window.confirm(t("Supprimer définitivement l'accès de {0} ?", u.display_name || u.email)))
                         void run(u.id + ':d', () => deleteCompanyUser(u.id).then(() => undefined));
                     }}
                   >
-                    Supprimer
+                    {t("Supprimer")}
                   </Button>
                 </div>
               )}
@@ -252,7 +252,7 @@ export function TeamAccounts({ licenseId }: { licenseId: string }) {
           </p>
           <Button type="submit" disabled={busy !== null || full}>
             {busy === 'create' && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            {full ? 'Limite du forfait atteinte' : "Créer l'accès"}
+            {full ? t("Limite du forfait atteinte") : t("Créer l'accès")}
           </Button>
         </form>
       )}

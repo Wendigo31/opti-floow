@@ -88,17 +88,17 @@ export function DataImportDialog({
         name,
         aoa: XLSX.utils.sheet_to_json<unknown[]>(wb.Sheets[name], { header: 1, defval: '', raw: true, blankrows: true }),
       }));
-      const t = locateTable(sheets, fields);
-      if (!t || !t.rows.length) throw new Error('Aucune donnée trouvée dans ce fichier.');
-      setHeaders(t.headers);
-      setRaw(t.rows);
-      setMap(t.map);
+      const tt = locateTable(sheets, fields);
+      if (!tt || !tt.rows.length) throw new Error('Aucune donnée trouvée dans ce fichier.');
+      setHeaders(tt.headers);
+      setRaw(tt.rows);
+      setMap(tt.map);
       setWhere(
-        (wb.SheetNames.length > 1 ? `feuille « ${t.sheet} », ` : '') +
-          (t.headerLine ? `intitulés ligne ${t.headerLine}` : 'sans intitulés : colonnes reconnues par leur contenu'),
+        (wb.SheetNames.length > 1 ? `feuille « ${tt.sheet} », ` : '') +
+          (tt.headerLine ? `intitulés ligne ${tt.headerLine}` : 'sans intitulés : colonnes reconnues par leur contenu'),
       );
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Lecture du fichier impossible');
+      setError(e instanceof Error ? e.message : t("Lecture du fichier impossible"));
     }
   };
 
@@ -145,13 +145,13 @@ export function DataImportDialog({
       <DialogContent className="max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] max-w-3xl overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>{description ?? 'Votre fichier Excel (.xlsx, .xls) ou CSV, quelle que soit sa forme : les colonnes sont reconnues automatiquement. Vous pouvez aussi partir du modèle.'}</DialogDescription>
+          <DialogDescription>{description ?? t("Votre fichier Excel (.xlsx, .xls) ou CSV, quelle que soit sa forme : les colonnes sont reconnues automatiquement. Vous pouvez aussi partir du modèle.")}</DialogDescription>
         </DialogHeader>
 
         {done ? (
           <div className="space-y-2 rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-4 text-sm">
-            <p className="flex items-center gap-2 font-medium"><Check className="h-4 w-4 text-emerald-600" /> {done.created} élément(s) importé(s)</p>
-            {!!done.skipped && <p className="text-muted-foreground">{done.skipped} ignoré(s) car déjà présent(s).</p>}
+            <p className="flex items-center gap-2 font-medium"><Check className="h-4 w-4 text-emerald-600" /> {done.created} {t("élément(s) importé(s)")}</p>
+            {!!done.skipped && <p className="text-muted-foreground">{done.skipped} {t("ignoré(s) car déjà présent(s).")}</p>}
             {!!done.errors?.length && <p className="text-destructive">{done.errors.slice(0, 5).join(' · ')}</p>}
           </div>
         ) : (
@@ -175,7 +175,7 @@ export function DataImportDialog({
                     <div key={f.key} className="grid grid-cols-2 items-center gap-2 text-sm">
                       <span>{f.label}{f.required && <span className="text-destructive"> *</span>}</span>
                       <Select value={map[f.key] ?? NONE} onValueChange={(v) => setMap({ ...map, [f.key]: v === NONE ? undefined : v })}>
-                        <SelectTrigger className="h-8" aria-label={`Colonne pour ${f.label}`}><SelectValue /></SelectTrigger>
+                        <SelectTrigger className="h-8" aria-label={t("Colonne pour {0}", f.label)}><SelectValue /></SelectTrigger>
                         <SelectContent>
                           <SelectItem value={NONE}>{t("— Ignorer —")}</SelectItem>
                           {headers.map((h) => <SelectItem key={h} value={h}>{h}</SelectItem>)}
@@ -190,8 +190,8 @@ export function DataImportDialog({
             {result && (
               <div className="space-y-2">
                 <p className="text-sm">
-                  <span className="font-medium">{result.rows.length}</span> ligne(s) prête(s) à importer
-                  {result.rejected.length > 0 && <span className="text-muted-foreground"> · {result.rejected.length} ignorée(s) : {result.rejected.slice(0, 3).map((r) => `ligne ${r.line} (${r.reason})`).join(', ')}{result.rejected.length > 3 ? '…' : ''}</span>}
+                  <span className="font-medium">{result.rows.length}</span> {t("ligne(s) prête(s) à importer")}
+                  {result.rejected.length > 0 && <span className="text-muted-foreground"> · {result.rejected.length} {t("ignorée(s) :")} {result.rejected.slice(0, 3).map((r) => `ligne ${r.line} (${r.reason})`).join(', ')}{result.rejected.length > 3 ? '…' : ''}</span>}
                 </p>
                 {result.rows.length > 0 && (
                   <div className="overflow-x-auto rounded-md border">
@@ -210,7 +210,7 @@ export function DataImportDialog({
               </div>
             )}
             {missingRequired.length > 0 && headers.length > 0 && (
-              <p className="text-sm text-destructive">Colonne obligatoire à associer : {missingRequired.map((f) => f.label).join(', ')}</p>
+              <p className="text-sm text-destructive">{t("Colonne obligatoire à associer :")} {missingRequired.map((f) => f.label).join(', ')}</p>
             )}
             {error && <p className="text-sm text-destructive">{error}</p>}
           </div>

@@ -120,7 +120,7 @@ export function SharedDataBadge({
           )}
         >
           <Users className="h-3 w-3" />
-          {!compact && (createdBy ? createdBy.split(' ')[0] : "Équipe")}
+          {!compact && (createdBy ? createdBy.split(' ')[0] : t("Équipe"))}
         </Badge>
       </TooltipTrigger>
       <TooltipContent>

@@ -232,8 +232,8 @@ export function ItineraryRouteForm({
             onValueChange={(v) => handleVehicleSelect(v || 'none')}
             options={allVehicles.map(v => ({ value: v.id, label: v.name, sublabel: v.licensePlate || undefined }))}
             placeholder={t("Véhicule")}
-            emptyLabel="Par défaut"
-            searchPlaceholder="Rechercher un véhicule..."
+            emptyLabel={t("Par défaut")}
+            searchPlaceholder={t("Rechercher un véhicule...")}
             icon={<Truck className="w-4 h-4 text-primary/70" />}
             triggerClassName="h-11"
           />
@@ -243,8 +243,8 @@ export function ItineraryRouteForm({
             onValueChange={(v) => setSelectedClientId(v || null)}
             options={clients.map(c => ({ value: c.id, label: clientLabel(c) }))}
             placeholder={t("Client")}
-            emptyLabel="Aucun"
-            searchPlaceholder="Rechercher un client..."
+            emptyLabel={t("Aucun")}
+            searchPlaceholder={t("Rechercher un client...")}
             icon={<User className="w-4 h-4 text-secondary/70" />}
             triggerClassName="h-11"
           />
@@ -263,10 +263,10 @@ export function ItineraryRouteForm({
           <SearchableSelect
             value={selectedTrailerId || ''}
             onValueChange={(v) => setSelectedTrailerId(v || null)}
-            options={trailers.filter(t => t.isActive).map(t => ({ value: t.id, label: t.name, sublabel: t.licensePlate || undefined }))}
+            options={trailers.filter(tt => tt.isActive).map(tt => ({ value: tt.id, label: tt.name, sublabel: tt.licensePlate || undefined }))}
             placeholder={t("Remorque")}
-            emptyLabel="Aucune"
-            searchPlaceholder="Rechercher une remorque..."
+            emptyLabel={t("Aucune")}
+            searchPlaceholder={t("Rechercher une remorque...")}
             icon={<Truck className="w-4 h-4 text-warning/70" />}
             triggerClassName="h-11"
           />

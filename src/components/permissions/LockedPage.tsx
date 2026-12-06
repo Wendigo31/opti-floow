@@ -73,7 +73,7 @@ export function LockedPage({ reason, label, path }: { reason: LockReason; label?
           {canAsk && state !== 'sent' && (
             <Button onClick={() => (open ? void send() : setOpen(true))} disabled={state === 'busy'}>
               {state === 'busy' ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Send className="mr-2 h-4 w-4" />}
-              {open ? 'Envoyer la demande' : "Demander l'activation"}
+              {open ? t("Envoyer la demande") : "Demander l'activation"}
             </Button>
           )}
         </div>

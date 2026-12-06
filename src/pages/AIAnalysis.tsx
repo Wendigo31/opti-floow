@@ -141,7 +141,7 @@ export default function AIAnalysis() {
       if (newTour) {
         toast({ 
           title: t("Tournée sauvegardée"), 
-          description: `"${tourName}" créée avec succès` 
+          description: t("\"{0}\" créée avec succès", tourName) 
         });
       }
     } catch (error) {
@@ -222,7 +222,7 @@ export default function AIAnalysis() {
     setInputMode('tour');
     setResult(null);
     setAnalysisMode('optimize_route');
-    toast({ title: t("Tournée chargée"), description: `"${tour.name}" prête pour l'analyse` });
+    toast({ title: t("Tournée chargée"), description: t("\"{0}\" prête pour l'analyse", tour.name) });
   };
 
   const handleClearTour = () => {
@@ -349,7 +349,7 @@ export default function AIAnalysis() {
       console.error('AI analysis error:', error);
       toast({ 
         title: t("Erreur"), 
-        description: error instanceof Error ? error.message : "Impossible d'analyser le trajet", 
+        description: error instanceof Error ? error.message : t("Impossible d'analyser le trajet"), 
         variant: "destructive" 
       });
     } finally {

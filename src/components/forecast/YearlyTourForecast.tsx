@@ -45,8 +45,8 @@ export function YearlyTourForecast() {
 
   const months = useMemo(() => {
     const info = new Map<string, ForecastTourInfo>();
-    for (const t of tours) {
-      info.set(t.id, { revenue: Number(t.revenue) || 0, realCost: realCosts.get(t.id)?.totalCost ?? (Number(t.total_cost) || 0) });
+    for (const tt of tours) {
+      info.set(tt.id, { revenue: Number(tt.revenue) || 0, realCost: realCosts.get(tt.id)?.totalCost ?? (Number(tt.total_cost) || 0) });
     }
     return buildYearlyTourForecast(rows, info, year);
   }, [rows, tours, realCosts, year]);
@@ -61,7 +61,7 @@ export function YearlyTourForecast() {
           <CalendarRange className="w-5 h-5 text-primary" />
         </div>
         <div>
-          <h2 className="text-lg font-semibold text-foreground">Prévisionnel {year} d'après les tournées planifiées</h2>
+          <h2 className="text-lg font-semibold text-foreground">{t("Prévisionnel")} {year} {t("d'après les tournées planifiées")}</h2>
           <p className="text-sm text-muted-foreground">{t("Coût réel recalculé avec la flotte, les salaires et les charges actuels")}</p>
         </div>
       </div>

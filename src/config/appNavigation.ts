@@ -531,19 +531,19 @@ export type LockReason = 'company' | 'feature' | 'user' | 'role';
 export const LOCK_TEXT: Record<LockReason, { title: string; detail: string }> = {
   company: {
     title: t("Non inclus dans votre forfait"),
-    detail: "Cet onglet n'est pas activé pour votre société. Vous pouvez demander son activation à OptiGroup.",
+    detail: t("Cet onglet n'est pas activé pour votre société. Vous pouvez demander son activation à OptiGroup."),
   },
   feature: {
     title: t("Fonction désactivée"),
-    detail: "Cette fonction n'est pas activée pour votre société. Vous pouvez demander son activation à OptiGroup.",
+    detail: t("Cette fonction n'est pas activée pour votre société. Vous pouvez demander son activation à OptiGroup."),
   },
   user: {
     title: t("Accès retiré par votre direction"),
-    detail: 'Votre direction a retiré cet onglet de vos accès. Adressez-vous à elle ou aux RH pour le récupérer.',
+    detail: t("Votre direction a retiré cet onglet de vos accès. Adressez-vous à elle ou aux RH pour le récupérer."),
   },
   role: {
     title: t("Réservé à un autre rôle"),
-    detail: "Cet onglet ne fait pas partie des accès de votre rôle. Votre direction peut changer votre rôle dans l'équipe.",
+    detail: t("Cet onglet ne fait pas partie des accès de votre rôle. Votre direction peut changer votre rôle dans l'équipe."),
   },
 };
 

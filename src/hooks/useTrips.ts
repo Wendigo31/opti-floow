@@ -41,34 +41,34 @@ export function useTrips() {
 
       if (error) throw error;
 
-      const mappedTrips: LocalTrip[] = (data || []).map(t => ({
-        id: t.id,
-        client_id: t.client_id,
-        origin_address: t.origin_address,
-        destination_address: t.destination_address,
-        origin_lat: t.origin_lat,
-        origin_lng: t.origin_lng,
-        destination_lat: t.destination_lat,
-        destination_lng: t.destination_lng,
-        distance_km: t.distance_km,
-        duration_minutes: t.duration_minutes,
-        fuel_cost: t.fuel_cost,
-        toll_cost: t.toll_cost,
-        driver_cost: t.driver_cost,
-        adblue_cost: t.adblue_cost,
-        structure_cost: t.structure_cost,
-        total_cost: t.total_cost,
-        revenue: t.revenue,
-        profit: t.profit,
-        profit_margin: t.profit_margin,
-        trip_date: t.trip_date,
-        status: t.status,
-        notes: t.notes,
-        stops: t.stops,
-        vehicle_data: t.vehicle_data,
-        driver_ids: t.driver_ids,
-        created_at: t.created_at,
-        updated_at: t.updated_at,
+      const mappedTrips: LocalTrip[] = (data || []).map(tt => ({
+        id: tt.id,
+        client_id: tt.client_id,
+        origin_address: tt.origin_address,
+        destination_address: tt.destination_address,
+        origin_lat: tt.origin_lat,
+        origin_lng: tt.origin_lng,
+        destination_lat: tt.destination_lat,
+        destination_lng: tt.destination_lng,
+        distance_km: tt.distance_km,
+        duration_minutes: tt.duration_minutes,
+        fuel_cost: tt.fuel_cost,
+        toll_cost: tt.toll_cost,
+        driver_cost: tt.driver_cost,
+        adblue_cost: tt.adblue_cost,
+        structure_cost: tt.structure_cost,
+        total_cost: tt.total_cost,
+        revenue: tt.revenue,
+        profit: tt.profit,
+        profit_margin: tt.profit_margin,
+        trip_date: tt.trip_date,
+        status: tt.status,
+        notes: tt.notes,
+        stops: tt.stops,
+        vehicle_data: tt.vehicle_data,
+        driver_ids: tt.driver_ids,
+        created_at: tt.created_at,
+        updated_at: tt.updated_at,
       }));
 
       setTrips(mappedTrips);
@@ -166,7 +166,7 @@ export function useTrips() {
       return newTrip;
     } catch (error) {
       console.error('Error creating trip:', error);
-      toast.error('Erreur lors de l\'enregistrement');
+      toast.error(t("Erreur lors de l'enregistrement"));
       return null;
     }
   }, [authUserId, licenseId, contextLoading]);
@@ -184,8 +184,8 @@ export function useTrips() {
 
       if (error) throw error;
 
-      setTrips(prev => prev.map(t => 
-        t.id === id ? { ...t, ...updates, updated_at: new Date().toISOString() } : t
+      setTrips(prev => prev.map(tt => 
+        tt.id === id ? { ...tt, ...updates, updated_at: new Date().toISOString() } : tt
       ));
       toast.success(t("Trajet mis à jour"));
       return true;
@@ -202,7 +202,7 @@ export function useTrips() {
 
       if (error) throw error;
 
-      setTrips(prev => prev.filter(t => t.id !== id));
+      setTrips(prev => prev.filter(tt => tt.id !== id));
       toast.success(t("Trajet supprimé"));
       return true;
     } catch (error) {
@@ -213,7 +213,7 @@ export function useTrips() {
   }, []);
 
   const getTripsByClient = useCallback((clientId: string): LocalTrip[] => {
-    return trips.filter(t => t.client_id === clientId);
+    return trips.filter(tt => tt.client_id === clientId);
   }, [trips]);
 
   // Setup realtime subscription for company-level sync
@@ -234,35 +234,35 @@ export function useTrips() {
           console.log('[Realtime] trips change:', payload.eventType);
           
           if (payload.eventType === 'INSERT') {
-            const t = payload.new;
+            const tt = payload.new;
             const newTrip: LocalTrip = {
-              id: t.id,
-              client_id: t.client_id,
-              origin_address: t.origin_address,
-              destination_address: t.destination_address,
-              origin_lat: t.origin_lat,
-              origin_lng: t.origin_lng,
-              destination_lat: t.destination_lat,
-              destination_lng: t.destination_lng,
-              distance_km: t.distance_km,
-              duration_minutes: t.duration_minutes,
-              fuel_cost: t.fuel_cost,
-              toll_cost: t.toll_cost,
-              driver_cost: t.driver_cost,
-              adblue_cost: t.adblue_cost,
-              structure_cost: t.structure_cost,
-              total_cost: t.total_cost,
-              revenue: t.revenue,
-              profit: t.profit,
-              profit_margin: t.profit_margin,
-              trip_date: t.trip_date,
-              status: t.status,
-              notes: t.notes,
-              stops: t.stops,
-              vehicle_data: t.vehicle_data,
-              driver_ids: t.driver_ids,
-              created_at: t.created_at,
-              updated_at: t.updated_at,
+              id: tt.id,
+              client_id: tt.client_id,
+              origin_address: tt.origin_address,
+              destination_address: tt.destination_address,
+              origin_lat: tt.origin_lat,
+              origin_lng: tt.origin_lng,
+              destination_lat: tt.destination_lat,
+              destination_lng: tt.destination_lng,
+              distance_km: tt.distance_km,
+              duration_minutes: tt.duration_minutes,
+              fuel_cost: tt.fuel_cost,
+              toll_cost: tt.toll_cost,
+              driver_cost: tt.driver_cost,
+              adblue_cost: tt.adblue_cost,
+              structure_cost: tt.structure_cost,
+              total_cost: tt.total_cost,
+              revenue: tt.revenue,
+              profit: tt.profit,
+              profit_margin: tt.profit_margin,
+              trip_date: tt.trip_date,
+              status: tt.status,
+              notes: tt.notes,
+              stops: tt.stops,
+              vehicle_data: tt.vehicle_data,
+              driver_ids: tt.driver_ids,
+              created_at: tt.created_at,
+              updated_at: tt.updated_at,
             };
             setTrips(prev => {
               if (prev.find(trip => trip.id === newTrip.id)) return prev;
@@ -271,35 +271,35 @@ export function useTrips() {
               return updated;
             });
           } else if (payload.eventType === 'UPDATE') {
-            const t = payload.new;
+            const tt = payload.new;
             const updatedTrip: LocalTrip = {
-              id: t.id,
-              client_id: t.client_id,
-              origin_address: t.origin_address,
-              destination_address: t.destination_address,
-              origin_lat: t.origin_lat,
-              origin_lng: t.origin_lng,
-              destination_lat: t.destination_lat,
-              destination_lng: t.destination_lng,
-              distance_km: t.distance_km,
-              duration_minutes: t.duration_minutes,
-              fuel_cost: t.fuel_cost,
-              toll_cost: t.toll_cost,
-              driver_cost: t.driver_cost,
-              adblue_cost: t.adblue_cost,
-              structure_cost: t.structure_cost,
-              total_cost: t.total_cost,
-              revenue: t.revenue,
-              profit: t.profit,
-              profit_margin: t.profit_margin,
-              trip_date: t.trip_date,
-              status: t.status,
-              notes: t.notes,
-              stops: t.stops,
-              vehicle_data: t.vehicle_data,
-              driver_ids: t.driver_ids,
-              created_at: t.created_at,
-              updated_at: t.updated_at,
+              id: tt.id,
+              client_id: tt.client_id,
+              origin_address: tt.origin_address,
+              destination_address: tt.destination_address,
+              origin_lat: tt.origin_lat,
+              origin_lng: tt.origin_lng,
+              destination_lat: tt.destination_lat,
+              destination_lng: tt.destination_lng,
+              distance_km: tt.distance_km,
+              duration_minutes: tt.duration_minutes,
+              fuel_cost: tt.fuel_cost,
+              toll_cost: tt.toll_cost,
+              driver_cost: tt.driver_cost,
+              adblue_cost: tt.adblue_cost,
+              structure_cost: tt.structure_cost,
+              total_cost: tt.total_cost,
+              revenue: tt.revenue,
+              profit: tt.profit,
+              profit_margin: tt.profit_margin,
+              trip_date: tt.trip_date,
+              status: tt.status,
+              notes: tt.notes,
+              stops: tt.stops,
+              vehicle_data: tt.vehicle_data,
+              driver_ids: tt.driver_ids,
+              created_at: tt.created_at,
+              updated_at: tt.updated_at,
             };
             setTrips(prev => {
               const updated = prev.map(trip => trip.id === updatedTrip.id ? updatedTrip : trip);

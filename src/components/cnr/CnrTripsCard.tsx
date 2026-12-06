@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { estimateHours, type CnrOperation } from '@/lib/cnr';
 import { CnrComparisonCard } from './CnrComparisonCard';
+import { t } from '@/lib/i18n';
 
 /** Trajets réalisés des 30 derniers jours face au coût de revient CNR (Pilotage › Analyse). */
 export function CnrTripsCard({ licenseId }: { licenseId: string | null }) {
@@ -19,10 +20,10 @@ export function CnrTripsCard({ licenseId }: { licenseId: string | null }) {
       return data ?? [];
     },
   });
-  const ops: CnrOperation[] = useMemo(() => data.map((t) => {
-    const km = Number(t.distance_km) || 0;
-    const hours = t.duration_minutes ? Number(t.duration_minutes) / 60 + 1 : estimateHours(km);
-    return { id: t.id, date: t.trip_date ?? '', label: t.notes || t.destination_address || 'Trajet', km, hours, revenue: Number(t.revenue) || 0 };
+  const ops: CnrOperation[] = useMemo(() => data.map((tt) => {
+    const km = Number(tt.distance_km) || 0;
+    const hours = tt.duration_minutes ? Number(tt.duration_minutes) / 60 + 1 : estimateHours(km);
+    return { id: tt.id, date: tt.trip_date ?? '', label: tt.notes || tt.destination_address || 'Trajet', km, hours, revenue: Number(tt.revenue) || 0 };
   }), [data]);
-  return <CnrComparisonCard operations={ops} licenseId={licenseId} periodLabel="30 derniers jours" />;
+  return <CnrComparisonCard operations={ops} licenseId={licenseId} periodLabel={t("30 derniers jours")} />;
 }

@@ -99,18 +99,18 @@ export function ActivityHistory() {
         .order('updated_at', { ascending: false })
         .limit(20);
 
-      trailers?.forEach(t => {
-        const member = memberMap.get(t.user_id);
-        const isNew = new Date(t.created_at).getTime() === new Date(t.updated_at).getTime();
+      trailers?.forEach(tt => {
+        const member = memberMap.get(tt.user_id);
+        const isNew = new Date(tt.created_at).getTime() === new Date(tt.updated_at).getTime();
         allActivities.push({
-          id: `trailer-${t.id}`,
+          id: `trailer-${tt.id}`,
           type: 'trailer',
           action: isNew ? 'created' : 'updated',
-          itemName: t.name,
+          itemName: tt.name,
           userEmail: member?.email || 'Inconnu',
           displayName: member?.displayName,
-          timestamp: t.updated_at,
-          isOwn: t.user_id === user.id,
+          timestamp: tt.updated_at,
+          isOwn: tt.user_id === user.id,
         });
       });
 
@@ -121,18 +121,18 @@ export function ActivityHistory() {
         .order('updated_at', { ascending: false })
         .limit(20);
 
-      tours?.forEach(t => {
-        const member = memberMap.get(t.user_id);
-        const isNew = new Date(t.created_at).getTime() === new Date(t.updated_at).getTime();
+      tours?.forEach(tt => {
+        const member = memberMap.get(tt.user_id);
+        const isNew = new Date(tt.created_at).getTime() === new Date(tt.updated_at).getTime();
         allActivities.push({
-          id: `tour-${t.id}`,
+          id: `tour-${tt.id}`,
           type: 'tour',
           action: isNew ? 'created' : 'updated',
-          itemName: t.name,
+          itemName: tt.name,
           userEmail: member?.email || 'Inconnu',
           displayName: member?.displayName,
-          timestamp: t.updated_at,
-          isOwn: t.user_id === user.id,
+          timestamp: tt.updated_at,
+          isOwn: tt.user_id === user.id,
         });
       });
 
@@ -202,18 +202,18 @@ export function ActivityHistory() {
 
   const getTypeLabel = (type: ActivityItem['type']) => {
     switch (type) {
-      case 'vehicle': return 'Véhicule';
+      case 'vehicle': return t("Véhicule");
       case 'trailer': return 'Remorque';
-      case 'tour': return 'Tournée';
-      case 'driver': return 'Conducteur';
+      case 'tour': return t("Tournée");
+      case 'driver': return t("Conducteur");
     }
   };
 
   const getActionLabel = (action: ActivityItem['action']) => {
     switch (action) {
-      case 'created': return 'Créé';
-      case 'updated': return 'Modifié';
-      case 'deleted': return 'Supprimé';
+      case 'created': return t("Créé");
+      case 'updated': return t("Modifié");
+      case 'deleted': return t("Supprimé");
     }
   };
 

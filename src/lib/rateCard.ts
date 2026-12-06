@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 /**
  * Grilles tarifaires par client — modèle et calcul communs aux 3 logiciels
  * (fichier partagé : bridge/shared/pricing).
@@ -10,14 +11,14 @@
 export type RateBasis = 'km' | 'zone' | 'pallet' | 'weight' | 'stop' | 'package' | 'tour' | 'hour';
 
 export const RATE_BASIS_LABELS: Record<RateBasis, { label: string; unit: string; hint: string }> = {
-  km: { label: 'Distance', unit: 'km', hint: 'Prix au km ou forfait selon la tranche de distance' },
-  zone: { label: 'Zone de livraison', unit: 'envoi', hint: 'Prix par département de livraison (ex. 31, 33, * pour le reste)' },
-  pallet: { label: 'Palettes', unit: 'palette', hint: 'Prix par palette, dégressif selon le nombre' },
-  weight: { label: 'Poids', unit: 'kg', hint: 'Prix au kg ou forfait selon la tranche de poids' },
-  stop: { label: 'Arrêts', unit: 'arrêt', hint: 'Prix par point de livraison' },
-  package: { label: 'Colis', unit: 'colis', hint: 'Prix par colis, dégressif selon le volume' },
-  tour: { label: 'Tournée / journée', unit: 'tournée', hint: 'Forfait par tournée ou par journée (tractionnaire, messagerie)' },
-  hour: { label: 'Heures', unit: 'h', hint: 'Prix à l\'heure (mise à disposition)' },
+  km: { label: 'Distance', unit: 'km', hint: t("Prix au km ou forfait selon la tranche de distance") },
+  zone: { label: t("Zone de livraison"), unit: 'envoi', hint: t("Prix par département de livraison (ex. 31, 33, * pour le reste)") },
+  pallet: { label: 'Palettes', unit: 'palette', hint: t("Prix par palette, dégressif selon le nombre") },
+  weight: { label: 'Poids', unit: 'kg', hint: t("Prix au kg ou forfait selon la tranche de poids") },
+  stop: { label: t("Arrêts"), unit: t("arrêt"), hint: t("Prix par point de livraison") },
+  package: { label: 'Colis', unit: 'colis', hint: t("Prix par colis, dégressif selon le volume") },
+  tour: { label: t("Tournée / journée"), unit: t("tournée"), hint: t("Forfait par tournée ou par journée (tractionnaire, messagerie)") },
+  hour: { label: 'Heures', unit: 'h', hint: t("Prix à l'heure (mise à disposition)") },
 };
 
 export interface RateBand {

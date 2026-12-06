@@ -100,7 +100,7 @@ export function TeamManagement() {
     if (!memberDisplayName.trim()) {
       toast({
         title: t("Nom requis"),
-        description: 'Veuillez entrer le nom et prénom de l\'utilisateur',
+        description: t("Veuillez entrer le nom et prénom de l'utilisateur"),
         variant: 'destructive',
       });
       return;
@@ -113,7 +113,7 @@ export function TeamManagement() {
     if (result.success) {
       toast({
         title: t("Membre ajouté"),
-        description: `${memberDisplayName || memberEmail} a été ajouté à l'équipe`,
+        description: t("{0} a été ajouté à l'équipe", memberDisplayName || memberEmail),
       });
       setMemberEmail('');
       setMemberDisplayName('');
@@ -136,7 +136,7 @@ export function TeamManagement() {
     if (result.success) {
       toast({
         title: t("Membre supprimé"),
-        description: 'Le membre a été retiré de l\'équipe',
+        description: t("Le membre a été retiré de l'équipe"),
       });
     } else {
       toast({
@@ -299,13 +299,13 @@ export function TeamManagement() {
                     ) : (
                       <UserPlus className="h-4 w-4 mr-2" />
                     )}
-                    Ajouter
+                    {t("Ajouter")}
                   </Button>
                 </div>
               </div>
               {!canAddMore && (
                 <p className="text-sm text-amber-600 mt-2">
-                  Limite de {maxUsers} utilisateur(s) atteinte pour votre forfait.
+                  {t("Limite de")} {maxUsers} {t("utilisateur(s) atteinte pour votre forfait.")}
                 </p>
               )}
             </CardContent>

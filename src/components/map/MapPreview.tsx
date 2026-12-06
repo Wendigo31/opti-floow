@@ -123,11 +123,11 @@ const RESTRICTION_SYMBOLS: Record<string, string> = {
 
 function getRestrictionLabel(type: RestrictionMarker['type']): string {
   const labels: Record<string, string> = {
-    lowBridge: 'Pont bas - Hauteur limitée',
-    weightLimit: 'Limitation de poids',
-    truckForbidden: 'Interdit aux poids lourds',
+    lowBridge: t("Pont bas - Hauteur limitée"),
+    weightLimit: t("Limitation de poids"),
+    truckForbidden: t("Interdit aux poids lourds"),
     tunnel: 'Tunnel',
-    narrowRoad: 'Route étroite',
+    narrowRoad: t("Route étroite"),
   };
   return labels[type] || 'Restriction';
 }
@@ -268,7 +268,7 @@ export function MapPreview({
       setMapReady(true);
     } catch (err) {
       console.error('Failed to initialize HERE Maps:', err);
-      setError('Impossible de charger la carte');
+      setError(t("Impossible de charger la carte"));
       setIsLoading(false);
     }
   }, []);
@@ -468,7 +468,7 @@ export function MapPreview({
             onClick={retryLoadMap}
             className="px-3 py-1.5 text-xs bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
           >
-            Réessayer
+            {t("Réessayer")}
           </button>
         </div>
       </div>

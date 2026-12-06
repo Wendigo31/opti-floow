@@ -206,7 +206,7 @@ import { t } from '@/lib/i18n';
                 >
                   <span className="flex items-center gap-2">
                     <FileText className="h-4 w-4" />
-                    Charger depuis une tournée enregistrée
+                    {t("Charger depuis une tournée enregistrée")}
                     {savedTours.length > 0 && (
                       <Badge variant="secondary" className="ml-2">
                         {savedTours.length}
@@ -287,7 +287,7 @@ import { t } from '@/lib/i18n';
                  <SelectItem value="none">{t("Aucune")}</SelectItem>
                  {savedTours.map((tour) => (
                    <SelectItem key={tour.id} value={tour.id}>
-                     {tour.name} — {tour.revenue ? `${tour.revenue} €` : 'sans tarif'}
+                     {tour.name} — {tour.revenue ? `${tour.revenue} €` : t("sans tarif")}
                    </SelectItem>
                  ))}
                </SelectContent>
@@ -399,7 +399,7 @@ import { t } from '@/lib/i18n';
                  <p className="text-xs text-amber-600 flex items-start gap-1.5 mt-1">
                    <AlertTriangle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
                    <span>
-                     Ce conducteur est déclaré absent {formatAbsencePeriod(driverAbsenceConflicts[0])}, période qui chevauche cette mission.
+                     {t("Ce conducteur est déclaré absent")} {formatAbsencePeriod(driverAbsenceConflicts[0])}{t(", période qui chevauche cette mission.")}
                    </span>
                  </p>
                )}
@@ -416,7 +416,7 @@ import { t } from '@/lib/i18n';
                className="gap-2"
              >
                <UserPlus className="h-4 w-4" />
-               {showRelay ? 'Masquer le relais' : 'Ajouter un relais'}
+               {showRelay ? t("Masquer le relais") : t("Ajouter un relais")}
              </Button>
              
              {showRelay && (
@@ -443,7 +443,7 @@ import { t } from '@/lib/i18n';
                      <p className="text-xs text-amber-600 flex items-start gap-1.5 mt-1">
                        <AlertTriangle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
                        <span>
-                         Ce conducteur relais est déclaré absent {formatAbsencePeriod(relayAbsenceConflicts[0])}, période qui chevauche cette mission.
+                         {t("Ce conducteur relais est déclaré absent")} {formatAbsencePeriod(relayAbsenceConflicts[0])}{t(", période qui chevauche cette mission.")}
                        </span>
                      </p>
                    )}
@@ -514,7 +514,7 @@ import { t } from '@/lib/i18n';
                 disabled={!formData.tour_name || formData.recurring_days.length === 0 || isSubmitting}
               >
                 <Save className="h-4 w-4 mr-2" />
-                {isSubmitting ? 'Création...' : 'Créer la tournée'}
+                {isSubmitting ? t("Création...") : t("Créer la tournée")}
               </Button>
             </DialogFooter>
           </form>

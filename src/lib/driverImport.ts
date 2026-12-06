@@ -6,16 +6,17 @@
  */
 import { normalize, type ImportField, type ImportRow } from '@/lib/importCore';
 import type { ParsedDriverRow } from '@/utils/driversExcelImport';
+import { t } from '@/lib/i18n';
 
 export const DRIVER_FIELDS: ImportField[] = [
   { key: 'name', label: 'Nom', required: true, infer: 'text', aliases: ['nom prenom', 'nom et prenom', 'conducteur', 'chauffeur', 'nom complet', 'salarie', 'nom de famille', 'collaborateur'] },
-  { key: 'first_name', label: 'Prénom', aliases: ['prenom'] },
-  { key: 'phone', label: 'Téléphone', aliases: ['tel', 'portable', 'mobile', 'gsm'] },
+  { key: 'first_name', label: t("Prénom"), aliases: ['prenom'] },
+  { key: 'phone', label: t("Téléphone"), aliases: ['tel', 'portable', 'mobile', 'gsm'] },
   { key: 'email', label: 'Email', type: 'email', aliases: ['e-mail', 'courriel', 'mail', 'adresse mail'] },
   { key: 'contract', label: 'Contrat', aliases: ['type de contrat', 'statut', 'cdi cdd'] },
   { key: 'shift', label: 'Horaire', aliases: ['jour nuit', 'type horaire', 'equipe', 'poste'] },
   { key: 'category', label: 'Permis', aliases: ['categorie', 'type de permis', 'vl pl spl', 'categorie permis'] },
-  { key: 'agency', label: "Agence d'intérim", aliases: ['agence', 'agence interim', 'societe interim'] },
+  { key: 'agency', label: t("Agence d'intérim"), aliases: ['agence', 'agence interim', 'societe interim'] },
 ];
 
 export const DRIVER_TEMPLATE_EXAMPLES: (string | number)[][] = [
@@ -31,18 +32,18 @@ export const DRIVER_TEMPLATE_HELP = [
 ];
 
 const contractOf = (v: unknown): ParsedDriverRow['contractType'] => {
-  const t = normalize(v);
-  if (/\bcdd\b/.test(t)) return 'cdd';
-  if (/interim|tempo/.test(t)) return 'interim';
-  if (/joker|remplac/.test(t)) return 'joker';
+  const tt = normalize(v);
+  if (/\bcdd\b/.test(tt)) return 'cdd';
+  if (/interim|tempo/.test(tt)) return 'interim';
+  if (/joker|remplac/.test(tt)) return 'joker';
   return 'cdi';
 };
 const categoryOf = (v: unknown): ParsedDriverRow['driverCategory'] => {
-  const t = normalize(v);
-  if (/\bspl\b|super|\bce\b|\bec\b/.test(t)) return 'SPL';
-  if (/\bpl\b|poids lourd|\bc\b/.test(t)) return 'PL';
-  if (/\btp\b|travaux/.test(t)) return 'TP';
-  if (/\bvl\b|leger|\bb\b/.test(t)) return 'VL';
+  const tt = normalize(v);
+  if (/\bspl\b|super|\bce\b|\bec\b/.test(tt)) return 'SPL';
+  if (/\bpl\b|poids lourd|\bc\b/.test(tt)) return 'PL';
+  if (/\btp\b|travaux/.test(tt)) return 'TP';
+  if (/\bvl\b|leger|\bb\b/.test(tt)) return 'VL';
   return undefined;
 };
 

@@ -84,7 +84,7 @@ export default function Dashboard() {
   useEffect(() => {
     if (autoSelectedTours.current || tours.length === 0) return;
     autoSelectedTours.current = true;
-    setSelectedTourIds((prev) => (prev.length === 0 ? tours.map((t) => t.id) : prev));
+    setSelectedTourIds((prev) => (prev.length === 0 ? tours.map((tt) => tt.id) : prev));
   }, [tours]);
   
   // Get filtered tours based on selected client
@@ -96,7 +96,7 @@ export default function Dashboard() {
   // Get selected tours data
   const selectedTours = useMemo(() => {
     if (selectedTourIds.length === 0) return [];
-    return tours.filter(t => selectedTourIds.includes(t.id));
+    return tours.filter(tt => selectedTourIds.includes(tt.id));
   }, [tours, selectedTourIds]);
   
   // Aggregate tour data when multiple tours are selected
@@ -158,7 +158,7 @@ export default function Dashboard() {
   useEffect(() => {
     if (selectedClientId && selectedTourIds.length > 0) {
       const validTourIds = selectedTourIds.filter(id => 
-        filteredTours.some(t => t.id === id)
+        filteredTours.some(tt => tt.id === id)
       );
       if (validTourIds.length !== selectedTourIds.length) {
         setSelectedTourIds(validTourIds);
@@ -177,7 +177,7 @@ export default function Dashboard() {
   
   // Select all tours
   const selectAllTours = () => {
-    setSelectedTourIds(filteredTours.map(t => t.id));
+    setSelectedTourIds(filteredTours.map(tt => tt.id));
   };
   
   // Deselect all tours
@@ -414,7 +414,7 @@ export default function Dashboard() {
               <span className="text-sm text-muted-foreground">{t("Tournées:")}</span>
               {selectedTourIds.length > 0 ? (
                 <Badge variant="secondary" className="gap-1">
-                  {selectedTourIds.length} sélectionnée{selectedTourIds.length > 1 ? 's' : ''}
+                  {selectedTourIds.length} {t("sélectionnée")}{selectedTourIds.length > 1 ? 's' : ''}
                   <X 
                     className="w-3 h-3 cursor-pointer hover:text-destructive" 
                     onClick={deselectAllTours}
@@ -478,12 +478,12 @@ export default function Dashboard() {
           <div className="mt-4 pt-4 border-t border-border/50">
             <div className="flex flex-wrap items-center gap-4 text-sm">
               <Badge variant="default" className="bg-primary">
-                {selectedTours.length} tournée{selectedTours.length > 1 ? 's' : ''} sélectionnée{selectedTours.length > 1 ? 's' : ''}
+                {selectedTours.length} {t("tournée")}{selectedTours.length > 1 ? 's' : ''} {t("sélectionnée")}{selectedTours.length > 1 ? 's' : ''}
               </Badge>
-              <Badge variant="outline">{analysisData?.distance.toFixed(0)} km au total</Badge>
+              <Badge variant="outline">{analysisData?.distance.toFixed(0)} {t("km au total")}</Badge>
               <Badge variant="outline">CA: {formatCurrency(analysisData?.revenue || 0)}</Badge>
               <Badge variant={analysisData && analysisData.profit >= 0 ? "default" : "destructive"} className={analysisData && analysisData.profit >= 0 ? "bg-success" : ""}>
-                Bénéfice: {formatCurrency(analysisData?.profit || 0)}
+                {t("Bénéfice:")} {formatCurrency(analysisData?.profit || 0)}
               </Badge>
             </div>
           </div>
@@ -506,14 +506,14 @@ export default function Dashboard() {
       <KeyIndicatorsCard
         indicators={keyIndicators}
         periodLabel={kpiPeriod.label}
-        unitLabel="tournées"
+        unitLabel={t("tournées")}
         loading={kpiRows.isLoading}
       />
       <EmptyKmReportCard
         entries={emptyKm.data ?? []}
         periodLabel={kpiPeriod.label}
         loading={emptyKm.isLoading}
-        howTo="Le conducteur saisit le compteur du camion à la prise et à la fin de service (pointage de l'appli OptiGroup Conducteur)."
+        howTo={t("Le conducteur saisit le compteur du camion à la prise et à la fin de service (pointage de l'appli OptiGroup Conducteur).")}
       />
 
       {/* Tabs for Analysis and AI */}
@@ -544,10 +544,10 @@ export default function Dashboard() {
           )}
           {/* KPI Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-            <StatCard title={t("Coût Total HT")} value={formatCurrency(displayCosts.totalCost)} subtitle={selectedTours.length > 1 ? `${selectedTours.length} tournées` : "Coût de revient"} icon={<Euro className="w-6 h-6" />} variant="default" delay={100} />
-            <StatCard title={t("Chiffre d'Affaires")} value={formatCurrency(displayCosts.revenue)} subtitle={selectedTours.length > 0 ? (selectedTours.length > 1 ? 'Agrégé' : selectedTours[0]?.pricing_mode || 'Prix au km') : (trip.pricingMode === 'auto' ? 'Marge auto' : trip.pricingMode === 'km' ? 'Prix au km' : 'Forfait')} icon={<Banknote className="w-6 h-6" />} variant="default" delay={200} />
-            <StatCard title={t("Bénéfice")} value={formatCurrency(displayCosts.profit)} subtitle={`${displayCosts.profitMargin.toFixed(1)}% de marge`} icon={<PiggyBank className="w-6 h-6" />} variant={displayCosts.profit >= 0 ? 'success' : 'danger'} trend={displayCosts.profit >= 0 ? 'up' : 'down'} trendValue={`${displayCosts.profit >= 0 ? '+' : ''}${displayCosts.profitMargin.toFixed(1)}%`} delay={300} />
-            <StatCard title={t("Coût au Kilomètre")} value={`${displayCosts.costPerKm.toFixed(3)} €`} subtitle={`Pour ${analysisData ? analysisData.distance.toFixed(0) : trip.distance} km`} icon={<Gauge className="w-6 h-6" />} variant="default" delay={400} />
+            <StatCard title={t("Coût Total HT")} value={formatCurrency(displayCosts.totalCost)} subtitle={selectedTours.length > 1 ? t("{0} tournées", selectedTours.length) : t("Coût de revient")} icon={<Euro className="w-6 h-6" />} variant="default" delay={100} />
+            <StatCard title={t("Chiffre d'Affaires")} value={formatCurrency(displayCosts.revenue)} subtitle={selectedTours.length > 0 ? (selectedTours.length > 1 ? t("Agrégé") : selectedTours[0]?.pricing_mode || t("Prix au km")) : (trip.pricingMode === 'auto' ? t("Marge auto") : trip.pricingMode === 'km' ? t("Prix au km") : 'Forfait')} icon={<Banknote className="w-6 h-6" />} variant="default" delay={200} />
+            <StatCard title={t("Bénéfice")} value={formatCurrency(displayCosts.profit)} subtitle={t("{0}% de marge", displayCosts.profitMargin.toFixed(1))} icon={<PiggyBank className="w-6 h-6" />} variant={displayCosts.profit >= 0 ? 'success' : 'danger'} trend={displayCosts.profit >= 0 ? 'up' : 'down'} trendValue={`${displayCosts.profit >= 0 ? '+' : ''}${displayCosts.profitMargin.toFixed(1)}%`} delay={300} />
+            <StatCard title={t("Coût au Kilomètre")} value={`${displayCosts.costPerKm.toFixed(3)} €`} subtitle={t("Pour {0} km", analysisData ? analysisData.distance.toFixed(0) : trip.distance)} icon={<Gauge className="w-6 h-6" />} variant="default" delay={400} />
           </div>
 
           {/* Charts */}
@@ -572,7 +572,7 @@ export default function Dashboard() {
                   <span className={cn("text-xl font-bold", displayCosts.profit >= 0 ? "text-success" : "text-destructive")}>{formatCurrency(displayCosts.profit)}</span>
                 </div>
                 <div className="flex justify-between items-center py-3">
-                  <span className="text-muted-foreground">Prix suggéré (marge {analysisData ? analysisData.targetMargin : trip.targetMargin}%)</span>
+                  <span className="text-muted-foreground">{t("Prix suggéré (marge")} {analysisData ? analysisData.targetMargin : trip.targetMargin}%)</span>
                   <span className="text-lg font-medium text-success">{formatCurrency(displayCosts.suggestedPrice)}</span>
                 </div>
               </div>

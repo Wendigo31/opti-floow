@@ -22,7 +22,7 @@ interface ContactDialogProps {
 const subjectOptions = [
   { value: 'Problème technique', label: t("Problème technique") },
   { value: 'Problème de facturation', label: t("Problème de facturation") },
-  { value: 'Demande d\'ajout de fonctionnalités', label: 'Demande d\'ajout de fonctionnalités' },
+  { value: 'Demande d\'ajout de fonctionnalités', label: t("Demande d'ajout de fonctionnalités") },
 ];
 
 export function ContactDialog({ 
@@ -71,7 +71,7 @@ export function ContactDialog({
 
       toast({
         title: t("Message envoyé"),
-        description: 'Votre message a été envoyé à l\'équipe technique.',
+        description: t("Votre message a été envoyé à l'équipe technique."),
       });
       setOpen(false);
       setSubject('');
@@ -80,7 +80,7 @@ export function ContactDialog({
       console.error('Error sending contact email:', error);
       toast({
         title: t("Erreur"),
-        description: 'Impossible d\'envoyer le message. Veuillez réessayer.',
+        description: t("Impossible d'envoyer le message. Veuillez réessayer."),
         variant: 'destructive',
       });
     } finally {

@@ -28,18 +28,18 @@ type Doc = {
 };
 type Status = { documents: Doc[]; can_upload: boolean } | null;
 
-const LABEL: Record<Kind, string> = { kbis: 'Extrait Kbis', licence: 'Licence de transport' };
+const LABEL: Record<Kind, string> = { kbis: 'Extrait Kbis', licence: t("Licence de transport") };
 const RULE: Record<Kind, string> = {
   kbis: 'Valable 3 mois après sa date d’édition.',
   licence: 'Valable 3 ans (ou jusqu’à sa date de fin si elle est plus proche).',
 };
 const STATE_TEXT: Record<State, string> = {
-  missing: 'À envoyer',
-  rejected: 'Refusé, à renvoyer',
-  expired: 'Expiré, à renvoyer',
-  expiring: 'Expire bientôt',
-  pending: 'En cours de contrôle',
-  ok: 'À jour',
+  missing: t("À envoyer"),
+  rejected: t("Refusé, à renvoyer"),
+  expired: t("Expiré, à renvoyer"),
+  expiring: t("Expire bientôt"),
+  pending: t("En cours de contrôle"),
+  ok: t("À jour"),
 };
 const URGENT: State[] = ['missing', 'rejected', 'expired', 'expiring'];
 const DISMISS_KEY = 'opti-company-docs-dismissed';
@@ -162,8 +162,8 @@ function DocRow({
 
       {(doc.issued_on || doc.valid_until) && (
         <p className="mt-2 text-xs text-muted-foreground">
-          {doc.issued_on && <>Daté du {fr(doc.issued_on)}</>}
-          {doc.valid_until && <> · valable jusqu’au {fr(doc.valid_until)}</>}
+          {doc.issued_on && <>{t("Daté du")} {fr(doc.issued_on)}</>}
+          {doc.valid_until && <> {t("· valable jusqu’au")} {fr(doc.valid_until)}</>}
         </p>
       )}
       {doc.state === 'rejected' && doc.note && (
@@ -181,8 +181,7 @@ function DocRow({
         <div className="mt-2 rounded-md bg-muted/60 p-2 text-xs">
           {result.issues.length === 0 ? (
             <p className="text-emerald-700 dark:text-emerald-400">
-              Document lu{result.issued_on ? `, daté du ${fr(result.issued_on)}` : ''} : tout correspond.
-              OptiGroup va le valider.
+              Document lu{result.issued_on ? t(", daté du {0}", fr(result.issued_on)) : ''} {t(": tout correspond. OptiGroup va le valider.")}
             </p>
           ) : (
             <>
@@ -206,7 +205,7 @@ function DocRow({
           }`}
         >
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Camera className="h-4 w-4" />}
-          {busy ? 'Lecture du document…' : doc.state === 'missing' ? 'Envoyer (photo ou PDF)' : 'Envoyer un nouveau document'}
+          {busy ? t("Lecture du document…") : doc.state === 'missing' ? t("Envoyer (photo ou PDF)") : t("Envoyer un nouveau document")}
           <input
             type="file"
             accept="image/*,application/pdf"
@@ -306,8 +305,8 @@ export function CompanyDocumentsBanner({ licenseId }: { licenseId: string | null
       ? ''
       : todo.length === 2
         ? todo.every((d) => d.state === 'missing')
-          ? 'Envoyez le Kbis et la licence de transport de la société'
-          : 'Kbis et licence de transport à mettre à jour'
+          ? t("Envoyez le Kbis et la licence de transport de la société")
+          : t("Kbis et licence de transport à mettre à jour")
         : `${LABEL[todo[0].kind]} : ${STATE_TEXT[todo[0].state].toLowerCase()}`;
 
   return (

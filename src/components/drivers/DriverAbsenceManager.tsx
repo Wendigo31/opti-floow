@@ -33,8 +33,8 @@ import { t } from '@/lib/i18n';
 
 const ABSENCE_LABELS: Record<DriverAbsence['absence_type'], string> = {
   maladie: 'Maladie',
-  accident_travail: 'Accident du travail',
-  conges: 'Congés',
+  accident_travail: t("Accident du travail"),
+  conges: t("Congés"),
   autre: 'Autre',
 };
 
@@ -84,7 +84,7 @@ export function DriverAbsenceManager({
       await broadcast({
         event_type: 'driver_absence',
         title: `Absence : ${driverName}`,
-        message: `${ABSENCE_LABELS[type]} du ${format(new Date(startDate), 'dd/MM/yyyy', { locale: fr })}${endDate ? ` au ${format(new Date(endDate), 'dd/MM/yyyy', { locale: fr })}` : ''}. Vérifiez le planning si remplacement nécessaire.`,
+        message: t("{0} du {1}{2}. Vérifiez le planning si remplacement nécessaire.", ABSENCE_LABELS[type], format(new Date(startDate), 'dd/MM/yyyy', { locale: fr }), endDate ? ` au ${format(new Date(endDate), 'dd/MM/yyyy', { locale: fr })}` : ''),
         link_url: '/planning',
         entity_id: driverId,
       });
@@ -196,7 +196,7 @@ export function DriverAbsenceManager({
                       onClick={() => {
                         // Cohérence avec DriverAbsencesTab.tsx, qui demande déjà confirmation
                         // pour la même action.
-                        if (!window.confirm('Supprimer cette absence ?')) return;
+                        if (!window.confirm(t("Supprimer cette absence ?"))) return;
                         deleteAbsence(a.id);
                       }}
                     >

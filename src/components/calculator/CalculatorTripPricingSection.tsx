@@ -62,7 +62,7 @@ export function CalculatorTripPricingSection({
           />
         </div>
         <div className="space-y-1">
-          <Label htmlFor="tollCost" className="text-xs">{trip.tollIsHT ? 'Péages (€ HT)' : 'Péages (€ TTC)'}</Label>
+          <Label htmlFor="tollCost" className="text-xs">{trip.tollIsHT ? t("Péages (€ HT)") : t("Péages (€ TTC)")}</Label>
           <Input
             id="tollCost"
             type="number"
@@ -76,14 +76,14 @@ export function CalculatorTripPricingSection({
           <div className="flex items-center justify-between">
             <Label htmlFor="fuelPrice" className="text-xs flex items-center gap-1">
               {currentFuelType === 'electric' && <Zap className="w-3 h-3" />}
-              Prix {fuelTypeLabels[currentFuelType]} ({fuelUnit})
+              {t("Prix")} {fuelTypeLabels[currentFuelType]} ({fuelUnit})
             </Label>
             <div className="flex items-center gap-1">
               <button
                 type="button"
                 onClick={() => setShowHTPrice(!showHTPrice)}
                 className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-secondary hover:bg-secondary/80 transition-colors flex items-center gap-1"
-                title={showHTPrice ? 'Masquer le prix HT' : 'Voir le prix HT'}
+                title={showHTPrice ? t("Masquer le prix HT") : t("Voir le prix HT")}
               >
                 {showHTPrice ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
                 HT
@@ -118,7 +118,7 @@ export function CalculatorTripPricingSection({
               className="h-9 w-9"
               onClick={handleFetchFuelPrice}
               disabled={fuelLoading[currentFuelType]}
-              title={`Actualiser prix ${fuelTypeLabels[currentFuelType]} (TTC)`}
+              title={t("Actualiser prix {0} (TTC)", fuelTypeLabels[currentFuelType])}
             >
               {fuelLoading[currentFuelType] ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
             </Button>
@@ -140,7 +140,7 @@ export function CalculatorTripPricingSection({
                   type="button"
                   onClick={() => setShowHTPrice(!showHTPrice)}
                   className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-secondary hover:bg-secondary/80 transition-colors flex items-center gap-1"
-                  title={showHTPrice ? 'Masquer le prix HT' : 'Voir le prix HT'}
+                  title={showHTPrice ? t("Masquer le prix HT") : t("Voir le prix HT")}
                 >
                   {showHTPrice ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
                   HT
@@ -238,7 +238,7 @@ export function CalculatorTripPricingSection({
                 : "border-border/50 bg-muted/30 text-muted-foreground hover:bg-muted/50"
             )}
           >
-            km+arrêts
+            {t("km+arrêts")}
           </button>
           <button
             onClick={() => canUseAutoMode && setTrip({ ...trip, pricingMode: 'auto' })}
@@ -359,7 +359,7 @@ export function CalculatorTripPricingSection({
           {/* Marge visée choisie au moment du calcul (tous les modes de prix) ; gardée pour les prochains calculs. */}
           <div className="space-y-1 sm:col-span-2">
             <span className="text-xs flex items-center gap-1 text-muted-foreground">
-              <Percent className="w-3 h-3" /> {trip.pricingMode === 'auto' ? 'Le prix conseillé applique cette marge' : 'Comparée à la marge obtenue'}
+              <Percent className="w-3 h-3" /> {trip.pricingMode === 'auto' ? t("Le prix conseillé applique cette marge") : t("Comparée à la marge obtenue")}
             </span>
             <TargetMarginControl
               value={trip.targetMargin}

@@ -130,7 +130,7 @@ export function ChargePresetsDialog({ open, onOpenChange }: ChargePresetsDialogP
     // Sans confirmation, "Remplacer" supprimait TOUTES les charges fixes actuelles d'un
     // seul clic avant de les recréer depuis le modèle — un vrai risque de perte de données
     // sur simple mauvais clic (trouvé en testant en conditions réelles).
-    if (!window.confirm(`Remplacer toutes les charges actuelles par celles du modèle "${preset.name}" ? Cette action supprime les charges existantes.`)) {
+    if (!window.confirm(t("Remplacer toutes les charges actuelles par celles du modèle \"{0}\" ? Cette action supprime les charges existantes.", preset.name))) {
       return;
     }
     // Replace all charges with preset charges
@@ -190,7 +190,7 @@ export function ChargePresetsDialog({ open, onOpenChange }: ChargePresetsDialogP
               variant="ghost"
               className="h-7 w-7"
               onClick={() => {
-                if (!window.confirm(`Supprimer le modèle "${preset.name}" ?`)) return;
+                if (!window.confirm(t("Supprimer le modèle \"{0}\" ?", preset.name))) return;
                 deletePreset(preset.id);
               }}
               title={t("Supprimer")}
@@ -297,8 +297,8 @@ export function ChargePresetsDialog({ open, onOpenChange }: ChargePresetsDialogP
           <div className="glass-card p-3 bg-muted/50">
             <p className="text-xs text-muted-foreground mb-2">{t("Ce preset contiendra :")}</p>
             <div className="flex flex-wrap gap-1.5">
-              <Badge variant="secondary" className="text-xs">{charges.length} charge(s)</Badge>
-              {currentStats.daily > 0 && <Badge variant="outline" className="text-xs">{currentStats.daily} journalière(s)</Badge>}
+              <Badge variant="secondary" className="text-xs">{charges.length} {t("charge(s)")}</Badge>
+              {currentStats.daily > 0 && <Badge variant="outline" className="text-xs">{currentStats.daily} {t("journalière(s)")}</Badge>}
               {currentStats.monthly > 0 && <Badge variant="outline" className="text-xs">{currentStats.monthly} mensuelle(s)</Badge>}
               {currentStats.yearly > 0 && <Badge variant="outline" className="text-xs">{currentStats.yearly} annuelle(s)</Badge>}
             </div>
@@ -321,7 +321,7 @@ export function ChargePresetsDialog({ open, onOpenChange }: ChargePresetsDialogP
             ) : (
               <Save className="w-4 h-4 mr-2" />
             )}
-            {isEdit ? 'Mettre à jour' : 'Enregistrer'}
+            {isEdit ? t("Mettre à jour") : t("Enregistrer")}
           </Button>
         </div>
       </div>

@@ -2,6 +2,7 @@ import { usePlanningImport } from '@/context/PlanningImportContext';
 import { Progress } from '@/components/ui/progress';
 import { Loader2, Check, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { t } from '@/lib/i18n';
 
 export function BackgroundImportIndicator() {
   const { progress, dismissProgress } = usePlanningImport();
@@ -20,7 +21,7 @@ export function BackgroundImportIndicator() {
           ) : (
             <Loader2 className="w-4 h-4 animate-spin text-primary" />
           )}
-          <span>{isDone ? 'Import terminé !' : progress.label}</span>
+          <span>{isDone ? t("Import terminé !") : progress.label}</span>
         </div>
         <Button variant="ghost" size="icon" className="h-6 w-6" onClick={dismissProgress}>
           <X className="w-3 h-3" />

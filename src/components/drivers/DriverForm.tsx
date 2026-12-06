@@ -137,7 +137,7 @@ export function DriverForm({
                 size="sm"
                 onClick={() => setFormData({ ...formData, scheduleType: 'day' })}
               >
-                Jour
+                {t("Jour")}
               </Button>
               <Button
                 type="button"

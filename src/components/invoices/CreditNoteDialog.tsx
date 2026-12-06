@@ -66,7 +66,7 @@ export function CreditNoteDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Avoir sur la facture {invoiceNumber}</DialogTitle>
+          <DialogTitle>{t("Avoir sur la facture")} {invoiceNumber}</DialogTitle>
           <DialogDescription>
             {t("Une facture émise ne se modifie plus : l'avoir l'annule ou la corrige, et il est transmis au client comme une facture.")}
           </DialogDescription>
@@ -77,14 +77,14 @@ export function CreditNoteDialog({
               <RadioGroupItem id="cn-full" value="full" className="mt-0.5" />
               <span>
                 <span className="block font-medium">{t("Annuler la facture")}</span>
-                <span className="block text-xs text-muted-foreground">Avoir de {eur(left)} HT ; {rebillHint}</span>
+                <span className="block text-xs text-muted-foreground">{t("Avoir de")} {eur(left)} HT ; {rebillHint}</span>
               </span>
             </Label>
             <Label htmlFor="cn-partial" className="flex cursor-pointer items-start gap-3 rounded-lg border p-3 font-normal">
               <RadioGroupItem id="cn-partial" value="partial" className="mt-0.5" />
               <span className="flex-1">
                 <span className="block font-medium">{t("Déduire un montant")}</span>
-                <span className="block text-xs text-muted-foreground">Remise, litige, erreur de prix… (jusqu'à {eur(left)} HT)</span>
+                <span className="block text-xs text-muted-foreground">{t("Remise, litige, erreur de prix… (jusqu'à")} {eur(left)} HT)</span>
                 {mode === 'partial' && (
                   <Input
                     className="mt-2"
@@ -104,13 +104,13 @@ export function CreditNoteDialog({
             <Textarea id="cn-reason" rows={2} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t("Ex. : erreur sur le prix convenu, retard de livraison…")} />
           </div>
           {mode === 'partial' && amount && !(value > 0 && value <= left) && (
-            <p className="text-xs text-destructive">Le montant doit être compris entre 0,01 € et {eur(left)} HT.</p>
+            <p className="text-xs text-destructive">{t("Le montant doit être compris entre 0,01 € et")} {eur(left)} HT.</p>
           )}
           <div className="flex justify-end gap-2">
             <Button variant="outline" onClick={() => onOpenChange(false)} disabled={pending}>{t("Annuler")}</Button>
             <Button onClick={() => void submit()} disabled={!valid || pending}>
               {pending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <FileMinus className="mr-2 h-4 w-4" />}
-              Créer l'avoir
+              {t("Créer l'avoir")}
             </Button>
           </div>
         </div>

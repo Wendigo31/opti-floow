@@ -57,7 +57,7 @@ export default function AcceptQuote() {
   const loadQuote = useCallback(async () => {
     if (!token) {
       setStep('error');
-      setErrorMessage('Lien incomplet : aucun jeton fourni.');
+      setErrorMessage(t("Lien incomplet : aucun jeton fourni."));
       return;
     }
     try {
@@ -66,14 +66,14 @@ export default function AcceptQuote() {
       });
       if (error || !result?.success) {
         setStep('error');
-        setErrorMessage('Ce lien est invalide ou a expiré.');
+        setErrorMessage(t("Ce lien est invalide ou a expiré."));
         return;
       }
       setData(result as QuoteLinkData);
       setStep('ready');
     } catch {
       setStep('error');
-      setErrorMessage('Erreur de connexion. Réessayez.');
+      setErrorMessage(t("Erreur de connexion. Réessayez."));
     }
   }, [token]);
 
@@ -85,7 +85,7 @@ export default function AcceptQuote() {
     if (!token) return;
     const trimmedName = signedName.trim();
     if (trimmedName.length < 2) {
-      setErrorMessage('Merci de taper votre nom pour signer.');
+      setErrorMessage(t("Merci de taper votre nom pour signer."));
       return;
     }
     setErrorMessage(null);
@@ -100,14 +100,14 @@ export default function AcceptQuote() {
         // recharge l'état réel plutôt que d'afficher une erreur trompeuse.
         await loadQuote();
         setStep('ready');
-        setErrorMessage("Cette réponse n'a pas pu être enregistrée (le devis a peut-être déjà reçu une réponse).");
+        setErrorMessage(t("Cette réponse n'a pas pu être enregistrée (le devis a peut-être déjà reçu une réponse)."));
         return;
       }
       setDoneAction(action);
       setStep('done');
     } catch {
       setStep('ready');
-      setErrorMessage('Erreur de connexion. Réessayez.');
+      setErrorMessage(t("Erreur de connexion. Réessayez."));
     } finally {
       setPendingAction(null);
     }
@@ -151,7 +151,7 @@ export default function AcceptQuote() {
                 <p className="text-muted-foreground">{Math.round(data.quote.distanceKm)} km</p>
                 <p className="text-2xl font-bold text-foreground">{eur(data.quote.priceTtc)} TTC</p>
                 {data.quote.validUntil && (
-                  <p className="text-xs text-muted-foreground">Valable jusqu'au {dateFr(data.quote.validUntil)}</p>
+                  <p className="text-xs text-muted-foreground">{t("Valable jusqu'au")} {dateFr(data.quote.validUntil)}</p>
                 )}
                 {data.quote.notes && <p className="text-xs text-muted-foreground border-t border-border pt-2">{data.quote.notes}</p>}
               </div>
@@ -209,7 +209,7 @@ export default function AcceptQuote() {
             <div className="flex flex-col items-center gap-3 py-8 text-center">
               <Clock className="h-10 w-10 text-muted-foreground" />
               <p className="text-foreground font-medium">{t("Ce lien a expiré")}</p>
-              <p className="text-sm text-muted-foreground">Contactez {data.companyName} pour obtenir un nouveau devis.</p>
+              <p className="text-sm text-muted-foreground">Contactez {data.companyName} {t("pour obtenir un nouveau devis.")}</p>
             </div>
           )}
 
@@ -221,10 +221,10 @@ export default function AcceptQuote() {
                 <XCircle className="h-10 w-10 text-muted-foreground" />
               )}
               <p className="text-foreground font-medium">
-                Devis {data.quote.quoteNumber} {data.response.type === 'accepted' ? 'déjà accepté' : 'déjà refusé'}
+                Devis {data.quote.quoteNumber} {data.response.type === 'accepted' ? t("déjà accepté") : t("déjà refusé")}
               </p>
               <p className="text-sm text-muted-foreground">
-                Par {data.response.signedName}, le {dateFr(data.response.respondedAt)}
+                {t("Par")} {data.response.signedName}{t(", le")} {dateFr(data.response.respondedAt)}
               </p>
               {data.response.comment && <p className="text-sm text-muted-foreground italic">« {data.response.comment} »</p>}
             </div>
@@ -238,7 +238,7 @@ export default function AcceptQuote() {
                 <XCircle className="h-10 w-10 text-muted-foreground" />
               )}
               <p className="text-foreground font-medium">
-                {doneAction === 'accept' ? 'Devis accepté, merci !' : 'Devis refusé'}
+                {doneAction === 'accept' ? t("Devis accepté, merci !") : t("Devis refusé")}
               </p>
               <p className="text-sm text-muted-foreground">{t("Votre réponse a bien été enregistrée.")}</p>
             </div>

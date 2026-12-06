@@ -117,7 +117,7 @@ export function RateCardDialog({
               <div key={ci} className="space-y-2 rounded-lg border p-3">
                 <div className="flex items-center gap-2">
                   <Select value={c.basis} onValueChange={(v) => setComponent(ci, { basis: v as RateBasis, bands: emptyBands(v as RateBasis) })}>
-                    <SelectTrigger className="max-w-56" aria-label={`Base de l'élément ${ci + 1}`}><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="max-w-56" aria-label={t("Base de l'élément {0}", ci + 1)}><SelectValue /></SelectTrigger>
                     <SelectContent>
                       {bases.map((b) => (
                         <SelectItem key={b} value={b}>{RATE_BASIS_LABELS[b].label}</SelectItem>
@@ -128,7 +128,7 @@ export function RateCardDialog({
                     {t("Retirer")}
                   </Button>
                 </div>
-                <BandsEditor basis={c.basis} bands={c.bands} onChange={(bands) => setComponent(ci, { ...c, bands })} prefix={`de l'élément ${ci + 1} `} />
+                <BandsEditor basis={c.basis} bands={c.bands} onChange={(bands) => setComponent(ci, { ...c, bands })} prefix={t("de l'élément {0} ", ci + 1)} />
               </div>
             ))}
             <Button type="button" variant="outline" size="sm" onClick={() => setForm({ ...form, components: [...(form.components ?? []), { basis: bases.find((b) => b !== form.basis) ?? bases[0], bands: emptyBands(bases.find((b) => b !== form.basis) ?? bases[0]) }] })} className="gap-1.5"><Plus className="h-4 w-4" /> {t("Ajouter un élément de prix")}</Button>
@@ -139,8 +139,8 @@ export function RateCardDialog({
             {(form.extras ?? []).map((x, i) => (
               <div key={i} className="grid grid-cols-12 gap-2">
                 <Input className="col-span-7" value={x.label} onChange={(e) => setForm({ ...form, extras: form.extras!.map((y, j) => (j === i ? { ...y, label: e.target.value } : y)) })} placeholder={t("Hayon, attente (1 h), rendez-vous…")} aria-label={`Frais annexe ${i + 1}`} />
-                <Input className="col-span-4" inputMode="decimal" value={x.price} onChange={(e) => setForm({ ...form, extras: form.extras!.map((y, j) => (j === i ? { ...y, price: num(e.target.value) ?? 0 } : y)) })} aria-label={`Prix du frais annexe ${i + 1}`} />
-                <Button type="button" variant="ghost" size="icon" className="col-span-1" onClick={() => setForm({ ...form, extras: form.extras!.filter((_, j) => j !== i) })} aria-label={`Supprimer le frais annexe ${i + 1}`}>
+                <Input className="col-span-4" inputMode="decimal" value={x.price} onChange={(e) => setForm({ ...form, extras: form.extras!.map((y, j) => (j === i ? { ...y, price: num(e.target.value) ?? 0 } : y)) })} aria-label={t("Prix du frais annexe {0}", i + 1)} />
+                <Button type="button" variant="ghost" size="icon" className="col-span-1" onClick={() => setForm({ ...form, extras: form.extras!.filter((_, j) => j !== i) })} aria-label={t("Supprimer le frais annexe {0}", i + 1)}>
                   <Trash2 className="h-4 w-4 text-destructive" />
                 </Button>
               </div>
@@ -169,7 +169,7 @@ export function RateCardDialog({
           </div>
 
           <div className="rounded-lg border bg-muted/40 p-3 text-sm">
-            <Label htmlFor="rc-trial" className="text-xs text-muted-foreground">Essayer : {isZone ? 'code postal de livraison' : mixed ? 'une même quantité pour chaque base (1 tournée)' : `nombre de ${meta.unit}`}</Label>
+            <Label htmlFor="rc-trial" className="text-xs text-muted-foreground">Essayer : {isZone ? t("code postal de livraison") : mixed ? t("une même quantité pour chaque base (1 tournée)") : t("nombre de {0}", meta.unit)}</Label>
             <div className="mt-1 flex items-center gap-3">
               <Input id="rc-trial" className="max-w-40" value={trial} onChange={(e) => setTrial(e.target.value)} placeholder={isZone ? '31200' : '250'} />
               {trialResult && (trialResult.ok ? <span className="font-semibold">{eur(trialResult.amount)} HT</span> : <span className="text-muted-foreground">{trialResult.reason}</span>)}
@@ -191,7 +191,7 @@ export function RateCardDialog({
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={busy}>{t("Annuler")}</Button>
             {!readOnly && <Button type="button" onClick={() => void submit()} disabled={!valid || busy} className="gap-2">
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-              Enregistrer la grille
+              {t("Enregistrer la grille")}
             </Button>}
           </div>
         </DialogFooter>
@@ -219,7 +219,7 @@ function BandsEditor({ basis, bands, onChange, prefix }: { basis: RateBasis; ban
           ) : (
             <>
               <Input className="col-span-2" inputMode="decimal" value={b.from ?? ''} onChange={(e) => setBand(i, { from: num(e.target.value) })} placeholder={t("de")} aria-label={`Début de la tranche ${i + 1} ${prefix}`.trim()} />
-              <Input className="col-span-3" inputMode="decimal" value={b.to ?? ''} onChange={(e) => setBand(i, { to: num(e.target.value) })} placeholder={`à (vide = et plus) ${meta.unit}`} aria-label={`Fin de la tranche ${i + 1} ${prefix}`.trim()} />
+              <Input className="col-span-3" inputMode="decimal" value={b.to ?? ''} onChange={(e) => setBand(i, { to: num(e.target.value) })} placeholder={t("à (vide = et plus) {0}", meta.unit)} aria-label={`Fin de la tranche ${i + 1} ${prefix}`.trim()} />
             </>
           )}
           <Input className="col-span-3" inputMode="decimal" value={b.price} onChange={(e) => setBand(i, { price: num(e.target.value) ?? 0 })} aria-label={`Prix de la tranche ${i + 1} ${prefix}`.trim()} />

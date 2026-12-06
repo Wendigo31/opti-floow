@@ -194,19 +194,19 @@ export function PlanningRowDetailPanel({
     }
 
     if (success) {
-      toast.success(`${entries.length} entrée(s) mise(s) à jour`);
+      toast.success(t("{0} entrée(s) mise(s) à jour", entries.length));
       onOpenChange(false);
     }
   };
 
   const handleDeleteDay = async (entryId: string) => {
-    if (!confirm('Supprimer cette journée du planning ?')) return;
+    if (!confirm(t("Supprimer cette journée du planning ?"))) return;
     await onDeleteEntry(entryId);
     if (entries.length <= 1) onOpenChange(false);
   };
 
   const handleDeleteTraction = async () => {
-    if (!confirm(`Supprimer toute la traction "${tourName || 'Sans nom'}" sur cette semaine ?`)) return;
+    if (!confirm(t("Supprimer toute la traction \"{0}\" sur cette semaine ?", tourName || 'Sans nom'))) return;
     if (onDeleteTraction) {
       const ok = await onDeleteTraction();
       if (ok) onOpenChange(false);
@@ -253,11 +253,11 @@ export function PlanningRowDetailPanel({
       }
       if (data?.rewritten) {
         setMissionOrder(data.rewritten);
-        toast.success('Ordre de mission reformulé par l\'IA');
+        toast.success(t("Ordre de mission reformulé par l'IA"));
       }
     } catch (e) {
       console.error('Rewrite ODM error:', e);
-      toast.error('Impossible de reformuler l\'ordre de mission');
+      toast.error(t("Impossible de reformuler l'ordre de mission"));
     } finally {
       setIsRewriting(false);
     }
@@ -306,7 +306,7 @@ export function PlanningRowDetailPanel({
       <SheetContent className="w-[480px] sm:max-w-[480px] overflow-y-auto">
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2">
-            🚚 {tourName || 'Ligne sans nom'}
+            🚚 {tourName || t("Ligne sans nom")}
             <Badge variant="secondary" className="text-xs">{entries.length} jours</Badge>
             {savedTourId && (
               <button
@@ -340,28 +340,28 @@ export function PlanningRowDetailPanel({
                 setSavedTourId(id);
                 // Lier une tournée reprend son conducteur et son véhicule si la ligne n'en a pas encore :
                 // plus besoin de repasser par « Tournées » pour mettre un conducteur.
-                const t = savedTours.find(x => x.id === id);
-                const tourDriver = t?.driver_ids?.find(d => drivers.some(dr => dr.id === d));
-                if (t && !driverId && tourDriver) setDriverId(tourDriver);
-                if (t && !vehicleId && t.vehicle_id && vehicles.some(vh => vh.id === t.vehicle_id)) setVehicleId(t.vehicle_id);
-                if (t && !clientId && t.client_id) setClientId(t.client_id);
+                const tt = savedTours.find(x => x.id === id);
+                const tourDriver = tt?.driver_ids?.find(d => drivers.some(dr => dr.id === d));
+                if (tt && !driverId && tourDriver) setDriverId(tourDriver);
+                if (tt && !vehicleId && tt.vehicle_id && vehicles.some(vh => vh.id === tt.vehicle_id)) setVehicleId(tt.vehicle_id);
+                if (tt && !clientId && tt.client_id) setClientId(tt.client_id);
               }}
               disabled={loadingSavedTours}
             >
               <SelectTrigger><SelectValue placeholder={t("Aucune tournée liée")} /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="_none">{t("Aucune")}</SelectItem>
-                {savedTours.map(t => (
-                  <SelectItem key={t.id} value={t.id}>
-                    {t.name} — {t.revenue ? `${t.revenue} €` : 'sans tarif'}
+                {savedTours.map(tt => (
+                  <SelectItem key={tt.id} value={tt.id}>
+                    {tt.name} — {tt.revenue ? `${tt.revenue} €` : t("sans tarif")}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
             <p className="text-[10px] text-muted-foreground">
               {savedTourId
-                ? 'Chaque jour planifié de cette mission compte dans le Prévisionnel du mois correspondant, avec le CA et le coût réel de la tournée liée.'
-                : 'Sans tournée liée, cette mission reste visible dans le Planning mais n\'apparaît pas dans le Prévisionnel.'}
+                ? t("Chaque jour planifié de cette mission compte dans le Prévisionnel du mois correspondant, avec le CA et le coût réel de la tournée liée.")
+                : t("Sans tournée liée, cette mission reste visible dans le Planning mais n'apparaît pas dans le Prévisionnel.")}
             </p>
           </div>
 
@@ -408,7 +408,7 @@ export function PlanningRowDetailPanel({
               <p className="text-xs text-amber-600 flex items-start gap-1.5 mt-1.5">
                 <AlertTriangle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
                 <span>
-                  Ce conducteur est déclaré absent {formatAbsencePeriod(driverAbsenceConflicts[0])}, période qui chevauche cette mission.
+                  {t("Ce conducteur est déclaré absent")} {formatAbsencePeriod(driverAbsenceConflicts[0])}{t(", période qui chevauche cette mission.")}
                 </span>
               </p>
             )}
@@ -517,7 +517,7 @@ export function PlanningRowDetailPanel({
                   <Input
                     value={stop.address}
                     onChange={e => updateStop(i, 'address', e.target.value)}
-                    placeholder={`Adresse étape ${i + 1}`}
+                    placeholder={t("Adresse étape {0}", i + 1)}
                     className="text-xs h-8"
                   />
                   <Input
@@ -544,7 +544,7 @@ export function PlanningRowDetailPanel({
           <div>
             <Button type="button" variant="outline" size="sm" onClick={() => setShowRelay(!showRelay)} className="gap-1 text-xs">
               <UserPlus className="h-3 w-3" />
-              {showRelay ? 'Masquer relais' : 'Ajouter relais'}
+              {showRelay ? 'Masquer relais' : t("Ajouter relais")}
             </Button>
             {showRelay && (
               <div className="grid grid-cols-1 gap-3 mt-3 p-3 rounded-lg bg-muted/30 border">
@@ -561,7 +561,7 @@ export function PlanningRowDetailPanel({
                     <p className="text-xs text-amber-600 flex items-start gap-1.5 mt-1.5">
                       <AlertTriangle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
                       <span>
-                        Ce conducteur relais est déclaré absent {formatAbsencePeriod(relayAbsenceConflicts[0])}, période qui chevauche cette mission.
+                        {t("Ce conducteur relais est déclaré absent")} {formatAbsencePeriod(relayAbsenceConflicts[0])}{t(", période qui chevauche cette mission.")}
                       </span>
                     </p>
                   )}
@@ -590,7 +590,7 @@ export function PlanningRowDetailPanel({
             <Label className="text-xs text-destructive font-medium">{t("Zone de suppression")}</Label>
             <div className="flex flex-wrap gap-2">
               <Button variant="outline" size="sm" className="gap-1 text-destructive border-destructive/30 hover:bg-destructive/10 text-xs" onClick={handleDeleteTraction}>
-                <Trash2 className="h-3 w-3" /> Supprimer toute la traction ({entries.length} jours)
+                <Trash2 className="h-3 w-3" /> {t("Supprimer toute la traction (")}{entries.length} {t("jours)")}
               </Button>
             </div>
             {entries.length > 1 && (
@@ -621,7 +621,7 @@ export function PlanningRowDetailPanel({
             variant="secondary"
             className="gap-1"
             disabled={!originAddress.trim() && !destinationAddress.trim()}
-            title={!originAddress.trim() && !destinationAddress.trim() ? 'Renseignez l’adresse de départ ou d’arrivée' : 'Guidage camion vers le chargement puis la livraison'}
+            title={!originAddress.trim() && !destinationAddress.trim() ? t("Renseignez l’adresse de départ ou d’arrivée") : t("Guidage camion vers le chargement puis la livraison")}
             onClick={() => setGpsOpen(true)}
           >
             <Navigation className="h-3 w-3" /> {t("GPS poids lourd")}
@@ -632,10 +632,10 @@ export function PlanningRowDetailPanel({
             variant="secondary"
             className="gap-1"
             disabled={!driverId || (!originAddress.trim() && !destinationAddress.trim())}
-            title={!driverId ? 'Affectez d’abord un conducteur' : 'Trajet poids lourd imposé, guidé dans l’appli du conducteur'}
+            title={!driverId ? t("Affectez d’abord un conducteur") : t("Trajet poids lourd imposé, guidé dans l’appli du conducteur")}
             onClick={() => setRouteOpen(true)}
           >
-            <RouteIcon className="h-3 w-3" /> {first?.driver_route ? 'Itinéraire envoyé' : 'Envoyer l’itinéraire'}
+            <RouteIcon className="h-3 w-3" /> {first?.driver_route ? t("Itinéraire envoyé") : t("Envoyer l’itinéraire")}
           </Button>
           <Button variant="outline" size="sm" onClick={generateDriverText} className="gap-1">
             <Copy className="h-3 w-3" /> {t("Générer texte conducteur")}
@@ -653,7 +653,7 @@ export function PlanningRowDetailPanel({
         current={(first?.driver_route as unknown as DriverRoute | null) ?? null}
         stops={[
           { label: t("Chargement"), address: originAddress },
-          ...stops.filter(st => st.address.trim()).map((st, i) => ({ label: st.label || `Étape ${i + 1}`, address: st.address })),
+          ...stops.filter(st => st.address.trim()).map((st, i) => ({ label: st.label || t("Étape {0}", i + 1), address: st.address })),
           { label: t("Livraison"), address: destinationAddress },
         ].filter(st => st.address.trim())}
         truck={(() => {
@@ -674,7 +674,7 @@ export function PlanningRowDetailPanel({
         title={tourName}
         stops={[
           { label: t("Chargement"), address: originAddress },
-          ...stops.filter(st => st.address.trim()).map((st, i) => ({ label: st.label || `Étape ${i + 1}`, address: st.address })),
+          ...stops.filter(st => st.address.trim()).map((st, i) => ({ label: st.label || t("Étape {0}", i + 1), address: st.address })),
           { label: t("Livraison"), address: destinationAddress },
         ].filter(st => st.address.trim())}
         truck={(() => {

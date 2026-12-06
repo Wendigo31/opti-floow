@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 // Pre-registered transport company addresses for quick selection
 export interface TransportCompanyAddress {
   id: string;
@@ -283,7 +284,7 @@ export const COMPANY_CATEGORIES = {
   messagerie: { label: 'Messagerie', color: 'bg-blue-500/20 text-blue-500' },
   logistique: { label: 'Logistique', color: 'bg-green-500/20 text-green-500' },
   postale: { label: 'Postale', color: 'bg-yellow-500/20 text-yellow-500' },
-  pic: { label: 'PIC La Poste', color: 'bg-amber-500/20 text-amber-500' },
+  pic: { label: t("PIC La Poste"), color: 'bg-amber-500/20 text-amber-500' },
   pfc: { label: 'PFC Colissimo', color: 'bg-orange-500/20 text-orange-500' },
   ceva: { label: 'CEVA', color: 'bg-purple-500/20 text-purple-500' },
   gefco: { label: 'GEFCO', color: 'bg-indigo-500/20 text-indigo-500' },

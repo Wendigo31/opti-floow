@@ -31,7 +31,7 @@ export function DriverLinkDialog({ driverId, driverName, phone, open, onOpenChan
     const { data, error } = await rpc('driver_access_link', { p_driver_id: driverId, p_reset: reset });
     setBusy(false);
     if (error || !data) {
-      toast.error(error?.message?.includes('Réservé') ? error.message : "Lien conducteur indisponible pour le moment (mise à jour de votre espace en attente).");
+      toast.error(error?.message?.includes('Réservé') ? error.message : t("Lien conducteur indisponible pour le moment (mise à jour de votre espace en attente)."));
       setLink('');
       return;
     }
@@ -61,7 +61,7 @@ export function DriverLinkDialog({ driverId, driverName, phone, open, onOpenChan
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2"><Smartphone className="h-5 w-5" /> Application de {driverName}</DialogTitle>
+          <DialogTitle className="flex items-center gap-2"><Smartphone className="h-5 w-5" /> {t("Application de")} {driverName}</DialogTitle>
           <DialogDescription>
             {t("Le conducteur installe l'appli « OptiGroup Conducteur » (App Store / Google Play) et saisit son code, ou ouvre ce lien une fois puis « Ajouter à l'écran d'accueil ». Il retrouve : lignes de la semaine, pointage et heures, documents (CMR, bons, photos, signature), pleins, frais, check-list et pannes. Tout remonte dans RH › Remontées conducteurs.")}
           </DialogDescription>
@@ -80,7 +80,7 @@ export function DriverLinkDialog({ driverId, driverName, phone, open, onOpenChan
             <div className="flex flex-wrap gap-2">
               <Button className="gap-2" onClick={() => void copy()}><Copy className="h-4 w-4" /> {t("Copier")}</Button>
               {phone && <Button asChild variant="outline" className="gap-2"><a href={sms}><MessageSquare className="h-4 w-4" /> {t("Envoyer par SMS")}</a></Button>}
-              <Button variant="ghost" className="gap-2" onClick={() => window.confirm("Créer un nouveau lien ? L'ancien ne fonctionnera plus.") && void load(true)} disabled={busy}>
+              <Button variant="ghost" className="gap-2" onClick={() => window.confirm(t("Créer un nouveau lien ? L'ancien ne fonctionnera plus.")) && void load(true)} disabled={busy}>
                 <RefreshCw className="h-4 w-4" /> {t("Nouveau lien")}
               </Button>
             </div>

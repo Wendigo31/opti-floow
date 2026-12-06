@@ -67,7 +67,7 @@ export function useCostPrediction() {
       setPrediction(data as CostPredictionResult);
       return data as CostPredictionResult;
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Erreur de prédiction';
+      const message = err instanceof Error ? err.message : t("Erreur de prédiction");
       setError(message);
       toast.error(t("Erreur de prédiction IA"), {
         description: message,

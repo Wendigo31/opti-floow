@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { t } from '@/lib/i18n';
 
 export interface TruckRestriction {
   lat: number;
@@ -60,7 +61,7 @@ export function useTruckRestrictions(): UseTruckRestrictionsResult {
 
       if (fnError) {
         console.error('Error fetching truck restrictions:', fnError);
-        setError('Impossible de récupérer les restrictions PL');
+        setError(t("Impossible de récupérer les restrictions PL"));
         return [];
       }
 
@@ -69,7 +70,7 @@ export function useTruckRestrictions(): UseTruckRestrictionsResult {
       return fetchedRestrictions;
     } catch (err) {
       console.error('Error in useTruckRestrictions:', err);
-      setError('Erreur lors de la récupération des restrictions');
+      setError(t("Erreur lors de la récupération des restrictions"));
       return [];
     } finally {
       setLoading(false);
@@ -106,7 +107,7 @@ export function getRestrictionIcon(type: TruckRestriction['type']): {
     case 'tunnel':
       return { color: '#5C4033', label: 'Tunnel', emoji: '🚇' };
     case 'narrowRoad':
-      return { color: '#F4A261', label: 'Route étroite', emoji: '↔️' };
+      return { color: '#F4A261', label: t("Route étroite"), emoji: '↔️' };
     default:
       return { color: '#6B7280', label: 'Restriction', emoji: '⚠️' };
   }

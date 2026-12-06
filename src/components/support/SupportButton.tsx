@@ -152,7 +152,7 @@ export function SupportButton({
       }
       setShots((prev) => [...prev, ...out].slice(0, 3));
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Image impossible à joindre");
+      setError(e instanceof Error ? e.message : t("Image impossible à joindre"));
     }
   };
 
@@ -286,8 +286,8 @@ export function SupportButton({
               {current
                 ? `${KIND_LABELS[current.kind]} · ${STATUS[current.status]}`
                 : guest
-                  ? "Vous n'êtes pas connecté : laissez votre email, un administrateur vous répond ici (sur cet appareil) ou par email."
-                  : "Un administrateur reçoit votre message et vous répond ici."}
+                  ? t("Vous n'êtes pas connecté : laissez votre email, un administrateur vous répond ici (sur cet appareil) ou par email.")
+                  : t("Un administrateur reçoit votre message et vous répond ici.")}
             </DialogDescription>
           </DialogHeader>
 
@@ -423,7 +423,7 @@ export function SupportButton({
                   <Field label={t("Étapes pour reproduire")}>
                     <Textarea
                       rows={3}
-                      placeholder={"1. Ouvrir Factures\n2. Choisir le client Dupont\n3. Cliquer sur Valider"}
+                      placeholder={t("1. Ouvrir Factures\n2. Choisir le client Dupont\n3. Cliquer sur Valider")}
                       value={steps}
                       maxLength={1500}
                       onChange={(e) => setSteps(e.target.value)}
@@ -527,7 +527,7 @@ export function SupportButton({
 
               <div>
                 <p className="mb-1.5 text-xs font-medium text-muted-foreground">
-                  Captures d'écran ({shots.length}/3) — vous pouvez aussi les coller (Ctrl + V)
+                  {t("Captures d'écran (")}{shots.length}/3) — vous pouvez aussi les coller (Ctrl + V)
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {shots.map((src, i) => (
@@ -592,7 +592,7 @@ export function SupportButton({
                 className="w-full"
               >
                 {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Send className="mr-2 h-4 w-4" />}
-                Envoyer au support
+                {t("Envoyer au support")}
               </Button>
             </div>
           )}

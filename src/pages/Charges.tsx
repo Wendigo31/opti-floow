@@ -30,7 +30,7 @@ const categoryIcons = {
 
 const categoryLabels = {
   insurance: 'Assurance',
-  leasing: 'Crédit-bail',
+  leasing: t("Crédit-bail"),
   administrative: 'Administratif',
   maintenance: 'Entretien',
   other: 'Autre',
@@ -179,7 +179,7 @@ export default function Charges() {
     // Même garde-fou que pour les autres suppressions de l'app (véhicules, clients,
     // devis, conducteurs...) : sans confirmation, un clic supprimait la charge fixe
     // définitivement et instantanément.
-    if (!window.confirm('Supprimer cette charge fixe ?')) return;
+    if (!window.confirm(t("Supprimer cette charge fixe ?"))) return;
     await deleteCloudCharge(id);
   };
 
@@ -376,7 +376,7 @@ export default function Charges() {
             <div>
               <h2 className="text-lg font-semibold text-foreground">{title}</h2>
               <p className="text-sm text-muted-foreground">
-                {chargesList.length}{!isUnlimited(limitKey) && `/${maxLimit}`} charge(s) • Total: {formatCurrency(total)}
+                {chargesList.length}{!isUnlimited(limitKey) && `/${maxLimit}`} {t("charge(s) • Total:")} {formatCurrency(total)}
               </p>
             </div>
           </div>
@@ -401,7 +401,7 @@ export default function Charges() {
           </div>
         ) : (
           <div className="glass-card p-8 text-center">
-            <p className="text-muted-foreground text-sm">Aucune charge {periodicityLabels[periodicity].toLowerCase()}</p>
+            <p className="text-muted-foreground text-sm">{t("Aucune charge")} {periodicityLabels[periodicity].toLowerCase()}</p>
           </div>
         )}
         

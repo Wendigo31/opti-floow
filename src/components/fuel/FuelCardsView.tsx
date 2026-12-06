@@ -61,7 +61,7 @@ export function FuelCardsView({ licenseId, vehicles, fleetLabel = 'Véhicules', 
       return { added: fresh.length, skipped: rows.length - fresh.length };
     },
     onSuccess: ({ added, skipped }) => {
-      toast.success(`${added} transaction(s) importée(s)${skipped ? `, ${skipped} déjà présente(s)` : ''}`);
+      toast.success(t("{0} transaction(s) importée(s){1}", added, skipped ? `, ${skipped} déjà présente(s)` : ''));
       setPreview(null);
       qc.invalidateQueries({ queryKey: ['fuel-transactions'] });
     },
@@ -82,9 +82,9 @@ export function FuelCardsView({ licenseId, vehicles, fleetLabel = 'Véhicules', 
 
   const stats = useMemo(() => {
     const groups = new Map<string, Tx[]>();
-    for (const t of tx) {
-      const k = t.vehicle_id || `plate:${t.plate || '?'}`;
-      groups.set(k, [...(groups.get(k) || []), t]);
+    for (const tt of tx) {
+      const k = tt.vehicle_id || `plate:${tt.plate || '?'}`;
+      groups.set(k, [...(groups.get(k) || []), tt]);
     }
     return [...groups.entries()].map(([k, list]) => {
       const v = vehicles.find((x) => x.id === k);
@@ -111,10 +111,10 @@ export function FuelCardsView({ licenseId, vehicles, fleetLabel = 'Véhicules', 
         {preview && (
           <Card className="border-primary/40">
             <CardHeader className="pb-2">
-              <CardTitle className="text-base">{preview.rows.length} transaction(s) lue(s) dans {preview.file}</CardTitle>
+              <CardTitle className="text-base">{preview.rows.length} {t("transaction(s) lue(s) dans")} {preview.file}</CardTitle>
               <CardDescription>
-                {preview.rows.filter((r) => r.plate && byPlate.has(r.plate)).length} rattachée(s) à un véhicule par l'immatriculation
-                {preview.errors ? ` · ${preview.errors} ligne(s) ignorée(s)` : ''}. Les transactions déjà importées ne sont pas dupliquées.
+                {preview.rows.filter((r) => r.plate && byPlate.has(r.plate)).length} {t("rattachée(s) à un véhicule par l'immatriculation")}
+                {preview.errors ? t(" · {0} ligne(s) ignorée(s)", preview.errors) : ''}{t(". Les transactions déjà importées ne sont pas dupliquées.")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -146,7 +146,7 @@ export function FuelCardsView({ licenseId, vehicles, fleetLabel = 'Véhicules', 
         )}
 
         <div className="flex flex-wrap items-center gap-2">
-          {[30, 90, 365].map((d) => <Button key={d} size="sm" variant={days === d ? 'default' : 'outline'} onClick={() => setDays(d)}>{d === 365 ? '12 mois' : `${d} jours`}</Button>)}
+          {[30, 90, 365].map((d) => <Button key={d} size="sm" variant={days === d ? 'default' : 'outline'} onClick={() => setDays(d)}>{d === 365 ? t("12 mois") : `${d} jours`}</Button>)}
           <span className="ml-auto text-sm text-muted-foreground">{num(total.l, 0)} L · {eur(total.ht)} HT</span>
         </div>
 
@@ -174,10 +174,10 @@ export function FuelCardsView({ licenseId, vehicles, fleetLabel = 'Véhicules', 
                     </div>
                     {s.planned && s.litersPer100 ? (
                       <p className={`flex items-center gap-1 text-xs ${over ? 'text-destructive' : 'text-muted-foreground'}`}>
-                        {over && <AlertTriangle className="h-3.5 w-3.5" />} Consommation prévue dans la fiche : {s.planned} L/100 {over ? '— écart de plus de 10 % (conduite, fuite, carte utilisée par un autre véhicule ?)' : ''}
+                        {over && <AlertTriangle className="h-3.5 w-3.5" />} {t("Consommation prévue dans la fiche :")} {s.planned} L/100 {over ? t("— écart de plus de 10 % (conduite, fuite, carte utilisée par un autre véhicule ?)") : ''}
                       </p>
-                    ) : !s.km ? <p className="text-xs text-muted-foreground">Kilométrage non relevé à la pompe : consommation non calculable.</p> : null}
-                    {!s.linked && <p className="text-xs text-warning">Immatriculation inconnue : ajoutez ce véhicule dans {fleetLabel} (même immatriculation) pour le rattacher aux prochains imports.</p>}
+                    ) : !s.km ? <p className="text-xs text-muted-foreground">{t("Kilométrage non relevé à la pompe : consommation non calculable.")}</p> : null}
+                    {!s.linked && <p className="text-xs text-warning">{t("Immatriculation inconnue : ajoutez ce véhicule dans")} {fleetLabel} {t("(même immatriculation) pour le rattacher aux prochains imports.")}</p>}
                   </CardContent>
                 </Card>
               );

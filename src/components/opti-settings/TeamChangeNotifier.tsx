@@ -8,6 +8,7 @@ import { useEffect, useRef } from 'react';
 import { toast } from 'sonner';
 import { describeActivity, getSettings, teamActivity } from '@/components/opti-settings/optiSettingsApi';
 import { setVisibleInterval } from '@/lib/visibleInterval';
+import { t } from '@/lib/i18n';
 
 const EVERY_MS = 2 * 60_000;
 const KEY = 'opti-team-activity-since';
@@ -47,7 +48,7 @@ export function TeamChangeNotifier({ enabled }: { enabled: boolean }) {
         }
         const others = rows.filter((r) => r.member_id !== myId).reverse();
         others.slice(-5).forEach((r) => toast.info(describeActivity(r)));
-        if (others.length > 5) toast.info(`… et ${others.length - 5} autre(s) modification(s) de l'équipe (Paramètres › Mon App).`);
+        if (others.length > 5) toast.info(t("… et {0} autre(s) modification(s) de l'équipe (Paramètres › Mon App).", others.length - 5));
       } catch {
         /* hors ligne ou session expirée : on réessaie à la minute suivante */
       }

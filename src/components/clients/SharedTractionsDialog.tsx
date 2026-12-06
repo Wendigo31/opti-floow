@@ -96,10 +96,10 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
     const now = new Date().toISOString();
     
     if (editingId) {
-      setTractions(prev => prev.map(t => 
-        t.id === editingId 
-          ? { ...t, ...formData, updated_at: now }
-          : t
+      setTractions(prev => prev.map(tt => 
+        tt.id === editingId 
+          ? { ...tt, ...formData, updated_at: now }
+          : tt
       ));
       toast({ title: t("Traction mise à jour") });
     } else {
@@ -141,8 +141,8 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
   };
 
   const handleDelete = (id: string) => {
-    if (!confirm('Supprimer cette traction partagée ?')) return;
-    setTractions(prev => prev.filter(t => t.id !== id));
+    if (!confirm(t("Supprimer cette traction partagée ?"))) return;
+    setTractions(prev => prev.filter(tt => tt.id !== id));
     toast({ title: t("Traction supprimée") });
   };
 
@@ -164,10 +164,10 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
     }));
   };
 
-  const filteredTractions = tractions.filter(t =>
-    t.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    t.origin_address.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    t.destination_address.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredTractions = tractions.filter(tt =>
+    tt.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    tt.origin_address.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    tt.destination_address.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const formatCurrency = (value: number) => 
@@ -209,7 +209,7 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
                 <Card>
                   <CardHeader>
                     <CardTitle className="text-lg">
-                      {editingId ? 'Modifier la traction' : 'Nouvelle traction partagée'}
+                      {editingId ? t("Modifier la traction") : t("Nouvelle traction partagée")}
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
@@ -307,7 +307,7 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
                         )}
                       </div>
                       <p className="text-xs text-muted-foreground">
-                        {formData.client_ids.length} client(s) sélectionné(s)
+                        {formData.client_ids.length} {t("client(s) sélectionné(s)")}
                       </p>
                     </div>
 
@@ -358,7 +358,7 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
                         {t("Annuler")}
                       </Button>
                       <Button type="submit">
-                        {editingId ? 'Mettre à jour' : 'Créer la traction'}
+                        {editingId ? t("Mettre à jour") : t("Créer la traction")}
                       </Button>
                     </div>
                   </CardContent>
@@ -393,7 +393,7 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
                               </div>
                               <p className="text-sm text-muted-foreground">
                                 <MapPin className="w-3 h-3 inline mr-1" />
-                                {traction.origin_address || 'Non défini'} → {traction.destination_address || 'Non défini'}
+                                {traction.origin_address || t("Non défini")} → {traction.destination_address || t("Non défini")}
                               </p>
                               <div className="flex gap-4 mt-2 text-sm">
                                 <span className="text-muted-foreground">
@@ -403,7 +403,7 @@ export function SharedTractionsDialog({ open, onOpenChange }: SharedTractionsDia
                                 {traction.driver_ids.length > 0 && (
                                   <span className="text-purple-400">
                                     <Users className="w-3 h-3 inline mr-1" />
-                                    {traction.driver_ids.length} conducteur(s)
+                                    {traction.driver_ids.length} {t("conducteur(s)")}
                                   </span>
                                 )}
                               </div>

@@ -82,7 +82,7 @@ export function SendRouteDialog({ open, onOpenChange, title, stops, truck, drive
   // Carte d'aperçu.
   useEffect(() => {
     if (!open) return;
-    const t = setTimeout(() => {
+    const tt = setTimeout(() => {
       if (!mapEl.current || map.current) return;
       const m = L.map(mapEl.current, { zoomControl: true, attributionControl: true }).setView([46.6, 2.4], 5);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -93,7 +93,7 @@ export function SendRouteDialog({ open, onOpenChange, title, stops, truck, drive
       map.current = m;
     }, 150);
     return () => {
-      clearTimeout(t);
+      clearTimeout(tt);
       map.current?.remove();
       map.current = null;
       layer.current = null;
@@ -182,7 +182,7 @@ export function SendRouteDialog({ open, onOpenChange, title, stops, truck, drive
     const ok = await onSave({ ...preview, note: note.trim() || null, sentAt: new Date().toISOString() });
     setBusy(null);
     if (ok) {
-      toast.success(driverName ? `Itinéraire envoyé à ${driverName}` : 'Itinéraire envoyé au conducteur');
+      toast.success(driverName ? t("Itinéraire envoyé à {0}", driverName) : t("Itinéraire envoyé au conducteur"));
       onOpenChange(false);
     }
   };
@@ -221,7 +221,7 @@ export function SendRouteDialog({ open, onOpenChange, title, stops, truck, drive
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-3xl max-h-[92dvh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2"><RouteIcon className="h-5 w-5" /> Itinéraire du conducteur{title ? ` — ${title}` : ''}</DialogTitle>
+          <DialogTitle className="flex items-center gap-2"><RouteIcon className="h-5 w-5" /> {t("Itinéraire du conducteur")}{title ? ` — ${title}` : ''}</DialogTitle>
           <DialogDescription>
             {t("Trajet poids lourd calculé selon le gabarit du camion. Imposez des points de passage si besoin : le conducteur sera guidé sur ce tracé dans son application.")}
           </DialogDescription>
@@ -230,7 +230,7 @@ export function SendRouteDialog({ open, onOpenChange, title, stops, truck, drive
         {current && (
           <div className="flex flex-wrap items-center gap-2 rounded-lg border bg-muted/40 p-2 text-sm">
             <span className="flex-1">
-              Itinéraire envoyé le {new Date(current.sentAt).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}
+              {t("Itinéraire envoyé le")} {new Date(current.sentAt).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}
               {current.sentBy ? ` par ${current.sentBy}` : ''} — {current.distanceKm.toLocaleString('fr-FR')} km
             </span>
             <Button size="sm" variant="ghost" className="gap-1 text-destructive" disabled={!!busy} onClick={() => void remove()}>
@@ -282,7 +282,7 @@ export function SendRouteDialog({ open, onOpenChange, title, stops, truck, drive
             {preview && (
               <p className="text-sm">
                 <strong>{preview.distanceKm.toLocaleString('fr-FR')} km</strong> · {formatDuration(preview.durationH * 3600)}
-                {preview.tollCost ? ` · péages ≈ ${preview.tollCost.toLocaleString('fr-FR')} €` : ''} · {preview.steps.length} manœuvres
+                {preview.tollCost ? t(" · péages ≈ {0} €", preview.tollCost.toLocaleString('fr-FR')) : ''} · {preview.steps.length} {t("manœuvres")}
               </p>
             )}
           </div>
@@ -290,10 +290,10 @@ export function SendRouteDialog({ open, onOpenChange, title, stops, truck, drive
 
         <div className="flex flex-wrap justify-end gap-2 pt-2">
           <Button variant="outline" className="gap-2" disabled={!!busy} onClick={() => void calculate()}>
-            {busy === 'calc' ? <Loader2 className="h-4 w-4 animate-spin" /> : <RouteIcon className="h-4 w-4" />} {preview ? 'Recalculer' : 'Calculer le trajet'}
+            {busy === 'calc' ? <Loader2 className="h-4 w-4 animate-spin" /> : <RouteIcon className="h-4 w-4" />} {preview ? 'Recalculer' : t("Calculer le trajet")}
           </Button>
           <Button className="gap-2" disabled={!preview || !!busy} onClick={() => void send()}>
-            {busy === 'send' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} Envoyer au conducteur
+            {busy === 'send' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} {t("Envoyer au conducteur")}
           </Button>
         </div>
       </DialogContent>

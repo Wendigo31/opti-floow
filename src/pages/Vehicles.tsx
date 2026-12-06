@@ -250,7 +250,7 @@ export default function Vehicles() {
     
     if (newCharges.length > 0) {
       setCharges(prev => [...prev, ...newCharges]);
-      toast.success(`${newCharges.length} charge(s) ajoutée(s) automatiquement`);
+      toast.success(t("{0} charge(s) ajoutée(s) automatiquement", newCharges.length));
     }
   };
 
@@ -385,7 +385,7 @@ export default function Vehicles() {
     // conducteurs (Drivers.tsx) : sans ce garde-fou, un simple clic sur l'icône
     // corbeille supprimait un véhicule de façon définitive et instantanée, sans
     // possibilité d'annuler (trouvé en testant en conditions réelles).
-    if (!window.confirm('Supprimer ce véhicule ?')) return;
+    if (!window.confirm(t("Supprimer ce véhicule ?"))) return;
     const success = await deleteVehicle(id);
     if (success) {
       removeVehicleCharges(id);
@@ -415,7 +415,7 @@ export default function Vehicles() {
     if (selectedVehicleIds.size === 0) return;
     // Même garde-fou que la suppression unitaire : une suppression groupée est
     // encore plus risquée en cas de mauvaise sélection.
-    if (!window.confirm(`Supprimer ${selectedVehicleIds.size} véhicule(s) ?`)) return;
+    if (!window.confirm(t("Supprimer {0} véhicule(s) ?", selectedVehicleIds.size))) return;
     setBulkDeleting(true);
     for (const id of selectedVehicleIds) {
       await deleteVehicle(id);
@@ -423,7 +423,7 @@ export default function Vehicles() {
     }
     setSelectedVehicleIds(new Set());
     setBulkDeleting(false);
-    toast.success(`${selectedVehicleIds.size} véhicule(s) supprimé(s)`);
+    toast.success(t("{0} véhicule(s) supprimé(s)", selectedVehicleIds.size));
   };
 
   const handleDuplicateVehicles = async () => {
@@ -445,7 +445,7 @@ export default function Vehicles() {
     }
     setSelectedVehicleIds(new Set());
     setBulkDuplicating(false);
-    toast.success(`${toDuplicate.length} véhicule(s) dupliqué(s)`);
+    toast.success(t("{0} véhicule(s) dupliqué(s)", toDuplicate.length));
   };
 
   const addMaintenance = () => {
@@ -572,7 +572,7 @@ export default function Vehicles() {
     
     if (newCharges.length > 0) {
       setCharges(prev => [...prev, ...newCharges]);
-      toast.success(`${newCharges.length} charge(s) ajoutée(s) automatiquement`);
+      toast.success(t("{0} charge(s) ajoutée(s) automatiquement", newCharges.length));
     }
   };
 
@@ -662,7 +662,7 @@ export default function Vehicles() {
     if (!canManage) { deny(); return; }
     // Même garde-fou que pour les véhicules : suppression définitive sans confirmation
     // sinon.
-    if (!window.confirm('Supprimer cette remorque ?')) return;
+    if (!window.confirm(t("Supprimer cette remorque ?"))) return;
     const success = await deleteTrailer(id);
     if (success) {
       removeTrailerCharges(id);
@@ -704,18 +704,18 @@ export default function Vehicles() {
       }
       
       // Add depreciation charges for all trailers
-      for (const t of trailers) {
-        const costBreakdown = calculateTrailerCosts(t, {});
+      for (const tt of trailers) {
+        const costBreakdown = calculateTrailerCosts(tt, {});
         if (costBreakdown.depreciation && costBreakdown.depreciation.monthlyDepreciation > 0 && !costBreakdown.depreciation.isFullyDepreciated) {
-          const existingCharge = prev.find(c => c.id === `trl_depreciation_${t.id}`);
+          const existingCharge = prev.find(c => c.id === `trl_depreciation_${tt.id}`);
           if (existingCharge) {
             chargesUpdated++;
           } else {
             chargesAdded++;
           }
           newDepreciationCharges.push({
-            id: `trl_depreciation_${t.id}`,
-            name: `Amortissement ${t.name}`,
+            id: `trl_depreciation_${tt.id}`,
+            name: `Amortissement ${tt.name}`,
             amount: costBreakdown.depreciation.monthlyDepreciation,
             isHT: true,
             periodicity: 'monthly',
@@ -728,9 +728,9 @@ export default function Vehicles() {
     });
     
     if (chargesAdded > 0 || chargesUpdated > 0) {
-      toast.success(`Synchronisation terminée : ${chargesAdded} charge(s) ajoutée(s), ${chargesUpdated} mise(s) à jour`);
+      toast.success(t("Synchronisation terminée : {0} charge(s) ajoutée(s), {1} mise(s) à jour", chargesAdded, chargesUpdated));
     } else {
-      toast.info('Aucune charge d\'amortissement à synchroniser');
+      toast.info(t("Aucune charge d'amortissement à synchroniser"));
     }
   };
 
@@ -788,18 +788,18 @@ export default function Vehicles() {
     // Filter by search
     if (trailerSearch.trim()) {
       const search = trailerSearch.toLowerCase().trim();
-      result = result.filter(t => 
-        t.licensePlate.toLowerCase().includes(search) ||
-        t.name.toLowerCase().includes(search) ||
-        t.brand?.toLowerCase().includes(search) ||
-        t.model?.toLowerCase().includes(search)
+      result = result.filter(tt => 
+        tt.licensePlate.toLowerCase().includes(search) ||
+        tt.name.toLowerCase().includes(search) ||
+        tt.brand?.toLowerCase().includes(search) ||
+        tt.model?.toLowerCase().includes(search)
       );
     }
     
     // Filter by ownership
     if (trailerOwnershipFilter !== 'all' && isCompanyMember) {
-      result = result.filter(t => {
-        const trailerInfo = getTrailerInfo(t.id);
+      result = result.filter(tt => {
+        const trailerInfo = getTrailerInfo(tt.id);
         const isOwn = trailerInfo ? isOwnData(trailerInfo.userId) : true;
         if (trailerOwnershipFilter === 'mine') return isOwn;
         if (trailerOwnershipFilter === 'team') return !isOwn;
@@ -833,7 +833,7 @@ export default function Vehicles() {
       type: type.value,
       label: type.label,
       count: vehicles.filter(v => v.type === type.value).length
-    })).filter(t => t.count > 0);
+    })).filter(tt => tt.count > 0);
     
     return { totalKm, avgCostPerKm, maintenanceAlerts, typeBreakdown };
   }, [vehicles, vehicleParams.fuelPriceHT, vehicleParams.adBluePriceHT]);
@@ -842,13 +842,13 @@ export default function Vehicles() {
   const trailerStats = useMemo(() => {
     if (trailers.length === 0) return null;
     
-    const totalKm = trailers.reduce((sum, t) => sum + (t.currentKm || 0), 0);
-    const costs = trailers.map(t => calculateTrailerCosts(t, {}));
+    const totalKm = trailers.reduce((sum, tt) => sum + (tt.currentKm || 0), 0);
+    const costs = trailers.map(tt => calculateTrailerCosts(tt, {}));
     const avgCostPerKm = costs.reduce((sum, c) => sum + c.totalCostPerKm, 0) / costs.length;
     
-    const maintenanceAlerts = trailers.reduce((count, t) => {
-      const urgentCount = (t.maintenances || []).filter(m => {
-        const progress = ((t.currentKm - m.lastKm) / m.intervalKm) * 100;
+    const maintenanceAlerts = trailers.reduce((count, tt) => {
+      const urgentCount = (tt.maintenances || []).filter(m => {
+        const progress = ((tt.currentKm - m.lastKm) / m.intervalKm) * 100;
         return progress >= 80;
       }).length;
       return count + urgentCount;
@@ -1139,12 +1139,12 @@ export default function Vehicles() {
       }
 
       if (vehiclesImported > 0 || trailersImported > 0) {
-        toast.success(`Import réussi : ${vehiclesImported} véhicule(s), ${trailersImported} remorque(s)`);
+        toast.success(t("Import réussi : {0} véhicule(s), {1} remorque(s)", vehiclesImported, trailersImported));
       } else {
         toast.error(t("Aucune donnée valide trouvée. Vérifiez que les colonnes obligatoires (*) sont remplies."));
       }
     } catch (error) {
-      toast.error('Erreur lors de l\'import du fichier');
+      toast.error(t("Erreur lors de l'import du fichier"));
     }
     
     if (fileInputRef.current) {
@@ -1196,7 +1196,7 @@ export default function Vehicles() {
         <TabsList className="grid w-full max-w-md grid-cols-3">
           <TabsTrigger value="vehicles" className="gap-2">
             <Truck className="w-4 h-4" />
-            Véhicules ({vehicles.length})
+            {t("Véhicules (")}{vehicles.length})
           </TabsTrigger>
           <TabsTrigger value="trailers" className="gap-2">
             <Container className="w-4 h-4" />
@@ -1258,9 +1258,9 @@ export default function Vehicles() {
                     <span className="text-xs text-muted-foreground">{t("Répartition")}</span>
                   </div>
                   <div className="flex flex-wrap gap-1">
-                    {vehicleStats.typeBreakdown.map(t => (
-                      <Badge key={t.type} variant="outline" className="text-xs">
-                        {t.label}: {t.count}
+                    {vehicleStats.typeBreakdown.map(tt => (
+                      <Badge key={tt.type} variant="outline" className="text-xs">
+                        {tt.label}: {tt.count}
                       </Badge>
                     ))}
                   </div>
@@ -1663,7 +1663,7 @@ export default function Vehicles() {
               <Search className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
               <h3 className="font-medium text-foreground mb-1">{t("Aucun résultat")}</h3>
               <p className="text-sm text-muted-foreground">
-                Aucune remorque ne correspond à "{trailerSearch}"
+                {t("Aucune remorque ne correspond à \"")}{trailerSearch}"
               </p>
             </div>
           ) : (

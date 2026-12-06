@@ -143,7 +143,7 @@ export default function Drivers() {
     if (checkedDriverIds.size === 0) return;
     
     const confirmed = window.confirm(
-      `Êtes-vous sûr de vouloir supprimer ${checkedDriverIds.size} conducteur${checkedDriverIds.size > 1 ? 's' : ''} ?`
+      t("Êtes-vous sûr de vouloir supprimer {0} conducteur{1} ?", checkedDriverIds.size, checkedDriverIds.size > 1 ? 's' : '')
     );
     
     if (!confirmed) return;
@@ -170,7 +170,7 @@ export default function Drivers() {
       }
       
       if (successCount === driverIds.length) {
-        toast.success(`${successCount} conducteur${successCount > 1 ? 's' : ''} supprimé${successCount > 1 ? 's' : ''}`);
+        toast.success(t("{0} conducteur{1} supprimé{2}", successCount, successCount > 1 ? 's' : '', successCount > 1 ? 's' : ''));
       } else {
         toast.warning(`${successCount}/${driverIds.length} conducteurs supprimés`);
       }
@@ -204,7 +204,7 @@ export default function Drivers() {
         await createCloudDriver({ ...driver, name: `${driver.name} (copie)`, id: crypto.randomUUID() } as Driver, driverType);
       }
     }
-    toast.success(`${driverIds.length} conducteur(s) dupliqué(s)`);
+    toast.success(t("{0} conducteur(s) dupliqué(s)", driverIds.length));
     clearSelection();
   };
 
@@ -226,7 +226,7 @@ export default function Drivers() {
                 : 'cdi';
         await deleteCloudDriver(oldId, driverType);
       }
-      toast.success(`${mergeIds.length} conducteur(s) fusionné(s)`);
+      toast.success(t("{0} conducteur(s) fusionné(s)", mergeIds.length));
       clearSelection();
       return true;
     } catch (e) {
@@ -274,11 +274,11 @@ export default function Drivers() {
       }
 
       
-      toast.success(`${driverIds.length} conducteur${driverIds.length > 1 ? 's' : ''} assigné${driverIds.length > 1 ? 's' : ''}`);
+      toast.success(t("{0} conducteur{1} assigné{2}", driverIds.length, driverIds.length > 1 ? 's' : '', driverIds.length > 1 ? 's' : ''));
       clearSelection();
     } catch (error) {
       console.error('Error assigning drivers:', error);
-      toast.error('Erreur lors de l\'assignation');
+      toast.error(t("Erreur lors de l'assignation"));
     }
   };
 
@@ -476,7 +476,7 @@ export default function Drivers() {
       active: true,
       done: 0,
       total: driversToCreate.length,
-      label: `Import de ${driversToCreate.length} conducteur(s)...`,
+      label: t("Import de {0} conducteur(s)...", driversToCreate.length),
       finished: false,
     });
 
@@ -496,14 +496,14 @@ export default function Drivers() {
           ...p,
           done: driversToCreate.length,
           finished: true,
-          label: `${count} conducteur(s) importé(s) ✓`,
+          label: t("{0} conducteur(s) importé(s) ✓", count),
         }));
 
-        toast.success(`${count} conducteur(s) importé(s) avec succès`);
+        toast.success(t("{0} conducteur(s) importé(s) avec succès", count));
 
         if (count < driversToCreate.length) {
           const failures = driversToCreate.length - count;
-          toast.warning(`${failures} conducteur(s) non importé(s) (erreur ou doublon)`);
+          toast.warning(t("{0} conducteur(s) non importé(s) (erreur ou doublon)", failures));
         }
 
         // Auto-dismiss after 4s
@@ -515,7 +515,7 @@ export default function Drivers() {
         setImportProgress(p => ({
           ...p,
           finished: true,
-          label: 'Erreur lors de l\'import',
+          label: t("Erreur lors de l'import"),
           error: err instanceof Error ? err.message : 'Erreur inconnue',
         }));
       }
@@ -796,7 +796,7 @@ export default function Drivers() {
         <div className="glass-card p-4 flex items-center justify-between animate-slide-up">
           <div className="flex items-center gap-4">
             <span className="text-sm font-medium">
-              {checkedDriverIds.size} conducteur{checkedDriverIds.size > 1 ? 's' : ''} sélectionné{checkedDriverIds.size > 1 ? 's' : ''}
+              {checkedDriverIds.size} conducteur{checkedDriverIds.size > 1 ? 's' : ''} {t("sélectionné")}{checkedDriverIds.size > 1 ? 's' : ''}
             </span>
             <Button variant="ghost" size="sm" onClick={clearSelection}>
               <X className="w-4 h-4 mr-1" />
@@ -833,7 +833,7 @@ export default function Drivers() {
               ) : (
                 <Trash2 className="w-4 h-4" />
               )}
-              Supprimer
+              {t("Supprimer")}
             </Button>
           </div>
         </div>
@@ -853,7 +853,7 @@ export default function Drivers() {
             </TabsTrigger>
             <TabsTrigger value="interim" className="gap-2">
               <Users2 className="w-4 h-4" />
-              Intérimaires ({filteredInterimDrivers.length})
+              {t("Intérimaires (")}{filteredInterimDrivers.length})
             </TabsTrigger>
             <TabsTrigger value="joker" className="gap-2">
               <Sparkles className="w-4 h-4" />
@@ -870,7 +870,7 @@ export default function Drivers() {
             {uncreatedDrivers.length > 0 && (
               <TabsTrigger value="uncreated" className="gap-2">
                 <AlertTriangle className="w-4 h-4 text-warning" />
-                Non créés ({uncreatedDrivers.length})
+                {t("Non créés (")}{uncreatedDrivers.length})
               </TabsTrigger>
             )}
           </TabsList>
@@ -879,7 +879,7 @@ export default function Drivers() {
             disabled={isAdding || !canAddDriver}
           >
             <Plus className="w-4 h-4 mr-2" />
-            {activeTab === 'interim' ? 'Ajouter un intérimaire' : activeTab === 'autre' ? 'Ajouter un profil' : activeTab === 'joker' ? 'Ajouter un joker' : 'Ajouter un conducteur'}
+            {activeTab === 'interim' ? t("Ajouter un intérimaire") : activeTab === 'autre' ? t("Ajouter un profil") : activeTab === 'joker' ? t("Ajouter un joker") : t("Ajouter un conducteur")}
           </Button>
         </div>
 
@@ -907,7 +907,7 @@ export default function Drivers() {
               icon: User,
               title: t("Aucun conducteur CDI"),
               description: t("Commencez par ajouter un conducteur pour calculer les coûts salariaux."),
-              ctaLabel: 'Ajouter un conducteur',
+              ctaLabel: t("Ajouter un conducteur"),
             }}
             onAdd={handleAdd}
             isEditingDriver={isEditingDriver}
@@ -938,7 +938,7 @@ export default function Drivers() {
               icon: User,
               title: t("Aucun conducteur CDD"),
               description: t("Ajoutez des conducteurs en contrat CDD."),
-              ctaLabel: 'Ajouter un conducteur CDD',
+              ctaLabel: t("Ajouter un conducteur CDD"),
             }}
             onAdd={handleAdd}
             isEditingDriver={isEditingDriver}
@@ -969,7 +969,7 @@ export default function Drivers() {
               icon: Users2,
               title: t("Aucun intérimaire"),
               description: t("Ajoutez des conducteurs intérimaires avec leur coût agence."),
-              ctaLabel: 'Ajouter un intérimaire',
+              ctaLabel: t("Ajouter un intérimaire"),
             }}
             onAdd={handleAdd}
             isEditingDriver={isEditingDriver}
@@ -1000,7 +1000,7 @@ export default function Drivers() {
               icon: User,
               title: t("Aucun profil \"Autre\""),
               description: t("Ajoutez des profils non-conducteurs à utiliser dans le planning (ex: responsable, accompagnateur)."),
-              ctaLabel: 'Ajouter un profil',
+              ctaLabel: t("Ajouter un profil"),
             }}
             onAdd={handleAdd}
             isEditingDriver={isEditingDriver}
@@ -1031,7 +1031,7 @@ export default function Drivers() {
               icon: Sparkles,
               title: t("Aucun joker / polyvalent"),
               description: t("Ajoutez des conducteurs polyvalents pouvant remplacer sur différentes lignes."),
-              ctaLabel: 'Ajouter un joker',
+              ctaLabel: t("Ajouter un joker"),
             }}
             onAdd={handleAdd}
             isEditingDriver={isEditingDriver}

@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { usePWAUpdates } from '@/hooks/usePWAUpdates';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
+import { t } from '@/lib/i18n';
 
 export function UpdateNotification() {
   const { latestUpdate, showNotification, dismissUpdate } = usePWAUpdates();
@@ -48,7 +49,7 @@ export function UpdateNotification() {
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
               <h4 className="font-semibold text-foreground">
-                Nouvelle version disponible
+                {t("Nouvelle version disponible")}
               </h4>
               <span className="text-xs font-mono bg-muted px-1.5 py-0.5 rounded">
                 v{latestUpdate.version}
@@ -67,7 +68,7 @@ export function UpdateNotification() {
             )}
             
             <p className="text-xs text-muted-foreground mb-3">
-              Publiée le {format(new Date(latestUpdate.pub_date), 'dd MMM yyyy', { locale: fr })}
+              {t("Publiée le")} {format(new Date(latestUpdate.pub_date), 'dd MMM yyyy', { locale: fr })}
             </p>
             
             <div className="flex items-center gap-2">
@@ -84,7 +85,7 @@ export function UpdateNotification() {
                 variant="ghost"
                 onClick={handleDismiss}
               >
-                Plus tard
+                {t("Plus tard")}
               </Button>
             </div>
           </div>

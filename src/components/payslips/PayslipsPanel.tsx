@@ -171,7 +171,7 @@ export function PayslipsPanel({
         )}
 
         <div className="grid gap-3 sm:grid-cols-3">
-          {[['Total brut', totals.gross], ['Total net à payer', totals.net], ['Coût employeur', totals.cost]].map(([k, v]) => (
+          {[[t("Total brut"), totals.gross], [t("Total net à payer"), totals.net], [t("Coût employeur"), totals.cost]].map(([k, v]) => (
             <Card key={k as string}><CardContent className="p-4"><p className="text-xs text-muted-foreground">{k}</p><p className="text-xl font-bold">{eur(v as number)}</p></CardContent></Card>
           ))}
         </div>
@@ -190,7 +190,7 @@ export function PayslipsPanel({
                     <div className="min-w-40 flex-1">
                       <p className="font-medium">{name}</p>
                       <p className="text-xs text-muted-foreground">
-                        {row ? `Brut ${eur(Number(row.gross))} · Net ${eur(Number(row.net_to_pay))}` : driverId ? `${workedDays(driverId)} jour(s) travaillé(s) ce mois-ci` : ''}
+                        {row ? `Brut ${eur(Number(row.gross))} · Net ${eur(Number(row.net_to_pay))}` : driverId ? t("{0} jour(s) travaillé(s) ce mois-ci", workedDays(driverId)) : ''}
                       </p>
                     </div>
                     {row ? (
@@ -202,7 +202,7 @@ export function PayslipsPanel({
                       {row ? (
                         <>
                           <Button size="sm" variant="outline" onClick={() => pdf(row)}><Download className="mr-1 h-4 w-4" />{t("PDF")}</Button>
-                          <Button size="sm" variant="ghost" onClick={() => openFor(row.driver_id, row)}><Pencil className="mr-1 h-4 w-4" />{row.status === 'validated' ? 'Corriger' : 'Modifier'}</Button>
+                          <Button size="sm" variant="ghost" onClick={() => openFor(row.driver_id, row)}><Pencil className="mr-1 h-4 w-4" />{row.status === 'validated' ? 'Corriger' : t("Modifier")}</Button>
                           {row.status === 'draft' && <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive" onClick={() => remove.mutate(row.id)}><Trash2 className="h-4 w-4" /></Button>}
                         </>
                       ) : (
@@ -224,7 +224,7 @@ export function PayslipsPanel({
       <Dialog open={!!draft} onOpenChange={(o) => !o && setDraft(null)}>
         <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>Bulletin de {draft?.name || 'salarié'} — {periodLabel(month)}</DialogTitle>
+            <DialogTitle>{t("Bulletin de")} {draft?.name || t("salarié")} — {periodLabel(month)}</DialogTitle>
             <DialogDescription>{t("Le calcul se met à jour pendant la saisie.")}</DialogDescription>
           </DialogHeader>
           {draft && result && (
@@ -265,21 +265,21 @@ export function PayslipsPanel({
                 <div className="space-y-2 rounded-xl border border-border p-4 text-sm">
                   <Row k="Salaire brut" v={eur(result.gross)} />
                   <Row k="Cotisations salariales" v={`− ${eur(result.employeeContributions)}`} />
-                  <Row k="Net avant impôt" v={eur(result.netBeforeTax)} />
+                  <Row k={t("Net avant impôt")} v={eur(result.netBeforeTax)} />
                   <Row k="Net imposable" v={eur(result.netTaxable)} muted />
-                  {result.withholdingTax > 0 && <Row k="Prélèvement à la source" v={`− ${eur(result.withholdingTax)}`} />}
-                  {result.allowances > 0 && <Row k="Frais de route" v={`+ ${eur(result.allowances)}`} />}
+                  {result.withholdingTax > 0 && <Row k={t("Prélèvement à la source")} v={`− ${eur(result.withholdingTax)}`} />}
+                  {result.allowances > 0 && <Row k={t("Frais de route")} v={`+ ${eur(result.allowances)}`} />}
                   <div className="flex justify-between border-t border-border pt-2 text-base font-bold"><span>{t("Net à payer")}</span><span className="text-success">{eur(result.netToPay)}</span></div>
                   <Row k="Cotisations patronales" v={eur(result.employerContributions)} muted />
-                  <Row k="Coût employeur" v={eur(result.employerCost)} muted />
+                  <Row k={t("Coût employeur")} v={eur(result.employerCost)} muted />
                 </div>
                 {draft.input.hourlyRate > 0 && draft.input.hourlyRate < rates.smicHourly && (
                   <p className="rounded-lg border border-warning/40 bg-warning/10 p-3 text-xs">
-                    Taux horaire inférieur au SMIC ({eur(rates.smicHourly)}/h) : vérifiez le taux ou la grille de la convention collective.
+                    {t("Taux horaire inférieur au SMIC (")}{eur(rates.smicHourly)}/h) : vérifiez le taux ou la grille de la convention collective.
                   </p>
                 )}
                 <Button className="w-full" variant="outline" disabled={!draft.name.trim() || save.isPending} onClick={() => submit('draft')}>
-                  {save.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Enregistrer le brouillon
+                  {save.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} {t("Enregistrer le brouillon")}
                 </Button>
                 <Button className="w-full" disabled={!draft.name.trim() || save.isPending} onClick={() => submit('validated')}>
                   <CheckCircle2 className="mr-2 h-4 w-4" /> {t("Valider le bulletin")}

@@ -151,7 +151,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
   };
 
   const handleDeleteContact = async (contactId: string) => {
-    if (!confirm('Supprimer ce contact ?')) return;
+    if (!confirm(t("Supprimer ce contact ?"))) return;
     try {
       const { error } = await supabase.from('client_contacts').delete().eq('id', contactId);
       if (error) throw error;
@@ -193,14 +193,14 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
   if (!client) return null;
 
   const clientReports = reports.filter(r => r.client_id === client.id);
-  const clientTrips = trips.filter(t => t.client_id === client.id);
+  const clientTrips = trips.filter(tt => tt.client_id === client.id);
   const clientQuotes = quotes.filter(q => q.client_id === client.id);
 
   const itineraryReports = clientReports.filter(r => r.report_type === 'itinerary');
   const costAnalysisReports = clientReports.filter(r => r.report_type === 'cost_analysis');
 
   const handleDeleteReport = (reportId: string) => {
-    if (!confirm('Supprimer ce rapport ?')) return;
+    if (!confirm(t("Supprimer ce rapport ?"))) return;
     setReports(prev => prev.filter(r => r.id !== reportId));
   };
 
@@ -284,7 +284,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
 
     toast({ 
       title: t("Coûts recalculés"), 
-      description: `Nouveau total: ${new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(totalCost)}` 
+      description: t("Nouveau total: {0}", new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(totalCost)) 
     });
   };
 
@@ -503,7 +503,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
     setReports(prev => [newReport, ...prev]);
     setDuplicateDialogOpen(false);
     setDuplicatingReport(null);
-    toast({ title: `Tournée dupliquée pour ${targetClient.name}` });
+    toast({ title: t("Tournée dupliquée pour {0}", targetClient.name) });
   };
 
   return (
@@ -560,7 +560,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
               </TabsTrigger>
               <TabsTrigger value="itineraries" className="flex items-center gap-1.5">
                 <Route className="w-3.5 h-3.5" />
-                Tournées ({itineraryReports.length})
+                {t("Tournées (")}{itineraryReports.length})
               </TabsTrigger>
               <TabsTrigger value="analyses" className="flex items-center gap-1.5">
                 <Calculator className="w-3.5 h-3.5" />
@@ -620,7 +620,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
                       <div className="flex justify-end gap-2">
                         <Button variant="outline" size="sm" onClick={resetContactForm}>{t("Annuler")}</Button>
                         <Button size="sm" onClick={handleSaveContact} disabled={!contactForm.first_name.trim()}>
-                          {editingContact ? 'Mettre à jour' : 'Ajouter'}
+                          {editingContact ? t("Mettre à jour") : t("Ajouter")}
                         </Button>
                       </div>
                     </CardContent>
@@ -773,7 +773,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
                               {report.data.total_cost && (
                                 <div className="mt-3 pt-2 border-t border-border flex flex-wrap gap-4">
                                   <span className="text-sm font-medium">
-                                    Coût total: {formatCurrency(report.data.total_cost)}
+                                    {t("Coût total:")} {formatCurrency(report.data.total_cost)}
                                   </span>
                                   {report.data.revenue !== undefined && report.data.revenue > 0 && (
                                     <span className="text-sm flex items-center gap-1">
@@ -784,7 +784,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
                                   {report.data.profit !== undefined && (
                                     <span className={`text-sm font-bold flex items-center gap-1 ${report.data.profit >= 0 ? 'text-success' : 'text-destructive'}`}>
                                       {report.data.profit >= 0 ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
-                                      Bénéfice: {formatCurrency(report.data.profit)}
+                                      {t("Bénéfice:")} {formatCurrency(report.data.profit)}
                                       {report.data.profit_margin !== undefined && (
                                         <span className="text-xs font-normal ml-1">({report.data.profit_margin.toFixed(1)}%)</span>
                                       )}
@@ -897,7 +897,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
                           </div>
                           <div className="text-right">
                             <Badge variant={trip.status === 'completed' ? 'default' : 'secondary'}>
-                              {trip.status === 'completed' ? 'Terminé' : trip.status}
+                              {trip.status === 'completed' ? t("Terminé") : trip.status}
                             </Badge>
                             <p className="text-xs text-muted-foreground mt-1">{formatDate(trip.trip_date)}</p>
                           </div>
@@ -927,8 +927,8 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
                                 quote.status === 'accepted' ? 'default' : 
                                 quote.status === 'rejected' ? 'destructive' : 'secondary'
                               }>
-                                {quote.status === 'accepted' ? 'Accepté' : 
-                                 quote.status === 'rejected' ? 'Refusé' : 'Brouillon'}
+                                {quote.status === 'accepted' ? t("Accepté") : 
+                                 quote.status === 'rejected' ? t("Refusé") : 'Brouillon'}
                               </Badge>
                             </div>
                             <div className="text-sm text-muted-foreground space-y-1">
@@ -1012,7 +1012,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
               />
               {editFormData.revenue > 0 && editingReport?.data.total_cost && (
                 <p className={`text-sm ${(editFormData.revenue - editingReport.data.total_cost) >= 0 ? 'text-success' : 'text-destructive'}`}>
-                  Bénéfice estimé: {formatCurrency(editFormData.revenue - editingReport.data.total_cost)}
+                  {t("Bénéfice estimé:")} {formatCurrency(editFormData.revenue - editingReport.data.total_cost)}
                 </p>
               )}
             </div>
@@ -1059,8 +1059,8 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
                   sublabel: clientSublabel(c),
                 }))}
                 placeholder={t("Choisir un client")}
-                emptyLabel="Aucun"
-                searchPlaceholder="Rechercher un client..."
+                emptyLabel={t("Aucun")}
+                searchPlaceholder={t("Rechercher un client...")}
                 allowClear={false}
               />
             </div>

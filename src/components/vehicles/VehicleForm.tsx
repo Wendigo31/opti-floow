@@ -69,7 +69,7 @@ export function VehicleForm({
         <Alert className="border-amber-500/30 bg-amber-500/10">
           <Lock className="h-4 w-4 text-amber-600" />
           <AlertDescription className="text-amber-700 dark:text-amber-400">
-            Les fonctionnalités avancées (amortissement, entretien, pneus, consommation) ne sont pas ouvertes pour votre société.{' '}
+            {t("Les fonctionnalités avancées (amortissement, entretien, pneus, consommation) ne sont pas ouvertes pour votre société.")}{' '}
             <Button variant="link" className="p-0 h-auto text-amber-600" onClick={() => navigate('/settings')}>
               {t("Voir votre forfait →")}
             </Button>
@@ -80,7 +80,7 @@ export function VehicleForm({
       <Tabs value={activeFormTab} onValueChange={(tab) => {
         // Block access to restricted tabs for Start users
         if (!hasFleetManagement && ['consumption', 'maintenance', 'tires'].includes(tab)) {
-          toast.error('Cette fonctionnalité nécessite l\'add-on Gestion flotte avancée');
+          toast.error(t("Cette fonctionnalité nécessite l'add-on Gestion flotte avancée"));
           return;
         }
         setActiveFormTab(tab as VehicleFormTab);
@@ -196,7 +196,7 @@ export function VehicleForm({
                         expectedLifetimeKm: selected.expectedLifetimeKm,
                         name: formData.name || `${formData.brand} ${selected.name}`,
                       });
-                      toast.success(`Données par défaut du ${formData.brand} ${selected.name} appliquées`);
+                      toast.success(t("Données par défaut du {0} {1} appliquées", formData.brand, selected.name));
                     }
                   }}
                 >

@@ -103,7 +103,7 @@ export default function AIAnalysisPanel() {
     setOrigin(tour.origin_address);
     setDestination(tour.destination_address);
     setResult(null);
-    toast({ title: t("Tournée chargée"), description: `"${tour.name}" prête pour l'analyse` });
+    toast({ title: t("Tournée chargée"), description: t("\"{0}\" prête pour l'analyse", tour.name) });
   };
 
   const handleClearTour = () => {
@@ -148,7 +148,7 @@ export default function AIAnalysisPanel() {
         tags: ['IA', 'Optimisé'],
       });
 
-      toast({ title: t("Tournée sauvegardée"), description: `"${tourName}" créée avec succès` });
+      toast({ title: t("Tournée sauvegardée"), description: t("\"{0}\" créée avec succès", tourName) });
     } catch (error) {
       toast({ title: t("Erreur"), description: t("Impossible de sauvegarder"), variant: "destructive" });
     } finally {
@@ -221,7 +221,7 @@ export default function AIAnalysisPanel() {
       console.error('AI analysis error:', error);
       toast({ 
         title: t("Erreur"), 
-        description: error instanceof Error ? error.message : "Impossible d'analyser le trajet", 
+        description: error instanceof Error ? error.message : t("Impossible d'analyser le trajet"), 
         variant: "destructive" 
       });
     } finally {
@@ -376,8 +376,8 @@ export default function AIAnalysisPanel() {
                     label: v.name,
                   }))}
                   placeholder={t("Sélectionner...")}
-                  emptyLabel="Aucun"
-                  searchPlaceholder="Rechercher un véhicule..."
+                  emptyLabel={t("Aucun")}
+                  searchPlaceholder={t("Rechercher un véhicule...")}
                   allowClear={false}
                 />
               </div>
@@ -516,8 +516,8 @@ export default function AIAnalysisPanel() {
                     <h4 className="font-medium">{t("Conseils")}</h4>
                   </div>
                   <ul className="space-y-1 text-sm text-muted-foreground">
-                    {result.tips.map((t, i) => (
-                      <li key={i}>• {t}</li>
+                    {result.tips.map((tt, i) => (
+                      <li key={i}>• {tt}</li>
                     ))}
                   </ul>
                 </div>
@@ -526,7 +526,7 @@ export default function AIAnalysisPanel() {
               {/* Save button */}
               <Button onClick={handleSaveAsNewTour} disabled={saving} variant="outline" className="w-full gap-2">
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-                Sauvegarder comme nouvelle tournée
+                {t("Sauvegarder comme nouvelle tournée")}
               </Button>
             </>
           )}

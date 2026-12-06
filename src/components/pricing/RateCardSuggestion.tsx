@@ -51,7 +51,7 @@ export function RateCardSuggestion({
               <Checkbox
                 checked={extras.includes(x.label)}
                 onCheckedChange={(v) => setExtras(v ? [...extras, x.label] : extras.filter((e) => e !== x.label))}
-                aria-label={`Ajouter ${x.label}`}
+                aria-label={t("Ajouter {0}", x.label)}
               />
               {x.label} (+{eur(x.price)})
             </label>

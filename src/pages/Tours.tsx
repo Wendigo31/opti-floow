@@ -140,11 +140,11 @@ export default function Tours() {
       if (ok) imported += 1;
     }
     if (imported > 0) {
-      toast.success(`${imported} tournée(s) importée(s) depuis Excel`);
+      toast.success(t("{0} tournée(s) importée(s) depuis Excel", imported));
       fetchTours();
     }
     if (imported < data.length) {
-      toast.error(`${data.length - imported} ligne(s) n'ont pas pu être importées`);
+      toast.error(t("{0} ligne(s) n'ont pas pu être importées", data.length - imported));
     }
   };
 
@@ -178,11 +178,11 @@ export default function Tours() {
 
     if (!canManage) { deny(); return; }
     if (checkedIds.size === 0) return;
-    if (!confirm(`Supprimer ${checkedIds.size} tournée(s) ?`)) return;
+    if (!confirm(t("Supprimer {0} tournée(s) ?", checkedIds.size))) return;
     for (const id of checkedIds) {
       await deleteTour(id);
     }
-    toast.success(`${checkedIds.size} tournée(s) supprimée(s)`);
+    toast.success(t("{0} tournée(s) supprimée(s)", checkedIds.size));
     setCheckedIds(new Set());
   };
 
@@ -190,7 +190,7 @@ export default function Tours() {
 
     if (!canManage) { deny(); return; }
     if (checkedIds.size === 0) return;
-    const toDuplicate = tours.filter(t => checkedIds.has(t.id));
+    const toDuplicate = tours.filter(tt => checkedIds.has(tt.id));
     for (const tour of toDuplicate) {
       await saveTour({
         name: `${tour.name} (copie)`,
@@ -226,7 +226,7 @@ export default function Tours() {
         trailer_data: tour.trailer_data,
       });
     }
-    toast.success(`${toDuplicate.length} tournée(s) dupliquée(s)`);
+    toast.success(t("{0} tournée(s) dupliquée(s)", toDuplicate.length));
     setCheckedIds(new Set());
   };
 
@@ -238,7 +238,7 @@ export default function Tours() {
       if (ok) success++;
     }
     if (success > 0) {
-      toast.success(`${success} tournée(s) affectée(s) au client`);
+      toast.success(t("{0} tournée(s) affectée(s) au client", success));
       setCheckedIds(new Set());
     }
     setAssignClientOpen(false);
@@ -250,7 +250,7 @@ export default function Tours() {
       for (const oldId of mergeIds) {
         await deleteTour(oldId);
       }
-      toast.success(`${mergeIds.length} tournée(s) fusionnée(s)`);
+      toast.success(t("{0} tournée(s) fusionnée(s)", mergeIds.length));
       setCheckedIds(new Set());
       return true;
     } catch (e) {
@@ -269,9 +269,9 @@ export default function Tours() {
   useEffect(() => {
     const id = searchParams.get('openTour');
     if (id && tours.length > 0) {
-      const t = tours.find((x) => x.id === id);
-      if (t) {
-        setEditingTour(t);
+      const tt = tours.find((x) => x.id === id);
+      if (tt) {
+        setEditingTour(tt);
         searchParams.delete('openTour');
         setSearchParams(searchParams, { replace: true });
       }
@@ -307,15 +307,15 @@ export default function Tours() {
 
   const stats = {
     total: tours.length,
-    favorites: tours.filter(t => t.is_favorite).length,
-    totalRevenue: tours.reduce((acc, t) => acc + (t.revenue || 0), 0),
-    totalProfit: tours.reduce((acc, t) => acc + (t.profit || 0), 0),
+    favorites: tours.filter(tt => tt.is_favorite).length,
+    totalRevenue: tours.reduce((acc, tt) => acc + (tt.revenue || 0), 0),
+    totalProfit: tours.reduce((acc, tt) => acc + (tt.profit || 0), 0),
   };
 
   const getClientName = (clientId: string | null) => {
-    if (!clientId) return 'Non assigné';
+    if (!clientId) return t("Non assigné");
     const client = clients.find(c => c.id === clientId);
-    return client?.company || client?.name || 'Client inconnu';
+    return client?.company || client?.name || t("Client inconnu");
   };
 
   const exportTourToPDF = async (tour: SavedTour, includeAI: boolean = false) => {
@@ -618,8 +618,8 @@ export default function Tours() {
 
       {/* Duplicate detection */}
       <DuplicateDetectionBanner
-        items={tours.map(t => ({ id: t.id, name: t.name, extra: getClientName(t.client_id) }))}
-        entityLabel="tournées"
+        items={tours.map(tt => ({ id: tt.id, name: tt.name, extra: getClientName(tt.client_id) }))}
+        entityLabel={t("tournées")}
         onMerge={handleMergeTours}
       />
 
@@ -641,7 +641,7 @@ export default function Tours() {
       <Dialog open={assignClientOpen} onOpenChange={(open) => { setAssignClientOpen(open); if (!open) setAssignClientId(''); }}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Affecter {checkedIds.size} tournée(s) à un client</DialogTitle>
+            <DialogTitle>Affecter {checkedIds.size} {t("tournée(s) à un client")}</DialogTitle>
             <DialogDescription>
               {t("Les tournées sélectionnées seront regroupées sous un seul client.")}
             </DialogDescription>
@@ -672,9 +672,9 @@ export default function Tours() {
             <TableRow>
               <TableHead className="w-10">
                 <Checkbox
-                  checked={filteredTours.length > 0 && filteredTours.every(t => checkedIds.has(t.id))}
+                  checked={filteredTours.length > 0 && filteredTours.every(tt => checkedIds.has(tt.id))}
                   onCheckedChange={(checked) => {
-                    if (checked) setCheckedIds(new Set(filteredTours.map(t => t.id)));
+                    if (checked) setCheckedIds(new Set(filteredTours.map(tt => tt.id)));
                     else setCheckedIds(new Set());
                   }}
                 />
@@ -779,9 +779,9 @@ export default function Tours() {
                             <TooltipContent className="text-xs space-y-1">
                               <p className="font-semibold">{t("Coût réel recalculé (données actuelles)")}</p>
                               <p>Carburant : {formatCurrency(rc.fuelCost)} · AdBlue : {formatCurrency(rc.adBlueCost)}</p>
-                              <p>Péages : {formatCurrency(rc.tollCost)}</p>
-                              <p>Conducteur : {formatCurrency(rc.driverCost)} + primes {formatCurrency(rc.driverBonuses)} + indemnités {formatCurrency(rc.driverAllowances)}</p>
-                              <p>Véhicule : {formatCurrency(rc.vehicleCost)} · Remorque : {formatCurrency(rc.trailerCost)}</p>
+                              <p>{t("Péages :")} {formatCurrency(rc.tollCost)}</p>
+                              <p>{t("Conducteur :")} {formatCurrency(rc.driverCost)} + primes {formatCurrency(rc.driverBonuses)} {t("+ indemnités")} {formatCurrency(rc.driverAllowances)}</p>
+                              <p>{t("Véhicule :")} {formatCurrency(rc.vehicleCost)} · Remorque : {formatCurrency(rc.trailerCost)}</p>
                               <p>Structure : {formatCurrency(rc.structureCost)}</p>
                             </TooltipContent>
                           </Tooltip>
@@ -878,7 +878,7 @@ export default function Tours() {
                           <AlertDialogHeader>
                             <AlertDialogTitle>{t("Supprimer cette tournée ?")}</AlertDialogTitle>
                             <AlertDialogDescription>
-                              Cette action est irréversible. La tournée "{tour.name}" sera supprimée.
+                              {t("Cette action est irréversible. La tournée \"")}{tour.name}{t("\" sera supprimée.")}
                             </AlertDialogDescription>
                           </AlertDialogHeader>
                           <AlertDialogFooter>
@@ -887,7 +887,7 @@ export default function Tours() {
                               onClick={() => (canManage ? deleteTour(tour.id) : deny())}
                               className="bg-destructive text-destructive-foreground"
                             >
-                              Supprimer
+                              {t("Supprimer")}
                             </AlertDialogAction>
                           </AlertDialogFooter>
                         </AlertDialogContent>
@@ -1047,7 +1047,7 @@ export default function Tours() {
         truck={gpsTour?.vehicle_data ? { weight: gpsTour.vehicle_data.weight, height: gpsTour.vehicle_data.height, length: gpsTour.vehicle_data.length, width: gpsTour.vehicle_data.width, axles: gpsTour.vehicle_data.axles } : null}
         stops={gpsTour ? [
           { label: t("Chargement"), address: gpsTour.origin_address || '' },
-          ...((gpsTour.stops as { address?: string; label?: string }[] | null) ?? []).filter((st) => st?.address?.trim()).map((st, i) => ({ label: st.label || `Étape ${i + 1}`, address: st.address as string })),
+          ...((gpsTour.stops as { address?: string; label?: string }[] | null) ?? []).filter((st) => st?.address?.trim()).map((st, i) => ({ label: st.label || t("Étape {0}", i + 1), address: st.address as string })),
           { label: t("Livraison"), address: gpsTour.destination_address || '' },
         ].filter((st) => st.address.trim()) : []}
       />

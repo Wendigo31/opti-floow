@@ -167,7 +167,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Truck className="w-5 h-5 text-primary" />
-            {isEditing ? 'Modifier la remorque' : 'Ajouter une remorque'}
+            {isEditing ? t("Modifier la remorque") : t("Ajouter une remorque")}
           </DialogTitle>
           <DialogDescription>
             {t("Gérez les informations de votre semi-remorque")}
@@ -275,7 +275,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
                           expectedLifetimeKm: selected.expectedLifetimeKm,
                           name: formData.name || `${formData.brand} ${selected.name}`,
                         });
-                        toast.success(`Données par défaut appliquées`);
+                        toast.success(t("Données par défaut appliquées"));
                       }
                     }}
                   >
@@ -626,7 +626,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
           </Button>
           <Button onClick={handleSave}>
             <Save className="w-4 h-4 mr-2" />
-            {isEditing ? 'Enregistrer' : 'Ajouter'}
+            {isEditing ? t("Enregistrer") : t("Ajouter")}
           </Button>
         </DialogFooter>
       </DialogContent>

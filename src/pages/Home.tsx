@@ -60,12 +60,12 @@ const defaultWidgets: WidgetConfig[] = [
 ];
 
 const widgetLabels: Record<string, string> = {
-  'shortcuts': 'Accès par catégorie',
+  'shortcuts': t("Accès par catégorie"),
   'stats': 'Statistiques globales',
-  'recent-tours': 'Dernières tournées',
-  'fleet-status': 'État de la flotte',
+  'recent-tours': t("Dernières tournées"),
+  'fleet-status': t("État de la flotte"),
   'quick-actions': 'Actions rapides',
-  'profitability': 'Rentabilité',
+  'profitability': t("Rentabilité"),
 };
 
 export default function Home() {
@@ -110,19 +110,19 @@ export default function Home() {
     .sort((a, b) => a.order - b.order);
 
   // Calculate stats
-  const totalRevenue = tours.reduce((sum, t) => sum + (t.revenue || 0), 0);
-  const totalProfit = tours.reduce((sum, t) => sum + (t.profit || 0), 0);
+  const totalRevenue = tours.reduce((sum, tt) => sum + (tt.revenue || 0), 0);
+  const totalProfit = tours.reduce((sum, tt) => sum + (tt.profit || 0), 0);
   const avgMargin = tours.length > 0 
-    ? tours.reduce((sum, t) => sum + (t.profit_margin || 0), 0) / tours.length 
+    ? tours.reduce((sum, tt) => sum + (tt.profit_margin || 0), 0) / tours.length 
     : 0;
-  const totalDistance = tours.reduce((sum, t) => sum + t.distance_km, 0);
+  const totalDistance = tours.reduce((sum, tt) => sum + tt.distance_km, 0);
 
   // Recent tours (last 5)
   const recentTours = tours.slice(0, 5);
 
   // Fleet status
   const activeVehicles = vehicles.filter(v => v.isActive).length;
-  const activeTrailers = trailers.filter(t => t.isActive).length;
+  const activeTrailers = trailers.filter(tt => tt.isActive).length;
 
   const renderWidget = (widgetId: string) => {
     switch (widgetId) {
@@ -139,7 +139,7 @@ export default function Home() {
                   <span className="text-sm">{t("Tournées")}</span>
                 </div>
                 <p className="text-2xl font-bold text-foreground">{tours.length}</p>
-                <p className="text-xs text-muted-foreground">{totalDistance.toLocaleString('fr-FR')} km total</p>
+                <p className="text-xs text-muted-foreground">{totalDistance.toLocaleString('fr-FR')} {t("km total")}</p>
               </CardContent>
             </Card>
             <Card>
@@ -380,12 +380,12 @@ export default function Home() {
               <div>
                 <div className="flex justify-between mb-1">
                   <span className="text-sm text-muted-foreground">{t("Tournées favorites")}</span>
-                  <span className="font-medium">{tours.filter(t => t.is_favorite).length}</span>
+                  <span className="font-medium">{tours.filter(tt => tt.is_favorite).length}</span>
                 </div>
                 <div className="h-2 bg-muted rounded-full overflow-hidden">
                   <div 
                     className="h-full bg-green-500 rounded-full" 
-                    style={{ width: `${tours.length > 0 ? (tours.filter(t => t.is_favorite).length / tours.length) * 100 : 0}%` }}
+                    style={{ width: `${tours.length > 0 ? (tours.filter(tt => tt.is_favorite).length / tours.length) * 100 : 0}%` }}
                   />
                 </div>
               </div>
@@ -412,7 +412,7 @@ export default function Home() {
             {t("Bienvenue sur OptiFlow")}
           </h1>
           <p className="text-muted-foreground mt-1">
-            {settings.companyName || 'Votre tableau de bord personnalisé'}
+            {settings.companyName || t("Votre tableau de bord personnalisé")}
           </p>
         </div>
         <Button 

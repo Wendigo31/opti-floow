@@ -40,7 +40,7 @@ export function UncreatedDriversBanner({ drivers, onCreateDriver }: UncreatedDri
   const confirmLink = () => {
     if (linking && selectedDriverId) {
       removeUncreatedDriver(linking);
-      toast.success(`"${linking}" lié au conducteur existant`);
+      toast.success(t("\"{0}\" lié au conducteur existant", linking));
       setLinking(null);
       setSelectedDriverId(null);
     }
@@ -53,9 +53,9 @@ export function UncreatedDriversBanner({ drivers, onCreateDriver }: UncreatedDri
     try {
       await onCreateDriver(name, type);
       removeUncreatedDriver(name);
-      toast.success(`Conducteur "${name}" créé (${type.toUpperCase()})`);
+      toast.success(t("Conducteur \"{0}\" créé ({1})", name, type.toUpperCase()));
     } catch {
-      toast.error(`Erreur lors de la création de "${name}"`);
+      toast.error(t("Erreur lors de la création de \"{0}\"", name));
     } finally {
       setCreating(null);
     }
@@ -71,11 +71,11 @@ export function UncreatedDriversBanner({ drivers, onCreateDriver }: UncreatedDri
         removeUncreatedDriver(d.name);
         created++;
       } catch {
-        toast.error(`Erreur pour "${d.name}"`);
+        toast.error(t("Erreur pour \"{0}\"", d.name));
       }
     }
     setBulkCreating(false);
-    if (created > 0) toast.success(`${created} conducteur(s) créé(s) en ${bulkType.toUpperCase()}`);
+    if (created > 0) toast.success(t("{0} conducteur(s) créé(s) en {1}", created, bulkType.toUpperCase()));
   };
 
   const isBusy = creating !== null || bulkCreating;
@@ -85,7 +85,7 @@ export function UncreatedDriversBanner({ drivers, onCreateDriver }: UncreatedDri
       <div className="flex items-center gap-2 p-3 bg-warning/10 border border-warning/30 rounded-lg text-sm">
         <AlertTriangle className="h-4 w-4 text-warning flex-shrink-0" />
         <span className="flex-1">
-          <strong>{uncreatedDrivers.length}</strong> conducteur{uncreatedDrivers.length > 1 ? 's' : ''} non reconnu{uncreatedDrivers.length > 1 ? 's' : ''} détecté{uncreatedDrivers.length > 1 ? 's' : ''} lors de l'import.
+          <strong>{uncreatedDrivers.length}</strong> conducteur{uncreatedDrivers.length > 1 ? 's' : ''} non reconnu{uncreatedDrivers.length > 1 ? 's' : ''} {t("détecté")}{uncreatedDrivers.length > 1 ? 's' : ''} {t("lors de l'import.")}
         </span>
         <Button variant="outline" size="sm" onClick={() => setIsOpen(true)} className="gap-1.5">
           <UserPlus className="h-3.5 w-3.5" />
@@ -195,7 +195,7 @@ export function UncreatedDriversBanner({ drivers, onCreateDriver }: UncreatedDri
                   </SelectContent>
                 </Select>
                 <Button size="sm" disabled={isBusy} onClick={handleCreateAll}>
-                  Créer tous ({uncreatedDrivers.length})
+                  {t("Créer tous (")}{uncreatedDrivers.length})
                 </Button>
               </div>
             )}

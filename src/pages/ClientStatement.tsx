@@ -68,8 +68,8 @@ export default function ClientStatement() {
     <div className="mx-auto max-w-3xl space-y-6 p-4 sm:p-8">
       <header className="space-y-1">
         <p className="text-sm text-muted-foreground">{view.company}</p>
-        <h1 className="text-2xl font-bold">Relevé de prestations — {period}</h1>
-        <p className="text-sm text-muted-foreground">Pour {view.client}. Merci de vérifier les tournées ci-dessous avant facturation.</p>
+        <h1 className="text-2xl font-bold">{t("Relevé de prestations —")} {period}</h1>
+        <p className="text-sm text-muted-foreground">{t("Pour")} {view.client}{t(". Merci de vérifier les tournées ci-dessous avant facturation.")}</p>
       </header>
 
       <div className="overflow-x-auto rounded-lg border">
@@ -85,7 +85,7 @@ export default function ClientStatement() {
               </tr>
             ))}
           </tbody>
-          <tfoot><tr className="border-t font-semibold"><td className="p-2" colSpan={3}>Total HT ({view.lines.length} prestation{view.lines.length > 1 ? 's' : ''})</td><td className="whitespace-nowrap p-2 text-right">{eur(view.total_ht)}</td></tr></tfoot>
+          <tfoot><tr className="border-t font-semibold"><td className="p-2" colSpan={3}>{t("Total HT (")}{view.lines.length} prestation{view.lines.length > 1 ? 's' : ''})</td><td className="whitespace-nowrap p-2 text-right">{eur(view.total_ht)}</td></tr></tfoot>
         </table>
       </div>
 
@@ -93,7 +93,7 @@ export default function ClientStatement() {
         <div className={`flex items-start gap-3 rounded-lg border p-4 ${view.status === 'validated' ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-destructive/40 bg-destructive/10'}`}>
           {view.status === 'validated' ? <CheckCircle2 className="h-5 w-5 text-emerald-600" /> : <XCircle className="h-5 w-5 text-destructive" />}
           <div className="text-sm">
-            <p className="font-medium">{view.status === 'validated' ? 'Relevé validé' : 'Relevé contesté'}{view.answer_name ? ` par ${view.answer_name}` : ''}{view.answered_at ? ` le ${new Date(view.answered_at).toLocaleDateString('fr-FR')}` : ''}.</p>
+            <p className="font-medium">{view.status === 'validated' ? t("Relevé validé") : t("Relevé contesté")}{view.answer_name ? ` par ${view.answer_name}` : ''}{view.answered_at ? ` le ${new Date(view.answered_at).toLocaleDateString('fr-FR')}` : ''}.</p>
             {view.answer_comment && <p className="mt-1 text-muted-foreground">« {view.answer_comment} »</p>}
             <p className="mt-1 text-muted-foreground">{t("Le transporteur a reçu votre réponse.")}</p>
           </div>

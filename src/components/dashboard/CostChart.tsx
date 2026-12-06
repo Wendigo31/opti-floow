@@ -48,7 +48,7 @@ export function CostChart({ costs, chartType, onChartTypeChange }: CostChartProp
           <p className="text-lg font-bold" style={{ color: item.color }}>
             {formatValue(item.value)}
           </p>
-          <p className="text-xs text-muted-foreground">{percentage}% du total</p>
+          <p className="text-xs text-muted-foreground">{percentage}{t("% du total")}</p>
         </div>
       );
     }

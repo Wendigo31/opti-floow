@@ -20,7 +20,7 @@ const FUEL_TYPE_LABELS: Record<FuelType, string> = {
   diesel: 'Gazole',
   b100: 'Bio-Gazole (B100)',
   gnv: 'GNV (Gaz)',
-  electric: 'Électrique',
+  electric: t("Électrique"),
 };
 
 // Prix de référence CNR (mis à jour mensuellement)
@@ -77,7 +77,7 @@ export function useFuelPrice() {
           const averagePriceTTC = prices.reduce((sum, p) => sum + p, 0) / prices.length;
           const roundedPrice = Math.round(averagePriceTTC * 1000) / 1000;
           
-          toast.success(`Prix Gazole TTC mis à jour: ${roundedPrice.toFixed(3)} €/L (moyenne nationale)`);
+          toast.success(t("Prix Gazole TTC mis à jour: {0} €/L (moyenne nationale)", roundedPrice.toFixed(3)));
           return roundedPrice;
         }
       }
@@ -99,11 +99,11 @@ export function useFuelPrice() {
       // L'AdBlue n'a pas d'API publique, on utilise un prix de référence CNR
       const averagePrice = CNR_REFERENCE_PRICES.adblue;
       
-      toast.success(`Prix AdBlue TTC mis à jour: ${averagePrice.toFixed(2)} €/L (prix CNR)`);
+      toast.success(t("Prix AdBlue TTC mis à jour: {0} €/L (prix CNR)", averagePrice.toFixed(2)));
       return averagePrice;
     } catch (error) {
       console.error('AdBlue price fetch error:', error);
-      toast.error('Impossible de récupérer le prix de l\'AdBlue');
+      toast.error(t("Impossible de récupérer le prix de l'AdBlue"));
       return null;
     } finally {
       setLoading(prev => ({ ...prev, adblue: false }));
@@ -116,7 +116,7 @@ export function useFuelPrice() {
       // Bio-gazole B100 - prix de référence CNR (pas d'API publique)
       const averagePrice = CNR_REFERENCE_PRICES.b100;
       
-      toast.success(`Prix B100 TTC mis à jour: ${averagePrice.toFixed(2)} €/L (prix CNR)`);
+      toast.success(t("Prix B100 TTC mis à jour: {0} €/L (prix CNR)", averagePrice.toFixed(2)));
       return averagePrice;
     } catch (error) {
       console.error('B100 price fetch error:', error);
@@ -133,7 +133,7 @@ export function useFuelPrice() {
       // GNV - prix de référence CNR (indicateur 85)
       const averagePrice = CNR_REFERENCE_PRICES.gnv;
       
-      toast.success(`Prix GNV TTC mis à jour: ${averagePrice.toFixed(2)} €/kg (prix CNR)`);
+      toast.success(t("Prix GNV TTC mis à jour: {0} €/kg (prix CNR)", averagePrice.toFixed(2)));
       return averagePrice;
     } catch (error) {
       console.error('GNV price fetch error:', error);
@@ -150,11 +150,11 @@ export function useFuelPrice() {
       // Prix électricité - référence tarif professionnel
       const averagePrice = CNR_REFERENCE_PRICES.electric;
       
-      toast.success(`Prix électricité TTC mis à jour: ${averagePrice.toFixed(2)} €/kWh (tarif pro)`);
+      toast.success(t("Prix électricité TTC mis à jour: {0} €/kWh (tarif pro)", averagePrice.toFixed(2)));
       return averagePrice;
     } catch (error) {
       console.error('Electric price fetch error:', error);
-      toast.error('Impossible de récupérer le prix de l\'électricité');
+      toast.error(t("Impossible de récupérer le prix de l'électricité"));
       return null;
     } finally {
       setLoading(prev => ({ ...prev, electric: false }));

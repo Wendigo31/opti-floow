@@ -93,7 +93,7 @@ export default function Clients() {
   const handleDelete = async (id: string) => {
 
     if (!canManage) { deny(); return; }
-    if (!confirm('Supprimer ce client ?')) return;
+    if (!confirm(t("Supprimer ce client ?"))) return;
     await deleteClient(id);
   };
 
@@ -101,11 +101,11 @@ export default function Clients() {
 
     if (!canManage) { deny(); return; }
     if (checkedIds.size === 0) return;
-    if (!confirm(`Supprimer ${checkedIds.size} client(s) ?`)) return;
+    if (!confirm(t("Supprimer {0} client(s) ?", checkedIds.size))) return;
     for (const id of checkedIds) {
       await deleteClient(id);
     }
-    sonnerToast.success(`${checkedIds.size} client(s) supprimé(s)`);
+    sonnerToast.success(t("{0} client(s) supprimé(s)", checkedIds.size));
     setCheckedIds(new Set());
   };
 
@@ -127,7 +127,7 @@ export default function Clients() {
         notes: client.notes || null,
       });
     }
-    sonnerToast.success(`${toDuplicate.length} client(s) dupliqué(s)`);
+    sonnerToast.success(t("{0} client(s) dupliqué(s)", toDuplicate.length));
     setCheckedIds(new Set());
   };
 
@@ -160,12 +160,12 @@ export default function Clients() {
         // Delete the duplicate
         await deleteClient(oldId);
       }
-      sonnerToast.success(`${mergeIds.length} client(s) fusionné(s)`);
+      sonnerToast.success(t("{0} client(s) fusionné(s)", mergeIds.length));
       setCheckedIds(new Set());
       return true;
     } catch (e) {
       console.error('Merge error:', e);
-      sonnerToast.error('Erreur lors de la fusion');
+      sonnerToast.error(t("Erreur lors de la fusion"));
       return false;
     }
   };
@@ -281,8 +281,8 @@ export default function Clients() {
             </DialogTrigger>
             <DialogContent className="max-w-lg">
               <DialogHeader>
-                <DialogTitle>{editingClient ? 'Modifier le client' : 'Nouveau client'}</DialogTitle>
-                <DialogDescription>{editingClient ? 'Modifiez les informations du client.' : 'Ajoutez un nouveau client à votre portefeuille.'}</DialogDescription>
+                <DialogTitle>{editingClient ? t("Modifier le client") : t("Nouveau client")}</DialogTitle>
+                <DialogDescription>{editingClient ? t("Modifiez les informations du client.") : t("Ajoutez un nouveau client à votre portefeuille.")}</DialogDescription>
               </DialogHeader>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
@@ -328,7 +328,7 @@ export default function Clients() {
                   <Textarea value={formData.notes} onChange={e => setFormData({...formData, notes: e.target.value})} />
                 </div>
                 <Button type="submit" className="w-full btn-primary">
-                  {editingClient ? 'Mettre à jour' : 'Ajouter'}
+                  {editingClient ? t("Mettre à jour") : t("Ajouter")}
                 </Button>
               </form>
             </DialogContent>
@@ -357,7 +357,7 @@ export default function Clients() {
             <div className="relative flex-1 max-w-md">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input 
-                placeholder={searchMode === 'clients' ? "Rechercher un client..." : "Rechercher une tournée..."}
+                placeholder={searchMode === 'clients' ? t("Rechercher un client...") : t("Rechercher une tournée...")}
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
                 className="pl-10 input-field"
@@ -412,7 +412,7 @@ export default function Clients() {
               {tourSearchResults.length === 0 ? (
                 <Card className="glass-card">
                   <CardContent className="py-8 text-center text-muted-foreground">
-                    Aucune tournée trouvée pour "{searchTerm}"
+                    {t("Aucune tournée trouvée pour \"")}{searchTerm}"
                   </CardContent>
                 </Card>
               ) : (
@@ -442,10 +442,10 @@ export default function Clients() {
                           </p>
                           <div className="flex gap-3 mt-1 text-xs">
                             <span>{report.data.distance_km} km</span>
-                            {report.data.total_cost && <span>Coût: {new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(report.data.total_cost)}</span>}
+                            {report.data.total_cost && <span>{t("Coût:")} {new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(report.data.total_cost)}</span>}
                             {report.data.profit !== undefined && (
                               <span className={report.data.profit >= 0 ? 'text-success' : 'text-destructive'}>
-                                Bénéfice: {new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(report.data.profit)}
+                                {t("Bénéfice:")} {new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(report.data.profit)}
                               </span>
                             )}
                           </div>
@@ -463,7 +463,7 @@ export default function Clients() {
             filteredClients.length === 0 ? (
               <Card className="glass-card">
                 <CardContent className="py-12 text-center text-muted-foreground">
-                  {loading ? 'Chargement...' : searchTerm ? 'Aucun client trouvé' : 'Aucun client. Créez votre premier client !'}
+                  {loading ? 'Chargement...' : searchTerm ? t("Aucun client trouvé") : t("Aucun client. Créez votre premier client !")}
                 </CardContent>
               </Card>
             ) : viewMode === 'list' ? (
@@ -512,7 +512,7 @@ export default function Clients() {
                             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => { setDetailClient(client); setDetailOpen(true); }}>
                               <Eye className="w-4 h-4" />
                             </Button>
-                            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setPricingClient(client)} title={t("Grille tarifaire")} aria-label={`Grille tarifaire de ${client.name}`}>
+                            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setPricingClient(client)} title={t("Grille tarifaire")} aria-label={t("Grille tarifaire de {0}", client.name)}>
                               <Tags className={`w-4 h-4 ${rateCards.cards.get(client.id) ? 'text-primary' : ''}`} />
                             </Button>
                             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEdit(client)}>
@@ -556,7 +556,7 @@ export default function Clients() {
                           <Button variant="ghost" size="icon" onClick={() => { setDetailClient(client); setDetailOpen(true); }}>
                             <Eye className="w-4 h-4" />
                           </Button>
-                          <Button variant="ghost" size="icon" onClick={() => setPricingClient(client)} title={t("Grille tarifaire")} aria-label={`Grille tarifaire de ${client.name}`}>
+                          <Button variant="ghost" size="icon" onClick={() => setPricingClient(client)} title={t("Grille tarifaire")} aria-label={t("Grille tarifaire de {0}", client.name)}>
                             <Tags className={`w-4 h-4 ${rateCards.cards.get(client.id) ? 'text-primary' : ''}`} />
                           </Button>
                           <Button variant="ghost" size="icon" onClick={() => openEdit(client)}>
@@ -647,11 +647,11 @@ export default function Clients() {
           readOnly={!canEditRates}
           onSave={async (card) => {
             await rateCards.save(pricingClient.id, card);
-            sonnerToast.success('Grille tarifaire enregistrée');
+            sonnerToast.success(t("Grille tarifaire enregistrée"));
           }}
           onDelete={async () => {
             await rateCards.remove(pricingClient.id);
-            sonnerToast.success('Grille tarifaire supprimée');
+            sonnerToast.success(t("Grille tarifaire supprimée"));
           }}
         />
       )}

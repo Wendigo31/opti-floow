@@ -69,14 +69,14 @@ import { t } from '@/lib/i18n';
        const data = parsePlanningExcel(workbook);
        
        if (data.length === 0) {
-         setError('Aucune donnée valide trouvée dans le fichier');
+         setError(t("Aucune donnée valide trouvée dans le fichier"));
          setPreview([]);
        } else {
          setPreview(data);
        }
      } catch (err) {
        console.error('Error parsing file:', err);
-       setError(err instanceof Error ? err.message : 'Erreur de lecture du fichier');
+       setError(err instanceof Error ? err.message : t("Erreur de lecture du fichier"));
        setPreview([]);
      } finally {
        setLoading(false);
@@ -184,17 +184,17 @@ import { t } from '@/lib/i18n';
        
        // Filter out entries with no meaningful data and add required fields
         const validInputs = tourInputs
-         .filter(t => t.tour_name && t.recurring_days && t.recurring_days.length > 0)
-           .map((t): ExcelTourInput => ({
-           ...t,
-           tour_name: t.tour_name!,
+         .filter(tt => tt.tour_name && tt.recurring_days && tt.recurring_days.length > 0)
+           .map((tt): ExcelTourInput => ({
+           ...tt,
+           tour_name: tt.tour_name!,
           vehicle_id: null, // Always null - user will assign later
-            recurring_days: t.recurring_days || [0, 1, 2, 3, 4, 5],
+            recurring_days: tt.recurring_days || [0, 1, 2, 3, 4, 5],
             is_all_year: false,
             start_date: format(weekStartDate, 'yyyy-MM-dd'),
-           sector_manager: t.sector_manager || null,
-             day_notes: t.day_notes,
-             day_driver_ids: (t as any).day_driver_ids,
+           sector_manager: tt.sector_manager || null,
+             day_notes: tt.day_notes,
+             day_driver_ids: (tt as any).day_driver_ids,
          }));
 
       if (validInputs.length === 0) {
@@ -209,7 +209,7 @@ import { t } from '@/lib/i18n';
 
       startBackgroundImport({
         total: inputs.length * 6 * 2, // rough estimate (days × weeks)
-        label: `Import de ${inputs.length} tournée(s)...`,
+        label: t("Import de {0} tournée(s)...", inputs.length),
         importFn: async (onProgress) => {
           return onImport(inputs, onProgress);
         },
@@ -221,7 +221,7 @@ import { t } from '@/lib/i18n';
       });
      } catch (err) {
        console.error('Error importing:', err);
-       toast.error('Erreur lors de l\'import');
+       toast.error(t("Erreur lors de l'import"));
        setImporting(false);
      }
    };
@@ -288,7 +288,7 @@ import { t } from '@/lib/i18n';
                <Upload className="w-10 h-10 mx-auto mb-3 text-muted-foreground" />
              )}
              <p className="text-sm font-medium text-foreground">
-               {file ? file.name : 'Cliquez pour sélectionner un fichier'}
+               {file ? file.name : t("Cliquez pour sélectionner un fichier")}
              </p>
              <p className="text-xs text-muted-foreground mt-1">
                {t("Formats supportés: .xlsx, .xls, .csv")}
@@ -317,7 +317,7 @@ import { t } from '@/lib/i18n';
              <div className="space-y-2 flex-1 overflow-hidden flex flex-col">
                <div className="flex items-center justify-between">
                  <p className="text-sm font-medium">
-                   Aperçu ({preview.length} tournées)
+                   {t("Aperçu (")}{preview.length} {t("tournées)")}
                  </p>
                  <Badge variant="secondary" className="bg-success/20 text-success">
                    <Check className="w-3 h-3 mr-1" />
@@ -381,7 +381,7 @@ import { t } from '@/lib/i18n';
                  </table>
                  {preview.length > 20 && (
                    <p className="text-xs text-muted-foreground text-center py-2">
-                     ... et {preview.length - 20} autres
+                     {t("... et")} {preview.length - 20} autres
                    </p>
                  )}
                </ScrollArea>

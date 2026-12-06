@@ -28,7 +28,7 @@ export default function Activation() {
         }}
         footer={
           <p className="text-center text-[11px] leading-tight text-muted-foreground">
-            En vous connectant, vous acceptez les{' '}
+            {t("En vous connectant, vous acceptez les")}{' '}
             <button type="button" onClick={() => setShowLegal(true)} className="underline hover:text-foreground">
               {t("CGVU et la politique de confidentialité")}
             </button>

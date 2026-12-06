@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { t } from '@/lib/i18n';
 
 interface CompanyInfo {
   siren: string;
@@ -33,7 +34,7 @@ export function useSireneLookup(): UseSireneLookupReturn {
     const cleanNumber = siretOrSiren.replace(/\s/g, '');
     
     if (!cleanNumber) {
-      setError('Veuillez entrer un SIRET ou SIREN');
+      setError(t("Veuillez entrer un SIRET ou SIREN"));
       return null;
     }
 
@@ -44,7 +45,7 @@ export function useSireneLookup(): UseSireneLookupReturn {
     }
 
     if (!/^\d+$/.test(cleanNumber)) {
-      setError('Le numéro doit contenir uniquement des chiffres');
+      setError(t("Le numéro doit contenir uniquement des chiffres"));
       return null;
     }
 
@@ -61,7 +62,7 @@ export function useSireneLookup(): UseSireneLookupReturn {
       }
 
       if (!data?.success) {
-        setError(data?.error || 'Entreprise non trouvée');
+        setError(data?.error || t("Entreprise non trouvée"));
         setCompany(null);
         return null;
       }
@@ -70,7 +71,7 @@ export function useSireneLookup(): UseSireneLookupReturn {
       return data.company;
     } catch (err: any) {
       console.error('Sirene lookup error:', err);
-      setError(err.message || 'Erreur lors de la recherche');
+      setError(err.message || t("Erreur lors de la recherche"));
       setCompany(null);
       return null;
     } finally {

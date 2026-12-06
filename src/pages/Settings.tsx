@@ -174,7 +174,7 @@ export default function Settings() {
       />
 
       <div className="text-center text-sm text-muted-foreground pt-4 border-t border-border">
-        <p>© {new Date().getFullYear()} OptiFlow — SAS OptiGroup. Tous droits réservés.</p>
+        <p>© {new Date().getFullYear()} {t("OptiFlow — SAS OptiGroup. Tous droits réservés.")}</p>
         <p className="mt-1">V{CHANGELOG[0].version}</p>
       </div>
     </div>

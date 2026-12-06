@@ -4,6 +4,7 @@
  * Fonctions SQL : migration *_support.sql.
  */
 import { supabase } from '@/integrations/supabase/client';
+import { t } from '@/lib/i18n';
 
 type RpcResult = { data: unknown; error: { message: string } | null };
 const rpc = (fn: string, args: Record<string, unknown> = {}) =>
@@ -28,9 +29,9 @@ export type SupportThread = {
 };
 
 export const KIND_LABELS: Record<SupportKind, string> = {
-  bug: 'Signaler un bug ou une erreur',
-  question: 'Poser une question',
-  chat: 'Discuter avec un administrateur',
+  bug: t("Signaler un bug ou une erreur"),
+  question: t("Poser une question"),
+  chat: t("Discuter avec un administrateur"),
 };
 
 /** Contexte utile au diagnostic, sans donnée personnelle sensible. */

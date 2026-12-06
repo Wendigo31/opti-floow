@@ -10,6 +10,7 @@ import {
   Timer
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n';
 
 interface ScheduleSegment {
   from: string;
@@ -125,7 +126,7 @@ export function VisualSchedule({ segments, departureTime, arrivalTime }: VisualS
       <div className="flex items-center justify-between text-sm">
         <div className="flex items-center gap-2">
           <Clock className="w-4 h-4 text-primary" />
-          <span className="font-medium">Départ: {departureTime || segments[0]?.startTime || '--:--'}</span>
+          <span className="font-medium">{t("Départ:")} {departureTime || segments[0]?.startTime || '--:--'}</span>
         </div>
         <div className="flex items-center gap-4 text-muted-foreground">
           <span>{totalDistance.toFixed(0)} km</span>
@@ -133,7 +134,7 @@ export function VisualSchedule({ segments, departureTime, arrivalTime }: VisualS
           <span>{formatDuration(totalDuration)}</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="font-medium">Arrivée: {arrivalTime || segments[segments.length - 1]?.endTime || '--:--'}</span>
+          <span className="font-medium">{t("Arrivée:")} {arrivalTime || segments[segments.length - 1]?.endTime || '--:--'}</span>
           <Timer className="w-4 h-4 text-success" />
         </div>
       </div>

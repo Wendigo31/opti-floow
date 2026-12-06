@@ -5,6 +5,7 @@
  * - une étape « Votre forfait » dit ce qui est inclus et ce qu'apporte le forfait suivant.
  */
 import { PLAN_INFO, asPlanKey, includedText, nextPlan } from '@/lib/planCatalog';
+import { t } from '@/lib/i18n';
 
 /** Texte seul (toujours affiché) ou [texte, onglet, onglet…] (affiché si l'un est ouvert). */
 export type TutorialDetail = string | [string, ...string[]];
@@ -19,14 +20,14 @@ export function planTutorialStep(plan: string | null | undefined, appName: strin
   const p = PLAN_INFO[asPlanKey(plan)];
   const next = nextPlan(p.key);
   return {
-    title: `Votre forfait : ${p.label}`,
-    description: `${p.description}. Ce tutoriel ne vous présente que ce qui est ouvert pour vous.`,
+    title: t("Votre forfait : {0}", p.label),
+    description: t("{0}. Ce tutoriel ne vous présente que ce qui est ouvert pour vous.", p.description),
     details: [
-      `${includedText(p)} ; au-delà, facturés à l'unité, sans blocage`,
+      t("{0} ; au-delà, facturés à l'unité, sans blocage", includedText(p)),
       next
-        ? `Avec le forfait ${next.label} : ${next.adds.join(', ').replace(/^./, (c) => c.toLowerCase())}`
-        : `Vous avez toutes les fonctionnalités d'${appName}`,
-      `Options et changement de forfait : ${settingsHint}`,
+        ? t("Avec le forfait {0} : {1}", next.label, next.adds.join(', ').replace(/^./, (c) => c.toLowerCase()))
+        : t("Vous avez toutes les fonctionnalités d'{0}", appName),
+      t("Options et changement de forfait : {0}", settingsHint),
     ],
   };
 }

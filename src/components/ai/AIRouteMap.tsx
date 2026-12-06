@@ -148,7 +148,7 @@ export function AIRouteMap({
           if (result) {
             markers.push({
               position: [result.position.lat, result.position.lon],
-              label: `Étape ${idx + 1}`,
+              label: t("Étape {0}", idx + 1),
               type: 'stop',
               popup: `<strong>📍 Étape ${idx + 1}</strong><br/>${stop}`
             });
@@ -337,7 +337,7 @@ export function AIRouteMap({
         <div className="p-3 border-t border-border/50 bg-primary/5">
           <div className="flex items-center gap-2 mb-2">
             <ArrowRightLeft className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium">Points de relais ({relayPoints.length})</span>
+            <span className="text-sm font-medium">{t("Points de relais (")}{relayPoints.length})</span>
           </div>
           <div className="flex flex-wrap gap-2">
             {relayPoints.map((relay, idx) => (

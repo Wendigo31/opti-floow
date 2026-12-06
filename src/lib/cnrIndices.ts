@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 /**
  * Indices CNR gazole professionnels publiés (indexation gazole des factures).
  * Fichier IDENTIQUE dans OptiFret, OptiFlow et OptiXpress (src/lib/cnrIndices.ts).
@@ -9,8 +10,8 @@
 export type CnrSeries = 'trm' | 'trm75';
 
 export const CNR_SERIES_LABELS: Record<CnrSeries, string> = {
-  trm: 'Poids lourds (7,5 t et plus)',
-  trm75: 'Moins de 7,5 tonnes',
+  trm: t("Poids lourds (7,5 t et plus)"),
+  trm75: t("Moins de 7,5 tonnes"),
 };
 
 export const CNR_DATA_URL = 'https://raw.githubusercontent.com/Wendigo31/opti-floow/main/public-data/cnr-gazole.json';

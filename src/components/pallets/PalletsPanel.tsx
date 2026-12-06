@@ -45,16 +45,16 @@ export function PalletsPanel({ licenseId, clients, company = {} }: {
   const rows = p.moves.filter((m) => (filter === ALL || m.client_id === filter) && (side === 'all' || sideClients.has(m.client_id)));
   // Stock : palettes possédées, chez les clients (dues), à rendre, et au dépôt (possédées − chez les clients + à rendre)
   const types = Array.from(new Set([...PALLET_TYPES, ...Object.keys(st.stock), ...p.moves.map((m) => m.pallet_type)]));
-  const stockRows = types.map((t) => {
-    const owned = st.stock[t] ?? 0;
+  const stockRows = types.map((tt) => {
+    const owned = st.stock[tt] ?? 0;
     let out = 0;
     let toReturn = 0;
     for (const b of allBalances) {
-      const n = b.byType[t] ?? 0;
+      const n = b.byType[tt] ?? 0;
       if (n > 0) out += n;
       else toReturn -= n;
     }
-    return { type: t, owned, out, toReturn, depot: owned - out + toReturn };
+    return { type: tt, owned, out, toReturn, depot: owned - out + toReturn };
   }).filter((r) => r.owned || r.out || r.toReturn || (PALLET_TYPES as readonly string[]).includes(r.type));
   const owed = allBalances.filter((b) => b.total > 0).reduce((s, b) => s + b.total, 0);
   const due = allBalances.filter((b) => b.total < 0).reduce((s, b) => s - b.total, 0);
@@ -114,7 +114,7 @@ export function PalletsPanel({ licenseId, clients, company = {} }: {
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-base"><Warehouse className="h-4 w-4 text-primary" /> {t("Stock de palettes")}</CardTitle>
-          <CardDescription>Saisissez le nombre de palettes que possède la société ; le dépôt se calcule avec les échanges. « Dispatcher » envoie des palettes du stock chez un client.</CardDescription>
+          <CardDescription>{t("Saisissez le nombre de palettes que possède la société ; le dépôt se calcule avec les échanges. « Dispatcher » envoie des palettes du stock chez un client.")}</CardDescription>
         </CardHeader>
         <CardContent className="overflow-x-auto p-0">
           {!st.available ? (
@@ -132,7 +132,7 @@ export function PalletsPanel({ licenseId, clients, company = {} }: {
                         min={0}
                         inputMode="numeric"
                         className="h-8 w-24"
-                        aria-label={`Palettes ${r.type} possédées`}
+                        aria-label={t("Palettes {0} possédées", r.type)}
                         defaultValue={r.owned}
                         key={`${r.type}-${r.owned}`}
                         onBlur={(e) => {
@@ -164,21 +164,21 @@ export function PalletsPanel({ licenseId, clients, company = {} }: {
             <CardDescription>{t("Cliquez sur un client pour voir ses échanges.")}</CardDescription>
           </div>
           <div className="flex flex-wrap gap-1" role="group" aria-label={t("Filtrer les soldes")}>
-            {([['all', 'Tous'], ['dues', 'Dûes'], ['rendre', 'À rendre']] as const).map(([v, l]) => (
+            {([['all', 'Tous'], ['dues', t("Dûes")], ['rendre', t("À rendre")]] as const).map(([v, l]) => (
               <Button key={v} size="sm" variant={side === v ? 'default' : 'outline'} onClick={() => setSide(v)}>{l}</Button>
             ))}
           </div>
         </CardHeader>
         <CardContent className="p-0">
           {!balances.length ? (
-            <p className="px-6 pb-6 text-sm text-muted-foreground">{p.loading ? 'Chargement…' : 'Aucun échange de palettes pour l\'instant.'}</p>
+            <p className="px-6 pb-6 text-sm text-muted-foreground">{p.loading ? 'Chargement…' : t("Aucun échange de palettes pour l'instant.")}</p>
           ) : (
             <Table>
               <TableHeader><TableRow><TableHead>{t("Client")}</TableHead><TableHead>{t("Par type")}</TableHead><TableHead className="hidden sm:table-cell">{t("Dernier échange")}</TableHead><TableHead>{t("Solde")}</TableHead></TableRow></TableHeader>
               <TableBody>
                 {balances.map((b) => (
                   <TableRow key={b.clientId} className="cursor-pointer" onClick={() => setFilter(b.clientId)}>
-                    <TableCell className="font-medium">{nameOf.get(b.clientId) ?? 'Client supprimé'}</TableCell>
+                    <TableCell className="font-medium">{nameOf.get(b.clientId) ?? t("Client supprimé")}</TableCell>
                     <TableCell className="text-muted-foreground">{Object.entries(b.byType).filter(([, n]) => n).map(([t, n]) => `${t} ${n > 0 ? '+' : ''}${n}`).join(' · ') || '—'}</TableCell>
                     <TableCell className="hidden sm:table-cell">{fr(b.lastDate)}</TableCell>
                     <TableCell>
@@ -223,7 +223,7 @@ export function PalletsPanel({ licenseId, clients, company = {} }: {
                         <Printer className="h-4 w-4" />
                       </Button>
                     )}
-                    <Button size="icon" variant="ghost" aria-label={t("Supprimer l'échange")} onClick={() => window.confirm('Supprimer cet échange ?') && void p.remove(m.id).catch((e) => toast.error((e as Error).message))}>
+                    <Button size="icon" variant="ghost" aria-label={t("Supprimer l'échange")} onClick={() => window.confirm(t("Supprimer cet échange ?")) && void p.remove(m.id).catch((e) => toast.error((e as Error).message))}>
                       <Trash2 className="h-4 w-4 text-destructive" />
                     </Button>
                   </TableCell>

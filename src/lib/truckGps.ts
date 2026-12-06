@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 /**
  * GPS poids lourd intégré (nov. 2026) : calculs purs utilisés par TruckGpsDialog.
  * Tracé et manœuvres viennent du calcul d'itinéraire camion (fonction here-route,
@@ -47,9 +48,9 @@ function pointToSegment(p: LatLng, a: LatLng, b: LatLng): { d: number; t: number
   const ax = a[1] * k, ay = a[0], bx = b[1] * k, by = b[0], px = p[1] * k, py = p[0];
   const dx = bx - ax, dy = by - ay;
   const len2 = dx * dx + dy * dy;
-  const t = len2 > 0 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / len2)) : 0;
-  const q: LatLng = [ay + t * dy, (ax + t * dx) / k];
-  return { d: haversine(p, q), t };
+  const tt = len2 > 0 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / len2)) : 0;
+  const q: LatLng = [ay + tt * dy, (ax + tt * dx) / k];
+  return { d: haversine(p, q), t: tt };
 }
 
 /**
@@ -73,17 +74,17 @@ export function snapToRoute(line: LatLng[], p: LatLng, hint = 0, window = 400): 
 }
 
 /** Distance restante (m) jusqu'à la fin du tracé depuis une position projetée. */
-export function remainingFrom(cum: number[], index: number, t: number): number {
+export function remainingFrom(cum: number[], index: number, tt: number): number {
   if (!cum.length) return 0;
   const i = Math.min(index, cum.length - 1);
   const seg = i + 1 < cum.length ? cum[i + 1] - cum[i] : 0;
-  return Math.max(0, cum[cum.length - 1] - (cum[i] + seg * t));
+  return Math.max(0, cum[cum.length - 1] - (cum[i] + seg * tt));
 }
 
 /** Prochaine manœuvre après la position, et distance pour l'atteindre. */
-export function nextStep(steps: GpsStep[], cum: number[], index: number, t: number): { step: GpsStep | null; distanceM: number; following: GpsStep | null } {
-  const pos = cum.length ? cum[Math.min(index, cum.length - 1)] + (index + 1 < cum.length ? (cum[index + 1] - cum[index]) * t : 0) : 0;
-  const i = steps.findIndex((s) => s.index > index || (s.index === index && t < 0.5));
+export function nextStep(steps: GpsStep[], cum: number[], index: number, tt: number): { step: GpsStep | null; distanceM: number; following: GpsStep | null } {
+  const pos = cum.length ? cum[Math.min(index, cum.length - 1)] + (index + 1 < cum.length ? (cum[index + 1] - cum[index]) * tt : 0) : 0;
+  const i = steps.findIndex((s) => s.index > index || (s.index === index && tt < 0.5));
   if (i < 0) return { step: null, distanceM: 0, following: null };
   const s = steps[i];
   return { step: s, distanceM: Math.max(0, (cum[Math.min(s.index, cum.length - 1)] ?? 0) - pos), following: steps[i + 1] ?? null };
@@ -109,7 +110,7 @@ export function externalGpsLinks(dest: LatLng): { label: string; href: string; t
   return [
     { label: 'Sygic Truck', href: `com.sygic.aura://coordinate|${lon}|${lat}|drive`, truck: true },
     { label: 'HERE WeGo (profil camion)', href: `https://share.here.com/r/${lat},${lon}`, truck: true },
-    { label: 'Google Maps (sans profil camion)', href: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}&travelmode=driving`, truck: false },
+    { label: t("Google Maps (sans profil camion)"), href: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}&travelmode=driving`, truck: false },
   ];
 }
 
@@ -149,8 +150,8 @@ function segmentDistance(p: LatLng, a: LatLng, b: LatLng): number {
   const bx = (b[1] - p[1]) * k, by = b[0] - p[0];
   const dx = bx - ax, dy = by - ay;
   const len = dx * dx + dy * dy;
-  const t = len ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len)) : 0;
-  const x = ax + t * dx, y = ay + t * dy;
+  const tt = len ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len)) : 0;
+  const x = ax + tt * dx, y = ay + tt * dy;
   return Math.sqrt(x * x + y * y) * 111320;
 }
 

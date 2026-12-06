@@ -115,8 +115,8 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
         total += await saveVehicleDays(licenseId, p.vu, p.file);
         await archive(p.raw, 'vehicle', p.vu.registration || p.vu.vin, p.vu.days.map((x) => x.date));
       }
-      toast.success(`${total} journée(s) enregistrée(s)`);
-      if (archiveFailed) toast.warning(`${archiveFailed} fichier(s) non archivé(s) : gardez une copie de votre côté.`);
+      toast.success(t("{0} journée(s) enregistrée(s)", total));
+      if (archiveFailed) toast.warning(t("{0} fichier(s) non archivé(s) : gardez une copie de votre côté.", archiveFailed));
       setPending([]);
       setPendingVu([]);
       qc.invalidateQueries({ queryKey: ['tacho-days'] });
@@ -161,14 +161,14 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
       {canEdit && (pending.length > 0 || pendingVu.length > 0) && (
         <Card className="border-primary/40">
           <CardHeader className="pb-2">
-            <CardTitle className="text-base">{[pending.length ? `${pending.length} carte(s)` : '', pendingVu.length ? `${pendingVu.length} fichier(s) véhicule` : ''].filter(Boolean).join(' et ')} à enregistrer</CardTitle>
+            <CardTitle className="text-base">{[pending.length ? `${pending.length} carte(s)` : '', pendingVu.length ? `${pendingVu.length} fichier(s) véhicule` : ''].filter(Boolean).join(' et ')} {t("à enregistrer")}</CardTitle>
             <CardDescription>{t("Vérifiez le conducteur de chaque carte. Les journées déjà enregistrées sont mises à jour, pas dupliquées.")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-2">
             {pending.map((p, i) => (
               <div key={`${p.file}-${i}`} className="flex flex-wrap items-center gap-3 rounded border p-2 text-sm">
                 <span className="min-w-48 font-medium">{[p.card.firstNames, p.card.surname].filter(Boolean).join(' ') || p.file}</span>
-                <span className="text-muted-foreground">{p.card.days.length} jour(s) · carte {p.card.cardNumber || '—'}</span>
+                <span className="text-muted-foreground">{p.card.days.length} {t("jour(s) · carte")} {p.card.cardNumber || '—'}</span>
                 <Select value={p.driverId || 'none'} onValueChange={(v) => setPending((all) => all.map((x, j) => (j === i ? { ...x, driverId: v === 'none' ? '' : v } : x)))}>
                   <SelectTrigger className="h-8 w-56"><SelectValue /></SelectTrigger>
                   <SelectContent>
@@ -180,15 +180,15 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
             ))}
             {pendingVu.map((p, i) => (
               <div key={`vu-${p.file}-${i}`} className="flex flex-wrap items-center gap-3 rounded border p-2 text-sm">
-                <span className="min-w-48 font-medium">Véhicule {p.vu.registration || p.vu.vin || p.file}</span>
-                <span className="text-muted-foreground">{p.vu.days.length} jour(s) · tachygraphe {p.vu.generation === 2 ? 'intelligent' : '1re génération'}</span>
+                <span className="min-w-48 font-medium">{t("Véhicule")} {p.vu.registration || p.vu.vin || p.file}</span>
+                <span className="text-muted-foreground">{p.vu.days.length} {t("jour(s) · tachygraphe")} {p.vu.generation === 2 ? 'intelligent' : t("1re génération")}</span>
                 {p.vu.days.some((d) => d.drivingWithoutCardMin > 0) && <Badge variant="destructive">{t("Conduite sans carte")}</Badge>}
               </div>
             ))}
             <p className="text-xs text-muted-foreground">{t("Les fichiers d'origine sont archivés 12 mois (obligation légale).")}</p>
             <div className="flex justify-end gap-2 pt-1">
               <Button variant="outline" onClick={() => { setPending([]); setPendingVu([]); }}>{t("Annuler")}</Button>
-              <Button onClick={saveAll} disabled={saving}>{saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Enregistrer</Button>
+              <Button onClick={saveAll} disabled={saving}>{saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} {t("Enregistrer")}</Button>
             </div>
           </CardContent>
         </Card>
@@ -243,7 +243,7 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
                         <TableRow key={m.key} className="cursor-pointer" onClick={() => setSelected(m.key)}>
                           <TableCell>
                             <p className="font-medium">{m.name}</p>
-                            <p className="text-xs text-muted-foreground">{CATEGORY_INFO[m.category].label}{!m.linked && ' · carte non rattachée'}</p>
+                            <p className="text-xs text-muted-foreground">{CATEGORY_INFO[m.category].label}{!m.linked && t(" · carte non rattachée")}</p>
                           </TableCell>
                           <TableCell className="text-right">{m.pre.days.length}</TableCell>
                           <TableCell className="text-right font-medium">{n(m.pre.serviceHours)} h</TableCell>

@@ -68,7 +68,7 @@ export function AccountantSpace({
       a.download = `dossier-comptable-${period}.zip`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      toast.success(`Dossier de ${monthLabel(period)} prêt`, { description: t("Votre expert-comptable le retrouve dans son espace.") });
+      toast.success(t("Dossier de {0} prêt", monthLabel(period)), { description: t("Votre expert-comptable le retrouve dans son espace.") });
     } catch (e) {
       toast.error(e instanceof Error ? e.message : String(e));
     } finally {
@@ -105,7 +105,7 @@ export function AccountantSpace({
             </div>
             <Button className="gap-2" onClick={() => void prepare()} disabled={building || !/^\d{4}-\d{2}$/.test(period)}>
               {building ? <Loader2 className="h-4 w-4 animate-spin" /> : <FolderArchive className="h-4 w-4" />}
-              Préparer le dossier
+              {t("Préparer le dossier")}
             </Button>
           </div>
           {acc.exports.length > 0 && (
@@ -115,7 +115,7 @@ export function AccountantSpace({
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium capitalize">{monthLabel(e.period)}</p>
                     <p className="text-xs text-muted-foreground">
-                      Préparé le {fr(e.created_at)} · {size(e.size)}
+                      {t("Préparé le")} {fr(e.created_at)} · {size(e.size)}
                       {e.contents?.length ? ` · ${e.contents.map((c) => `${c.count} ${c.label}`).join(', ')}` : ''}
                     </p>
                   </div>
@@ -135,8 +135,7 @@ export function AccountantSpace({
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base"><KeyRound className="h-4 w-4" /> {t("Accès de votre expert-comptable")}</CardTitle>
           <CardDescription>
-            Un lien personnel, en lecture seule : le cabinet voit et télécharge vos dossiers mensuels, sans compte et sans accès au reste de {appName}.
-            Valable 12 mois, révocable à tout moment.
+            {t("Un lien personnel, en lecture seule : le cabinet voit et télécharge vos dossiers mensuels, sans compte et sans accès au reste de")} {appName}{t(". Valable 12 mois, révocable à tout moment.")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -158,7 +157,7 @@ export function AccountantSpace({
               <div className="flex flex-wrap gap-2">
                 <Input readOnly value={newLink} className="min-w-0 flex-1 font-mono text-xs" onFocus={(e) => e.currentTarget.select()} />
                 <Button variant="outline" className="gap-1.5" onClick={() => void navigator.clipboard.writeText(newLink).then(() => setCopied(true))}>
-                  {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} {copied ? 'Copié' : 'Copier'}
+                  {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} {copied ? t("Copié") : 'Copier'}
                 </Button>
                 <Button variant="outline" className="gap-1.5" asChild>
                   <a href={mailto(newLink)}><Mail className="h-4 w-4" /> {t("Envoyer par email")}</a>
@@ -176,11 +175,11 @@ export function AccountantSpace({
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-medium">{l.label}{l.email ? <span className="text-muted-foreground"> · {l.email}</span> : null}</p>
                       <p className="text-xs text-muted-foreground">
-                        Créé le {fr(l.created_at)} · {l.revoked_at ? `révoqué le ${fr(l.revoked_at)}` : `valable jusqu'au ${fr(l.expires_at)}`}
-                        {l.last_access_at ? ` · dernière visite le ${fr(l.last_access_at)}` : ' · jamais ouvert'}
+                        {t("Créé le")} {fr(l.created_at)} · {l.revoked_at ? t("révoqué le {0}", fr(l.revoked_at)) : t("valable jusqu'au {0}", fr(l.expires_at))}
+                        {l.last_access_at ? t(" · dernière visite le {0}", fr(l.last_access_at)) : ' · jamais ouvert'}
                       </p>
                     </div>
-                    {l.revoked_at ? <Badge variant="outline">Révoqué</Badge> : expired ? <Badge variant="outline">Expiré</Badge> : (
+                    {l.revoked_at ? <Badge variant="outline">{t("Révoqué")}</Badge> : expired ? <Badge variant="outline">{t("Expiré")}</Badge> : (
                       <Button size="sm" variant="ghost" className="gap-1.5 text-destructive" onClick={() => void acc.revokeLink(l.id).then(() => toast.success(t("Accès révoqué")))}>
                         <ShieldOff className="h-4 w-4" /> {t("Révoquer")}
                       </Button>

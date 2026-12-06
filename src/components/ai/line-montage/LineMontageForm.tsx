@@ -316,7 +316,7 @@ export function LineMontageForm({
                       value={stop.address}
                       onChange={(val) => updateStop(stop.id, val, stop.position)}
                       onSelect={(addr, pos) => updateStop(stop.id, addr, pos)}
-                      placeholder={`Arrêt ${idx + 1}`}
+                      placeholder={t("Arrêt {0}", idx + 1)}
                     />
                   </div>
                   <Button variant="ghost" size="icon" onClick={() => removeStop(stop.id)}>
@@ -519,8 +519,7 @@ export function LineMontageForm({
           )}
           {selectedDrivers.length > 0 && (
             <p className="text-xs text-muted-foreground mt-1">
-              {selectedDrivers.length} sélectionné{selectedDrivers.length > 1 ? 's' : ''} ·
-              Coût total/jour: {formatCurrency(selectedDrivers.reduce((s, d) => {
+              {selectedDrivers.length} {t("sélectionné")}{selectedDrivers.length > 1 ? 's' : ''} {t("· Coût total/jour:")} {formatCurrency(selectedDrivers.reduce((s, d) => {
                 const c = computeDriverDailyCost(d);
                 return s + c.dailyCost + c.dailyBonuses + c.dailyAllowances;
               }, 0))}
@@ -584,7 +583,7 @@ export function LineMontageForm({
               </Label>
               <Input
                 type="number"
-                placeholder={enableTollBudget ? 'Ex: 200' : 'Illimité (désactivé)'}
+                placeholder={enableTollBudget ? 'Ex: 200' : t("Illimité (désactivé)")}
                 value={maxTollBudget}
                 onChange={e => setMaxTollBudget(e.target.value)}
                 disabled={!enableTollBudget}
@@ -611,7 +610,7 @@ export function LineMontageForm({
               <Input
                 type="number"
                 step="0.1"
-                placeholder={enableVehicleHeight ? '4.0' : 'Non spécifié'}
+                placeholder={enableVehicleHeight ? '4.0' : t("Non spécifié")}
                 value={vehicleHeight}
                 onChange={e => setVehicleHeight(e.target.value)}
                 disabled={!enableVehicleHeight}
@@ -626,7 +625,7 @@ export function LineMontageForm({
               <Input
                 type="number"
                 step="0.5"
-                placeholder={enableVehicleWeight ? '40' : 'Non spécifié'}
+                placeholder={enableVehicleWeight ? '40' : t("Non spécifié")}
                 value={vehicleWeight}
                 onChange={e => setVehicleWeight(e.target.value)}
                 disabled={!enableVehicleWeight}

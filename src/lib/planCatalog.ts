@@ -6,6 +6,7 @@
  * À tenir à jour avec le catalogue d'OptiCentral (test : plan-catalog.test.ts).
  */
 import { PLAN_LABELS, type PlanKey } from '@/lib/plans';
+import { t } from '@/lib/i18n';
 
 export interface PlanInfo {
   key: PlanKey;
@@ -39,39 +40,39 @@ export const PLAN_INFO: Record<PlanKey, PlanInfo> = {
   start: {
     key: 'start',
     label: PLAN_LABELS.start,
-    description: 'Coûts de revient, calculateur et historique des trajets',
+    description: t("Coûts de revient, calculateur et historique des trajets"),
     vehicles: 5,
     users: 2,
     adds: [
-      'Calculateur de coût de revient et historique des trajets',
-      'Itinéraires poids lourd (péages, restrictions)',
-      'Planning, tournées, clients et palettes',
-      'Véhicules, conducteurs et équipe',
-      'Facturation Factur-X, charges fixes et analyse de marge',
+      t("Calculateur de coût de revient et historique des trajets"),
+      t("Itinéraires poids lourd (péages, restrictions)"),
+      t("Planning, tournées, clients et palettes"),
+      t("Véhicules, conducteurs et équipe"),
+      t("Facturation Factur-X, charges fixes et analyse de marge"),
     ],
     hiddenPages: ['/ai-analysis', '/forecast', '/vehicle-reports', '/tenders', '/line-montage'],
   },
   pro: {
     key: 'pro',
     label: PLAN_LABELS.pro,
-    description: "Analyses, prévisionnel, devis et appels d'offres",
+    description: t("Analyses, prévisionnel, devis et appels d'offres"),
     vehicles: 15,
     users: 5,
     adds: [
-      'Prévisionnel et analyses avancées (alertes de marge, clients peu rentables)',
-      'Rapports par véhicule',
-      'Devis par client et tarification automatique',
-      'Création de ligne et optimisation des tournées',
+      t("Prévisionnel et analyses avancées (alertes de marge, clients peu rentables)"),
+      t("Rapports par véhicule"),
+      t("Devis par client et tarification automatique"),
+      t("Création de ligne et optimisation des tournées"),
     ],
     hiddenPages: ['/ai-analysis'],
   },
   enterprise: {
     key: 'enterprise',
     label: PLAN_LABELS.enterprise,
-    description: 'Tout OptiFlow : IA, multi-agences, intégrations, accès illimités',
+    description: t("Tout OptiFlow : IA, multi-agences, intégrations, accès illimités"),
     vehicles: 40,
     users: null,
-    adds: ['Analyse par IA de vos documents', 'Multi-agences', 'Intégration TMS / ERP', 'Accès illimités'],
+    adds: [t("Analyse par IA de vos documents"), 'Multi-agences', t("Intégration TMS / ERP"), t("Accès illimités")],
     hiddenPages: [],
   },
 };
@@ -80,12 +81,12 @@ const PE: PlanKey[] = ['pro', 'enterprise'];
 const E: PlanKey[] = ['enterprise'];
 
 export const PLAN_OPTIONS: PlanOption[] = [
-  { key: 'analytics', label: 'Analyses avancées et prévisionnel', description: 'Prévisionnel, alertes de marge, clients peu rentables, rapports véhicules', monthly: 79, includedIn: PE, features: ['dashboard_analytics', 'forecast', 'page_forecast', 'monthly_tracking', 'dynamic_charts', 'margin_alerts', 'cost_analysis', 'client_analysis', 'page_vehicle_reports', 'page_toxic_clients'], pages: ['/forecast', '/vehicle-reports'] },
-  { key: 'pricing', label: 'Tarification automatique et devis', description: 'Devis par client avec la grille tarifaire appliquée', monthly: 59, includedIn: PE, features: ['auto_pricing', 'smart_quotes', 'pdf_export_pro'], pages: ['/tenders'] },
-  { key: 'line_montage', label: 'Création de ligne et optimisation des tournées', description: 'Construire et optimiser vos lignes', monthly: 49, includedIn: PE, features: ['ai_optimization', 'btn_ai_optimize'], pages: ['/line-montage'] },
-  { key: 'ai', label: 'Analyse par IA des documents', description: "Lecture de vos documents et prédictions par l'IA", monthly: 99, includedIn: E, features: ['ai_pdf_analysis', 'page_ai_analysis'], pages: ['/ai-analysis'] },
-  { key: 'multi_agency', label: 'Multi-agences', description: 'Plusieurs agences dans une même société', monthly: 129, includedIn: E, features: ['multi_agency'], pages: [] },
-  { key: 'tms', label: 'Intégration TMS / ERP', description: 'Échanges avec vos autres logiciels', monthly: 199, includedIn: E, features: ['tms_erp_integration'], pages: [] },
+  { key: 'analytics', label: t("Analyses avancées et prévisionnel"), description: t("Prévisionnel, alertes de marge, clients peu rentables, rapports véhicules"), monthly: 79, includedIn: PE, features: ['dashboard_analytics', 'forecast', 'page_forecast', 'monthly_tracking', 'dynamic_charts', 'margin_alerts', 'cost_analysis', 'client_analysis', 'page_vehicle_reports', 'page_toxic_clients'], pages: ['/forecast', '/vehicle-reports'] },
+  { key: 'pricing', label: t("Tarification automatique et devis"), description: t("Devis par client avec la grille tarifaire appliquée"), monthly: 59, includedIn: PE, features: ['auto_pricing', 'smart_quotes', 'pdf_export_pro'], pages: ['/tenders'] },
+  { key: 'line_montage', label: t("Création de ligne et optimisation des tournées"), description: t("Construire et optimiser vos lignes"), monthly: 49, includedIn: PE, features: ['ai_optimization', 'btn_ai_optimize'], pages: ['/line-montage'] },
+  { key: 'ai', label: t("Analyse par IA des documents"), description: t("Lecture de vos documents et prédictions par l'IA"), monthly: 99, includedIn: E, features: ['ai_pdf_analysis', 'page_ai_analysis'], pages: ['/ai-analysis'] },
+  { key: 'multi_agency', label: 'Multi-agences', description: t("Plusieurs agences dans une même société"), monthly: 129, includedIn: E, features: ['multi_agency'], pages: [] },
+  { key: 'tms', label: t("Intégration TMS / ERP"), description: t("Échanges avec vos autres logiciels"), monthly: 199, includedIn: E, features: ['tms_erp_integration'], pages: [] },
 ];
 
 /** Prix HT par mois d'un accès et d'un véhicule au-delà de ceux inclus. */
@@ -107,5 +108,5 @@ export const optionsFor = (k: string | null | undefined): PlanOption[] =>
 export function includedText(p: PlanInfo): string {
   const v = p.vehicles == null ? 'véhicules illimités' : `${p.vehicles} véhicule${p.vehicles > 1 ? 's' : ''}`;
   const u = p.users == null ? 'accès illimités' : `${p.users} accès`;
-  return `${v} et ${u} inclus`;
+  return t("{0} et {1} inclus", v, u);
 }

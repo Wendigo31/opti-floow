@@ -126,7 +126,7 @@ export function DriverTable({
                 </TableCell>
                 <TableCell>
                   {isInterim ? (
-                    <span className="text-sm text-muted-foreground">{driver.interimAgency || 'Intérim'}</span>
+                    <span className="text-sm text-muted-foreground">{driver.interimAgency || t("Intérim")}</span>
                   ) : (
                     <span className="text-sm">{t("CDI")}</span>
                   )}

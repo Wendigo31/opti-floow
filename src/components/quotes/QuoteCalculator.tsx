@@ -81,7 +81,7 @@ export function QuoteCalculator({ initial, onSaved }: { initial?: QuoteCalculato
     tollCost: tolls || 0,
     selectedDrivers: drivers.filter((d) => driverIds.includes(d.id)),
     selectedVehicles: vehicles.filter((v) => v.id === vehicleId),
-    selectedTrailer: trailers.find((t) => t.id === trailerId) ?? null,
+    selectedTrailer: trailers.find((tt) => tt.id === trailerId) ?? null,
     charges, settings, appVehicleParams,
   }, margin, tva), [distance, tolls, drivers, driverIds, vehicles, vehicleId, trailers, trailerId, charges, settings, appVehicleParams, margin, tva]);
   const r2 = (n: number) => Math.round(n * 100) / 100;
@@ -148,7 +148,7 @@ export function QuoteCalculator({ initial, onSaved }: { initial?: QuoteCalculato
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value={NONE}>{t("Aucune")}</SelectItem>
-                {trailers.map((t) => <SelectItem key={t.id} value={t.id}>{t.name}</SelectItem>)}
+                {trailers.map((tt) => <SelectItem key={tt.id} value={tt.id}>{tt.name}</SelectItem>)}
               </SelectContent>
             </Select>
           </div>
@@ -175,9 +175,9 @@ export function QuoteCalculator({ initial, onSaved }: { initial?: QuoteCalculato
           <div key={l} className="flex justify-between"><span className="text-muted-foreground">{l}</span><span>{eur(v)}</span></div>
         ))}
         <div className="flex justify-between border-t pt-2 font-medium"><span>{t("Coût de revient")}</span><span>{eur(est.cost.totalCost)}</span></div>
-        <div className={`flex justify-between ${marginAmount < 0 ? 'text-destructive' : ''}`}><span>Marge ({gridPrice != null ? marginPct : margin} %)</span><span>{eur(marginAmount)}</span></div>
+        <div className={`flex justify-between ${marginAmount < 0 ? 'text-destructive' : ''}`}><span>{t("Marge (")}{gridPrice != null ? marginPct : margin} %)</span><span>{eur(marginAmount)}</span></div>
         <div className="flex justify-between font-semibold text-foreground">
-          <span>Prix HT{gridPrice != null && <span className="ml-1 text-xs font-normal text-primary">{t("(grille tarifaire)")}</span>}</span>
+          <span>{t("Prix HT")}{gridPrice != null && <span className="ml-1 text-xs font-normal text-primary">{t("(grille tarifaire)")}</span>}</span>
           <span>{eur(priceHT)}</span>
         </div>
         <div className="flex justify-between"><span>TVA ({tva} %)</span><span>{eur(r2(priceTTC - priceHT))}</span></div>

@@ -70,7 +70,7 @@ export function PennylaneCard({ licenseId, period, periodLabel, buildFiles, buil
     try {
       const r = await call({ action: 'connect', token: token.trim() });
       setToken('');
-      toast.success(`Pennylane connecté (${r.label})`);
+      toast.success(t("Pennylane connecté ({0})", r.label));
       await load();
     } catch (e) { toast.error((e as Error).message); } finally { setBusy(null); }
   };
@@ -87,7 +87,7 @@ export function PennylaneCard({ licenseId, period, periodLabel, buildFiles, buil
     try {
       const docs = invoiceFiles((await buildFiles(period)).files);
       const purchases = buildPurchases ? await buildPurchases(period) : [];
-      if (!docs.length && !purchases.length) { toast.info(`Aucune facture en ${periodLabel}.`); return; }
+      if (!docs.length && !purchases.length) { toast.info(t("Aucune facture en {0}.", periodLabel)); return; }
       const jobs: { label: string; body: Record<string, unknown> }[] = [
         ...docs.map((d) => ({ label: d.name.split('/').pop() || d.name, body: { action: 'send', name: `${period}/${d.name}`, pdf_base64: toBase64(d.data) } })),
         ...purchases.map((p) => ({
@@ -115,7 +115,7 @@ export function PennylaneCard({ licenseId, period, periodLabel, buildFiles, buil
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base"><Link2 className="h-4 w-4" /> {t("Pennylane")}</CardTitle>
-        <CardDescription>Envoyez vos factures et avoirs (Factur-X){buildPurchases ? ', et les factures de vos transporteurs dont le PDF est joint,' : ''} directement dans votre Pennylane : votre expert-comptable n'a plus rien à ressaisir. Le FEC reste dans le dossier du mois : Pennylane tient sa propre comptabilité.</CardDescription>
+        <CardDescription>{t("Envoyez vos factures et avoirs (Factur-X)")}{buildPurchases ? t(", et les factures de vos transporteurs dont le PDF est joint,") : ''} {t("directement dans votre Pennylane : votre expert-comptable n'a plus rien à ressaisir. Le FEC reste dans le dossier du mois : Pennylane tient sa propre comptabilité.")}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {missing ? (
@@ -123,14 +123,14 @@ export function PennylaneCard({ licenseId, period, periodLabel, buildFiles, buil
         ) : status?.connected ? (
           <>
             <div className="text-sm">
-              <p>{t("Connecté à")} <b>{status.label}</b> depuis le {fr(status.connected_at)}.</p>
-              <p className="text-muted-foreground">{status.sent_count} document{status.sent_count > 1 ? 's' : ''} envoyé{status.sent_count > 1 ? 's' : ''} · dernier envoi : {fr(status.last_sent_at)}</p>
-              {status.last_error && <p className="mt-1 text-destructive">Dernière erreur : {status.last_error}</p>}
+              <p>{t("Connecté à")} <b>{status.label}</b> {t("depuis le")} {fr(status.connected_at)}.</p>
+              <p className="text-muted-foreground">{status.sent_count} document{status.sent_count > 1 ? 's' : ''} {t("envoyé")}{status.sent_count > 1 ? 's' : ''} · dernier envoi : {fr(status.last_sent_at)}</p>
+              {status.last_error && <p className="mt-1 text-destructive">{t("Dernière erreur :")} {status.last_error}</p>}
             </div>
             <div className="flex flex-wrap gap-2">
               <Button className="gap-2" disabled={!!busy || !/^\d{4}-\d{2}$/.test(period)} onClick={() => void send()}>
                 {busy === 'send' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-                Envoyer les factures de {periodLabel}{progress ? ` (${progress})` : ''}
+                {t("Envoyer les factures de")} {periodLabel}{progress ? ` (${progress})` : ''}
               </Button>
               <Button variant="ghost" className="gap-2 text-destructive" disabled={!!busy} onClick={() => void disconnect()}>
                 <Unplug className="h-4 w-4" /> {t("Déconnecter")}
@@ -146,7 +146,7 @@ export function PennylaneCard({ licenseId, period, periodLabel, buildFiles, buil
                 {busy === 'connect' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Link2 className="h-4 w-4" />} Connecter
               </Button>
             </div>
-            <p className="text-xs text-muted-foreground">Dans Pennylane : Paramètres › Connectivité › Développeurs › Générer un token, avec les droits « Factures clients »{buildPurchases ? ', « Factures fournisseurs » et « Fournisseurs »' : ''} en lecture et écriture. La clé est conservée sur nos serveurs et n'est plus jamais affichée.</p>
+            <p className="text-xs text-muted-foreground">{t("Dans Pennylane : Paramètres › Connectivité › Développeurs › Générer un token, avec les droits « Factures clients »")}{buildPurchases ? t(", « Factures fournisseurs » et « Fournisseurs »") : ''} {t("en lecture et écriture. La clé est conservée sur nos serveurs et n'est plus jamais affichée.")}</p>
           </div>
         )}
       </CardContent>

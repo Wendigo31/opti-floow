@@ -12,6 +12,15 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.26.0",
+    date: "2026-12-06",
+    title: "Traduction complète des écrans",
+    changes: [
+      "Environ 1 200 textes de plus traduits en anglais, espagnol, italien et polonais : listes, messages, alertes, fenêtres, aide et tutoriel",
+      "Planning : la date de la semaine suit la langue choisie", "En français, rien ne change",
+    ],
+  },
+  {
     version: "2.25.2",
     date: "2026-12-05",
     title: "Corrections (audit utilisateur)",

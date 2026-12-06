@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 /**
  * Immobilisations de véhicules et remorques (table vehicle_downtimes).
  * Fichier commun à OptiFret, OptiFlow et OptiXpress.
@@ -22,11 +23,11 @@ export interface VehicleDowntime {
 }
 
 export const DOWNTIME_REASONS: { value: DowntimeReason; label: string }[] = [
-  { value: 'entretien', label: 'Entretien / révision' },
+  { value: 'entretien', label: t("Entretien / révision") },
   { value: 'panne', label: 'Panne' },
   { value: 'accident', label: 'Accident' },
-  { value: 'concession', label: 'En concession / garage' },
-  { value: 'controle_technique', label: 'Contrôle technique / mines' },
+  { value: 'concession', label: t("En concession / garage") },
+  { value: 'controle_technique', label: t("Contrôle technique / mines") },
   { value: 'pneumatiques', label: 'Pneumatiques' },
   { value: 'carrosserie', label: 'Carrosserie' },
   { value: 'expertise', label: 'Sinistre / expertise' },
@@ -62,5 +63,5 @@ export const frDate = (d: string | null | undefined) =>
 
 /** « depuis le 02/12 » / « du 02/12 au 05/12 » / « jusqu'à nouvel ordre ». */
 export function periodText(d: Pick<VehicleDowntime, 'start_date' | 'end_date'>): string {
-  return d.end_date ? `du ${frDate(d.start_date)} au ${frDate(d.end_date)}` : `depuis le ${frDate(d.start_date)}, jusqu'à nouvel ordre`;
+  return d.end_date ? t("du {0} au {1}", frDate(d.start_date), frDate(d.end_date)) : t("depuis le {0}, jusqu'à nouvel ordre", frDate(d.start_date));
 }

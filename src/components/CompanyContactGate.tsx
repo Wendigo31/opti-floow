@@ -35,7 +35,7 @@ export function CompanyContactGate({ licenseId, companyName, isDirection, code, 
     e.preventDefault();
     setError('');
     const digits = phone.replace(/\D/g, '');
-    if (digits.length < 9 || digits.length > 15) return setError('Numéro de téléphone invalide.');
+    if (digits.length < 9 || digits.length > 15) return setError(t("Numéro de téléphone invalide."));
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError('Email invalide.');
     setBusy(true);
     try {
@@ -77,7 +77,7 @@ export function CompanyContactGate({ licenseId, companyName, isDirection, code, 
             {error && <p className="text-sm text-destructive">{error}</p>}
             <Button type="submit" className="w-full" disabled={busy}>
               {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Enregistrer et accéder à l'application
+              {t("Enregistrer et accéder à l'application")}
             </Button>
           </form>
         ) : (

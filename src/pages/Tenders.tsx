@@ -46,7 +46,7 @@ export default function Tenders() {
   const [calcKey, setCalcKey] = useState(0);
   const [sendingLinkId, setSendingLinkId] = useState<string | null>(null);
 
-  const clientName = (id: string | null) => clientLabel(clients.find((c) => c.id === id)) || 'Sans client';
+  const clientName = (id: string | null) => clientLabel(clients.find((c) => c.id === id)) || t("Sans client");
   const clientEmail = (id: string | null) => clients.find((c) => c.id === id)?.email ?? null;
 
   // Lien public d'acceptation de devis (remplace le changement de statut
@@ -61,7 +61,7 @@ export default function Tenders() {
         body: { action: 'generate', quoteId, origin: window.location.origin },
       });
       if (error || !data?.success) {
-        toast.error(data?.error || "Erreur lors de l'envoi du lien");
+        toast.error(data?.error || t("Erreur lors de l'envoi du lien"));
         return;
       }
       if (data.warning) {
@@ -83,11 +83,11 @@ export default function Tenders() {
     () => quotes.filter((q) => clientFilter === 'all' || q.client_id === clientFilter),
     [quotes, clientFilter]
   );
-  const clientTours = tours.filter((t) => !form.client_id || t.client_id === form.client_id);
+  const clientTours = tours.filter((tt) => !form.client_id || tt.client_id === form.client_id);
   const prices = computeQuotePrices(form.total_cost, form.margin_percent, form.tva_rate);
 
   const pickTour = (id: string) => {
-    const tour = tours.find((t) => t.id === id);
+    const tour = tours.find((tt) => tt.id === id);
     if (!tour) return;
     const cost = realCosts.get(id)?.totalCost ?? Number(tour.total_cost);
     setForm((f) => ({
@@ -163,7 +163,7 @@ export default function Tenders() {
                     // Même garde-fou que pour les clients/conducteurs/véhicules : sans
                     // confirmation, un simple clic supprimait le devis de façon définitive
                     // et instantanée (trouvé en testant en conditions réelles).
-                    if (!window.confirm('Supprimer ce devis ?')) return;
+                    if (!window.confirm(t("Supprimer ce devis ?"))) return;
                     deleteQuote(q.id);
                   }}
                 >
@@ -173,7 +173,7 @@ export default function Tenders() {
               <CardContent className="flex flex-wrap items-center justify-between gap-2 text-sm">
                 <div className="space-x-3">
                   <span>{Math.round(q.distance_km)} km</span>
-                  {q.total_cost != null && <span>Coût {eur(q.total_cost)}</span>}
+                  {q.total_cost != null && <span>{t("Coût")} {eur(q.total_cost)}</span>}
                   {q.price_ht != null && <span className="font-semibold text-foreground">{eur(q.price_ht)} HT</span>}
                 </div>
                 <div className="flex items-center gap-2">
@@ -183,11 +183,11 @@ export default function Tenders() {
                       size="sm"
                       className="h-8"
                       disabled={!clientEmail(q.client_id) || sendingLinkId === q.id}
-                      title={clientEmail(q.client_id) ? 'Envoyer le lien d\'acceptation par email' : 'Ce client n\'a pas d\'adresse email'}
+                      title={clientEmail(q.client_id) ? t("Envoyer le lien d'acceptation par email") : t("Ce client n'a pas d'adresse email")}
                       onClick={() => sendQuoteLink(q.id)}
                     >
                       <Send className="mr-1.5 h-3.5 w-3.5" />
-                      {sendingLinkId === q.id ? 'Envoi...' : 'Envoyer le lien'}
+                      {sendingLinkId === q.id ? 'Envoi...' : t("Envoyer le lien")}
                     </Button>
                   )}
                   <Select value={q.status ?? 'draft'} onValueChange={(v) => updateQuote(q.id, { status: v })}>
@@ -213,8 +213,8 @@ export default function Tenders() {
             </div>
             <div><Label>{t("À partir d'une tournée (coût recalculé)")}</Label>
               <Select value={form.tour_id} onValueChange={pickTour}>
-                <SelectTrigger><SelectValue placeholder={clientTours.length ? 'Choisir une tournée' : 'Aucune tournée pour ce client'} /></SelectTrigger>
-                <SelectContent>{clientTours.map((t) => <SelectItem key={t.id} value={t.id}>{t.name}</SelectItem>)}</SelectContent>
+                <SelectTrigger><SelectValue placeholder={clientTours.length ? t("Choisir une tournée") : t("Aucune tournée pour ce client")} /></SelectTrigger>
+                <SelectContent>{clientTours.map((tt) => <SelectItem key={tt.id} value={tt.id}>{tt.name}</SelectItem>)}</SelectContent>
               </Select>
             </div>
             <div className="grid grid-cols-2 gap-3">

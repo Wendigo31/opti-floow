@@ -109,8 +109,8 @@ export function TachoVehiclesCard({ licenseId, month }: { licenseId: string | nu
               <TableBody>
                 {(files.data ?? []).slice(0, 100).map((f) => (
                   <TableRow key={f.id}>
-                    <TableCell><p className="font-medium">{f.label || f.file_name}</p><p className="text-xs text-muted-foreground">{f.file_name} · {size(f.size)} · importé le {frDate(f.uploaded_at)}</p></TableCell>
-                    <TableCell><Badge variant="secondary">{f.kind === 'vehicle' ? 'Véhicule' : 'Carte'}</Badge></TableCell>
+                    <TableCell><p className="font-medium">{f.label || f.file_name}</p><p className="text-xs text-muted-foreground">{f.file_name} · {size(f.size)} {t("· importé le")} {frDate(f.uploaded_at)}</p></TableCell>
+                    <TableCell><Badge variant="secondary">{f.kind === 'vehicle' ? t("Véhicule") : 'Carte'}</Badge></TableCell>
                     <TableCell className="whitespace-nowrap text-sm">{frDate(f.period_start)} → {frDate(f.period_end)}</TableCell>
                     <TableCell className="whitespace-nowrap text-sm">{frDate(f.keep_until)}</TableCell>
                     <TableCell className="text-right"><Button size="icon" variant="ghost" aria-label={t("Télécharger le fichier d'origine")} onClick={() => void open(f.path)}><Download className="h-4 w-4" /></Button></TableCell>

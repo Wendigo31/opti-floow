@@ -39,7 +39,7 @@ const DOC_KINDS: { value: string; label: string; mode: 'file' | 'signature' | 'n
   { value: 'site_note', label: t("Bon de chantier"), mode: 'file' },
 ];
 const CHECKS = ['Pneus et roues', 'Feux et clignotants', 'Freins', 'Niveaux (huile, AdBlue, lave-glace)', 'Rétroviseurs et pare-brise', 'Attelage / sellette', 'Arrimage (sangles, barres)', 'Documents de bord', 'Propreté de la cabine'];
-const LOG_LABEL: Record<string, string> = { fuel: 'Plein gazole', adblue: 'AdBlue', toll: 'Péage', expense: 'Frais', checklist: 'Check-list départ', breakdown: 'Panne signalée' };
+const LOG_LABEL: Record<string, string> = { fuel: 'Plein gazole', adblue: 'AdBlue', toll: t("Péage"), expense: 'Frais', checklist: t("Check-list départ"), breakdown: t("Panne signalée") };
 const ABSENCE: Record<string, string> = { conges: 'Congés', maladie: 'Maladie', formation: 'Formation', repos: 'Repos' };
 const num = (v: string) => (v.trim() === '' ? null : Number(v.replace(',', '.')));
 const mondayOf = (d: Date) => { const m = new Date(d); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); return m; };
@@ -110,8 +110,8 @@ export default function DriverApp() {
       <header className="sticky top-0 z-10 border-b bg-card/95 px-4 py-3 backdrop-blur">
         <div className="mx-auto flex max-w-md items-center justify-between gap-2">
           <div className="min-w-0">
-            <p className="truncate font-semibold">{day.driver || 'Conducteur'}</p>
-            <p className="truncate text-xs text-muted-foreground">{day.company} · OptiFlow Conducteur</p>
+            <p className="truncate font-semibold">{day.driver || t("Conducteur")}</p>
+            <p className="truncate text-xs text-muted-foreground">{day.company} {t("· OptiFlow Conducteur")}</p>
           </div>
           <Button size="icon" variant="ghost" onClick={() => void load()} aria-label={t("Actualiser")}><RefreshCw className="h-4 w-4" /></Button>
         </div>
@@ -128,9 +128,9 @@ export default function DriverApp() {
         <div className="mx-auto grid max-w-md grid-cols-4">
           {([
             ['today', 'Aujourd\'hui', Truck],
-            ['week', 'Semaine', CalendarDays],
-            ['vehicle', 'Véhicule', Wrench],
-            ['day', 'Ma journée', Clock],
+            ['week', t("Semaine"), CalendarDays],
+            ['vehicle', t("Véhicule"), Wrench],
+            ['day', t("Ma journée"), Clock],
           ] as const).map(([k, label, Icon]) => (
             <button key={k} type="button" onClick={() => setTab(k)} className={`flex flex-col items-center gap-0.5 py-2.5 text-[11px] ${tab === k ? 'text-primary' : 'text-muted-foreground'}`}>
               <Icon className="h-5 w-5" /> {label}
@@ -184,7 +184,7 @@ function TodayTab({ token, day, date, setDate, today, busy, run }: { token: stri
           <div className="flex items-center justify-between">
             <p className="flex items-center gap-2 font-semibold"><Clock className="h-4 w-4" /> {t("Pointage")}</p>
             <span className={`rounded-full px-2 py-0.5 text-xs ${hours.open ? (hours.onBreak ? 'bg-amber-500/15 text-amber-700' : 'bg-emerald-500/15 text-emerald-700') : 'bg-muted text-muted-foreground'}`}>
-              {hours.open ? (hours.onBreak ? 'En coupure' : 'En service') : day.time.length ? 'Service terminé' : 'Pas commencé'}
+              {hours.open ? (hours.onBreak ? t("En coupure") : t("En service")) : day.time.length ? t("Service terminé") : t("Pas commencé")}
             </span>
           </div>
           {day.time.length > 0 && (
@@ -266,8 +266,8 @@ function TodayTab({ token, day, date, setDate, today, busy, run }: { token: stri
       <Dialog open={!!odo} onOpenChange={(o) => !o && setOdo(null)}>
         <DialogContent className="max-w-sm">
           <DialogHeader>
-            <DialogTitle>{odo?.kind === 'start' ? 'Prise de service' : 'Fin de service'}</DialogTitle>
-            <DialogDescription>Kilométrage au compteur{day.vehicle ? ` de ${day.vehicle.name ?? ''} ${day.vehicle.plate ?? ''}` : ''} (facultatif).</DialogDescription>
+            <DialogTitle>{odo?.kind === 'start' ? t("Prise de service") : t("Fin de service")}</DialogTitle>
+            <DialogDescription>{t("Kilométrage au compteur")}{day.vehicle ? ` de ${day.vehicle.name ?? ''} ${day.vehicle.plate ?? ''}` : ''} (facultatif).</DialogDescription>
           </DialogHeader>
           <Input inputMode="numeric" value={odoValue} onChange={(e) => setOdoValue(e.target.value.replace(/\D/g, ''))} placeholder={t("Ex. 245318")} />
           <DialogFooter>
@@ -308,13 +308,13 @@ function DocDialog({ token, tour, onClose, run }: { token: string; tour: Tour | 
           </Select>
           {mode === 'file' && (
             <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed p-4 text-sm">
-              <Camera className="h-5 w-5" /> {file ? file.name : 'Prendre une photo ou choisir un fichier'}
+              <Camera className="h-5 w-5" /> {file ? file.name : t("Prendre une photo ou choisir un fichier")}
               <input type="file" accept="image/*,application/pdf" capture="environment" className="hidden" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
             </label>
           )}
           {mode === 'signature' && <SignaturePad onChange={setSig} />}
           <div className="space-y-1">
-            <Label className="text-xs">{mode === 'note' ? 'Réserve (dommage, manquant, retard…)' : 'Remarque (facultatif)'}</Label>
+            <Label className="text-xs">{mode === 'note' ? t("Réserve (dommage, manquant, retard…)") : 'Remarque (facultatif)'}</Label>
             <Textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} maxLength={2000} />
           </div>
         </div>
@@ -338,7 +338,7 @@ function WeekTab({ token, onPick }: { token: string; onPick: (d: string) => void
     <>
       <div className="flex items-center justify-between rounded-xl border bg-card p-2">
         <Button size="icon" variant="ghost" onClick={() => move(-1)} aria-label={t("Semaine précédente")}><ChevronLeft className="h-5 w-5" /></Button>
-        <p className="font-medium">Semaine du {new Date(`${from}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}</p>
+        <p className="font-medium">{t("Semaine du")} {new Date(`${from}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}</p>
         <Button size="icon" variant="ghost" onClick={() => move(1)} aria-label={t("Semaine suivante")}><ChevronRight className="h-5 w-5" /></Button>
       </div>
       {!days ? <Loader2 className="mx-auto h-5 w-5 animate-spin text-muted-foreground" /> : (
@@ -348,7 +348,7 @@ function WeekTab({ token, onPick }: { token: string; onPick: (d: string) => void
               <button type="button" onClick={() => onPick(d.date)} className={`flex w-full items-center gap-3 p-3 text-left ${d.date === today ? 'bg-primary/5' : ''}`}>
                 <span className="w-24 shrink-0 text-sm font-medium capitalize">{new Date(`${d.date}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })}</span>
                 <span className="flex-1 text-sm text-muted-foreground">
-                  {d.absence ? ABSENCE[d.absence] ?? d.absence : d.tours ? `${d.tours} ligne${d.tours > 1 ? 's' : ''}${d.first ? ` · ${hm(d.first)}` : ''}${d.last ? ` – ${hm(d.last)}` : ''}` : 'Rien de prévu'}
+                  {d.absence ? ABSENCE[d.absence] ?? d.absence : d.tours ? `${d.tours} ligne${d.tours > 1 ? 's' : ''}${d.first ? ` · ${hm(d.first)}` : ''}${d.last ? ` – ${hm(d.last)}` : ''}` : t("Rien de prévu")}
                 </span>
                 <ChevronRight className="h-4 w-4 text-muted-foreground" />
               </button>
@@ -388,7 +388,7 @@ function VehicleTab({ token, day, busy, run, isToday }: { token: string; day: Da
   return (
     <>
       <section className="rounded-2xl border bg-card p-4">
-        <p className="flex items-center gap-2 font-semibold"><Truck className="h-4 w-4" /> {day.vehicle ? `${day.vehicle.name ?? 'Véhicule'} ${day.vehicle.plate ?? ''}` : 'Aucun véhicule prévu aujourd\'hui'}</p>
+        <p className="flex items-center gap-2 font-semibold"><Truck className="h-4 w-4" /> {day.vehicle ? `${day.vehicle.name ?? 'Véhicule'} ${day.vehicle.plate ?? ''}` : t("Aucun véhicule prévu aujourd'hui")}</p>
         {!day.vehicle && <p className="mt-1 text-sm text-muted-foreground">{t("Les saisies restent enregistrées à votre nom.")}</p>}
       </section>
       {isToday ? (
@@ -405,7 +405,7 @@ function VehicleTab({ token, day, busy, run, isToday }: { token: string; day: Da
         <ul className="divide-y rounded-2xl border bg-card text-sm">
           {day.logs.map((l) => (
             <li key={l.id} className="flex items-center justify-between gap-2 p-3">
-              <span>{LOG_LABEL[l.kind] ?? l.kind}{l.liters ? ` · ${l.liters} L` : ''}{l.odometer ? ` · ${l.odometer} km` : ''}{l.kind === 'checklist' && Array.isArray((l.data as { defects?: string[] }).defects) ? ` · ${((l.data as { defects: string[] }).defects.length || 'aucun')} défaut(s)` : ''}</span>
+              <span>{LOG_LABEL[l.kind] ?? l.kind}{l.liters ? ` · ${l.liters} L` : ''}{l.odometer ? ` · ${l.odometer} km` : ''}{l.kind === 'checklist' && Array.isArray((l.data as { defects?: string[] }).defects) ? t(" · {0} défaut(s)", ((l.data as { defects: string[] }).defects.length || 'aucun')) : ''}</span>
               <span className="text-muted-foreground">{l.amount ? `${Number(l.amount).toFixed(2)} €` : ''} {clockTime(l.at)}</span>
             </li>
           ))}
@@ -415,8 +415,8 @@ function VehicleTab({ token, day, busy, run, isToday }: { token: string; day: Da
       <Dialog open={!!form} onOpenChange={(o) => !o && setForm(null)}>
         <DialogContent className="max-h-[90dvh] max-w-sm overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>{form === 'toll' ? 'Péage ou frais' : form ? LOG_LABEL[form] : ''}</DialogTitle>
-            <DialogDescription>{form === 'checklist' ? 'Décochez ce qui ne va pas.' : form === 'breakdown' ? 'Le bureau est prévenu tout de suite.' : 'Joignez la photo du ticket si possible.'}</DialogDescription>
+            <DialogTitle>{form === 'toll' ? t("Péage ou frais") : form ? LOG_LABEL[form] : ''}</DialogTitle>
+            <DialogDescription>{form === 'checklist' ? t("Décochez ce qui ne va pas.") : form === 'breakdown' ? t("Le bureau est prévenu tout de suite.") : t("Joignez la photo du ticket si possible.")}</DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             {form === 'checklist' && CHECKS.map((c) => (
@@ -428,7 +428,7 @@ function VehicleTab({ token, day, busy, run, isToday }: { token: string; day: Da
             {form === 'toll' && (
               <Select value={expense} onValueChange={setExpense}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent>{['péage', 'parking', 'repas', 'lavage', 'autre'].map((x) => <SelectItem key={x} value={x}>{x[0].toUpperCase() + x.slice(1)}</SelectItem>)}</SelectContent>
+                <SelectContent>{[t("péage"), 'parking', 'repas', 'lavage', 'autre'].map((x) => <SelectItem key={x} value={x}>{x[0].toUpperCase() + x.slice(1)}</SelectItem>)}</SelectContent>
               </Select>
             )}
             {(form === 'fuel' || form === 'adblue') && (
@@ -443,11 +443,11 @@ function VehicleTab({ token, day, busy, run, isToday }: { token: string; day: Da
               <label className="flex items-center justify-between text-sm">{t("Véhicule immobilisé")}<Switch checked={immobilized} onCheckedChange={setImmobilized} aria-label={t("Véhicule immobilisé")} /></label>
             )}
             <div className="space-y-1">
-              <Label className="text-xs">{form === 'breakdown' ? 'Que se passe-t-il ?' : form === 'checklist' ? (defects ? 'Précisez les défauts' : 'Commentaire (facultatif)') : 'Commentaire (facultatif)'}</Label>
+              <Label className="text-xs">{form === 'breakdown' ? 'Que se passe-t-il ?' : form === 'checklist' ? (defects ? t("Précisez les défauts") : 'Commentaire (facultatif)') : 'Commentaire (facultatif)'}</Label>
               <Textarea rows={2} value={desc} onChange={(e) => setDesc(e.target.value)} maxLength={1000} />
             </div>
             <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed p-3 text-sm">
-              <Camera className="h-5 w-5" /> {file ? file.name : form === 'breakdown' ? 'Photo de la panne' : 'Photo du ticket (facultatif)'}
+              <Camera className="h-5 w-5" /> {file ? file.name : form === 'breakdown' ? t("Photo de la panne") : t("Photo du ticket (facultatif)")}
               <input type="file" accept="image/*,application/pdf" capture="environment" className="hidden" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
             </label>
           </div>

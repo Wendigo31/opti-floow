@@ -98,7 +98,7 @@ export function LineMontageResults({
 
               <div className="flex items-center gap-4 text-xs text-muted-foreground mb-2">
                 <span className="flex items-center gap-1"><Users className="w-3 h-3" /> {scenario.driverCount} conducteur{scenario.driverCount > 1 ? 's' : ''}</span>
-                <span className="flex items-center gap-1">{scenario.overnightStays ? <Moon className="w-3 h-3" /> : <Sun className="w-3 h-3" />} {scenario.overnightStays ? 'Avec découché' : 'Sans découché'}</span>
+                <span className="flex items-center gap-1">{scenario.overnightStays ? <Moon className="w-3 h-3" /> : <Sun className="w-3 h-3" />} {scenario.overnightStays ? t("Avec découché") : t("Sans découché")}</span>
                 <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {scenario.totalDuration}h</span>
               </div>
 
@@ -204,8 +204,8 @@ export function LineMontageResults({
               <h4 className="text-sm font-semibold flex items-center gap-1 mb-2">
                 <Lightbulb className="w-4 h-4 text-primary" /> {t("Conseils")}
               </h4>
-              {result.tips.map((t, i) => (
-                <p key={i} className="text-xs text-muted-foreground">• {t}</p>
+              {result.tips.map((tt, i) => (
+                <p key={i} className="text-xs text-muted-foreground">• {tt}</p>
               ))}
             </div>
           )}

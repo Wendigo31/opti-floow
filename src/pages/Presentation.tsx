@@ -73,10 +73,10 @@ const SLIDES = [
             </h2>
             <div className="space-y-6">
               {[
-                'Des prix fixés "au feeling" sans données fiables',
-                'Des marges qui s\'érodent sans que vous le sachiez',
-                'Des heures perdues en calculs manuels sur Excel',
-                'Aucune visibilité sur la rentabilité par tournée',
+                t("Des prix fixés \"au feeling\" sans données fiables"),
+                t("Des marges qui s'érodent sans que vous le sachiez"),
+                t("Des heures perdues en calculs manuels sur Excel"),
+                t("Aucune visibilité sur la rentabilité par tournée"),
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-5">
                   <div className="w-10 h-10 rounded-full bg-[hsl(0,72%,95%)] flex items-center justify-center flex-shrink-0 mt-1">
@@ -172,11 +172,11 @@ const SLIDES = [
             <div className="grid grid-cols-2 gap-4">
               {[
                 'Calcul multi-conducteurs',
-                'Péages automatiques',
-                'Charges fixes & variables',
+                t("Péages automatiques"),
+                t("Charges fixes & variables"),
                 'Export PDF professionnel',
                 'Historique complet',
-                'Alertes de marge',
+                t("Alertes de marge"),
               ].map((feat, i) => (
                 <div key={i} className="flex items-center gap-3">
                   <CheckCircle2 className="w-5 h-5 text-[hsl(158,70%,40%)] flex-shrink-0" />
@@ -252,11 +252,11 @@ const SLIDES = [
             </h2>
             <div className="space-y-5">
               {[
-                { icon: Users, text: 'Vue hebdomadaire par conducteur' },
-                { icon: FileText, text: 'Import Excel massif de vos plannings' },
-                { icon: Truck, text: 'Affectation véhicules & remorques' },
-                { icon: Star, text: 'Tournées récurrentes automatisées' },
-                { icon: PieChart, text: 'Ordres de mission intégrés' },
+                { icon: Users, text: t("Vue hebdomadaire par conducteur") },
+                { icon: FileText, text: t("Import Excel massif de vos plannings") },
+                { icon: Truck, text: t("Affectation véhicules & remorques") },
+                { icon: Star, text: t("Tournées récurrentes automatisées") },
+                { icon: PieChart, text: t("Ordres de mission intégrés") },
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-4 bg-[hsl(180,15%,97%)] rounded-xl px-6 py-4 border border-[hsl(180,15%,90%)] shadow-sm">
                   <item.icon className="w-6 h-6 text-[hsl(175,85%,35%)] flex-shrink-0" />
@@ -289,7 +289,7 @@ const SLIDES = [
           <div className="grid grid-cols-2 gap-10 w-full max-w-[1400px]">
             {[
               { icon: Users, title: t("Conducteurs"), desc: t("Fiches complètes : salaires brut/net, primes, taux horaire, contrats CDI/CDD/intérim. Calcul automatique du coût conducteur."), color: 'hsl(175,85%,35%)' },
-              { icon: Truck, title: t("Véhicules & Remorques"), desc: 'Consommation, leasing, amortissement, coûts d\'entretien. Suivi par véhicule avec rapports de dépréciation.', color: 'hsl(24,95%,53%)' },
+              { icon: Truck, title: t("Véhicules & Remorques"), desc: t("Consommation, leasing, amortissement, coûts d'entretien. Suivi par véhicule avec rapports de dépréciation."), color: 'hsl(24,95%,53%)' },
               { icon: Star, title: t("Clients"), desc: t("Analyse de rentabilité par client. Détection automatique des clients toxiques qui érodent vos marges."), color: 'hsl(158,70%,40%)' },
               { icon: BarChart3, title: t("Dashboard"), desc: t("Tableau de bord avec KPIs : CA, bénéfice, marge moyenne, état de la flotte, indicateurs clés en temps réel."), color: 'hsl(200,80%,50%)' },
             ].map((item, i) => (
@@ -364,10 +364,10 @@ const SLIDES = [
           <p className="text-[24px] text-[hsl(210,20%,45%)] mb-20 text-center">{t("Ce que nos utilisateurs constatent en moyenne après 3 mois.")}</p>
           <div className="grid grid-cols-4 gap-10 w-full max-w-[1500px] mb-20">
             {[
-              { value: '+12%', label: 'de marge\nrécupérée', color: 'hsl(158,70%,40%)' },
-              { value: '2h', label: 'gagnées par jour\nen administration', color: 'hsl(175,85%,35%)' },
-              { value: '100%', label: 'de visibilité\nsur vos coûts', color: 'hsl(24,95%,53%)' },
-              { value: '30s', label: 'pour calculer\nun prix de revient', color: 'hsl(175,85%,35%)' },
+              { value: '+12%', label: t("de marge\nrécupérée"), color: 'hsl(158,70%,40%)' },
+              { value: '2h', label: t("gagnées par jour\nen administration"), color: 'hsl(175,85%,35%)' },
+              { value: '100%', label: t("de visibilité\nsur vos coûts"), color: 'hsl(24,95%,53%)' },
+              { value: '30s', label: t("pour calculer\nun prix de revient"), color: 'hsl(175,85%,35%)' },
             ].map((stat, i) => (
               <div key={i} className="text-center">
                 <p className="text-[90px] font-black leading-none mb-5" style={{ color: stat.color }}>{stat.value}</p>

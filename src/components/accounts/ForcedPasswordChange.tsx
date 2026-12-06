@@ -67,7 +67,7 @@ export function ForcedPasswordChange({
         {error && <p className="text-sm text-destructive">{error}</p>}
         <Button type="submit" className="w-full" disabled={busy}>
           {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-          Enregistrer et continuer
+          {t("Enregistrer et continuer")}
         </Button>
         <button type="button" onClick={onLogout} className="flex w-full items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground">
           <LogOut className="h-4 w-4" /> {t("Se déconnecter")}

@@ -255,7 +255,7 @@ export function LineMontageTab() {
       console.error('Montage error:', error);
       toast({
         title: t("Erreur"),
-        description: error instanceof Error ? error.message : "Impossible de générer le montage",
+        description: error instanceof Error ? error.message : t("Impossible de générer le montage"),
         variant: 'destructive',
       });
     } finally {

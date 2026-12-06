@@ -68,11 +68,11 @@ export function OperationalDashboard() {
 
   // Calculate operational statistics
   const stats = useMemo(() => {
-    const totalDistance = filteredTrips.reduce((sum, t) => sum + (Number(t.distance_km) || 0), 0);
+    const totalDistance = filteredTrips.reduce((sum, tt) => sum + (Number(tt.distance_km) || 0), 0);
     const totalTours = filteredTours.length;
     const totalTrips = filteredTrips.length;
-    const activeClients = new Set(filteredTrips.map(t => t.client_id).filter(Boolean)).size;
-    const totalDuration = filteredTrips.reduce((sum, t) => sum + (t.duration_minutes || 0), 0);
+    const activeClients = new Set(filteredTrips.map(tt => tt.client_id).filter(Boolean)).size;
+    const totalDuration = filteredTrips.reduce((sum, tt) => sum + (tt.duration_minutes || 0), 0);
     const avgDistancePerTrip = totalTrips > 0 ? totalDistance / totalTrips : 0;
 
     // Calculate trips per period
@@ -109,10 +109,10 @@ export function OperationalDashboard() {
   };
 
   const periodLabels = {
-    week: '7 derniers jours',
-    month: '30 derniers jours',
-    quarter: '3 derniers mois',
-    year: '12 derniers mois',
+    week: t("7 derniers jours"),
+    month: t("30 derniers jours"),
+    quarter: t("3 derniers mois"),
+    year: t("12 derniers mois"),
   };
 
   const clearFilters = () => {
@@ -198,7 +198,7 @@ export function OperationalDashboard() {
         <StatCard 
           title={t("Distance Totale")} 
           value={formatDistance(stats.totalDistance)} 
-          subtitle={`Sur ${stats.totalTrips} trajet${stats.totalTrips > 1 ? 's' : ''}`}
+          subtitle={t("Sur {0} trajet{1}", stats.totalTrips, stats.totalTrips > 1 ? 's' : '')}
           icon={<Route className="w-6 h-6" />} 
           variant="default" 
           delay={100} 
@@ -206,7 +206,7 @@ export function OperationalDashboard() {
         <StatCard 
           title={t("Tournées Planifiées")} 
           value={stats.totalTours} 
-          subtitle="Tournées enregistrées"
+          subtitle={t("Tournées enregistrées")}
           icon={<MapPin className="w-6 h-6" />} 
           variant="default" 
           delay={200} 
@@ -214,7 +214,7 @@ export function OperationalDashboard() {
         <StatCard 
           title={t("Clients Actifs")} 
           value={stats.activeClients} 
-          subtitle={`Sur ${clients.length} clients au total`}
+          subtitle={t("Sur {0} clients au total", clients.length)}
           icon={<Users className="w-6 h-6" />} 
           variant="default" 
           delay={300} 
@@ -222,7 +222,7 @@ export function OperationalDashboard() {
         <StatCard 
           title={t("Véhicules Actifs")} 
           value={stats.activeVehicles} 
-          subtitle="Véhicules en service"
+          subtitle={t("Véhicules en service")}
           icon={<Truck className="w-6 h-6" />} 
           variant="default" 
           delay={400} 
@@ -275,7 +275,7 @@ export function OperationalDashboard() {
       <div className="glass-card p-6">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-semibold text-foreground">{t("Activité Récente")}</h3>
-          <Badge variant="outline">{recentTours.length} tournée{recentTours.length > 1 ? 's' : ''}</Badge>
+          <Badge variant="outline">{recentTours.length} {t("tournée")}{recentTours.length > 1 ? 's' : ''}</Badge>
         </div>
         
         {recentTours.length > 0 ? (
@@ -294,7 +294,7 @@ export function OperationalDashboard() {
                     <div>
                       <p className="font-medium text-foreground text-sm">{tour.name}</p>
                       <p className="text-xs text-muted-foreground">
-                        {client?.company || client?.name || 'Client non assigné'}
+                        {client?.company || client?.name || t("Client non assigné")}
                       </p>
                     </div>
                   </div>

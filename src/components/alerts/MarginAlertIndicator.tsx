@@ -50,7 +50,7 @@ export function MarginAlertIndicator({
           <AlertTriangle className="h-3 w-3" />
         )}
         <span>
-          {currentMargin < 0 ? 'Perte' : `Marge: ${currentMargin.toFixed(1)}%`}
+          {currentMargin < 0 ? 'Perte' : t("Marge: {0}%", currentMargin.toFixed(1))}
         </span>
       </div>
     );
@@ -74,10 +74,10 @@ export function MarginAlertIndicator({
             "font-medium text-sm",
             severity === 'critical' ? "text-destructive" : "text-warning"
           )}>
-            {currentAlert?.message || `Marge faible: ${currentMargin.toFixed(1)}%`}
+            {currentAlert?.message || t("Marge faible: {0}%", currentMargin.toFixed(1))}
           </p>
           <p className="text-xs text-muted-foreground">
-            Seuil configuré : {settings.minMarginPercent}%
+            {t("Seuil configuré :")} {settings.minMarginPercent}%
           </p>
         </div>
       </div>
