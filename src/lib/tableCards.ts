@@ -41,16 +41,21 @@ function label(table: HTMLTableElement) {
 
 export function installTableCards() {
   if (typeof window === 'undefined' || typeof MutationObserver === 'undefined') return;
+  // Les étiquettes ne servent que sur téléphone : sur ordinateur on ne fait rien (parcourir
+  // toutes les cellules à chaque changement de la page ralentissait les grandes listes).
+  const mq = window.matchMedia('(max-width: 639px)');
   let queued = false;
   const run = () => {
     queued = false;
+    if (!mq.matches) return;
     document.querySelectorAll('table').forEach((t) => label(t as HTMLTableElement));
   };
   const schedule = () => {
-    if (queued) return;
+    if (queued || !mq.matches) return;
     queued = true;
     requestAnimationFrame(run);
   };
   new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+  mq.addEventListener('change', schedule);
   schedule();
 }

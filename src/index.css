@@ -500,3 +500,7 @@
   table.table-cards td[data-label=""] { justify-content: center; text-align: center; }
   table.table-cards td:empty { display: none; }
 }
+
+/* En-têtes collants opaques (08/12) : les lignes ne passent plus à travers en défilant. */
+thead.sticky, thead[class*="sticky"] th, th.sticky { background-color: hsl(var(--card)); }
+thead.sticky { z-index: 10; }

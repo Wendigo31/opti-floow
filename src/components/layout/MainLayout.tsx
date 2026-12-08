@@ -88,7 +88,7 @@ function MainLayoutContent({ children }: MainLayoutProps) {
           <CloudBanner onReconnect={clearLicense} />
           {/* Pas de volet d'onglets (accueil, pages transversales) : le support reste en bas à gauche. */}
           {!showSidebar && <SupportButton licenseId={licenseId} app="optiflow" floating />}
-          <div className={`${isMobile ? 'p-4' : 'p-6 lg:p-8'}`}>
+          <div className={`${isMobile ? 'p-3' : 'p-4 lg:p-5'}`}>
             {children}
           </div>
         </main>

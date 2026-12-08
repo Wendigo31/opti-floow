@@ -12,6 +12,16 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.26.2",
+    date: "2026-12-08",
+    title: "Plus compact et plus fluide",
+    changes: [
+      "Cartes et pages plus compactes : moins de marges, plus de contenu visible à l'écran",
+      "En-têtes des tableaux opaques : les lignes ne passent plus à travers en défilant",
+      "Sur ordinateur, les tableaux ne sont plus repassés à chaque changement de la page (préparation des cartes réservée au téléphone)",
+    ],
+  },
+  {
     version: "2.26.1",
     date: "2026-12-06",
     title: "Pennylane retiré pour le moment",
