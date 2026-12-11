@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { activeFleetSize } from '@/lib/fleetSize';
 import type { Driver, FixedCharge, TripCalculation, VehicleParams, CostBreakdown, AppSettings } from '@/types';
+import { priceForMargin } from '@/lib/marginPrice';
 
 // Convert TTC to HT
 const toHT = (amount: number, tvaRate: number, isHT: boolean): number => {
@@ -87,8 +88,7 @@ export function useCalculations(
     const costPerKm = trip.distance > 0 ? totalCost / trip.distance : 0;
 
     // Suggested price based on target margin
-    const marginMultiplier = 1 + (trip.targetMargin / 100);
-    const suggestedPrice = totalCost * marginMultiplier;
+    const suggestedPrice = priceForMargin(totalCost, trip.targetMargin);
     const suggestedPricePerKm = trip.distance > 0 ? suggestedPrice / trip.distance : 0;
 
     // Revenue calculation based on pricing mode

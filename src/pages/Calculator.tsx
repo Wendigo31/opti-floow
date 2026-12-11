@@ -23,6 +23,7 @@ import { CalculatorTripPricingSection } from '@/components/calculator/Calculator
 import { CalculatorDriverSection } from '@/components/calculator/CalculatorDriverSection';
 import { CalculatorResultsSummary } from '@/components/calculator/CalculatorResultsSummary';
 import { t } from '@/lib/i18n';
+import { priceForMargin } from '@/lib/marginPrice';
 
 export default function Calculator() {
   const {
@@ -213,7 +214,7 @@ export default function Calculator() {
   const totalCostPerKmWithVehicle = trip.distance > 0 ? totalCostWithVehicle / trip.distance : 0;
   
   // Calculate suggested price including vehicle and trailer costs (for auto mode)
-  const suggestedPriceWithVehicle = totalCostWithVehicle * (1 + trip.targetMargin / 100);
+  const suggestedPriceWithVehicle = priceForMargin(totalCostWithVehicle, trip.targetMargin);
   
   // Revenue calculation - use suggested price with vehicle costs in auto mode
   const revenueWithVehicle = trip.pricingMode === 'auto' 

@@ -224,12 +224,12 @@ describe('useCalculations', () => {
       expect(cost.revenue).toBeCloseTo(1.5 * 100 + 20 * 3, 5);
     });
 
-    it('"auto" mode: falls back to the suggested price (cost * (1 + targetMargin/100))', () => {
+    it('"auto" mode: falls back to the suggested price (cost / (1 - targetMargin/100))', () => {
       const cost = runCalc({ pricingMode: 'auto', distance: 0, targetMargin: 25 }, {}, [], [
         { id: 'c1', name: 'x', amount: 80, isHT: true, periodicity: 'daily', category: 'other' },
       ]);
       expect(cost.revenue).toBeCloseTo(cost.suggestedPrice, 5);
-      expect(cost.suggestedPrice).toBeCloseTo(cost.totalCost * 1.25, 5);
+      expect(cost.suggestedPrice).toBeCloseTo(cost.totalCost / 0.75, 5);
     });
   });
 

@@ -32,6 +32,7 @@ import { FeatureGate } from '@/components/license/FeatureGate';
 import { useLicenseContext } from '@/context/LicenseContext';
 import { useCompanyAccess } from '@/lib/companyAccess';
 import { t } from '@/lib/i18n';
+import { priceForMargin } from '@/lib/marginPrice';
 
 type ChartType = 'pie' | 'donut' | 'bar' | 'radial';
 
@@ -136,7 +137,7 @@ export default function Dashboard() {
     const costPerKm = aggregated.distance > 0 
       ? aggregated.totalCost / aggregated.distance 
       : 0;
-    const suggestedPrice = aggregated.totalCost * 1.15; // Default 15% margin
+    const suggestedPrice = priceForMargin(aggregated.totalCost, 15); // marge de 15 % sur le prix de vente
     
     return {
       ...aggregated,

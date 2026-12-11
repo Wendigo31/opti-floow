@@ -12,6 +12,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.27.2",
+    date: "2026-12-11",
+    title: "Prix suggéré juste",
+    changes: [
+      "Calculateur : le prix suggéré donne maintenant exactement la marge visée (20 % visés = 20 % de marge réelle ; avant, 16,7 %)",
+    ],
+  },
+  {
     version: "2.27.1",
     date: "2026-12-11",
     title: "Changement d'onglet instantané",

@@ -37,6 +37,7 @@ import type { TourStop } from '@/types/savedTour';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
 import { t } from '@/lib/i18n';
+import { priceForMargin } from '@/lib/marginPrice';
 
 interface RouteResult {
   distance: number;
@@ -163,7 +164,7 @@ export function SaveItineraryDialog({
     : 0;
   
   const totalCost = costs.totalCost + vehicleCostForTrip + trailerCostForTrip;
-  const suggestedPrice = totalCost * 1.15; // 15% margin
+  const suggestedPrice = priceForMargin(totalCost, 15); // marge de 15 % sur le prix de vente
   const profit = suggestedPrice - totalCost;
   const profitMargin = suggestedPrice > 0 ? (profit / suggestedPrice) * 100 : 0;
   
