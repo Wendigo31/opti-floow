@@ -77,7 +77,7 @@ export function facturXml(d: FacturXDoc): string {
     ...(d.creditOf ? [`Avoir sur la facture ${d.creditOf}.`] : []),
     ...d.notes,
     'Catégorie d\'opération : prestation de services.',
-    'Pénalités de retard au taux légal ; indemnité forfaitaire pour frais de recouvrement : 40 EUR (art. L441-10 du Code de commerce).',
+    'Pénalités de retard : 3 fois le taux d’intérêt légal ; indemnité forfaitaire pour frais de recouvrement : 40 EUR (art. L441-10 du Code de commerce).',
   ].filter(Boolean);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rsm:CrossIndustryInvoice xmlns:rsm="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100" xmlns:qdt="urn:un:unece:uncefact:data:standard:QualifiedDataType:100" xmlns:ram="urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100" xmlns:udt="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100">
