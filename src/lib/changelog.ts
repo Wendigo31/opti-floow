@@ -12,6 +12,15 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.27.1",
+    date: "2026-12-11",
+    title: "Changement d'onglet instantané",
+    changes: [
+      "Le passage d'un onglet à l'autre (Planning, Affrètements, Clients…) ne fait plus attendre jusqu'à 5 secondes : la page s'affiche tout de suite",
+      "Toutes les pages sont préparées en arrière-plan quelques secondes après l'ouverture du logiciel",
+    ],
+  },
+  {
     version: "2.27.0",
     date: "2026-12-11",
     title: "Notifications de l'appli conducteur",

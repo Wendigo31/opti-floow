@@ -1,4 +1,5 @@
-import { useEffect, useMemo, lazy, Suspense, type ReactNode } from "react";
+import { useEffect, useMemo, Suspense, type ReactNode } from "react";
+import { lazyPage, preloadAllPages } from "@/lib/lazyPage";
 import { MfaPrompt } from '@/components/security/MfaPrompt';
 import { BackendDownBanner } from '@/components/BackendDownBanner';
 import { Toaster } from "@/components/ui/toaster";
@@ -30,43 +31,43 @@ import { LogoLoader } from '@/components/LogoLoader';
 import { t } from '@/lib/i18n';
 
 // Lazy-loaded routes for code-splitting (reduces main bundle size)
-const Index = lazy(() => import("./pages/Index"));
-const CalculatorWithHistory = lazy(() => import("./pages/CalculatorWithHistory"));
-const Itinerary = lazy(() => import("./pages/ItineraryAndLines"));
-const Payslips = lazy(() => import("./pages/Payslips"));
-const Penalties = lazy(() => import("./pages/Penalties"));
-const Accountant = lazy(() => import("./pages/Accountant"));
-const DriverActivity = lazy(() => import("./pages/DriverActivity"));
-const Tachograph = lazy(() => import("./pages/Tachograph"));
-const FuelCards = lazy(() => import("./pages/FuelCards"));
-const AccountantPortal = lazy(() => import("./pages/AccountantPortal"));
-const Drivers = lazy(() => import("./pages/Drivers"));
-const Vehicles = lazy(() => import("./pages/Vehicles"));
-const Charges = lazy(() => import("./pages/Charges"));
-const Invoices = lazy(() => import("./pages/Invoices"));
-const Pallets = lazy(() => import("./pages/Pallets"));
-const Clients = lazy(() => import("./pages/Clients"));
-const Dashboard = lazy(() => import("./pages/Dashboard"));
-const Forecast = lazy(() => import("./pages/Forecast"));
-const Activation = lazy(() => import("./pages/Activation"));
-const NotFound = lazy(() => import("./pages/NotFound"));
-const AIAnalysis = lazy(() => import("./pages/AIAnalysis"));
-const VehicleReports = lazy(() => import("./pages/VehicleReports"));
-const Downtimes = lazy(() => import("./pages/Downtimes"));
-const Tours = lazy(() => import("./pages/Tours"));
-const Tenders = lazy(() => import("./pages/Tenders"));
-const Settings = lazy(() => import("./pages/Settings"));
-const MyRestrictions = lazy(() => import("./pages/MyRestrictions"));
-const Team = lazy(() => import("./pages/Team"));
-const Install = lazy(() => import("./pages/Install"));
-const Planning = lazy(() => import("./pages/Planning"));
-const Presentation = lazy(() => import("./pages/Presentation"));
-const CategoryWorkspace = lazy(() => import("./pages/CategoryWorkspace"));
-const AcceptInvite = lazy(() => import("./pages/AcceptInvite"));
-const AcceptQuote = lazy(() => import("./pages/AcceptQuote"));
-const ClientStatement = lazy(() => import("./pages/ClientStatement"));
+const Index = lazyPage(() => import("./pages/Index"));
+const CalculatorWithHistory = lazyPage(() => import("./pages/CalculatorWithHistory"));
+const Itinerary = lazyPage(() => import("./pages/ItineraryAndLines"));
+const Payslips = lazyPage(() => import("./pages/Payslips"));
+const Penalties = lazyPage(() => import("./pages/Penalties"));
+const Accountant = lazyPage(() => import("./pages/Accountant"));
+const DriverActivity = lazyPage(() => import("./pages/DriverActivity"));
+const Tachograph = lazyPage(() => import("./pages/Tachograph"));
+const FuelCards = lazyPage(() => import("./pages/FuelCards"));
+const AccountantPortal = lazyPage(() => import("./pages/AccountantPortal"));
+const Drivers = lazyPage(() => import("./pages/Drivers"));
+const Vehicles = lazyPage(() => import("./pages/Vehicles"));
+const Charges = lazyPage(() => import("./pages/Charges"));
+const Invoices = lazyPage(() => import("./pages/Invoices"));
+const Pallets = lazyPage(() => import("./pages/Pallets"));
+const Clients = lazyPage(() => import("./pages/Clients"));
+const Dashboard = lazyPage(() => import("./pages/Dashboard"));
+const Forecast = lazyPage(() => import("./pages/Forecast"));
+const Activation = lazyPage(() => import("./pages/Activation"));
+const NotFound = lazyPage(() => import("./pages/NotFound"));
+const AIAnalysis = lazyPage(() => import("./pages/AIAnalysis"));
+const VehicleReports = lazyPage(() => import("./pages/VehicleReports"));
+const Downtimes = lazyPage(() => import("./pages/Downtimes"));
+const Tours = lazyPage(() => import("./pages/Tours"));
+const Tenders = lazyPage(() => import("./pages/Tenders"));
+const Settings = lazyPage(() => import("./pages/Settings"));
+const MyRestrictions = lazyPage(() => import("./pages/MyRestrictions"));
+const Team = lazyPage(() => import("./pages/Team"));
+const Install = lazyPage(() => import("./pages/Install"));
+const Planning = lazyPage(() => import("./pages/Planning"));
+const Presentation = lazyPage(() => import("./pages/Presentation"));
+const CategoryWorkspace = lazyPage(() => import("./pages/CategoryWorkspace"));
+const AcceptInvite = lazyPage(() => import("./pages/AcceptInvite"));
+const AcceptQuote = lazyPage(() => import("./pages/AcceptQuote"));
+const ClientStatement = lazyPage(() => import("./pages/ClientStatement"));
 // Application conducteur (lien personnel, sans connexion).
-const DriverDay = lazy(() => import("./pages/DriverApp"));
+const DriverDay = lazyPage(() => import("./pages/DriverApp"));
 const queryClient = new QueryClient();
 // Indicateur du cloud, hors ligne et session : identiques dans les 3 logiciels.
 installCloudStatus(queryClient, supabase);
@@ -250,7 +251,7 @@ function AppContent() {
     '/';
 
   return (
-    <MemoryRouter initialEntries={[initialEntry]}>
+    <MemoryRouter initialEntries={[initialEntry]} useTransitions={false}>
       <HistoryBridge />
       <GlobalShortcuts>
         <AppRoutes />
@@ -275,5 +276,8 @@ const App = () => (
     </QueryClientProvider>
   </ErrorBoundary>
 );
+
+// Toutes les pages sont préchargées en arrière-plan : un clic sur un onglet affiche la page tout de suite.
+preloadAllPages();
 
 export default App;
