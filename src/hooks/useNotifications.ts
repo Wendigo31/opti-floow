@@ -10,6 +10,12 @@ export type NotificationEventType =
   | 'driver_absence_unreplaced'
   | 'tour_created'
   | 'planning_updated'
+  | 'driver_tour_started'
+  | 'driver_tour_completed'
+  | 'driver_loaded'
+  | 'driver_anomaly'
+  | 'driver_expense'
+  | 'driver_shift'
   | 'generic';
 
 export interface AppNotification {
@@ -89,7 +95,8 @@ export function useNotifications() {
             const n = payload.new as AppNotification;
             setNotifications((prev) => [n, ...prev.filter((x) => x.id !== n.id)]);
             // Toast en plus du centre
-            toast(n.title, { description: n.message || undefined });
+            if (n.event_type === 'driver_anomaly') toast.warning(n.title, { description: n.message || undefined, duration: 15_000 });
+            else toast(n.title, { description: n.message || undefined });
           } else if (payload.eventType === 'UPDATE') {
             const n = payload.new as AppNotification;
             setNotifications((prev) => prev.map((x) => (x.id === n.id ? n : x)));

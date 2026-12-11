@@ -12,6 +12,16 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.27.0",
+    date: "2026-12-11",
+    title: "Notifications de l'appli conducteur",
+    changes: [
+      "La cloche reçoit maintenant les actions des conducteurs : tournée démarrée ou terminée, chargement, début et fin de journée, panne signalée, ticket carburant, péage ou frais",
+      "Arrivée en direct avec une petite fenêtre ; une panne reste affichée plus longtemps",
+      "Seules les actions faites depuis l'appli conducteur créent une notification (pas les modifications faites au bureau)",
+    ],
+  },
+  {
     version: "2.26.2",
     date: "2026-12-08",
     title: "Plus compact et plus fluide",

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Bell, Check, CheckCheck, Trash2, UserPlus, CalendarOff, Truck, FileEdit } from 'lucide-react';
+import { Bell, Check, CheckCheck, Trash2, UserPlus, CalendarOff, Truck, FileEdit, PlayCircle, CheckCircle2, PackageCheck, AlertTriangle, Receipt, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -25,6 +25,18 @@ function eventIcon(type: string) {
       return <Truck className="h-4 w-4 text-primary" />;
     case 'planning_updated':
       return <FileEdit className="h-4 w-4 text-blue-500" />;
+    case 'driver_tour_started':
+      return <PlayCircle className="h-4 w-4 text-sky-500" />;
+    case 'driver_tour_completed':
+      return <CheckCircle2 className="h-4 w-4 text-emerald-500" />;
+    case 'driver_loaded':
+      return <PackageCheck className="h-4 w-4 text-sky-500" />;
+    case 'driver_anomaly':
+      return <AlertTriangle className="h-4 w-4 text-destructive" />;
+    case 'driver_expense':
+      return <Receipt className="h-4 w-4 text-amber-500" />;
+    case 'driver_shift':
+      return <Clock className="h-4 w-4 text-muted-foreground" />;
     default:
       return <Bell className="h-4 w-4 text-muted-foreground" />;
   }
