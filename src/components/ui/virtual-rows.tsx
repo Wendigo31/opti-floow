@@ -135,7 +135,10 @@ export function VirtualRows({
     );
   }
 
-  const [first, last] = range;
+  // La liste peut raccourcir (recherche, filtre) avant le prochain calcul : jamais de ligne
+  // au-delà de la fin.
+  const first = Math.min(range[0], count);
+  const last = Math.min(range[1], count);
   const h = rowH.current;
   return (
     <>
