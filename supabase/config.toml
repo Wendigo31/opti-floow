@@ -50,3 +50,6 @@ verify_jwt = false
 
 [functions.pennylane]
 verify_jwt = false
+
+[functions.driver-reroute]
+verify_jwt = false

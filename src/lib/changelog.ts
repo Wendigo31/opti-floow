@@ -12,6 +12,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.28.4",
+    date: "2026-12-12",
+    title: "Appli conducteur : recalcul d'itinéraire",
+    changes: [
+      "Quand le conducteur quitte l'itinéraire envoyé par l'exploitation, l'appli recalcule un trajet camion depuis sa position vers les arrêts restants, avec le gabarit du camion",
+    ],
+  },
+  {
     version: "2.28.3",
     date: "2026-12-12",
     title: "Dates dans la langue choisie",
