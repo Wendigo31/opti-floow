@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/chart';
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, LineChart, Line, CartesianGrid, Legend } from 'recharts';
 import { t } from '@/lib/i18n';
+import { dfLocale } from '@/lib/dateFnsLocale';
 
 interface ClientStats {
   client: LocalClient;
@@ -92,7 +93,7 @@ export function ClientsDashboard() {
     for (let i = 11; i >= 0; i--) {
       const monthDate = subMonths(new Date(), i);
       const monthKey = format(monthDate, 'yyyy-MM');
-      const monthLabel = format(monthDate, 'MMM yy', { locale: fr });
+      const monthLabel = format(monthDate, 'MMM yy', { locale: dfLocale() });
       
       const monthReports = itineraryReports.filter(r => {
         const reportDate = new Date(r.created_at);
@@ -130,7 +131,7 @@ export function ClientsDashboard() {
     new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(value);
 
   const formatDate = (date: string) => 
-    format(new Date(date), 'dd MMM yyyy', { locale: fr });
+    format(new Date(date), 'dd MMM yyyy', { locale: dfLocale() });
 
   return (
     <div className="space-y-6">

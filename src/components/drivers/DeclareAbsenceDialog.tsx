@@ -18,6 +18,7 @@ import { fr } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { t } from '@/lib/i18n';
+import { dfLocale } from '@/lib/dateFnsLocale';
 
 export const ABSENCE_TYPES: Record<string, { label: string; emoji: string }> = {
   conges_payes: { label: t("Congés payés"), emoji: '🌴' },
@@ -117,7 +118,7 @@ export function DeclareAbsenceDialog({ open, onOpenChange, allDrivers, initialDr
 
       const driverName = driverMap.get(formData.driver_id) || 'Conducteur';
       const typeLabel = (ABSENCE_TYPES[formData.absence_type] || ABSENCE_TYPES.autre).label;
-      const periodLabel = `du ${format(parseISO(formData.start_date), 'dd/MM/yyyy', { locale: fr })}${formData.end_date ? ` au ${format(parseISO(formData.end_date), 'dd/MM/yyyy', { locale: fr })}` : ''}`;
+      const periodLabel = `du ${format(parseISO(formData.start_date), 'dd/MM/yyyy', { locale: dfLocale() })}${formData.end_date ? ` au ${format(parseISO(formData.end_date), 'dd/MM/yyyy', { locale: dfLocale() })}` : ''}`;
 
       await broadcast({
         event_type: 'driver_absence',
@@ -155,7 +156,7 @@ export function DeclareAbsenceDialog({ open, onOpenChange, allDrivers, initialDr
           if (affected.length > 0) {
             const lines = affected.slice(0, 8).map((e) => {
               const label = e.tour_name || e.line_reference || e.mission_order || `${e.origin_address || '?'} → ${e.destination_address || '?'}`;
-              return `• ${format(parseISO(e.planning_date), 'dd/MM', { locale: fr })} : ${label}`;
+              return `• ${format(parseISO(e.planning_date), 'dd/MM', { locale: dfLocale() })} : ${label}`;
             }).join('\n');
             const more = affected.length > 8 ? `\n…et ${affected.length - 8} autre(s)` : '';
 
@@ -286,7 +287,7 @@ export function DeclareAbsenceDialog({ open, onOpenChange, allDrivers, initialDr
                   >
                     <CalendarIcon className="mr-2 h-4 w-4" />
                     {formData.start_date
-                      ? format(parseISO(formData.start_date), 'PPP', { locale: fr })
+                      ? format(parseISO(formData.start_date), 'PPP', { locale: dfLocale() })
                       : <span>{t("Choisir une date")}</span>}
                   </Button>
                 </PopoverTrigger>
@@ -316,7 +317,7 @@ export function DeclareAbsenceDialog({ open, onOpenChange, allDrivers, initialDr
                   >
                     <CalendarIcon className="mr-2 h-4 w-4" />
                     {formData.end_date
-                      ? format(parseISO(formData.end_date), 'PPP', { locale: fr })
+                      ? format(parseISO(formData.end_date), 'PPP', { locale: dfLocale() })
                       : <span>{t("Choisir une date")}</span>}
                   </Button>
                 </PopoverTrigger>

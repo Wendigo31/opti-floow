@@ -11,7 +11,6 @@ import { format, startOfWeek, addDays, addWeeks, subWeeks, isSameDay } from 'dat
 import { DowntimeAlert } from '@/components/downtimes/DowntimeAlert';
 import { useVehicleDowntimes } from '@/hooks/useVehicleDowntimes';
 import { downtimesFor, reasonLabel } from '@/lib/downtimes';
-import { fr } from 'date-fns/locale';
 import { usePlanning, type PlanningFilters as PlanningServerFilters } from '@/hooks/usePlanning';
 import { useCloudVehicles } from '@/hooks/useCloudVehicles';
 import { useCloudDrivers } from '@/hooks/useCloudDrivers';
@@ -34,6 +33,7 @@ import { UncreatedDriversBanner } from '@/components/planning/UncreatedDriversBa
 import { PlanningDayCellEditor } from '@/components/planning/PlanningDayCellEditor';
 import type { Driver } from '@/types';
 import { t, dateLocale } from '@/lib/i18n';
+import { dfLocale } from '@/lib/dateFnsLocale';
 
 const DAY_COLUMNS = [
   { label: t("Lundi"), idx: 0 },
@@ -121,7 +121,7 @@ function VirtualizedGrid({ filteredGroups, weekDays, getDriverDisplay, getClient
                 <div className="font-medium text-xs">{col.label}</div>
                 {day && (
                   <div className={cn("text-[10px]", isToday ? "text-primary font-bold" : "text-muted-foreground")}>
-                    {format(day, 'd MMM', { locale: fr })}
+                    {format(day, 'd MMM', { locale: dfLocale() })}
                   </div>
                 )}
               </div>

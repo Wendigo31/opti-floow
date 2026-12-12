@@ -12,9 +12,9 @@ import { useDriverAbsences, type DriverAbsence } from '@/hooks/useDriverAbsences
 import { useNotifications } from '@/hooks/useNotifications';
 import type { Driver } from '@/types';
 import { format, differenceInDays, parseISO } from 'date-fns';
-import { fr } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
 import { t } from '@/lib/i18n';
+import { dfLocale } from '@/lib/dateFnsLocale';
 
 interface DriverAbsencesTabProps {
   allDrivers: Driver[];
@@ -145,7 +145,7 @@ export function DriverAbsencesTab({ allDrivers }: DriverAbsencesTabProps) {
           await broadcast({
             event_type: 'driver_absence',
             title: `Absence : ${driverName}`,
-            message: t("{0} du {1}{2}.", typeLabel, format(parseISO(formData.start_date), 'dd/MM/yyyy', { locale: fr }), formData.end_date ? ` au ${format(parseISO(formData.end_date), 'dd/MM/yyyy', { locale: fr })}` : ''),
+            message: t("{0} du {1}{2}.", typeLabel, format(parseISO(formData.start_date), 'dd/MM/yyyy', { locale: dfLocale() }), formData.end_date ? ` au ${format(parseISO(formData.end_date), 'dd/MM/yyyy', { locale: dfLocale() })}` : ''),
             link_url: '/planning',
             entity_id: formData.driver_id,
           });
@@ -274,10 +274,10 @@ export function DriverAbsencesTab({ allDrivers }: DriverAbsencesTabProps) {
                         {typeInfo.label}
                       </Badge>
                     </TableCell>
-                    <TableCell>{format(parseISO(absence.start_date), 'dd MMM yyyy', { locale: fr })}</TableCell>
+                    <TableCell>{format(parseISO(absence.start_date), 'dd MMM yyyy', { locale: dfLocale() })}</TableCell>
                     <TableCell>
                       {absence.end_date
-                        ? format(parseISO(absence.end_date), 'dd MMM yyyy', { locale: fr })
+                        ? format(parseISO(absence.end_date), 'dd MMM yyyy', { locale: dfLocale() })
                         : <Badge variant="outline" className="text-orange-600">{t("En cours")}</Badge>
                       }
                     </TableCell>

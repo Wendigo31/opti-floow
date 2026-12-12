@@ -14,8 +14,8 @@ import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { SearchHistoryEntry } from '@/hooks/useSearchHistory';
 import { formatDistanceToNow } from 'date-fns';
-import { fr } from 'date-fns/locale';
 import { t } from '@/lib/i18n';
+import { dfLocale } from '@/lib/dateFnsLocale';
 
 interface SearchHistoryDialogProps {
   history: SearchHistoryEntry[];
@@ -53,7 +53,7 @@ export function SearchHistoryDialog({
 
   const formatTime = (timestamp: string) => {
     try {
-      return formatDistanceToNow(new Date(timestamp), { addSuffix: true, locale: fr });
+      return formatDistanceToNow(new Date(timestamp), { addSuffix: true, locale: dfLocale() });
     } catch {
       return timestamp;
     }

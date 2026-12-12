@@ -34,6 +34,7 @@ import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import type { SavedTour } from '@/types/savedTour';
 import { t } from '@/lib/i18n';
+import { dfLocale } from '@/lib/dateFnsLocale';
 
 interface ToursListProps {
   onExportPDF?: (tour: SavedTour) => void;
@@ -189,7 +190,7 @@ export function ToursList({ onExportPDF, onLoadTour, clientFilter }: ToursListPr
                       <div className="flex items-center justify-between text-xs text-muted-foreground">
                         <div className="flex items-center gap-2">
                           <Calendar className="w-3 h-3" />
-                          <span>{format(new Date(tour.created_at), 'dd MMM yyyy à HH:mm', { locale: fr })}</span>
+                          <span>{format(new Date(tour.created_at), 'dd MMM yyyy à HH:mm', { locale: dfLocale() })}</span>
                         </div>
                       </div>
 

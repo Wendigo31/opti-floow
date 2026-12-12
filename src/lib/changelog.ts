@@ -12,6 +12,15 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.28.5",
+    date: "2026-12-12",
+    title: "Dates dans la langue choisie (suite)",
+    changes: [
+      "Les noms de mois et de jours (plannings, fiches de paie, notifications, « il y a 5 minutes »…) suivent la langue choisie",
+      "Les documents (PDF, exports) restent en français",
+    ],
+  },
+  {
     version: "2.28.4",
     date: "2026-12-12",
     title: "Appli conducteur : recalcul d'itinéraire",

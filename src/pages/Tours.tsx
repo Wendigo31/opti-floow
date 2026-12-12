@@ -80,6 +80,7 @@ import { useMemo } from 'react';
 import { ExcelImportDialog } from '@/components/import/ExcelImportDialog';
 import type { ToursExcelLookups } from '@/utils/excelImport';
 import { t } from '@/lib/i18n';
+import { dfLocale } from '@/lib/dateFnsLocale';
 
 export default function Tours() {
   const { canManage, deny } = useCanManage('tours');
@@ -817,7 +818,7 @@ export default function Tours() {
                   })()}
                   <TableCell>
                     <span className="text-sm text-muted-foreground">
-                      {format(new Date(tour.created_at), 'dd/MM/yy', { locale: fr })}
+                      {format(new Date(tour.created_at), 'dd/MM/yy', { locale: dfLocale() })}
                     </span>
                   </TableCell>
                   <TableCell className="text-right">

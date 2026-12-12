@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { format } from 'date-fns';
-import { fr } from 'date-fns/locale';
 import {
   CalendarOff,
   Plus,
@@ -30,6 +29,7 @@ import {
 import { useDriverAbsences, type DriverAbsence } from '@/hooks/useDriverAbsences';
 import { useNotifications } from '@/hooks/useNotifications';
 import { t } from '@/lib/i18n';
+import { dfLocale } from '@/lib/dateFnsLocale';
 
 const ABSENCE_LABELS: Record<DriverAbsence['absence_type'], string> = {
   maladie: 'Maladie',
@@ -84,7 +84,7 @@ export function DriverAbsenceManager({
       await broadcast({
         event_type: 'driver_absence',
         title: `Absence : ${driverName}`,
-        message: t("{0} du {1}{2}. Vérifiez le planning si remplacement nécessaire.", ABSENCE_LABELS[type], format(new Date(startDate), 'dd/MM/yyyy', { locale: fr }), endDate ? ` au ${format(new Date(endDate), 'dd/MM/yyyy', { locale: fr })}` : ''),
+        message: t("{0} du {1}{2}. Vérifiez le planning si remplacement nécessaire.", ABSENCE_LABELS[type], format(new Date(startDate), 'dd/MM/yyyy', { locale: dfLocale() }), endDate ? ` au ${format(new Date(endDate), 'dd/MM/yyyy', { locale: dfLocale() })}` : ''),
         link_url: '/planning',
         entity_id: driverId,
       });
@@ -179,9 +179,9 @@ export function DriverAbsenceManager({
                           {ABSENCE_LABELS[a.absence_type]}
                         </Badge>
                         <span className="text-sm font-medium">
-                          {format(new Date(a.start_date), 'dd/MM/yyyy', { locale: fr })}
+                          {format(new Date(a.start_date), 'dd/MM/yyyy', { locale: dfLocale() })}
                           {a.end_date && (
-                            <> → {format(new Date(a.end_date), 'dd/MM/yyyy', { locale: fr })}</>
+                            <> → {format(new Date(a.end_date), 'dd/MM/yyyy', { locale: dfLocale() })}</>
                           )}
                         </span>
                       </div>

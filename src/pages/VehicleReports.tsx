@@ -52,6 +52,7 @@ import {
   Area
 } from 'recharts';
 import { t } from '@/lib/i18n';
+import { dfLocale } from '@/lib/dateFnsLocale';
 
 interface VehicleStats {
   vehicle: Vehicle;
@@ -202,7 +203,7 @@ export default function VehicleReports() {
       const monthStart = startOfMonth(monthDate);
       const monthEnd = endOfMonth(monthDate);
       const monthKey = format(monthDate, 'yyyy-MM');
-      const monthLabel = format(monthDate, 'MMM yy', { locale: fr });
+      const monthLabel = format(monthDate, 'MMM yy', { locale: dfLocale() });
       
       const data: MonthlyVehicleData = { month: monthLabel, monthKey };
       let totalProfit = 0;

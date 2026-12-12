@@ -34,6 +34,7 @@ import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { FeatureGate } from '@/components/license/FeatureGate';
 import { t } from '@/lib/i18n';
+import { dfLocale } from '@/lib/dateFnsLocale';
 
 interface ClientDetailDialogProps {
   client: LocalClient | null;
@@ -300,7 +301,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
     new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(value);
 
   const formatDate = (date: string) => 
-    format(new Date(date), 'dd MMM yyyy', { locale: fr });
+    format(new Date(date), 'dd MMM yyyy', { locale: dfLocale() });
 
   const formatDuration = (hours: number): string => {
     const h = Math.floor(hours);
@@ -349,7 +350,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: ClientDetailD
 
         doc.setFontSize(10);
         doc.setTextColor(80);
-        doc.text(`Date: ${formatDate(report.created_at)} | Type: ${report.data.route_type === 'highway' ? 'Autoroute' : 'Nationale'}`, 14, yPos);
+        doc.text(`Date: ${format(new Date(report.created_at), 'dd MMM yyyy', { locale: fr })} | Type: ${report.data.route_type === 'highway' ? 'Autoroute' : 'Nationale'}`, 14, yPos);
         yPos += 8;
 
         // Route info

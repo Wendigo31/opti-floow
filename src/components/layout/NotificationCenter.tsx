@@ -10,10 +10,10 @@ import {
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useNotifications, type AppNotification } from '@/hooks/useNotifications';
 import { formatDistanceToNow } from 'date-fns';
-import { fr } from 'date-fns/locale';
 import { useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { t } from '@/lib/i18n';
+import { dfLocale } from '@/lib/dateFnsLocale';
 
 function eventIcon(type: string) {
   switch (type) {
@@ -143,7 +143,7 @@ export function NotificationCenter() {
                           {n.actor_name && <>par {n.actor_name} • </>}
                           {formatDistanceToNow(new Date(n.created_at), {
                             addSuffix: true,
-                            locale: fr,
+                            locale: dfLocale(),
                           })}
                         </span>
                         <Button

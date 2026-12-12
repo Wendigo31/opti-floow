@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { format, formatDistanceToNow } from 'date-fns';
-import { fr } from 'date-fns/locale';
 import { 
   Clock, 
   Truck, 
@@ -21,6 +20,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from '@/components/ui/skeleton';
 import { getUserLicenseId } from '@/hooks/useDataSync';
 import { t } from '@/lib/i18n';
+import { dfLocale } from '@/lib/dateFnsLocale';
 
 interface ActivityItem {
   id: string;
@@ -294,8 +294,8 @@ export function ActivityHistory() {
                         {activity.isOwn ? 'Vous' : (activity.displayName || activity.userEmail.split('@')[0])}
                       </span>
                       <span>•</span>
-                      <span title={format(new Date(activity.timestamp), 'dd/MM/yyyy HH:mm', { locale: fr })}>
-                        {formatDistanceToNow(new Date(activity.timestamp), { addSuffix: true, locale: fr })}
+                      <span title={format(new Date(activity.timestamp), 'dd/MM/yyyy HH:mm', { locale: dfLocale() })}>
+                        {formatDistanceToNow(new Date(activity.timestamp), { addSuffix: true, locale: dfLocale() })}
                       </span>
                     </div>
                   </div>

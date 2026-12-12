@@ -4,7 +4,6 @@ import { Calendar, Crown, Star, Sparkles, Clock, Building2, User, LogOut, Briefc
 import { historyDepth } from './HistoryBridge';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { format } from 'date-fns';
-import { fr } from 'date-fns/locale';
 
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -32,6 +31,7 @@ import { CloudStatus } from '@/components/cloud/CloudStatus';
 import { NAV_CATEGORIES } from '@/config/appNavigation';
 import { NotificationCenter } from '@/components/layout/NotificationCenter';
 import { t } from '@/lib/i18n';
+import { dfLocale } from '@/lib/dateFnsLocale';
 
 interface TopBarProps {
   /** Classe Tailwind `left-*` : calculée par MainLayout à partir du même état
@@ -178,7 +178,7 @@ export function TopBar({ leftOffsetClass }: TopBarProps) {
             {/* Date */}
             <div className="hidden xl:flex items-center gap-2 text-sm text-muted-foreground bg-muted/50 px-3 py-1.5 rounded-full">
               <Calendar className="w-3.5 h-3.5" />
-              <span className="capitalize">{format(currentTime, 'EEEE d MMMM', { locale: fr })}</span>
+              <span className="capitalize">{format(currentTime, 'EEEE d MMMM', { locale: dfLocale() })}</span>
             </div>
 
 

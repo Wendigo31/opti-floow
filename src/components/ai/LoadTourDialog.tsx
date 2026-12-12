@@ -24,6 +24,7 @@ import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import type { SavedTour } from '@/types/savedTour';
 import { t } from '@/lib/i18n';
+import { dfLocale } from '@/lib/dateFnsLocale';
 
 interface LoadTourDialogProps {
   open: boolean;
@@ -130,7 +131,7 @@ export function LoadTourDialog({ open, onOpenChange, onSelect }: LoadTourDialogP
 
                     <div className="flex items-center justify-between text-xs">
                       <span className="text-muted-foreground">
-                        {format(new Date(tour.created_at), 'dd MMM yyyy', { locale: fr })}
+                        {format(new Date(tour.created_at), 'dd MMM yyyy', { locale: dfLocale() })}
                       </span>
                       <div className="flex items-center gap-3">
                         <span>{t("Coût:")} {formatCurrency(tour.total_cost)}</span>

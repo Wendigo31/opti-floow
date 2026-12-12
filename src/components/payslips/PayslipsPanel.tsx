@@ -13,6 +13,7 @@ import { computePayslip, emptyPayslipInput, DEFAULT_PAYROLL_RATES, type PayslipI
 import { exportPayslipPDF, periodLabel } from '@/lib/pdfPayslip';
 import { TachoPrePayrollCard } from '@/components/tachograph/TachoPrePayrollCard';
 import { t } from '@/lib/i18n';
+import { dfLocale } from '@/lib/dateFnsLocale';
 
 const eur = (n: number) => `${(n || 0).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
 
@@ -156,7 +157,7 @@ export function PayslipsPanel({
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex items-center rounded-lg border border-border">
               <Button variant="ghost" size="icon" onClick={() => setMonth(format(subMonths(monthDate, 1), 'yyyy-MM'))}><ChevronLeft className="h-4 w-4" /></Button>
-              <span className="min-w-32 text-center text-sm font-semibold capitalize">{format(monthDate, 'MMMM yyyy', { locale: fr })}</span>
+              <span className="min-w-32 text-center text-sm font-semibold capitalize">{format(monthDate, 'MMMM yyyy', { locale: dfLocale() })}</span>
               <Button variant="ghost" size="icon" onClick={() => setMonth(format(addMonths(monthDate, 1), 'yyyy-MM'))}><ChevronRight className="h-4 w-4" /></Button>
             </div>
             <Button variant="outline" onClick={() => setRatesOpen(true)}><Settings2 className="mr-2 h-4 w-4" /> {t("Paramètres de paie")}</Button>

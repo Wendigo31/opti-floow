@@ -2,8 +2,8 @@ import { X, RefreshCw, Bell, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { usePWAUpdates } from '@/hooks/usePWAUpdates';
 import { format } from 'date-fns';
-import { fr } from 'date-fns/locale';
 import { t } from '@/lib/i18n';
+import { dfLocale } from '@/lib/dateFnsLocale';
 
 export function UpdateNotification() {
   const { latestUpdate, showNotification, dismissUpdate } = usePWAUpdates();
@@ -68,7 +68,7 @@ export function UpdateNotification() {
             )}
             
             <p className="text-xs text-muted-foreground mb-3">
-              {t("Publiée le")} {format(new Date(latestUpdate.pub_date), 'dd MMM yyyy', { locale: fr })}
+              {t("Publiée le")} {format(new Date(latestUpdate.pub_date), 'dd MMM yyyy', { locale: dfLocale() })}
             </p>
             
             <div className="flex items-center gap-2">

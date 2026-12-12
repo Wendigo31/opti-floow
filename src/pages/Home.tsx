@@ -38,6 +38,7 @@ import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import { t } from '@/lib/i18n';
+import { dfLocale } from '@/lib/dateFnsLocale';
 
 interface WidgetConfig {
   id: string;
@@ -228,7 +229,7 @@ export default function Home() {
                           {(tour.profit_margin || 0).toFixed(1)}%
                         </Badge>
                         <p className="text-xs text-muted-foreground mt-1">
-                          {format(new Date(tour.created_at), 'dd/MM', { locale: fr })}
+                          {format(new Date(tour.created_at), 'dd/MM', { locale: dfLocale() })}
                         </p>
                       </div>
                     </div>

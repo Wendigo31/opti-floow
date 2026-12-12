@@ -6,7 +6,6 @@
  */
 import { useEffect, useState, type ReactNode } from 'react';
 import { format } from 'date-fns';
-import { fr } from 'date-fns/locale';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -15,6 +14,7 @@ import { DriverSearchSelect } from '@/components/planning/DriverSearchSelect';
 import type { Driver } from '@/types';
 import type { PlanningEntry } from '@/types/planning';
 import { t } from '@/lib/i18n';
+import { dfLocale } from '@/lib/dateFnsLocale';
 
 interface Props {
   date: Date;
@@ -56,7 +56,7 @@ export function PlanningDayCellEditor({ date, lineName, entry, defaultDriverId, 
           type="button"
           className={className}
           onClick={(e) => e.stopPropagation()}
-          aria-label={t("{0} — {1} : modifier", lineName, format(date, 'EEEE d MMMM', { locale: fr }))}
+          aria-label={t("{0} — {1} : modifier", lineName, format(date, 'EEEE d MMMM', { locale: dfLocale() }))}
         >
           {children}
         </button>
@@ -64,7 +64,7 @@ export function PlanningDayCellEditor({ date, lineName, entry, defaultDriverId, 
       <PopoverContent className="w-80 space-y-3" onClick={(e) => e.stopPropagation()} align="center">
         <div>
           <p className="text-sm font-semibold truncate">{lineName}</p>
-          <p className="text-xs text-muted-foreground capitalize">{format(date, 'EEEE d MMMM yyyy', { locale: fr })}</p>
+          <p className="text-xs text-muted-foreground capitalize">{format(date, 'EEEE d MMMM yyyy', { locale: dfLocale() })}</p>
         </div>
         <div className="space-y-1.5">
           <Label className="text-xs">{t("Conducteur ce jour-là")}</Label>

@@ -29,6 +29,7 @@ import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
 import { t } from '@/lib/i18n';
+import { dfLocale } from '@/lib/dateFnsLocale';
 
 interface ChargePresetsDialogProps {
   open: boolean;
@@ -227,7 +228,7 @@ export function ChargePresetsDialog({ open, onOpenChange }: ChargePresetsDialogP
         <div className="flex items-center justify-between text-xs text-muted-foreground">
           <span className="flex items-center gap-1">
             <Clock className="w-3 h-3" />
-            {format(new Date(preset.updated_at), 'dd MMM yyyy HH:mm', { locale: fr })}
+            {format(new Date(preset.updated_at), 'dd MMM yyyy HH:mm', { locale: dfLocale() })}
           </span>
         </div>
         
