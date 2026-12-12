@@ -1,0 +1,52 @@
+# Robots d'audit (13/12) : sur la société de démonstration, un robot clique chaque bouton de
+# chaque page (ordinateur et téléphone) et vérifie que l'action aboutit ; un autre vérifie la
+# mise en page (boutons atteignables, un seul défilement, pas de débordement). Aucune vraie donnée.
+# Une fois par semaine (dimanche nuit) et à la demande (Actions › Robots d'audit › Run workflow),
+# pour rester dans les minutes GitHub gratuites. En cas de problème, le contrôle échoue (mail de
+# GitHub) et le détail est dans le journal et dans le fichier « rapports-robots ».
+name: Robots d'audit
+
+on:
+  schedule:
+    - cron: "43 3 * * 0"
+  workflow_dispatch:
+
+concurrency:
+  group: robots
+  cancel-in-progress: true
+
+jobs:
+  robots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      ROBOT_STRICT: "1"
+      ROUTES: "/,/calculator,/itinerary,/dashboard,/forecast,/history,/clients,/drivers,/vehicles,/charges,/invoices,/pallets,/tours,/tenders,/planning,/settings,/team,/payslips,/penalties,/accountant,/driver-activity,/tachograph,/fuel"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Installation
+        run: |
+          npm install --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund playwright-core
+      - name: Version de démonstration
+        run: |
+          npx vite build --config vite.demo.config.ts
+          npx vite preview --config vite.demo.config.ts --host 127.0.0.1 --port 4800 --strictPort &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:4800/ >/dev/null && break; sleep 1; done
+      - name: Mise en page et défilement
+        run: node scripts/robots/layout-audit.mjs http://127.0.0.1:4800 query "$ROUTES" rapport-mise-en-page.json
+      - name: Chaque bouton, comme un utilisateur
+        if: always()
+        run: node scripts/robots/user-audit.mjs http://127.0.0.1:4800 query "$ROUTES" direction fr rapport-boutons.json
+      - name: Rapports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapports-robots
+          path: rapport-*.json
+          if-no-files-found: ignore
+          retention-days: 14
