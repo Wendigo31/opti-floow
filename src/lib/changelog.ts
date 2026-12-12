@@ -12,6 +12,15 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.28.2",
+    date: "2026-12-12",
+    title: "Relevés clients sans doublon",
+    changes: [
+      "Relevé client : un trajet de l'Historique le même jour qu'une tournée du Planning (« doublon ? ») n'est plus compté deux fois dans le total",
+      "Relevé client : impossible d'en créer un deuxième pour le même client et le même mois, sauf si le premier a été contesté",
+    ],
+  },
+  {
     version: "2.28.1",
     date: "2026-12-12",
     title: "Factures sans double facturation, marge des tournées à jour",

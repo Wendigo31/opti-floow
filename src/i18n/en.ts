@@ -285,6 +285,7 @@ export const en: Record<string, string> = {
   "Aucune tournée disponible": "No route available",
   "Aucune tournée enregistrée": "No route saved",
   "Aucune tournée liée": "No linked route",
+  "Un relevé existe déjà pour ce client et ce mois : renvoyez-le depuis la liste": "A statement already exists for this customer and month: resend it from the list",
   "Aucune tournée réalisée sur ce mois": "No route completed this month",
   "Aucune tournée récente": "No recent route",
   "Aucune tournée sauvegardée": "No saved route",

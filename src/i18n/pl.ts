@@ -285,6 +285,7 @@ export const pl: Record<string, string> = {
   "Aucune tournée disponible": "Brak dostępnych tras",
   "Aucune tournée enregistrée": "Brak zapisanych tras",
   "Aucune tournée liée": "Brak powiązanych tras",
+  "Un relevé existe déjà pour ce client et ce mois : renvoyez-le depuis la liste": "Zestawienie dla tego klienta i miesiąca już istnieje: wyślij je ponownie z listy",
   "Aucune tournée réalisée sur ce mois": "Brak wykonanych tras w tym miesiącu",
   "Aucune tournée récente": "Brak ostatnich tras",
   "Aucune tournée sauvegardée": "Brak zapisanych tras",

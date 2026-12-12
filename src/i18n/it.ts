@@ -285,6 +285,7 @@ export const it: Record<string, string> = {
   "Aucune tournée disponible": "Nessun giro disponibile",
   "Aucune tournée enregistrée": "Nessun giro salvato",
   "Aucune tournée liée": "Nessun giro collegato",
+  "Un relevé existe déjà pour ce client et ce mois : renvoyez-le depuis la liste": "Esiste già un estratto per questo cliente e questo mese: rinviatelo dall'elenco",
   "Aucune tournée réalisée sur ce mois": "Nessun giro effettuato questo mese",
   "Aucune tournée récente": "Nessun giro recente",
   "Aucune tournée sauvegardée": "Nessun giro salvato",

@@ -67,7 +67,8 @@ export function StatementsTab() {
   const work = useBillableWork(clientId || null, start, end, clientId ? cards.get(clientId) : undefined);
   const client = clients.find((c) => c.id === clientId);
   const lines: StatementLine[] = useMemo(
-    () => (work.data ?? []).filter((w) => w.status !== 'planned').map((w) => ({ date: w.date, label: w.label, km: w.km, price: w.price })),
+    // Un trajet de l'historique le même jour qu'une tournée du planning (« doublon ? ») n'est pas compté deux fois.
+    () => (work.data ?? []).filter((w) => w.status !== 'planned' && !w.maybeDuplicate).map((w) => ({ date: w.date, label: w.label, km: w.km, price: w.price })),
     [work.data],
   );
   const total = Math.round(lines.reduce((s, l) => s + (l.price || 0), 0) * 100) / 100;
@@ -91,6 +92,9 @@ export function StatementsTab() {
   const create = async () => {
     if (!licenseId || !client) return toast.error(t("Choisissez le client"));
     if (!lines.length) return toast.error(t("Aucune tournée réalisée sur ce mois"));
+    // Un seul relevé en cours par client et par mois ; on peut en refaire un si le précédent a été contesté.
+    const already = (list ?? []).find((x) => x.client_id === client.id && x.period_start === start && x.status !== 'contested');
+    if (already) return toast.error(t("Un relevé existe déjà pour ce client et ce mois : renvoyez-le depuis la liste"));
     setBusy(true);
     const { data, error } = await db.from('client_statements').insert({
       license_id: licenseId, client_id: client.id, client_name: client.company || client.name,
