@@ -48,7 +48,7 @@ import {
 } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 
 // Feature categories with their features
 const FEATURE_CATEGORIES = [
@@ -377,7 +377,7 @@ export function LicenseSyncSettings() {
 
           {lastSync && (
             <p className="text-xs text-muted-foreground text-center">
-              {t("Dernière synchronisation :")} {lastSync.toLocaleTimeString('fr-FR')}
+              {t("Dernière synchronisation :")} {lastSync.toLocaleTimeString(dateLocale())}
             </p>
           )}
         </CardContent>

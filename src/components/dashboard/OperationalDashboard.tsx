@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { useCloudVehicles } from '@/hooks/useCloudVehicles';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 
 /**
  * OperationalDashboard - A simplified dashboard for exploitation/member roles
@@ -301,7 +301,7 @@ export function OperationalDashboard() {
                   <div className="text-right">
                     <p className="font-medium text-foreground text-sm">{formatDistance(Number(tour.distance_km))}</p>
                     <p className="text-xs text-muted-foreground">
-                      {new Date(tour.created_at).toLocaleDateString('fr-FR')}
+                      {new Date(tour.created_at).toLocaleDateString(dateLocale())}
                     </p>
                   </div>
                 </div>

@@ -13,7 +13,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toCsv } from '@/lib/accountingDossier';
 import { computeDayHours, fmtMinutes, type ClockEntry } from '@/lib/driverHours';
 import { downloadBytes } from '@/lib/facturx';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 
 /**
  * RH › Remontées conducteurs : ce que les conducteurs saisissent dans l'appli
@@ -28,8 +28,8 @@ interface LogRow { id: string; driver_id: string; work_date: string; vehicle_id:
 interface DocRow { id: string; driver_id: string; work_date: string; entry_id: string | null; kind: string; path: string | null; note: string | null; created_at: string }
 
 const ALL = '__all__';
-const fr = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: '2-digit' });
-const hhmm = (iso: string | null) => (iso ? new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : '—');
+const fr = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString(dateLocale(), { weekday: 'short', day: '2-digit', month: '2-digit' });
+const hhmm = (iso: string | null) => (iso ? new Date(iso).toLocaleTimeString(dateLocale(), { hour: '2-digit', minute: '2-digit' }) : '—');
 const eur = (n: number | null) => (n == null ? '' : Number(n).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' }));
 const LOG: Record<string, string> = { fuel: 'Plein gazole', adblue: 'AdBlue', toll: 'Péage', expense: 'Frais', checklist: 'Check-list', breakdown: 'Panne' };
 const DOC: Record<string, string> = { cmr: 'CMR signée', delivery_note: 'Bon de livraison', photo: 'Photo', reserve: 'Réserve', weighing: 'Ticket de pesée', site_note: 'Bon de chantier', signature: 'Signature', other: 'Autre' };
@@ -123,7 +123,7 @@ export default function DriverActivity() {
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center rounded-lg border">
             <Button variant="ghost" size="icon" onClick={() => move(-1)} aria-label={t("Mois précédent")}><ChevronLeft className="h-4 w-4" /></Button>
-            <span className="min-w-32 text-center text-sm font-medium capitalize">{new Date(`${month}-15`).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}</span>
+            <span className="min-w-32 text-center text-sm font-medium capitalize">{new Date(`${month}-15`).toLocaleDateString(dateLocale(), { month: 'long', year: 'numeric' })}</span>
             <Button variant="ghost" size="icon" onClick={() => move(1)} aria-label={t("Mois suivant")}><ChevronRight className="h-4 w-4" /></Button>
           </div>
           <Select value={driver} onValueChange={setDriver}>

@@ -15,7 +15,7 @@ import { driverKey, loadTachoMonth, matchDriver, rowToDay, saveTachoCard, type T
 import { isVehicleUnitFile, parseVehicleUnit, type VuDownload } from '@/lib/tachoVehicle';
 import { archiveTachoFile, saveVehicleDays } from '@/lib/tachoArchive';
 import { TachoVehiclesCard } from '@/components/tachograph/TachoVehiclesCard';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 
 export interface TachoDriver { id: string; name: string; category: DriverCategory }
 
@@ -24,7 +24,7 @@ interface PendingVehicle { file: string; raw: File; vu: VuDownload }
 
 const fr = (d: string) => d.split('-').reverse().join('/');
 const n = (v: number) => v.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
-const monthLabel = (m: string) => new Date(`${m}-01T12:00:00`).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+const monthLabel = (m: string) => new Date(`${m}-01T12:00:00`).toLocaleDateString(dateLocale(), { month: 'long', year: 'numeric' });
 const addMonth = (m: string, k: number) => { const d = new Date(Date.UTC(Number(m.slice(0, 4)), Number(m.slice(5, 7)) - 1 + k, 1)); return d.toISOString().slice(0, 7); };
 
 interface DriverMonth { key: string; name: string; category: DriverCategory; linked: boolean; pre: PrePayroll; alerts: TachoAlert[]; km: number }
@@ -295,7 +295,7 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
                         const al = current.alerts.filter((a) => a.date === d.date);
                         return (
                           <TableRow key={`${d.date}-${d.start}`}>
-                            <TableCell className="whitespace-nowrap">{new Date(`${d.date}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: '2-digit' })}</TableCell>
+                            <TableCell className="whitespace-nowrap">{new Date(`${d.date}T12:00:00`).toLocaleDateString(dateLocale(), { weekday: 'short', day: '2-digit', month: '2-digit' })}</TableCell>
                             <TableCell className="whitespace-nowrap">{d.start} – {d.end}</TableCell>
                             <TableCell className="text-right">{hm(d.drivingMin)}</TableCell>
                             <TableCell className="text-right">{hm(d.workMin)}</TableCell>

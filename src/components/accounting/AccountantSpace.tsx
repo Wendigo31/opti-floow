@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { useAccountantAccess } from '@/hooks/useAccountantAccess';
 import { makeZip, type ZipEntry } from '@/lib/zip';
 import { PennylaneCard, PENNYLANE_ENABLED, type PurchaseDoc } from '@/components/accounting/PennylaneCard';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 
 /**
  * Comptabilité › Expert-comptable : dossier comptable du mois (ZIP déposé et
@@ -22,8 +22,8 @@ export interface DossierBuild {
   contents: { label: string; count: number }[];
 }
 
-const fr = (iso?: string | null) => (iso ? new Date(iso).toLocaleDateString('fr-FR') : '—');
-const monthLabel = (p: string) => new Date(`${p}-15T12:00:00`).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+const fr = (iso?: string | null) => (iso ? new Date(iso).toLocaleDateString(dateLocale()) : '—');
+const monthLabel = (p: string) => new Date(`${p}-15T12:00:00`).toLocaleDateString(dateLocale(), { month: 'long', year: 'numeric' });
 const lastMonth = () => {
   const d = new Date();
   d.setDate(1);

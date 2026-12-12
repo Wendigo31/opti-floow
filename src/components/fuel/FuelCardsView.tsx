@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { supabase } from '@/integrations/supabase/client';
 import { normPlate, parseFuelCsv, vehicleFuelStats, type FuelRow } from '@/lib/fuelImport';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 
 const db = () => supabase;
 const eur = (n: number | null | undefined) => (n == null ? '—' : n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' }));
@@ -124,7 +124,7 @@ export function FuelCardsView({ licenseId, vehicles, fleetLabel = 'Véhicules', 
                   <TableBody>
                     {preview.rows.slice(0, 50).map((r) => (
                       <TableRow key={r.import_key}>
-                        <TableCell>{new Date(r.occurred_at).toLocaleDateString('fr-FR')}</TableCell>
+                        <TableCell>{new Date(r.occurred_at).toLocaleDateString(dateLocale())}</TableCell>
                         <TableCell className={r.plate && byPlate.has(r.plate) ? '' : 'text-warning'}>{r.plate || '—'}</TableCell>
                         <TableCell className="max-w-40 truncate">{r.station || '—'}</TableCell>
                         <TableCell className="text-right">{num(r.liters)}</TableCell>

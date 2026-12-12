@@ -12,6 +12,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.28.3",
+    date: "2026-12-12",
+    title: "Dates dans la langue choisie",
+    changes: [
+      "Les dates affichées dans les écrans suivent la langue choisie (anglais, espagnol, italien, polonais) au lieu de rester en français",
+    ],
+  },
+  {
     version: "2.28.2",
     date: "2026-12-12",
     title: "Relevés clients sans doublon",

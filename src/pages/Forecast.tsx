@@ -22,7 +22,7 @@ import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import type { FixedCharge } from '@/types';
 import { YearlyTourForecast } from '@/components/forecast/YearlyTourForecast';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 
 type PeriodType = '3' | '6' | '12';
 
@@ -209,7 +209,7 @@ export default function Forecast() {
     doc.text(`Prévisionnel ${period} mois`, 14, 22);
     
     doc.setFontSize(10);
-    doc.text(`Généré le ${new Date().toLocaleDateString('fr-FR')}`, 14, 30);
+    doc.text(`Généré le ${new Date().toLocaleDateString(dateLocale())}`, 14, 30);
     doc.text(`${useCustomDays ? 'Jours personnalisés par mois' : defaultWorkingDays + ' trajets/mois'}`, 14, 36);
     doc.text(`${selectedChargeIds.length}/${charges.length} charges incluses`, 14, 42);
 

@@ -38,7 +38,7 @@ import { DeclareAbsenceDialog } from '@/components/drivers/DeclareAbsenceDialog'
 import { DriverForm } from '@/components/drivers/DriverForm';
 import { DriverCategoryTab } from '@/components/drivers/DriverCategoryTab';
 import { PAY_FIELDS, type DriverContractType, type ExtendedDriver } from '@/types/driver';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 
 export default function Drivers() {
   const { canManage, deny } = useCanManage('drivers');
@@ -1076,7 +1076,7 @@ export default function Drivers() {
                       <TableCell className="font-medium">{d.name}</TableCell>
                       <TableCell className="text-muted-foreground">{d.source}</TableCell>
                       <TableCell className="text-muted-foreground">
-                        {new Date(d.detectedAt).toLocaleDateString('fr-FR')}
+                        {new Date(d.detectedAt).toLocaleDateString(dateLocale())}
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex items-center gap-2 justify-end">

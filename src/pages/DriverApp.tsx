@@ -14,7 +14,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { call, clockTime, forgetToken, hm, isoDay, position, readToken, rpc, uploadFile, type Day, type Tour, type WeekDay } from '@/driver/api';
 import { SignaturePad } from '@/driver/SignaturePad';
 import { computeDayHours, fmtMinutes } from '@/lib/driverHours';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 
 /**
  * Appli conducteur OptiFlow (/conducteur) — installable sur le téléphone, sans compte :
@@ -155,7 +155,7 @@ function TodayTab({ token, day, date, setDate, today, busy, run }: { token: stri
   const [returned, setReturned] = useState('');
   const hours = useMemo(() => computeDayHours(day.time), [day.time]);
   const isToday = date === today;
-  const label = new Date(`${date}T00:00:00`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const label = new Date(`${date}T00:00:00`).toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' });
   const shift = (n: number) => { const d = new Date(`${date}T12:00:00`); d.setDate(d.getDate() + n); setDate(isoDay(d)); };
 
   const clock = (kind: 'start' | 'break_start' | 'break_end' | 'end', odometer: number | null = null) =>
@@ -338,7 +338,7 @@ function WeekTab({ token, onPick }: { token: string; onPick: (d: string) => void
     <>
       <div className="flex items-center justify-between rounded-xl border bg-card p-2">
         <Button size="icon" variant="ghost" onClick={() => move(-1)} aria-label={t("Semaine précédente")}><ChevronLeft className="h-5 w-5" /></Button>
-        <p className="font-medium">{t("Semaine du")} {new Date(`${from}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}</p>
+        <p className="font-medium">{t("Semaine du")} {new Date(`${from}T12:00:00`).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'long' })}</p>
         <Button size="icon" variant="ghost" onClick={() => move(1)} aria-label={t("Semaine suivante")}><ChevronRight className="h-5 w-5" /></Button>
       </div>
       {!days ? <Loader2 className="mx-auto h-5 w-5 animate-spin text-muted-foreground" /> : (
@@ -346,7 +346,7 @@ function WeekTab({ token, onPick }: { token: string; onPick: (d: string) => void
           {days.map((d) => (
             <li key={d.date}>
               <button type="button" onClick={() => onPick(d.date)} className={`flex w-full items-center gap-3 p-3 text-left ${d.date === today ? 'bg-primary/5' : ''}`}>
-                <span className="w-24 shrink-0 text-sm font-medium capitalize">{new Date(`${d.date}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })}</span>
+                <span className="w-24 shrink-0 text-sm font-medium capitalize">{new Date(`${d.date}T12:00:00`).toLocaleDateString(dateLocale(), { weekday: 'short', day: 'numeric', month: 'short' })}</span>
                 <span className="flex-1 text-sm text-muted-foreground">
                   {d.absence ? ABSENCE[d.absence] ?? d.absence : d.tours ? `${d.tours} ligne${d.tours > 1 ? 's' : ''}${d.first ? ` · ${hm(d.first)}` : ''}${d.last ? ` – ${hm(d.last)}` : ''}` : t("Rien de prévu")}
                 </span>
@@ -476,7 +476,7 @@ function DayTab({ token, day, date, busy, run }: { token: string; day: Day; date
   return (
     <>
       <section className="rounded-2xl border bg-card">
-        <p className="border-b p-3 font-semibold capitalize">{new Date(`${date}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+        <p className="border-b p-3 font-semibold capitalize">{new Date(`${date}T12:00:00`).toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}</p>
         <ul className="divide-y text-sm">
           {rows.map(([label, value, Icon]) => (
             <li key={label} className="flex items-center justify-between p-3"><span className="flex items-center gap-2 text-muted-foreground"><Icon className="h-4 w-4" /> {label}</span><span className="font-medium">{value}</span></li>

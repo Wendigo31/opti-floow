@@ -39,7 +39,7 @@ import { trailerDepreciationMethods } from '@/types/trailer';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { FeatureGate } from '@/components/license/FeatureGate';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 
 interface DepreciationReportProps {
   vehicles: Vehicle[];
@@ -138,7 +138,7 @@ export function DepreciationReport({ vehicles, trailers }: DepreciationReportPro
 
   const exportToPDF = () => {
     const doc = new jsPDF();
-    const currentDate = new Date().toLocaleDateString('fr-FR');
+    const currentDate = new Date().toLocaleDateString(dateLocale());
 
     // Title
     doc.setFontSize(20);

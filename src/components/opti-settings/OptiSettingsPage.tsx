@@ -26,7 +26,7 @@ import {
 import { buildOpp, downloadText, oppFileName, type OppExport } from '@/components/opti-settings/oppFormat';
 import { MyAppsCard } from '@/components/opti-settings/MyAppsCard';
 import { buildExcel, downloadBlob, excelFileName } from '@/components/opti-settings/oppExcel';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 import { LanguageSelect } from '@/components/LanguageSelect';
 
 export interface Release {
@@ -73,7 +73,7 @@ export interface OptiSettingsPageProps {
 }
 
 const SITE = 'https://opti-group.fr';
-const fr = (iso?: string | null) => (iso ? new Date(iso).toLocaleDateString('fr-FR') : '');
+const fr = (iso?: string | null) => (iso ? new Date(iso).toLocaleDateString(dateLocale()) : '');
 const frDateTime = (iso: string) =>
   new Date(iso).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
@@ -243,7 +243,7 @@ function HistoryCard() {
   const byDay = useMemo(() => {
     const out: { day: string; items: TeamActivity[] }[] = [];
     for (const r of rows ?? []) {
-      const day = new Date(r.updated_at).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+      const day = new Date(r.updated_at).toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' });
       const last = out[out.length - 1];
       if (last?.day === day) last.items.push(r);
       else out.push({ day, items: [r] });
@@ -283,7 +283,7 @@ function HistoryCard() {
                   {g.items.map((r) => (
                     <li key={r.id} className="flex items-start gap-3 px-3 py-2 text-sm">
                       <span className="w-12 shrink-0 tabular-nums text-muted-foreground">
-                        {new Date(r.updated_at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
+                        {new Date(r.updated_at).toLocaleTimeString(dateLocale(), { hour: '2-digit', minute: '2-digit' })}
                       </span>
                       <span className="min-w-0 flex-1">{describeActivity(r)}</span>
                     </li>

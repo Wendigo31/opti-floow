@@ -24,7 +24,7 @@ import {
 import { useSavedTours } from '@/hooks/useSavedTours';
 import type { SavedTour } from '@/types/savedTour';
 import { cn } from '@/lib/utils';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 
 interface LoadItineraryDialogProps {
   open: boolean;
@@ -63,7 +63,7 @@ export function LoadItineraryDialog({
   };
   
   const formatDate = (dateStr: string) => {
-    return new Date(dateStr).toLocaleDateString('fr-FR', {
+    return new Date(dateStr).toLocaleDateString(dateLocale(), {
       day: 'numeric',
       month: 'short',
       year: 'numeric',

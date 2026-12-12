@@ -19,7 +19,7 @@ import { useClients } from '@/hooks/useClients';
 import { useRateCards } from '@/hooks/useRateCards';
 import { useBillableWork } from '@/hooks/useBillableWork';
 import { formatEuro } from '@/lib/invoices';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 
 export interface StatementLine { date: string; label: string; km: number | null; price: number }
 interface Statement {
@@ -83,7 +83,7 @@ export function StatementsTab() {
 
   const send = (s: Statement, email?: string | null) => {
     const url = statementUrl(s.token);
-    const period = new Date(`${s.period_start}T00:00`).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+    const period = new Date(`${s.period_start}T00:00`).toLocaleDateString(dateLocale(), { month: 'long', year: 'numeric' });
     const body = `Bonjour,\n\nVoici le relevé de nos prestations de ${period} (${formatEuro(Number(s.total_ht))} HT).\nMerci de le valider ou de nous signaler un écart avant facturation :\n${url}\n\nCordialement`;
     void navigator.clipboard?.writeText(url).catch(() => undefined);
     window.location.href = `mailto:${encodeURIComponent(email || '')}?subject=${encodeURIComponent(`Relevé de prestations — ${period}`)}&body=${encodeURIComponent(body)}`;
@@ -153,14 +153,14 @@ export function StatementsTab() {
               ) : list.map((s) => (
                 <TableRow key={s.id}>
                   <TableCell className="font-medium">{s.client_name}</TableCell>
-                  <TableCell>{new Date(`${s.period_start}T00:00`).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}</TableCell>
+                  <TableCell>{new Date(`${s.period_start}T00:00`).toLocaleDateString(dateLocale(), { month: 'long', year: 'numeric' })}</TableCell>
                   <TableCell className="text-right">{formatEuro(Number(s.total_ht))}</TableCell>
                   <TableCell>
                     <Badge variant="secondary" className={STATUS[s.status].cls}>
                       {s.status === 'validated' ? <CheckCircle2 className="mr-1 h-3 w-3" /> : s.status === 'contested' ? <MessageSquareWarning className="mr-1 h-3 w-3" /> : null}
                       {STATUS[s.status].label}
                     </Badge>
-                    {s.answer_name && <span className="ml-2 text-xs text-muted-foreground">par {s.answer_name}{s.answered_at ? ` le ${new Date(s.answered_at).toLocaleDateString('fr-FR')}` : ''}</span>}
+                    {s.answer_name && <span className="ml-2 text-xs text-muted-foreground">par {s.answer_name}{s.answered_at ? ` le ${new Date(s.answered_at).toLocaleDateString(dateLocale())}` : ''}</span>}
                     {s.answer_comment && <p className="mt-1 text-xs italic text-muted-foreground">« {s.answer_comment} »</p>}
                   </TableCell>
                   <TableCell className="whitespace-nowrap text-right">

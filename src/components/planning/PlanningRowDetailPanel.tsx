@@ -35,7 +35,7 @@ import type { Vehicle } from '@/types/vehicle';
 import { getVehicleAvailabilityStatus, vehicleAvailabilityStatuses } from '@/types/vehicle';
 import type { Driver } from '@/types';
 import type { ClientWithCreator } from '@/hooks/useClients';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 
 interface PlanningRowDetailPanelProps {
   open: boolean;
@@ -606,7 +606,7 @@ export function PlanningRowDetailPanel({
                       onClick={() => handleDeleteDay(entry.id)}
                     >
                       <X className="h-2.5 w-2.5 mr-0.5" />
-                      {new Date(entry.planning_date + 'T00:00').toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' })}
+                      {new Date(entry.planning_date + 'T00:00').toLocaleDateString(dateLocale(), { weekday: 'short', day: 'numeric' })}
                     </Button>
                   ))}
                 </div>

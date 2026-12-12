@@ -20,7 +20,7 @@ import {
   type GpsStep, type GpsStop, type LatLng,
 } from '@/lib/truckGps';
 import { cn } from '@/lib/utils';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 
 export interface TruckSpecs {
   weight: number;
@@ -288,7 +288,7 @@ export function TruckGpsDialog({ open, onOpenChange, stops, title, truck }: Prop
   const remaining = route ? (snap ? remainingFrom(route.cum, snap.index, snap.t) : route.cum[route.cum.length - 1] ?? 0) : 0;
   const total = route?.cum[route.cum.length - 1] ?? 0;
   const remainingS = route && total > 0 ? route.durationS * (remaining / total) : 0;
-  const eta = remainingS ? new Date(Date.now() + remainingS * 1000).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : null;
+  const eta = remainingS ? new Date(Date.now() + remainingS * 1000).toLocaleTimeString(dateLocale(), { hour: '2-digit', minute: '2-digit' }) : null;
   const currentStep = guidance?.step ?? route?.steps[0] ?? null;
   const links = destination ? externalGpsLinks(points[target]?.pos ?? destination) : [];
 

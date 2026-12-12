@@ -14,10 +14,10 @@ import { PalletMovementDialog } from '@/components/pallets/PalletMovementDialog'
 import { PalletNoteDialog } from '@/components/pallets/PalletNoteDialog';
 import { openPalletNotePdf, parseNoteText } from '@/lib/palletNotePdf';
 import { PALLET_TYPES, balanceText, palletBalances } from '@/lib/pallets';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 
 const ALL = '__all__';
-const fr = (d?: string | null) => (d ? new Date(`${d.slice(0, 10)}T00:00:00`).toLocaleDateString('fr-FR') : '—');
+const fr = (d?: string | null) => (d ? new Date(`${d.slice(0, 10)}T00:00:00`).toLocaleDateString(dateLocale()) : '—');
 
 /**
  * Palettes échangées avec les clients : soldes, historique, saisie et export Excel.

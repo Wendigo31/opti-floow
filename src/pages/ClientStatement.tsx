@@ -11,7 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 
 interface Line { date: string; label: string; km: number | null; price: number }
 interface View {
@@ -63,7 +63,7 @@ export default function ClientStatement() {
     );
   }
 
-  const period = new Date(`${view.period_start}T00:00`).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+  const period = new Date(`${view.period_start}T00:00`).toLocaleDateString(dateLocale(), { month: 'long', year: 'numeric' });
   return (
     <div className="mx-auto max-w-3xl space-y-6 p-4 sm:p-8">
       <header className="space-y-1">
@@ -78,7 +78,7 @@ export default function ClientStatement() {
           <tbody>
             {view.lines.map((l, i) => (
               <tr key={i} className="border-t">
-                <td className="whitespace-nowrap p-2">{new Date(`${l.date}T00:00`).toLocaleDateString('fr-FR')}</td>
+                <td className="whitespace-nowrap p-2">{new Date(`${l.date}T00:00`).toLocaleDateString(dateLocale())}</td>
                 <td className="p-2">{l.label.replace(/ — \d{2}\/\d{2}\/\d{4}$/, '')}</td>
                 <td className="p-2 text-right">{l.km ?? '—'}</td>
                 <td className="whitespace-nowrap p-2 text-right">{eur(l.price)}</td>
@@ -93,7 +93,7 @@ export default function ClientStatement() {
         <div className={`flex items-start gap-3 rounded-lg border p-4 ${view.status === 'validated' ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-destructive/40 bg-destructive/10'}`}>
           {view.status === 'validated' ? <CheckCircle2 className="h-5 w-5 text-emerald-600" /> : <XCircle className="h-5 w-5 text-destructive" />}
           <div className="text-sm">
-            <p className="font-medium">{view.status === 'validated' ? t("Relevé validé") : t("Relevé contesté")}{view.answer_name ? ` par ${view.answer_name}` : ''}{view.answered_at ? ` le ${new Date(view.answered_at).toLocaleDateString('fr-FR')}` : ''}.</p>
+            <p className="font-medium">{view.status === 'validated' ? t("Relevé validé") : t("Relevé contesté")}{view.answer_name ? ` par ${view.answer_name}` : ''}{view.answered_at ? ` le ${new Date(view.answered_at).toLocaleDateString(dateLocale())}` : ''}.</p>
             {view.answer_comment && <p className="mt-1 text-muted-foreground">« {view.answer_comment} »</p>}
             <p className="mt-1 text-muted-foreground">{t("Le transporteur a reçu votre réponse.")}</p>
           </div>

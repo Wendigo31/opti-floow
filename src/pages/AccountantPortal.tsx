@@ -3,7 +3,7 @@ import { Download, FolderArchive, Loader2, ShieldAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { supabase } from '@/integrations/supabase/client';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 
 /**
  * Espace expert-comptable (page publique, lien personnel #t=<jeton>) : dossiers
@@ -18,7 +18,7 @@ interface PortalData {
   exports: { period: string; created_at: string; size: number; contents: { label: string; count: number }[] | null; url: string }[];
 }
 
-const monthLabel = (p: string) => new Date(`${p}-15T12:00:00`).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+const monthLabel = (p: string) => new Date(`${p}-15T12:00:00`).toLocaleDateString(dateLocale(), { month: 'long', year: 'numeric' });
 
 export default function AccountantPortal() {
   const [data, setData] = useState<PortalData | null>(null);
@@ -52,7 +52,7 @@ export default function AccountantPortal() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2"><FolderArchive className="h-5 w-5" /> Dossiers comptables — {data.company}</CardTitle>
               <CardDescription>
-                {t("Accès")} {data.label} {t("en lecture seule")}{data.expires_at ? t(", valable jusqu'au {0}", new Date(data.expires_at).toLocaleDateString('fr-FR')) : ''}{t(". Chaque dossier contient les factures et avoirs Factur-X, le FEC des ventes, les fiches de paie validées et les récapitulatifs.")}
+                {t("Accès")} {data.label} {t("en lecture seule")}{data.expires_at ? t(", valable jusqu'au {0}", new Date(data.expires_at).toLocaleDateString(dateLocale())) : ''}{t(". Chaque dossier contient les factures et avoirs Factur-X, le FEC des ventes, les fiches de paie validées et les récapitulatifs.")}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -65,7 +65,7 @@ export default function AccountantPortal() {
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-medium capitalize">{monthLabel(e.period)}</p>
                         <p className="text-xs text-muted-foreground">
-                          {t("Préparé le")} {new Date(e.created_at).toLocaleDateString('fr-FR')}
+                          {t("Préparé le")} {new Date(e.created_at).toLocaleDateString(dateLocale())}
                           {e.contents?.length ? ` · ${e.contents.map((c) => `${c.count} ${c.label}`).join(', ')}` : ''}
                         </p>
                       </div>
