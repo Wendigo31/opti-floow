@@ -75,7 +75,10 @@ async function fillAndSubmit(page, where, add) {
     const invalid = dlg ? [...dlg.querySelectorAll('[aria-invalid=true], .text-destructive')].map((e) => e.textContent.trim()).filter(Boolean).slice(0, 3) : [];
     return { open: !!dlg, toasts: toasts.slice(-2), errToast, invalid };
   });
-  if (after.errToast.length) add(where, 'erreur à l’enregistrement', after.errToast.join(' / '));
+  // Message de saisie incomplète (le robot ne sait pas ajouter de lignes) : refus normal, pas une panne.
+  const VALIDATION = /^(ajoutez|veuillez|renseignez|saisissez|indiquez|choisissez|sélectionnez|selectionnez)|obligatoire|requis/i;
+  const realErr = after.errToast.filter((m) => !VALIDATION.test(m));
+  if (realErr.length) add(where, 'erreur à l’enregistrement', realErr.join(' / '));
   return after.open ? ('fenêtre restée ouverte' + (after.invalid.length ? ' : ' + after.invalid.join(' / ') : '')) : 'enregistré';
 }
 
@@ -95,7 +98,7 @@ for (const [vp, size] of [['ordinateur', { width: 1440, height: 900 }], ['télé
     page.on('console', (m) => {
       if (m.type() !== 'error') return;
       const t = m.text();
-      if (/Failed to load resource|net::ERR|ERR_|fetch|NetworkError|websocket|Load failed|tiles|favicon|404|401|403|AbortError/i.test(t)) return;
+      if (/Failed to load resource|net::ERR|ERR_|fetch|NetworkError|websocket|Load failed|tiles|favicon|404|401|403|AbortError|HERE API key/i.test(t)) return; // démo sans serveur : pas de clé de carte
       errs.push('console : ' + t);
     });
     for (const route of [...routes, ...routes]) {
@@ -103,6 +106,8 @@ for (const [vp, size] of [['ordinateur', { width: 1440, height: 900 }], ['télé
       errs = [];
       try { await page.goto(url(route, role), { waitUntil: 'networkidle', timeout: 25000 }); } catch { /* réseau coupé */ }
       await page.waitForTimeout(700);
+      // Invitation « Visite guidée » du premier lancement : « Plus tard », comme un utilisateur.
+      await page.locator('button[aria-label="Plus tard"]').first().click({ timeout: 500 }).catch(() => {});
       const s = await page.evaluate(() => ({ text: document.body.innerText.trim().length, overflow: document.documentElement.scrollWidth - window.innerWidth }));
       if (s.text < 40) add(where, 'page blanche', '');
       if (vp === 'téléphone' && s.overflow > 2) add(where, 'débordement', `${s.overflow} px`);

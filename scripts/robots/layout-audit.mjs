@@ -21,6 +21,7 @@ for (const screen of SCREENS) {
     try { await page.goto(url(route), { waitUntil: 'networkidle', timeout: 25000 }); } catch { /* réseau */ }
     await page.waitForTimeout(1500);
     // Fenêtre d'accueil (tutoriel du premier lancement) : fermée comme le ferait l'utilisateur.
+    await page.locator('button[aria-label="Plus tard"]').first().click({ timeout: 500 }).catch(() => {});
     for (let k = 0; k < 2 && await page.evaluate(() => !!document.querySelector('[role=dialog],[role=alertdialog]')); k++) {
       await page.keyboard.press('Escape'); await page.waitForTimeout(400);
     }
