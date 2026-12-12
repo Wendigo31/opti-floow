@@ -4472,6 +4472,18 @@ export type Database = {
         Returns: boolean
       }
       _my_role_in: { Args: { p_license_id: string }; Returns: string }
+      _notify_office_driver: {
+        Args: {
+          p_driver: string
+          p_entity: string
+          p_event: string
+          p_license: string
+          p_link: string
+          p_message: string
+          p_title: string
+        }
+        Returns: undefined
+      }
       _opti_changed_fields: { Args: { n: Json; o: Json }; Returns: string[] }
       _opti_export: { Args: { p_license: string }; Returns: Json }
       _opti_me: {
