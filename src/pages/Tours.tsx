@@ -309,7 +309,12 @@ export default function Tours() {
     total: tours.length,
     favorites: tours.filter(tt => tt.is_favorite).length,
     totalRevenue: tours.reduce((acc, tt) => acc + (tt.revenue || 0), 0),
-    totalProfit: tours.reduce((acc, tt) => acc + (tt.profit || 0), 0),
+    // Bénéfice sur les coûts actuels (flotte, conducteurs, gazole d'aujourd'hui) quand on sait les recalculer,
+    // sinon sur le coût enregistré : c'est ce que rapportent ces lignes aujourd'hui.
+    totalProfit: tours.reduce((acc, tt) => {
+      const rc = realCosts.get(tt.id);
+      return acc + (rc ? (tt.revenue || 0) - rc.totalCost : (tt.profit || 0));
+    }, 0),
   };
 
   const getClientName = (clientId: string | null) => {
@@ -790,16 +795,26 @@ export default function Tours() {
                     );
                   })()}
                   {canViewPricing && <TableCell>{formatCurrency(tour.revenue || 0)}</TableCell>}
-                  {canViewPricing && (
-                    <TableCell>
-                      <Badge
-                        variant={(tour.profit_margin || 0) >= 15 ? 'default' : 'destructive'}
-                        className={(tour.profit_margin || 0) >= 15 ? 'bg-green-500/20 text-green-500' : ''}
-                      >
-                        {(tour.profit_margin || 0).toFixed(1)}%
-                      </Badge>
-                    </TableCell>
-                  )}
+                  {canViewPricing && (() => {
+                    // Marge sur le coût réel (données actuelles), cohérente avec la colonne « Coût réel ».
+                    const rc = realCosts.get(tour.id);
+                    const revenue = tour.revenue || 0;
+                    const margin = rc && revenue > 0 ? ((revenue - rc.totalCost) / revenue) * 100 : (tour.profit_margin || 0);
+                    const saved = tour.profit_margin || 0;
+                    return (
+                      <TableCell>
+                        <Badge
+                          variant={margin >= 15 ? 'default' : 'destructive'}
+                          className={margin >= 15 ? 'bg-green-500/20 text-green-500' : ''}
+                        >
+                          {margin.toFixed(1)}%
+                        </Badge>
+                        {rc && Math.abs(margin - saved) >= 0.5 && (
+                          <div className="text-xs text-muted-foreground mt-0.5">{t("enregistrée")} {saved.toFixed(1)}%</div>
+                        )}
+                      </TableCell>
+                    );
+                  })()}
                   <TableCell>
                     <span className="text-sm text-muted-foreground">
                       {format(new Date(tour.created_at), 'dd/MM/yy', { locale: fr })}

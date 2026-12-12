@@ -12,6 +12,16 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.28.1",
+    date: "2026-12-12",
+    title: "Factures sans double facturation, marge des tournées à jour",
+    changes: [
+      "Nouvelle facture : alerte si le client a déjà une facture sur la période choisie",
+      "Nouvelle facture : un trajet de l'Historique le même jour qu'une tournée du Planning est signalé « doublon ? » et n'est plus coché par « Tout cocher »",
+      "Tournées sauvegardées : la marge et le bénéfice total sont calculés sur le coût réel d'aujourd'hui (la marge enregistrée reste affichée en dessous si elle diffère)",
+    ],
+  },
+  {
     version: "2.28.0",
     date: "2026-12-12",
     title: "Devis : marge sur le prix de vente",

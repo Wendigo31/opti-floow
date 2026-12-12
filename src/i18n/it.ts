@@ -1,5 +1,10 @@
 // Traductions (it) : texte français du code -> traduction. Un texte absent reste en français.
 export const it: Record<string, string> = {
+  "Un trajet de l'Historique le même jour qu'une tournée du Planning : sans doute la même prestation. Non coché par « Tout cocher ».": "Tragitto dello Storico lo stesso giorno di un giro del Planning: probabilmente la stessa prestazione. Non selezionato da «Seleziona tutto».",
+  "doublon ?": "doppione?",
+  "Attention : ce client a déjà une facture sur cette période ({0}). Vérifiez que ces prestations n'y figurent pas déjà avant de les refacturer.": "Attenzione: questo cliente ha già una fattura in questo periodo ({0}). Verificate che queste prestazioni non vi compaiano già prima di fatturarle di nuovo.",
+  "brouillon": "bozza",
+  "enregistrée": "salvata",
   "\"Non assigné\"": "\"Non assegnato\"",
   "\"Sur l'écran d'accueil\"": "\"Nella schermata Home\"",
   "(1 mois).": "(1 mese).",

@@ -258,6 +258,7 @@ export default function Invoices() {
         invoice={editing}
         fuel={inv.fuel}
         usedKeys={usedKeys}
+        otherInvoices={inv.invoices.filter((i) => i.status !== 'cancelled' && i.kind !== 'credit_note' && i.id !== editing?.id)}
         defaultTerms={inv.issuer.paymentTermsDays || 30}
         onSave={async (d) => {
           await inv.saveDraft(d);

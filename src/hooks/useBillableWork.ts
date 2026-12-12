@@ -18,6 +18,8 @@ export interface BillableItem {
   km: number | null;
   price: number;
   priceSource: 'grille' | 'tournée' | 'trajet' | 'à saisir';
+  /** Trajet de l'Historique le même jour qu'une tournée du Planning : sans doute la même prestation. */
+  maybeDuplicate?: boolean;
 }
 
 type Res<T> = { data: T | null; error: { message: string } | null };
@@ -92,6 +94,7 @@ export function useBillableWork(clientId: string | null, start: string | null, e
           ...(fromCard ?? { price: Math.round(base * 100) / 100, priceSource: 'tournée' as const }),
         };
       });
+      const plannedDays = new Set(planRows.map((p) => p.planning_date));
       for (const t of trips.data ?? []) {
         if (t.status === 'cancelled') continue;
         const km = t.distance_km != null ? Number(t.distance_km) : null;
@@ -99,6 +102,7 @@ export function useBillableWork(clientId: string | null, start: string | null, e
         const fromCard = priced(base, { km, stops: Array.isArray(t.stops) ? t.stops.length : null, tours: 1, destination: t.destination_address, date: t.trip_date });
         items.push({
           key: `trip:${t.id}`,
+          maybeDuplicate: plannedDays.has(t.trip_date),
           date: t.trip_date,
           label: `${t.origin_address} → ${t.destination_address} — ${new Date(`${t.trip_date}T00:00:00`).toLocaleDateString('fr-FR')}`,
           status: t.status || 'completed',

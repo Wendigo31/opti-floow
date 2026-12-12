@@ -1,5 +1,10 @@
 // Traductions (en) : texte français du code -> traduction. Un texte absent reste en français.
 export const en: Record<string, string> = {
+  "Un trajet de l'Historique le même jour qu'une tournée du Planning : sans doute la même prestation. Non coché par « Tout cocher ».": "Trip from History on the same day as a Planning tour: probably the same service. Not ticked by “Tick all”.",
+  "doublon ?": "duplicate?",
+  "Attention : ce client a déjà une facture sur cette période ({0}). Vérifiez que ces prestations n'y figurent pas déjà avant de les refacturer.": "Attention: this customer already has an invoice for this period ({0}). Check that these services are not already on it before invoicing them again.",
+  "brouillon": "draft",
+  "enregistrée": "saved",
   "\"Non assigné\"": "\"Unassigned\"",
   "\"Sur l'écran d'accueil\"": "\"On the home screen\"",
   "(1 mois).": "(1 month).",

@@ -40,6 +40,7 @@ export function FlowInvoiceDialog({
   invoice,
   fuel,
   usedKeys,
+  otherInvoices = [],
   defaultTerms,
   onSave,
 }: {
@@ -49,6 +50,8 @@ export function FlowInvoiceDialog({
   fuel: FuelIndexSettings;
   /** Prestations déjà présentes sur une autre facture non annulée. */
   usedKeys: Set<string>;
+  /** Autres factures (non annulées, hors avoirs) : pour prévenir d'une double facturation de la période. */
+  otherInvoices?: FlowInvoice[];
   defaultTerms: number;
   onSave: (d: InvoiceDraft) => Promise<void>;
 }) {
@@ -97,6 +100,11 @@ export function FlowInvoiceDialog({
   const onThis = new Set(lines.map((l) => l.sourceRouteId).filter(Boolean) as string[]);
   const available = (work.data ?? []).filter((w) => !usedKeys.has(w.key) || onThis.has(w.key));
   const totals = computeInvoiceTotals(lines, taxRate);
+  // Facture déjà émise pour ce client sur une période qui chevauche ce mois (lignes regroupées
+  // ou saisies à la main : elles ne sont pas reconnues tournée par tournée).
+  const overlapping = clientId
+    ? otherInvoices.filter((i) => i.clientId === clientId && i.periodStart && i.periodEnd && i.periodStart <= end && i.periodEnd >= start)
+    : [];
   // Indice du mois repris du dernier publié par le CNR si la société l'a demandé.
   const { latest: cnrLatest } = useCnrIndex(fuel.cnrSeries ?? 'trm');
   const fuelEff = withLatestCnr(fuel, cnrLatest);
@@ -179,6 +187,11 @@ export function FlowInvoiceDialog({
                   <Download className="h-4 w-4" /> {t("Ajouter (")}{picked.length})
                 </Button>
               </div>
+              {overlapping.length > 0 && (
+                <p className="rounded-md border border-warning/40 bg-warning/10 p-2 text-xs">
+                  {t("Attention : ce client a déjà une facture sur cette période ({0}). Vérifiez que ces prestations n'y figurent pas déjà avant de les refacturer.", overlapping.map((i) => i.number || t("brouillon")).join(', '))}
+                </p>
+              )}
               {work.isLoading ? (
                 <p className="text-sm text-muted-foreground">{t("Chargement…")}</p>
               ) : !available.length ? (
@@ -191,8 +204,8 @@ export function FlowInvoiceDialog({
                 <>
                   <label className="flex items-center gap-2 text-xs text-muted-foreground">
                     <Checkbox
-                      checked={picked.length === available.filter((w) => !onThis.has(w.key)).length && picked.length > 0}
-                      onCheckedChange={(v) => setPicked(v ? available.filter((w) => !onThis.has(w.key)).map((w) => w.key) : [])}
+                      checked={picked.length === available.filter((w) => !onThis.has(w.key) && !w.maybeDuplicate).length && picked.length > 0}
+                      onCheckedChange={(v) => setPicked(v ? available.filter((w) => !onThis.has(w.key) && !w.maybeDuplicate).map((w) => w.key) : [])}
                       aria-label={t("Tout cocher")}
                     />
                     {t("Tout cocher")}
@@ -210,6 +223,7 @@ export function FlowInvoiceDialog({
                               aria-label={w.label}
                             />
                             <span className="min-w-0 flex-1 truncate">{w.label}</span>
+                            {w.maybeDuplicate && <Badge variant="outline" className="text-[10px] border-warning text-warning" title={t("Un trajet de l'Historique le même jour qu'une tournée du Planning : sans doute la même prestation. Non coché par « Tout cocher ».")}>{t("doublon ?")}</Badge>}
                             {w.status !== 'completed' && <Badge variant="outline" className="text-[10px]">{STATUS_LABEL[w.status] ?? w.status}</Badge>}
                             <span className="w-24 text-right">{w.priceSource === 'à saisir' ? <span className="text-xs text-muted-foreground">{t("prix à saisir")}</span> : formatEuro(w.price)}</span>
                           </label>
