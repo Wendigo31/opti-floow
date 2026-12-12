@@ -12,6 +12,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.28.0",
+    date: "2026-12-12",
+    title: "Devis : marge sur le prix de vente",
+    changes: [
+      "Devis et appels d'offres : la marge est calculée sur le prix de vente, comme dans le Calculateur (15 % de marge = 15 % du prix HT)",
+    ],
+  },
+  {
     version: "2.27.2",
     date: "2026-12-11",
     title: "Prix suggéré juste",

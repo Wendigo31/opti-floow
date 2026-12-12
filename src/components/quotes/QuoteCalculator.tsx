@@ -88,7 +88,7 @@ export function QuoteCalculator({ initial, onSaved }: { initial?: QuoteCalculato
   const priceHT = gridPrice ?? est.priceHT;
   const priceTTC = gridPrice != null ? r2(gridPrice * (1 + tva / 100)) : est.priceTTC;
   const marginAmount = r2(priceHT - est.cost.totalCost);
-  const marginPct = est.cost.totalCost > 0 ? r2((marginAmount / est.cost.totalCost) * 100) : 0;
+  const marginPct = priceHT > 0 ? r2((marginAmount / priceHT) * 100) : 0; // marge sur le prix de vente
 
   const toggleDriver = (id: string) =>
     setDriverIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));

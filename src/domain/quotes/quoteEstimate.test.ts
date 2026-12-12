@@ -10,12 +10,12 @@ const base = {
 
 describe('estimateQuote', () => {
   it('coût réel = carburant + péages + charges fixes, puis marge et TVA', () => {
-    // carburant 60 + péages 50 + charges 100 = 210 ; marge 10 % → 231 HT ; TVA 20 % → 277,20 TTC
+    // carburant 60 + péages 50 + charges 100 = 210 ; marge 10 % du prix de vente → 233,33 HT ; TVA 20 % → 280 TTC
     const e = estimateQuote(base, 10, 20);
     expect(e.cost.totalCost).toBeCloseTo(210);
-    expect(e.priceHT).toBe(231);
-    expect(e.marginAmount).toBe(21);
-    expect(e.priceTTC).toBe(277.2);
-    expect(e.tvaAmount).toBe(46.2);
+    expect(e.priceHT).toBe(233.33);
+    expect(e.marginAmount).toBe(23.33);
+    expect(e.priceTTC).toBe(280);
+    expect(e.tvaAmount).toBe(46.67);
   });
 });
