@@ -15,7 +15,7 @@ import { t } from '@/lib/i18n';
  * email (Supabase a déjà établi une session à partir du jeton dans l'URL au
  * chargement de la page), choisit son mot de passe, puis l'activation se
  * termine en rebranchant sur le même chemin (validateLicense) que les
- * membres déjà présents — le code de licence nécessaire est passé par
+ * membres déjà présents — l'identifiant de la société nécessaire est passé par
  * l'edge function dans l'URL de redirection (`?lc=...`), la personne n'a
  * rien à ressaisir.
  *
@@ -78,7 +78,7 @@ export default function AcceptInvite() {
       return;
     }
     if (!licenseCode) {
-      setErrorMessage(t("Lien d'invitation incomplet (code de licence manquant). Demandez à votre entreprise de vous envoyer une nouvelle invitation."));
+      setErrorMessage(t("Lien d'invitation incomplet (identifiant de la société manquant). Demandez à votre entreprise de vous envoyer une nouvelle invitation."));
       return;
     }
 

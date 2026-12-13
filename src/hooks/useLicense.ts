@@ -22,6 +22,7 @@ interface UserFeatureOverride {
 }
 
 interface LicenseData {
+  /** Identifiant de la société (company_identifier). L'ancien code de licence est retiré (13/12/2026). */
   code: string;
   email: string;
   activatedAt: string;
@@ -434,7 +435,7 @@ export function useLicense(): UseLicenseReturn {
 
               try {
                 const { data: validateResponse, error: validateError } = await supabase.functions.invoke('validate-license', {
-                  body: { licenseCode: data.code, email: data.email, action: 'validate' },
+                  body: { companyIdentifier: data.code, email: data.email, action: 'validate' },
                 });
 
                 if (validateError) {
@@ -555,7 +556,7 @@ export function useLicense(): UseLicenseReturn {
               }
 
               const { data: checkResponse, error: checkError } = await supabase.functions.invoke('validate-license', {
-                body: { licenseCode: data.code, email: data.email, action: 'check' },
+                body: { companyIdentifier: data.code, email: data.email, action: 'check' },
               });
 
               if (checkError) {
@@ -693,7 +694,7 @@ export function useLicense(): UseLicenseReturn {
       // Lien de la société : l'identifiant est retrouvé par le serveur.
       const body = !code && slug
         ? { slug, email, action: 'validate' }
-        : { licenseCode: code, email, action: 'validate' };
+        : { companyIdentifier: code, email, action: 'validate' };
       const { data: response, error } = await supabase.functions.invoke('validate-license', { body });
 
       if (error) {
@@ -734,7 +735,7 @@ export function useLicense(): UseLicenseReturn {
       // Store in localStorage
       // Server MUST return planType - no fallback to 'start' here to avoid overwriting
       const licenseDataToStore: LicenseData = {
-        code: response.licenseData.code || code.trim().toUpperCase(),
+        code: response.licenseData.code || code.trim(),
         email: response.licenseData.email || email.trim().toLowerCase(),
         activatedAt: response.licenseData.activatedAt,
         planType: SINGLE_PLAN,
@@ -817,7 +818,7 @@ export function useLicense(): UseLicenseReturn {
       const str = (k: string) => (lic[k] == null ? undefined : String(lic[k]));
       const num = (k: string) => (lic[k] == null ? null : Number(lic[k]));
       const licenseDataToStore: LicenseData = {
-        code: String(lic['code']),
+        code: String(target.company_identifier ?? ''),
         email: d.company_user.email,
         activatedAt: String(lic['activatedAt']),
         planType: SINGLE_PLAN,
@@ -896,7 +897,7 @@ export function useLicense(): UseLicenseReturn {
         const current = safeReadStoredLicense();
         if (!current) return;
         const companies = await myCompanies().catch(() => [] as MyCompany[]);
-        const target = companies.find((c) => c.code === current.code) ?? companies.find((c) => c.license_active) ?? companies[0];
+        const target = companies.find((c) => c.company_identifier === current.code) ?? companies.find((c) => c.license_active) ?? companies[0];
         if (!target) return;
         const d = await fetchFlowPayload(target.license_id);
         if (!d) return;
@@ -904,6 +905,7 @@ export function useLicense(): UseLicenseReturn {
         const lic = d.license;
         const next: LicenseData = {
           ...current,
+          code: target.company_identifier ?? current.code,
           planName: lic['planName'] == null ? current.planName ?? null : String(lic['planName']),
           planFeatures: d.plans ?? current.planFeatures ?? null,
           customFeatures: d.features,
@@ -989,10 +991,10 @@ export function useLicense(): UseLicenseReturn {
     try {
       const data: LicenseData = JSON.parse(stored);
       
-      console.log('[refreshLicense] Calling validate-license with:', { code: data.code, email: data.email });
+      console.log('[refreshLicense] Calling validate-license with:', { company: data.code, email: data.email });
       
       const { data: checkResponse, error: checkError } = await supabase.functions.invoke('validate-license', {
-        body: { licenseCode: data.code, email: data.email, action: 'check' },
+        body: { companyIdentifier: data.code, email: data.email, action: 'check' },
       });
 
       if (checkError) {

@@ -12,6 +12,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.28.8",
+    date: "2026-12-13",
+    title: "Code de licence retiré",
+    changes: [
+      "Ancien code de licence retiré : il n'apparaît plus dans les Paramètres ni dans la fenêtre de contact ; la société est reconnue par son identifiant et le compte connecté (y compris les invitations d'équipe).",
+    ],
+  },
+  {
     version: "2.28.7",
     date: "2026-12-13",
     title: "Fiabilité du code",

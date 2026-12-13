@@ -170,8 +170,7 @@ export function useTeam(): UseTeamReturn {
   // Invite un membre par email (edge function invite-teammate) : crée son
   // compte Supabase Auth et lui envoie un lien d'activation à usage unique
   // (src/pages/AcceptInvite.tsx), plutôt que d'insérer une ligne company_users
-  // sans compte que la personne devait auparavant réclamer à la main avec le
-  // code de licence partagé de la société.
+  // sans compte que la personne devait auparavant réclamer à la main.
   const addMember = useCallback(async (email: string, role: TeamRole, displayName?: string): Promise<{ success: boolean; error?: string }> => {
     if (!canInviteMembers) {
       return { success: false, error: t("Vous n'avez pas les permissions pour ajouter des membres") };

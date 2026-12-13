@@ -13,7 +13,6 @@ interface ContactDialogProps {
   userEmail?: string;
   userName?: string;
   companyName?: string;
-  licenseCode?: string;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   showTrigger?: boolean;
@@ -29,7 +28,6 @@ export function ContactDialog({
   userEmail, 
   userName, 
   companyName, 
-  licenseCode,
   open: controlledOpen,
   onOpenChange: controlledOnOpenChange,
   showTrigger = true
@@ -63,7 +61,6 @@ export function ContactDialog({
           userEmail,
           userName,
           companyName,
-          licenseCode,
         },
       });
 

@@ -14,7 +14,6 @@ interface ContactEmailRequest {
   userEmail: string;
   userName: string;
   companyName: string;
-  licenseCode: string;
 }
 
 // HTML escape function to prevent XSS
@@ -140,7 +139,7 @@ const handler = async (req: Request): Promise<Response> => {
       );
     }
 
-    const { subject, message, userEmail, userName, companyName, licenseCode }: ContactEmailRequest = await req.json();
+    const { subject, message, userEmail, userName, companyName }: ContactEmailRequest = await req.json();
 
     // Input validation
     if (!subject || subject.length > 200) {
@@ -172,7 +171,6 @@ const handler = async (req: Request): Promise<Response> => {
     const safeUserName = escapeHtml(userName || 'Non renseigné');
     const safeUserEmail = escapeHtml(userEmail || 'Non renseigné');
     const safeCompanyName = escapeHtml(companyName || 'Non renseignée');
-    const safeLicenseCode = escapeHtml(licenseCode || 'Non renseigné');
     const safeMessage = escapeHtml(message).replace(/\n/g, '<br>');
 
     const res = await fetch("https://api.resend.com/emails", {
@@ -192,7 +190,6 @@ const handler = async (req: Request): Promise<Response> => {
           <p><strong>Utilisateur:</strong> ${safeUserName}</p>
           <p><strong>Email:</strong> ${safeUserEmail}</p>
           <p><strong>Entreprise:</strong> ${safeCompanyName}</p>
-          <p><strong>Code licence:</strong> ${safeLicenseCode}</p>
           <hr />
           <h3>Message:</h3>
           <p>${safeMessage}</p>

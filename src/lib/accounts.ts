@@ -31,7 +31,6 @@ export interface MyCompany {
   license_id: string;
   company_user_id: string;
   company_name: string;
-  code: string;
   company_identifier: string | null;
   license_email: string;
   email: string;

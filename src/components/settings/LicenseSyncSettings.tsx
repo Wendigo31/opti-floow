@@ -202,7 +202,7 @@ export function LicenseSyncSettings() {
       const { data, error } = await supabase.functions.invoke('validate-license', {
         body: { 
           action: 'sync-company',
-          licenseCode: licenseData?.code,
+          companyIdentifier: licenseData?.code,
           email: licenseData?.email,
         },
       });

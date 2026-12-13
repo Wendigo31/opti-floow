@@ -6,23 +6,23 @@ import {
 // Handle "validate" action - initial license activation with Supabase Auth
 export async function handleValidate(body: any, supabase: any, req: Request, clientIp: string): Promise<Response> {
   const { email } = body;
-  let { licenseCode } = body;
+  const { companyIdentifier: identifier } = body;
 
   // Le lien de société (?societe=…) ne suffit plus à ouvrir une session avec un simple
-  // email : il faut le code société, ou se connecter avec son compte personnel.
-  if (!licenseCode && typeof body.slug === "string") {
+  // email : il faut se connecter avec son compte personnel.
+  if (!identifier && typeof body.slug === "string") {
     return errorResponse("Connectez-vous avec votre email et votre mot de passe personnel.", 403);
   }
 
-  if (!licenseCode || !email) {
-    return errorResponse("Code de licence et email requis", 400);
+  if (!identifier || !email) {
+    return errorResponse("Identifiant société et email requis", 400);
   }
 
   const normalizedEmail = email.trim().toLowerCase();
-  const normalizedCode = licenseCode.trim().toUpperCase();
+  const normalizedCode = String(identifier).trim();
 
   // Check if this is a demo license (bypass rate limiting)
-  const isDemoLicense = normalizedCode.startsWith('DEMO') || normalizedEmail.includes('demo');
+  const isDemoLicense = normalizedCode.toUpperCase().startsWith("DEMO") || normalizedEmail.includes('demo');
 
   if (!isDemoLicense) {
     const rateCheck = await checkRateLimit(supabase, clientIp, 'license_validate', 5, 15);
@@ -131,7 +131,7 @@ export async function handleValidate(body: any, supabase: any, req: Request, cli
     .maybeSingle();
 
   // L'utilisateur doit être connecté avec son compte personnel (email + mot de passe), et
-  // ce compte doit être celui de l'email demandé. Avant, le code société suffisait : le serveur
+  // ce compte doit être celui de l'email demandé. Avant, un simple code suffisait : le serveur
   // créait le compte (ou remplaçait son mot de passe par le code) et ouvrait la session, si bien
   // que n'importe qui connaissant le code et l'email d'un salarié se connectait à sa place.
   let authUserId: string | null = null;
@@ -248,7 +248,7 @@ export async function handleValidate(body: any, supabase: any, req: Request, cli
   const responsePayload: Record<string, any> = {
     success: true,
     licenseData: {
-      code: normalizedCode, email: normalizedEmail,
+      code: license.company_identifier ?? normalizedCode, email: normalizedEmail,
       firstName: license.first_name, lastName: license.last_name,
       companyName: license.company_name, siren: license.siren,
       companyStatus: license.company_status, employeeCount: license.employee_count,

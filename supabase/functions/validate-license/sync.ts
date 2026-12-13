@@ -1,14 +1,13 @@
-import { errorResponse, jsonResponse } from "./shared.ts";
+import { errorResponse, findLicense, jsonResponse } from "./shared.ts";
 
 // Synchronisation de la société depuis les Paramètres (action « sync-company »).
 // Seule action restante de l'ancien module admin : tout le reste se gère depuis OptiCentral.
 // deno-lint-ignore no-explicit-any
 export async function handleSyncCompany(body: any, supabase: any, req: Request) {
-  const { licenseCode, email } = body;
-  if (!licenseCode || !email) return errorResponse("Missing license code or email", 400);
+  const { companyIdentifier, email } = body;
+  if (!companyIdentifier || !email) return errorResponse("Missing company identifier or email", 400);
 
-  const { data: license, error: licenseError } = await supabase.from("licenses")
-    .select("id, company_name, plan_type").eq("license_code", licenseCode.trim().toUpperCase()).maybeSingle();
+  const { license, error: licenseError } = await findLicense(supabase, String(companyIdentifier).trim(), "id, company_name, plan_type");
   if (licenseError || !license) return errorResponse("License not found", 404);
 
   // Réservé à un membre connecté de la société.

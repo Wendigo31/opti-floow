@@ -5,14 +5,14 @@ import {
 
 // Handle "check" action - verify stored license is still valid (used on app load)
 export async function handleCheck(body: any, supabase: any, req: Request): Promise<Response> {
-  const { licenseCode, email } = body;
+  const { companyIdentifier, email } = body;
 
-  if (!licenseCode || !email) {
-    return jsonResponse({ valid: false, error: "Missing license code or email" }, 400);
+  if (!companyIdentifier || !email) {
+    return jsonResponse({ valid: false, error: "Missing company identifier or email" }, 400);
   }
 
   const normalizedEmail = email.trim().toLowerCase();
-  const normalizedCode = licenseCode.trim().toUpperCase();
+  const normalizedCode = String(companyIdentifier).trim();
 
   const { license: licenseByCode, error: codeError } = await findLicense(supabase, normalizedCode, LICENSE_SELECT_FIELDS);
 
@@ -22,7 +22,7 @@ export async function handleCheck(body: any, supabase: any, req: Request): Promi
   }
 
   if (!licenseByCode) {
-    console.log("[check] License not found for code:", normalizedCode.substring(0, 4) + '...');
+    console.log("[check] License not found for identifier:", normalizedCode.substring(0, 4) + '...');
     return jsonResponse({ valid: false });
   }
 
@@ -50,7 +50,7 @@ export async function handleCheck(body: any, supabase: any, req: Request): Promi
   }
 
   // Les informations de la société ne sont renvoyées qu'à un utilisateur connecté qui en fait partie
-  // (le code société et un email ne suffisent plus).
+  // (l'identifiant de la société et un email ne suffisent pas).
   {
     const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
     const { data: who } = jwt.split(".").length === 3 ? await supabase.auth.getUser(jwt) : { data: null };
@@ -104,7 +104,7 @@ export async function handleCheck(body: any, supabase: any, req: Request): Promi
   await supabase
     .from("licenses")
     .update({ last_used_at: new Date().toISOString() })
-    .eq("license_code", licenseCode.trim().toUpperCase());
+    .eq("id", license.id);
 
   const planType = 'optiflow';
   const effectiveFeatures = getEffectiveFeatures(planType, features);

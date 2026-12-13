@@ -150,7 +150,6 @@ export default function Settings() {
           userEmail={licenseData?.email}
           userName={`${licenseData?.firstName || ''} ${licenseData?.lastName || ''}`.trim()}
           companyName={licenseData?.companyName}
-          licenseCode={licenseData?.code}
         />
       </div>
 

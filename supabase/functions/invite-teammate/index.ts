@@ -134,13 +134,13 @@ serve(async (req: Request): Promise<Response> => {
     // que la personne invitée puisse finaliser son activation).
     const { data: license } = await supabase
       .from("licenses")
-      .select("max_users, license_code")
+      .select("max_users, company_identifier")
       .eq("id", licenseId)
       .maybeSingle();
     const maxUsers = license?.max_users ?? 999;
 
-    if (!license?.license_code) {
-      console.error("[invite-teammate] License not found or missing license_code:", licenseId);
+    if (!license?.company_identifier) {
+      console.error("[invite-teammate] License not found or missing company_identifier:", licenseId);
       return jsonResponse({ success: false, error: "Licence introuvable" }, 404);
     }
 
@@ -175,7 +175,7 @@ serve(async (req: Request): Promise<Response> => {
     // vérification du lien) pour que src/pages/AcceptInvite.tsx puisse
     // finaliser l'activation via le même chemin (validateLicense) que les
     // membres déjà présents, sans que la personne invitée ait à le ressaisir.
-    const redirectTo = `${origin || "https://opti-flow.app"}/accept-invite?lc=${encodeURIComponent(license.license_code)}`;
+    const redirectTo = `${origin || "https://opti-flow.app"}/accept-invite?lc=${encodeURIComponent(license.company_identifier)}`;
     const { data: linkData, error: linkError } = await supabase.auth.admin.generateLink({
       type: "invite",
       email,

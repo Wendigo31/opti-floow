@@ -18,13 +18,12 @@ interface Props {
   licenseId: string;
   companyName?: string | null;
   isDirection: boolean;
-  /** Code de licence et email de l'utilisateur : preuve d'appartenance à la Direction. */
-  code?: string | null;
+  /** Email de l'utilisateur connecté. */
   userEmail?: string | null;
   onLogout: () => void;
 }
 
-export function CompanyContactGate({ licenseId, companyName, isDirection, code, userEmail, onLogout }: Props) {
+export function CompanyContactGate({ licenseId, companyName, isDirection, userEmail, onLogout }: Props) {
   const refresh = useRefreshCompanyAccess();
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -39,7 +38,7 @@ export function CompanyContactGate({ licenseId, companyName, isDirection, code, 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError('Email invalide.');
     setBusy(true);
     try {
-      await completeCompanyContact({ licenseId, phone, email: email.trim(), code, userEmail });
+      await completeCompanyContact({ licenseId, phone, email: email.trim(), userEmail });
       await refresh();
     } catch (err) {
       setError((err as Error).message || 'Enregistrement impossible.');

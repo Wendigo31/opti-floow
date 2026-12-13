@@ -52,14 +52,12 @@ export async function completeCompanyContact(args: {
   licenseId: string;
   phone: string;
   email: string;
-  code?: string | null;
   userEmail?: string | null;
 }): Promise<void> {
   const { error } = await rpc('complete_company_contact', {
     p_license_id: args.licenseId,
     p_phone: args.phone,
     p_email: args.email,
-    p_code: args.code ?? null,
     p_user_email: args.userEmail ?? null,
   });
   if (error) throw new Error(error.message);

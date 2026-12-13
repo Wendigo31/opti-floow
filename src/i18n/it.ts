@@ -3124,7 +3124,7 @@ export const it: Record<string, string> = {
   "Ce lien d'invitation est invalide ou a expiré. Demandez à votre entreprise de vous envoyer une nouvelle invitation.": "Questo link di invito non è valido o è scaduto. Chiedi alla tua azienda di inviarti un nuovo invito.",
   "Le mot de passe doit contenir au moins 8 caractères.": "La password deve contenere almeno 8 caratteri.",
   "Les mots de passe ne correspondent pas.": "Le password non corrispondono.",
-  "Lien d'invitation incomplet (code de licence manquant). Demandez à votre entreprise de vous envoyer une nouvelle invitation.": "Link di invito incompleto (codice di licenza mancante). Chiedi alla tua azienda di inviarti un nuovo invito.",
+  "Lien d'invitation incomplet (identifiant de la société manquant). Demandez à votre entreprise de vous envoyer une nouvelle invitation.": "Link di invito incompleto (manca l'identificativo dell'azienda). Chiedi alla tua azienda di inviarti un nuovo invito.",
   "Impossible de définir le mot de passe. Réessayez ou demandez une nouvelle invitation.": "Impossibile impostare la password. Riprova o chiedi un nuovo invito.",
   "Votre mot de passe a été défini, mais l'activation de votre accès a échoué. Contactez votre entreprise.": "La tua password è stata impostata, ma l'attivazione del tuo accesso non è riuscita. Contatta la tua azienda.",
   "Erreur inattendue. Réessayez.": "Errore imprevisto. Riprova.",

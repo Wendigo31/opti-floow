@@ -3124,7 +3124,7 @@ export const pl: Record<string, string> = {
   "Ce lien d'invitation est invalide ou a expiré. Demandez à votre entreprise de vous envoyer une nouvelle invitation.": "Ten link z zaproszeniem jest nieprawidłowy lub wygasł. Poproś firmę o wysłanie nowego zaproszenia.",
   "Le mot de passe doit contenir au moins 8 caractères.": "Hasło musi zawierać co najmniej 8 znaków.",
   "Les mots de passe ne correspondent pas.": "Hasła nie są zgodne.",
-  "Lien d'invitation incomplet (code de licence manquant). Demandez à votre entreprise de vous envoyer une nouvelle invitation.": "Niekompletny link z zaproszeniem (brak kodu licencji). Poproś firmę o wysłanie nowego zaproszenia.",
+  "Lien d'invitation incomplet (identifiant de la société manquant). Demandez à votre entreprise de vous envoyer une nouvelle invitation.": "Niepełny link z zaproszeniem (brak identyfikatora firmy). Poproś swoją firmę o wysłanie nowego zaproszenia.",
   "Impossible de définir le mot de passe. Réessayez ou demandez une nouvelle invitation.": "Nie można ustawić hasła. Spróbuj ponownie lub poproś o nowe zaproszenie.",
   "Votre mot de passe a été défini, mais l'activation de votre accès a échoué. Contactez votre entreprise.": "Hasło zostało ustawione, ale aktywacja dostępu nie powiodła się. Skontaktuj się ze swoją firmą.",
   "Erreur inattendue. Réessayez.": "Nieoczekiwany błąd. Spróbuj ponownie.",

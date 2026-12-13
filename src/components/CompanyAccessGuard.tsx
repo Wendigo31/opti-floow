@@ -42,7 +42,6 @@ export function CompanyAccessGuard({ children }: { children: ReactNode }) {
         licenseId={licenseId}
         companyName={access.company_name ?? licenseData?.companyName}
         isDirection={ctx.isDirection}
-        code={licenseData?.code}
         userEmail={licenseData?.email}
         onLogout={clearLicense}
       />

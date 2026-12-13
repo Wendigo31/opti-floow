@@ -140,31 +140,16 @@ export function errorResponse(error: string, status = 400): Response {
 // License select fields (shared between check and validate)
 export const LICENSE_SELECT_FIELDS = "id, email, is_active, first_name, last_name, company_name, siren, company_status, employee_count, address, city, postal_code, activated_at, plan_type, max_drivers, max_clients, max_daily_charges, max_monthly_charges, max_yearly_charges, show_user_info, show_company_info, show_address_info, show_license_info";
 
-export const LICENSE_SELECT_FIELDS_EXTENDED = LICENSE_SELECT_FIELDS + ", license_code, company_identifier";
+export const LICENSE_SELECT_FIELDS_EXTENDED = LICENSE_SELECT_FIELDS + ", company_identifier";
 
-// Find license by company_identifier (case-insensitive) or license_code
-export async function findLicense(supabase: any, normalizedCode: string, selectFields: string) {
-  // Try company_identifier first (case-insensitive)
-  const { data: licenseById } = await supabase
+// Retrouve la société par son identifiant (insensible à la casse).
+// L'ancien code de licence est retiré (13/12/2026) : il n'est plus lu.
+export async function findLicense(supabase: any, identifier: string, selectFields: string) {
+  if (!/^[A-Za-z0-9-]{2,40}$/.test(identifier)) return { license: null, error: null };
+  const { data, error } = await supabase
     .from("licenses")
     .select(selectFields)
-    .ilike("company_identifier", normalizedCode)
+    .ilike("company_identifier", identifier)
     .maybeSingle();
-  
-  if (licenseById) {
-    console.log("[validate-license] Found license by company_identifier (case-insensitive)");
-    return { license: licenseById, error: null };
-  }
-
-  // Fall back to license_code
-  const { data: licenseByCode, error } = await supabase
-    .from("licenses")
-    .select(selectFields)
-    .eq("license_code", normalizedCode)
-    .maybeSingle();
-  
-  if (licenseByCode) {
-    console.log("[validate-license] Found license by license_code");
-  }
-  return { license: licenseByCode, error };
+  return { license: data, error };
 }
