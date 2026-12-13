@@ -1,4 +1,7 @@
 import { uniqueChannelName } from '@/lib/realtimeChannel';
+import { asJson, fromJson } from '@/lib/json';
+import type { Tables, TablesInsert } from '@/integrations/supabase/types';
+import { asError } from '@/lib/errors';
  import { useState, useCallback, useEffect, useRef } from 'react';
  import { supabase } from '@/integrations/supabase/client';
 import type { TablesUpdate } from '@/integrations/supabase/types';
@@ -115,7 +118,7 @@ export function usePlanning() {
      try {
       // Supabase limits to 1000 rows per request — paginate to get all results
       const PAGE_SIZE = 1000;
-      let allData: any[] = [];
+      let allData: Tables<'planning_entries'>[] = [];
       let page = 0;
       let hasMore = true;
 
@@ -186,7 +189,7 @@ export function usePlanning() {
          relay_time: row.relay_time,
            parent_tour_id: row.parent_tour_id,
            sector_manager: row.sector_manager,
-           stops: Array.isArray(row.stops) ? row.stops : [],
+           stops: Array.isArray(row.stops) ? fromJson<PlanningEntry["stops"]>(row.stops) : [],
             line_reference: row.line_reference || null,
             return_line_reference: row.return_line_reference || null,
             saved_tour_id: row.saved_tour_id || null,
@@ -347,10 +350,10 @@ export function usePlanning() {
           relay_time: data.relay_time,
            parent_tour_id: data.parent_tour_id,
            sector_manager: data.sector_manager,
-            stops: Array.isArray(data.stops) ? data.stops as any : [],
-            line_reference: (data as any).line_reference || null,
-            return_line_reference: (data as any).return_line_reference || null,
-            saved_tour_id: (data as any).saved_tour_id || null,
+            stops: Array.isArray(data.stops) ? fromJson<PlanningEntry['stops']>(data.stops) : [],
+            line_reference: (data as { line_reference?: string | null }).line_reference || null,
+            return_line_reference: (data as { return_line_reference?: string | null }).return_line_reference || null,
+            saved_tour_id: (data as { saved_tour_id?: string | null }).saved_tour_id || null,
         };
  
        setEntries(prev => [...prev, newEntry].sort((a, b) => 
@@ -649,7 +652,7 @@ export function usePlanning() {
 
           // Generate entries for the current week + 1 previous week
           const WEEKS_BACK = 1;
-          const allRows: any[] = [];
+          const allRows: TablesInsert<'planning_entries'>[] = [];
 
           for (let w = -WEEKS_BACK; w <= 0; w++) {
             const weekMonday = addDays(monday, w * 7);
@@ -718,7 +721,7 @@ export function usePlanning() {
             const chunk = rows.slice(i, i + CHUNK_SIZE);
 
             const res = await withTimeout(
-              () => supabase.from('planning_entries').insert(chunk) as any,
+              async () => await supabase.from('planning_entries').insert(chunk),
               120_000,
               `Import Excel (${i + chunk.length}/${rows.length})`
             );
@@ -754,7 +757,8 @@ export function usePlanning() {
           }
 
           return true;
-        } catch (error: any) {
+        } catch (caught) {
+          const error = asError(caught);
           console.error('Error importing planning from Excel:', error);
           const dbDetails = error?.details || error?.hint || error?.code || '';
           const dbMessage = error?.message || '';
@@ -824,7 +828,7 @@ export function usePlanning() {
          return false;
        }
        
-       const newEntries: any[] = [];
+       const newEntries: TablesInsert<'planning_entries'>[] = [];
        
        for (const entry of entriesToDuplicate) {
          const entryDate = parseISO(entry.planning_date);

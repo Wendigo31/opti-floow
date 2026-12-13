@@ -12,6 +12,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.28.7",
+    date: "2026-12-13",
+    title: "Fiabilité du code",
+    changes: [
+      "Types précis à la place des types imprécis (formulaires, lectures et enregistrements en base) : certaines erreurs sont maintenant repérées avant la mise en ligne",
+    ],
+  },
+  {
     version: "2.28.6",
     date: "2026-12-13",
     title: "Traductions : textes calculés",

@@ -148,7 +148,7 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
     setSearch('');
   };
 
-  const handleSelectClientAddress = (address: any) => {
+  const handleSelectClientAddress = (address: { address?: string | null; postal_code?: string | null; city?: string | null; latitude?: number | null; longitude?: number | null }) => {
     const fullAddress = address.address ? 
       (address.postal_code && address.city 
         ? `${address.address}, ${address.postal_code} ${address.city}`
@@ -177,7 +177,7 @@ export function AddressSelectorDialog({ open, onOpenChange, onSelect }: AddressS
     }
   };
 
-  const handleSelectSuggestion = async (suggestion: any) => {
+  const handleSelectSuggestion = async (suggestion: { placeId: string }) => {
     const details = await getPlaceDetails(suggestion.placeId);
     if (details) {
       setCustomAddress(details.formattedAddress);

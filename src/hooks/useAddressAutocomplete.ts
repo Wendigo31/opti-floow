@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+/** Résultat de la recherche HERE (champs utilisés ici). */
+type HereItem = { id: string; title: string; resultType?: string; categories?: unknown[]; address?: Record<string, string | undefined>; position?: { lat: number; lng: number } };
 import { supabase } from '@/integrations/supabase/client';
 
 interface AddressSuggestion {
@@ -48,8 +50,8 @@ export function useAddressAutocomplete() {
         }
 
         const results: AddressSuggestion[] = (data.items || [])
-          .filter((item: any) => item.id && item.title)
-          .map((item: any) => ({
+          .filter((item: HereItem) => item.id && item.title)
+          .map((item: HereItem) => ({
             id: item.id,
             placeId: item.id,
             address: item.address?.label || item.title,

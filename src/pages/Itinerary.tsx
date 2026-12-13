@@ -408,7 +408,7 @@ export default function Itinerary() {
   const calculateRoute = async (avoidHighways: boolean): Promise<RouteResult> => {
     const getInvokeErrorMessage = (err: unknown): string => {
       if (!err || typeof err !== 'object') return 'Erreur inconnue';
-      const anyErr = err as any;
+      const anyErr = err as { context?: { body?: unknown }; message?: unknown };
       const body = anyErr?.context?.body;
       if (typeof body === 'string') {
         try {

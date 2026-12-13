@@ -1,3 +1,4 @@
+import { asError } from '@/lib/errors';
 // File save utility with folder selection using File System Access API
 
 export interface SaveFileOptions {
@@ -15,7 +16,7 @@ export async function saveFileWithPicker(
   // Check if File System Access API is supported
   if ('showSaveFilePicker' in window) {
     try {
-      const handle = await (window as any).showSaveFilePicker({
+      const handle = await (window as Window & { showSaveFilePicker: (o: unknown) => Promise<FileSystemFileHandle> }).showSaveFilePicker({
         suggestedName: options.suggestedName,
         types: options.types || [
           {
@@ -35,7 +36,8 @@ export async function saveFileWithPicker(
       
       await writable.close();
       return true;
-    } catch (error: any) {
+    } catch (caught) {
+      const error = asError(caught);
       // User cancelled the dialog
       if (error.name === 'AbortError') {
         return false;

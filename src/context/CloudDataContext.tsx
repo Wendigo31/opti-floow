@@ -78,15 +78,15 @@ import { uniqueChannelName } from '@/lib/realtimeChannel';
    // Trips
    trips: unknown[];
    tripsLoading: boolean;
-   createTrip: (trip: any) => Promise<unknown>;
-   updateTrip: (id: string, updates: any) => Promise<boolean>;
+   createTrip: (trip: Record<string, unknown>) => Promise<unknown>;
+   updateTrip: (id: string, updates: Record<string, unknown>) => Promise<boolean>;
    deleteTrip: (id: string) => Promise<boolean>;
  
    // Quotes
    quotes: unknown[];
    quotesLoading: boolean;
-   createQuote: (quote: any) => Promise<unknown>;
-   updateQuote: (id: string, updates: any) => Promise<boolean>;
+   createQuote: (quote: Record<string, unknown>) => Promise<unknown>;
+   updateQuote: (id: string, updates: Record<string, unknown>) => Promise<boolean>;
    deleteQuote: (id: string) => Promise<boolean>;
  
    // Global state

@@ -1,4 +1,6 @@
 import { uniqueChannelName } from '@/lib/realtimeChannel';
+import { asJson, asRow } from '@/lib/json';
+import { asError } from '@/lib/errors';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { setVisibleInterval } from '@/lib/visibleInterval';
 import { supabase } from '@/integrations/supabase/client';
@@ -37,8 +39,7 @@ interface UseCloudSessionOptions {
 
 // Helper to bypass TypeScript until types are regenerated
 const getSessionsTable = () => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return (supabase as any).from('user_sessions');
+  return supabase.from('user_sessions');
 };
 
 /**
@@ -114,7 +115,7 @@ export function useCloudSession({
       }
 
       if (existingSession && isMountedRef.current) {
-        const session = existingSession as CloudSession;
+        const session = asRow<CloudSession>(existingSession);
         setSessionId(session.id);
         setLastSavedAt(new Date(session.last_saved_at));
         hasLoadedRef.current = true;
@@ -134,7 +135,8 @@ export function useCloudSession({
         console.log('[CloudSession] No existing session, will create on first save');
         hasLoadedRef.current = true;
       }
-    } catch (err: any) {
+    } catch (caught) {
+      const err = asError(caught);
       console.error('[CloudSession] Load error:', err);
       setError(err.message);
     } finally {
@@ -160,9 +162,9 @@ export function useCloudSession({
       const sessionData = {
         user_id: userIdRef.current,
         license_id: licenseIdRef.current,
-        vehicle_params: vehicle,
-        trip_params: trip,
-        app_settings: settings,
+        vehicle_params: asJson(vehicle),
+        trip_params: asJson(trip),
+        app_settings: asJson(settings),
         selected_driver_ids: selectedDriverIds,
         last_saved_at: new Date().toISOString(),
       };
@@ -198,7 +200,8 @@ export function useCloudSession({
       }
 
       return true;
-    } catch (err: any) {
+    } catch (caught) {
+      const err = asError(caught);
       console.error('[CloudSession] Save error:', err);
       if (isMountedRef.current) {
         setError(err.message);

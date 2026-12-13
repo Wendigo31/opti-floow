@@ -4,10 +4,10 @@
  * Fichier identique dans OptiFret et OptiFlow.
  */
 import { supabase } from '@/integrations/supabase/client';
+import { asRow } from '@/lib/json';
+import type { TablesInsert } from '@/integrations/supabase/types';
 import type { VuDownload } from './tachoVehicle';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const db = () => supabase as any;
 const BUCKET = 'tacho-files';
 
 export interface TachoFile {
@@ -40,13 +40,13 @@ const safe = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/
 export async function archiveTachoFile(licenseId: string, file: File, kind: 'card' | 'vehicle', meta: { label: string | null; periodStart: string | null; periodEnd: string | null }): Promise<'archived' | 'already'> {
   const bytes = await file.arrayBuffer();
   const sha = await sha256Hex(bytes);
-  const { data: existing } = await db().from('tacho_files').select('id').eq('license_id', licenseId).eq('sha256', sha).maybeSingle();
+  const { data: existing } = await supabase.from('tacho_files').select('id').eq('license_id', licenseId).eq('sha256', sha).maybeSingle();
   if (existing) return 'already';
   const now = new Date();
   const path = `${licenseId}/${now.toISOString().slice(0, 7)}/${sha.slice(0, 16)}-${safe(file.name)}`;
   const up = await supabase.storage.from(BUCKET).upload(path, new Blob([bytes], { type: 'application/octet-stream' }), { upsert: false });
   if (up.error && !/exists/i.test(up.error.message)) throw new Error(up.error.message);
-  const { error } = await db().from('tacho_files').insert({
+  const { error } = await supabase.from('tacho_files').insert({
     license_id: licenseId, kind, file_name: file.name.slice(0, 200), path, size: bytes.byteLength, sha256: sha,
     label: meta.label, period_start: meta.periodStart, period_end: meta.periodEnd, keep_until: keepUntil(meta.periodEnd, now),
   });
@@ -55,9 +55,9 @@ export async function archiveTachoFile(licenseId: string, file: File, kind: 'car
 }
 
 export async function listTachoFiles(licenseId: string): Promise<TachoFile[]> {
-  const { data, error } = await db().from('tacho_files').select('id, kind, file_name, path, size, label, period_start, period_end, keep_until, uploaded_at').eq('license_id', licenseId).order('uploaded_at', { ascending: false }).limit(500);
+  const { data, error } = await supabase.from('tacho_files').select('id, kind, file_name, path, size, label, period_start, period_end, keep_until, uploaded_at').eq('license_id', licenseId).order('uploaded_at', { ascending: false }).limit(500);
   if (error) throw new Error(error.message);
-  return data ?? [];
+  return asRow<TachoFile[]>(data ?? []);
 }
 
 export async function tachoFileUrl(path: string): Promise<string> {
@@ -74,7 +74,7 @@ export async function saveVehicleDays(licenseId: string, vu: VuDownload, source:
     odometer_km: d.odometerMidnight, sessions: d.sessions, slots: d.slots, driving_without_card_min: d.drivingWithoutCardMin, source,
   }));
   for (let i = 0; i < rows.length; i += 200) {
-    const { error } = await db().from('tacho_vehicle_days').upsert(rows.slice(i, i + 200), { onConflict: 'license_id,registration,day' });
+    const { error } = await supabase.from('tacho_vehicle_days').upsert(asRow<TablesInsert<'tacho_vehicle_days'>[]>(rows.slice(i, i + 200)), { onConflict: 'license_id,registration,day' });
     if (error) throw new Error(error.message);
   }
   return rows.length;
@@ -83,8 +83,8 @@ export async function saveVehicleDays(licenseId: string, vu: VuDownload, source:
 export async function loadVehicleMonth(licenseId: string, month: string): Promise<VehicleDayRow[]> {
   const first = `${month}-01`;
   const next = new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 1)).toISOString().slice(0, 10);
-  const { data, error } = await db().from('tacho_vehicle_days').select('registration, vin, day, distance_km, odometer_km, sessions, slots, driving_without_card_min, source')
+  const { data, error } = await supabase.from('tacho_vehicle_days').select('registration, vin, day, distance_km, odometer_km, sessions, slots, driving_without_card_min, source')
     .eq('license_id', licenseId).gte('day', first).lt('day', next).order('registration').order('day').limit(5000);
   if (error) throw new Error(error.message);
-  return data ?? [];
+  return asRow<VehicleDayRow[]>(data ?? []);
 }

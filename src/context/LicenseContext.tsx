@@ -23,7 +23,7 @@ interface UserLicenseData {
   role: TeamRole | null;
 }
 
-function getLicenseIdFromUserMetadata(user: { user_metadata?: any } | null | undefined): string | null {
+function getLicenseIdFromUserMetadata(user: { user_metadata?: { license_id?: unknown } } | null | undefined): string | null {
   const raw = user?.user_metadata?.license_id;
   return typeof raw === 'string' && raw.length > 0 ? raw : null;
 }

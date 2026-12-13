@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { asError } from '@/lib/errors';
 import { supabase } from '@/integrations/supabase/client';
 import { 
   EyeOff, 
@@ -119,7 +120,8 @@ export default function MyRestrictions() {
         setSelectedFeatures([]);
         setRequestMessage('');
       }, 3000);
-    } catch (err: any) {
+    } catch (caught) {
+      const err = asError(caught);
       console.error('Error sending request:', err);
       toast.error(t("Erreur"), {
         description: err.message || t("Impossible d'envoyer la demande")

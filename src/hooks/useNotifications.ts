@@ -118,7 +118,7 @@ export function useNotifications() {
     try {
       await supabase
         .from('notifications')
-        .update({ is_read: true, read_at: new Date().toISOString() } as any)
+        .update({ is_read: true, read_at: new Date().toISOString() })
         .eq('id', id);
       setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, is_read: true } : n)));
     } catch (err) {
@@ -131,7 +131,7 @@ export function useNotifications() {
     try {
       await supabase
         .from('notifications')
-        .update({ is_read: true, read_at: new Date().toISOString() } as any)
+        .update({ is_read: true, read_at: new Date().toISOString() })
         .eq('recipient_user_id', authUserId)
         .eq('is_read', false);
       setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
@@ -192,7 +192,7 @@ export function useNotifications() {
             })) || [];
 
         if (rows.length === 0) return;
-        const { error } = await supabase.from('notifications' as any).insert(rows as any);
+        const { error } = await supabase.from('notifications').insert(rows);
         if (error) throw error;
       } catch (err) {
         console.error('[Notifications] broadcast error:', err);

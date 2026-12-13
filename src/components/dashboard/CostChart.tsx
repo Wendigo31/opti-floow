@@ -1,4 +1,5 @@
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend, BarChart, Bar, XAxis, YAxis, CartesianGrid, RadialBarChart, RadialBar } from 'recharts';
+import type { TooltipProps } from 'recharts';
 import type { CostBreakdown } from '@/types';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { t } from '@/lib/i18n';
@@ -38,7 +39,7 @@ export function CostChart({ costs, chartType, onChartTypeChange }: CostChartProp
 
   const formatValue = (value: number) => `${value.toFixed(2)} €`;
 
-  const CustomTooltip = ({ active, payload }: any) => {
+  const CustomTooltip = ({ active, payload }: TooltipProps<number, string>) => {
     if (active && payload && payload.length) {
       const item = payload[0].payload;
       const percentage = ((item.value / costs.totalCost) * 100).toFixed(1);

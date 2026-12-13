@@ -2,10 +2,10 @@
  * Relevés de chronotachygraphe enregistrés (table tacho_days). Fichier identique dans OptiFret et OptiFlow.
  */
 import { supabase } from '@/integrations/supabase/client';
+import { asRow } from '@/lib/json';
+import type { TablesInsert } from '@/integrations/supabase/types';
 import type { Activity, TachoCard, TachoDay } from './tachograph';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const db = () => supabase as any;
 
 export interface TachoRow {
   id: string;
@@ -38,14 +38,14 @@ export async function loadTachoMonth(licenseId: string, month: string, driverId?
   const first = `${month}-01`;
   const next = new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 1)).toISOString().slice(0, 10);
   const query = () => {
-    const q = db().from('tacho_days').select('*').eq('license_id', licenseId).gte('day', shift(first, -1)).lte('day', next).order('day').order('card_number');
+    const q = supabase.from('tacho_days').select('*').eq('license_id', licenseId).gte('day', shift(first, -1)).lte('day', next).order('day').order('card_number');
     return driverId ? q.eq('driver_id', driverId) : q;
   };
   const rows: TachoRow[] = [];
   for (let from = 0; ; from += 1000) {
     const { data, error } = await query().range(from, from + 999);
     if (error) throw new Error(error.message);
-    rows.push(...(data ?? []));
+    rows.push(...asRow<TachoRow[]>(data ?? []));
     if (!data || data.length < 1000) break;
   }
   return rows;
@@ -67,7 +67,7 @@ export async function saveTachoCard(licenseId: string, card: TachoCard, driver: 
     source,
   }));
   for (let i = 0; i < rows.length; i += 200) {
-    const { error } = await db().from('tacho_days').upsert(rows.slice(i, i + 200), { onConflict: 'license_id,card_number,day' });
+    const { error } = await supabase.from('tacho_days').upsert(asRow<TablesInsert<'tacho_days'>[]>(rows.slice(i, i + 200)), { onConflict: 'license_id,card_number,day' });
     if (error) throw new Error(error.message);
   }
   return rows.length;

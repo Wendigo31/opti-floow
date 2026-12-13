@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { asError } from '@/lib/errors';
 import { 
   RefreshCw, 
   Shield, 
@@ -261,7 +262,8 @@ export function LicenseSyncSettings() {
       setRequestDialogOpen(false);
       setSelectedFeatureForRequest(null);
       setRequestMessage('');
-    } catch (err: any) {
+    } catch (caught) {
+      const err = asError(caught);
       console.error('Error sending request:', err);
       toast({
         title: t("Erreur"),

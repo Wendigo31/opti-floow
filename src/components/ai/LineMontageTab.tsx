@@ -217,8 +217,8 @@ export function LineMontageTab() {
             vehicleWeight: enableVehicleWeight ? parseFloat(vehicleWeight) || undefined : undefined,
           },
           vehicleCosts: {
-            dailyCost: (selectedVehicle as any).dailyCost || 150,
-            kmCost: (selectedVehicle as any).kmCost || 0.25,
+            dailyCost: (selectedVehicle as { dailyCost?: number }).dailyCost || 150,
+            kmCost: (selectedVehicle as { kmCost?: number }).kmCost || 0.25,
           },
           structureCosts: {
             dailyCost: structureDailyCost,

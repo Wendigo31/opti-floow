@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+type PwaUpdate = { platform?: string; is_active?: boolean; pub_date: string; [key: string]: unknown };
 import { supabase } from '@/integrations/supabase/client';
 
 interface PWAUpdate {
@@ -46,8 +47,8 @@ export function usePWAUpdates() {
 
       // Filter for active PWA updates only
       const pwaUpdates = (data?.updates || [])
-        .filter((u: any) => u.platform === 'pwa' && u.is_active)
-        .sort((a: any, b: any) => new Date(b.pub_date).getTime() - new Date(a.pub_date).getTime());
+        .filter((u: PwaUpdate) => u.platform === 'pwa' && u.is_active)
+        .sort((a: PwaUpdate, b: PwaUpdate) => new Date(b.pub_date).getTime() - new Date(a.pub_date).getTime());
 
       if (pwaUpdates.length > 0) {
         const latest = pwaUpdates[0];

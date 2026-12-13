@@ -549,7 +549,7 @@ export function LineMontageForm({
           <Label className="flex items-center gap-2 text-sm font-semibold">
             <Route className="w-4 h-4" /> {t("Type de route")}
           </Label>
-          <Select value={routeType} onValueChange={(v: any) => setRouteType(v)}>
+          <Select value={routeType} onValueChange={(v) => setRouteType(v as typeof routeType)}>
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="highway">{t("🛣️ 100% Autoroute (rapide, péages)")}</SelectItem>
@@ -564,7 +564,7 @@ export function LineMontageForm({
           </Select>
 
           <Label className="flex items-center gap-2 text-xs mt-2">{t("Critère prioritaire")}</Label>
-          <Select value={routePriority} onValueChange={(v: any) => setRoutePriority(v)}>
+          <Select value={routePriority} onValueChange={(v) => setRoutePriority(v as typeof routePriority)}>
             <SelectTrigger className="h-9"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="cost">{t("💰 Coût total minimum")}</SelectItem>
@@ -688,7 +688,7 @@ export function LineMontageForm({
         {/* Frequency */}
         <div>
           <Label>{t("Fréquence")}</Label>
-          <Select value={frequency} onValueChange={(v: any) => setFrequency(v)}>
+          <Select value={frequency} onValueChange={(v) => setFrequency(v as typeof frequency)}>
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="single">{t("Aller simple")}</SelectItem>

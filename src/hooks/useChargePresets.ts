@@ -1,4 +1,5 @@
 import { uniqueChannelName } from '@/lib/realtimeChannel';
+import { asJson } from '@/lib/json';
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import type { TablesUpdate, Json } from '@/integrations/supabase/types';
@@ -100,14 +101,14 @@ export function useChargePresets() {
       const insertData = {
         name,
         description: description || null,
-        charges: charges as unknown as Record<string, unknown>[],
+        charges: asJson(charges),
         created_by: authUserId,
         license_id: licenseId,
       };
 
       const { error } = await supabase
         .from('charge_presets')
-        .insert(insertData as any);
+        .insert(insertData);
 
       if (error) throw error;
 

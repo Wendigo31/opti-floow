@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { asJson, fromJson, asRow } from '@/lib/json';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { DEFAULT_PAYROLL_RATES, type PayrollRates, type PayslipInput, type PayslipResult } from '@/lib/payslipCalc';
@@ -23,9 +24,6 @@ export interface PayslipRow {
   updated_at: string;
 }
 
-// Tables ajoutées par la migration du 17/10 : pas encore dans les types générés.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const db = () => supabase as any;
 const missing = (msg?: string) => /payslips|payroll_settings|does not exist|schema cache/i.test(msg || '');
 
 export function usePayslips(licenseId: string | null | undefined, period?: string) {
@@ -34,14 +32,14 @@ export function usePayslips(licenseId: string | null | undefined, period?: strin
     queryKey: ['payslips', license?.id, period ?? 'all'],
     enabled: !!license?.id,
     queryFn: async (): Promise<{ rows: PayslipRow[]; available: boolean }> => {
-      let q = db().from('payslips').select('*').eq('license_id', license!.id).order('period', { ascending: false }).order('employee_name');
+      let q = supabase.from('payslips').select('*').eq('license_id', license!.id).order('period', { ascending: false }).order('employee_name');
       if (period) q = q.eq('period', period);
       const { data, error } = await q;
       if (error) {
         if (missing(error.message)) return { rows: [], available: false };
         throw error;
       }
-      return { rows: (data || []) as PayslipRow[], available: true };
+      return { rows: asRow<PayslipRow[]>(data || []), available: true };
     },
   });
 }
@@ -59,14 +57,14 @@ export function useSavePayslip(licenseId: string | null | undefined, currentUser
         updated_at: new Date().toISOString(),
       };
       const { data, error } = p.id
-        ? await db().from('payslips').update(row).eq('id', p.id).select().single()
-        : await db().from('payslips').insert(row).select().single();
+        ? await supabase.from('payslips').update({ ...row, input: asJson(row.input), result: asJson(row.result) }).eq('id', p.id).select().single()
+        : await supabase.from('payslips').insert({ ...row, input: asJson(row.input), result: asJson(row.result) }).select().single();
       if (error) {
         if (/duplicate key|payslips_unique/i.test(error.message)) throw new Error('Une fiche existe déjà pour ce salarié ce mois-ci');
         if (missing(error.message)) throw new Error('Fiches de paie indisponibles : la base doit être mise à jour (migration du 17/10)');
         throw error;
       }
-      return data as PayslipRow;
+      return asRow<PayslipRow>(data);
     },
     onSuccess: (row) => {
       qc.invalidateQueries({ queryKey: ['payslips'] });
@@ -80,7 +78,7 @@ export function useDeletePayslip() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await db().from('payslips').delete().eq('id', id);
+      const { error } = await supabase.from('payslips').delete().eq('id', id);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -97,9 +95,9 @@ export function usePayrollRates(licenseId: string | null | undefined) {
     queryKey: ['payroll-settings', license?.id],
     enabled: !!license?.id,
     queryFn: async (): Promise<PayrollRates> => {
-      const { data, error } = await db().from('payroll_settings').select('rates').eq('license_id', license!.id).maybeSingle();
+      const { data, error } = await supabase.from('payroll_settings').select('rates').eq('license_id', license!.id).maybeSingle();
       if (error || !data) return DEFAULT_PAYROLL_RATES;
-      return { ...DEFAULT_PAYROLL_RATES, ...(data.rates || {}) };
+      return { ...DEFAULT_PAYROLL_RATES, ...fromJson<Partial<PayrollRates>>(data.rates || {}) };
     },
   });
 }
@@ -109,7 +107,7 @@ export function useSavePayrollRates(licenseId: string | null | undefined) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (rates: PayrollRates) => {
-      const { error } = await db().from('payroll_settings').upsert({ license_id: license!.id, rates, updated_at: new Date().toISOString() });
+      const { error } = await supabase.from('payroll_settings').upsert({ license_id: license!.id, rates: asJson(rates), updated_at: new Date().toISOString() });
       if (error) throw new Error(missing(error.message) ? 'Base à mettre à jour (migration du 17/10)' : error.message);
     },
     onSuccess: () => {

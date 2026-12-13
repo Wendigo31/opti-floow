@@ -240,7 +240,7 @@ export function UserPermissionsManager() {
     if (!acc[value.category]) acc[value.category] = [];
     acc[value.category].push({ key: key as FeatureKey, ...value });
     return acc;
-  }, {} as Record<string, { key: FeatureKey; label: string; icon: any; category: string }[]>);
+  }, {} as Record<string, { key: FeatureKey; label: string; icon: React.ComponentType<{ className?: string }>; category: string }[]>);
 
   if (isLoading || teamLoading) {
     return (

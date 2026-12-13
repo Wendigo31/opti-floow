@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { asJson } from '@/lib/json';
 import { supabase } from '@/integrations/supabase/client';
 import type { Vehicle } from '@/types/vehicle';
 import type { Trailer } from '@/types/trailer';
@@ -63,9 +64,9 @@ export function useDataSync() {
             fuel_type: vehicle.fuelType,
             current_km: vehicle.currentKm,
             is_active: vehicle.isActive,
-            vehicle_data: vehicle as unknown as Record<string, unknown>,
+            vehicle_data: asJson(vehicle),
             synced_at: new Date().toISOString(),
-          } as any, {
+          }, {
             onConflict: onConflictKey,
             ignoreDuplicates: false,
           });
@@ -127,9 +128,9 @@ export function useDataSync() {
             trailer_type: trailer.type,
             current_km: trailer.currentKm,
             is_active: trailer.isActive,
-            trailer_data: trailer as unknown as Record<string, unknown>,
+            trailer_data: asJson(trailer),
             synced_at: new Date().toISOString(),
-          } as any, {
+          }, {
             onConflict: onConflictKey,
             ignoreDuplicates: false,
           });
@@ -191,9 +192,9 @@ export function useDataSync() {
             driver_type: driver.driverType,
             base_salary: driver.baseSalary,
             hourly_rate: driver.hourlyRate,
-            driver_data: driver as unknown as Record<string, unknown>,
+            driver_data: asJson(driver),
             synced_at: new Date().toISOString(),
-          } as any, {
+          }, {
             onConflict: onConflictKey,
             ignoreDuplicates: false,
           });
@@ -251,9 +252,9 @@ export function useDataSync() {
             is_ht: charge.isHT,
             periodicity: charge.periodicity,
             category: charge.category,
-            charge_data: charge as unknown as Record<string, unknown>,
+            charge_data: asJson(charge),
             synced_at: new Date().toISOString(),
-          } as any, {
+          }, {
             onConflict: onConflictKey,
             ignoreDuplicates: false,
           });

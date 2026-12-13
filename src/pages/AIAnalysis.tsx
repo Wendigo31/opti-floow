@@ -174,7 +174,7 @@ export default function AIAnalysis() {
     
     // Convert stops from itinerary format to StopWaypoint format
     const itineraryStops = itineraryState.stops || [];
-    setStops(itineraryStops.map((s: any) => ({
+    setStops((itineraryStops as { id?: string; address?: string; position?: StopWaypoint['position'] }[]).map((s) => ({
       id: s.id || crypto.randomUUID(),
       address: s.address || '',
       position: s.position || null,

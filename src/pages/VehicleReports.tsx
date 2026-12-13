@@ -588,7 +588,7 @@ export default function VehicleReports() {
       )}
 
       {/* Tabs for different views */}
-      <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as any)}>
+      <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as typeof activeTab)}>
         <TabsList className="grid w-full max-w-md grid-cols-3">
           <TabsTrigger value="overview">{t("Vue d'ensemble")}</TabsTrigger>
           <TabsTrigger value="monthly">{t("Évolution mensuelle")}</TabsTrigger>

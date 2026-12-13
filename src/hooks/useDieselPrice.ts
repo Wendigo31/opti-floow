@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { fromJson } from '@/lib/json';
 import { supabase } from '@/integrations/supabase/client';
 
 const API =
@@ -30,8 +31,8 @@ export function useDieselPrice() {
     queryKey: ['diesel-adjust'],
     staleTime: 5 * 60 * 1000,
     queryFn: async () => {
-      const { data } = await (supabase as any).from('invoice_settings').select('fuel').limit(1).maybeSingle();
-      return Number(data?.fuel?.priceAdjust) || 0;
+      const { data } = await supabase.from('invoice_settings').select('fuel').limit(1).maybeSingle();
+      return Number(fromJson<{ priceAdjust?: number } | null>(data?.fuel)?.priceAdjust) || 0;
     },
   });
   const officialHT = official.data ?? null;

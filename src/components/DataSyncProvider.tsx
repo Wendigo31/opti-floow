@@ -1,4 +1,5 @@
 import { useEffect, useRef, useCallback, useState, createContext, useContext } from 'react';
+import { asError } from '@/lib/errors';
 import { useCloudVehicles } from '@/hooks/useCloudVehicles';
 import { useCloudTrailers } from '@/hooks/useCloudTrailers';
 import { useCloudDrivers } from '@/hooks/useCloudDrivers';
@@ -123,7 +124,8 @@ export function DataSyncProvider({ children }: { children: React.ReactNode }) {
           setSyncErrors([]);
         }
       }
-    } catch (error: any) {
+    } catch (caught) {
+      const error = asError(caught);
       console.error('[DataSync] Sync error:', error);
       if (isMountedRef.current) {
         setSyncErrors(prev => [...prev.slice(-4), {

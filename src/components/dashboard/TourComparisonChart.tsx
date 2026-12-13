@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import type { TooltipProps } from 'recharts';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell } from 'recharts';
 import { TrendingUp } from 'lucide-react';
 import type { SavedTour } from '@/types/savedTour';
@@ -43,7 +44,7 @@ export function TourComparisonChart({ tours }: TourComparisonChartProps) {
   const formatCurrency = (value: number) => 
     new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(value);
 
-  const CustomTooltip = ({ active, payload, label }: any) => {
+  const CustomTooltip = ({ active, payload }: TooltipProps<number, string>) => {
     if (active && payload && payload.length) {
       const data = payload[0]?.payload;
       return (

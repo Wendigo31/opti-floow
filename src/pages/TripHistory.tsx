@@ -162,7 +162,7 @@ export default function TripHistory() {
 
   const getDriverNames = (driversData: unknown[] | null) => {
     if (driversData && driversData.length > 0) {
-      return driversData.map((d: any) => d.name).join(', ');
+      return (driversData as { name?: string }[]).map((d) => d.name).join(', ');
     }
     return null;
   };

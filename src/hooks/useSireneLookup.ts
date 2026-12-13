@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { asError } from '@/lib/errors';
 import { supabase } from '@/integrations/supabase/client';
 import { t } from '@/lib/i18n';
 
@@ -69,7 +70,8 @@ export function useSireneLookup(): UseSireneLookupReturn {
 
       setCompany(data.company);
       return data.company;
-    } catch (err: any) {
+    } catch (caught) {
+      const err = asError(caught);
       console.error('Sirene lookup error:', err);
       setError(err.message || t("Erreur lors de la recherche"));
       setCompany(null);

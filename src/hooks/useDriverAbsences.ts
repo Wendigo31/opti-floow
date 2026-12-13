@@ -1,4 +1,5 @@
 import { uniqueChannelName } from '@/lib/realtimeChannel';
+import { asRow } from '@/lib/json';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useLicenseContext } from '@/context/LicenseContext';
@@ -34,7 +35,7 @@ export function useDriverAbsences() {
         .order('start_date', { ascending: false });
 
       if (error) throw error;
-      setAbsences((data as any[]) || []);
+      setAbsences(asRow<DriverAbsence[]>(data || []));
     } catch (err) {
       console.error('[DriverAbsences] fetch error:', err);
     } finally {
@@ -96,7 +97,7 @@ export function useDriverAbsences() {
           start_date: input.start_date,
           end_date: input.end_date || null,
           notes: input.notes || null,
-        } as any);
+        });
 
       if (error) throw error;
       toast.success(t("Absence enregistrée"));
