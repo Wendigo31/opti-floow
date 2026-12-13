@@ -191,7 +191,7 @@ export default function Tenders() {
                     </Button>
                   )}
                   <Select value={q.status ?? 'draft'} onValueChange={(v) => updateQuote(q.id, { status: v })}>
-                    <SelectTrigger className="h-8 w-32"><Badge variant="secondary">{STATUSES[q.status ?? 'draft'] ?? q.status}</Badge></SelectTrigger>
+                    <SelectTrigger className="h-8 w-32"><Badge variant="secondary">{t(STATUSES[q.status ?? 'draft'] ?? q.status ?? '')}</Badge></SelectTrigger>
                     <SelectContent>{Object.entries(STATUSES).map(([k, l]) => <SelectItem key={k} value={k}>{l}</SelectItem>)}</SelectContent>
                   </Select>
                 </div>

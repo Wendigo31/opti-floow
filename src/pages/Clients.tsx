@@ -116,7 +116,7 @@ export default function Clients() {
     const toDuplicate = clients.filter(c => checkedIds.has(c.id));
     for (const client of toDuplicate) {
       await createClient({
-        name: `${client.name} (copie)`,
+        name: t("{0} (copie)", client.name),
         company: client.company || null,
         email: client.email || null,
         phone: client.phone || null,

@@ -118,15 +118,15 @@ function priceBasis(basis: RateBasis, bands: RateBand[], q: RateQuery): BasisRes
     const dept = departmentOf(q.destination);
     if (!dept) return { ok: false, reason: 'Code postal de livraison manquant' };
     band = bands.find((b) => (b.zone || '').trim() === dept) ?? bands.find((b) => (b.zone || '').trim() === '*');
-    if (!band) return { ok: false, reason: `Département ${dept} absent de la grille` };
-    label = `Transport — zone ${band.zone === '*' ? `autres départements (${dept})` : dept}`;
+    if (!band) return { ok: false, reason: t("Département {0} absent de la grille", dept) };
+    label = t("Transport — zone {0}", band.zone === '*' ? t("autres départements ({0})", dept) : dept);
   } else {
     const v = quantityFor(basis, q);
     if (v == null || v <= 0) return { ok: false, reason: `${meta.label} manquant(e)` };
     qty = v;
     band = bands.find((b) => (b.from == null || v >= Number(b.from)) && (b.to == null || v <= Number(b.to)));
-    if (!band) return { ok: false, reason: `${v} ${meta.unit} hors des tranches de la grille` };
-    const range = band.to != null ? `${band.from ?? 0} à ${band.to}` : `${band.from ?? 0} et plus`;
+    if (!band) return { ok: false, reason: t("{0} {1} hors des tranches de la grille", v, meta.unit) };
+    const range = band.to != null ? t("{0} à {1}", band.from ?? 0, band.to) : t("{0} et plus", band.from ?? 0);
     label = `Transport — ${meta.label.toLowerCase()} ${range} ${meta.unit}`;
   }
   if (band.mode === 'unit' && basis !== 'zone') {
@@ -137,8 +137,8 @@ function priceBasis(basis: RateBasis, bands: RateBand[], q: RateQuery): BasisRes
 
 export function priceFromRateCard(card: RateCard, q: RateQuery): RateResult {
   const day = (q.date || '').slice(0, 10);
-  if (day && card.validFrom && day < card.validFrom) return { ok: false, amount: 0, lines: [], reason: `Grille valable à partir du ${card.validFrom}` };
-  if (day && card.validTo && day > card.validTo) return { ok: false, amount: 0, lines: [], reason: `Grille expirée le ${card.validTo}` };
+  if (day && card.validFrom && day < card.validFrom) return { ok: false, amount: 0, lines: [], reason: t("Grille valable à partir du {0}", card.validFrom) };
+  if (day && card.validTo && day > card.validTo) return { ok: false, amount: 0, lines: [], reason: t("Grille expirée le {0}", card.validTo) };
 
   const main = priceBasis(card.basis, card.bands, q);
   if (!main.ok || !main.line) return { ok: false, amount: 0, lines: [], reason: main.reason };

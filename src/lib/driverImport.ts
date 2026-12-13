@@ -25,10 +25,10 @@ export const DRIVER_TEMPLATE_EXAMPLES: (string | number)[][] = [
 ];
 
 export const DRIVER_TEMPLATE_HELP = [
-  'Nom et prénom peuvent être dans une seule colonne ou deux.',
-  'Contrat : CDI, CDD, Intérim ou Joker (CDI si vide). Horaire : Jour ou Nuit (Jour si vide).',
-  'Permis : VL, PL, SPL ou TP. Les salaires et primes prennent les valeurs par défaut, à ajuster ensuite.',
-  'Les conducteurs déjà présents (même nom) ne sont pas importés une deuxième fois.',
+  t("Nom et prénom peuvent être dans une seule colonne ou deux."),
+  t("Contrat : CDI, CDD, Intérim ou Joker (CDI si vide). Horaire : Jour ou Nuit (Jour si vide)."),
+  t("Permis : VL, PL, SPL ou TP. Les salaires et primes prennent les valeurs par défaut, à ajuster ensuite."),
+  t("Les conducteurs déjà présents (même nom) ne sont pas importés une deuxième fois."),
 ];
 
 const contractOf = (v: unknown): ParsedDriverRow['contractType'] => {

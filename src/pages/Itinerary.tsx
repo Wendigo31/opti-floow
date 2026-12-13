@@ -457,7 +457,7 @@ export default function Itinerary() {
         },
       }),
       timeoutMs,
-      "Délai d'attente dépassé"
+      t("Délai d'attente dépassé")
     );
 
     if (error) throw new Error(getInvokeErrorMessage(error));

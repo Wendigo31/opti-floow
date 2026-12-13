@@ -115,7 +115,7 @@ const SLIDES = [
           <div className="grid grid-cols-4 gap-8 w-full max-w-[1500px]">
             {[
               { icon: Calculator, name: 'Calculateur', desc: t("Prix de revient en 30 secondes") },
-              { icon: Route, name: 'Itinéraires', desc: t("Routes PL optimisées avec péages") },
+              { icon: Route, name: t("Itinéraires"), desc: t("Routes PL optimisées avec péages") },
               { icon: CalendarDays, name: 'Planning', desc: t("Gestion hebdomadaire des tournées") },
               { icon: BarChart3, name: 'Analyse', desc: t("Dashboard financier en temps réel") },
             ].map((item, i) => (

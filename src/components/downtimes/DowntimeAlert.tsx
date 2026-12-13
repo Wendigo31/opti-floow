@@ -20,7 +20,7 @@ export function DowntimeAlert({ licenseId, from, to, labels }: {
   return (
     <div className="rounded-lg border border-red-500/30 bg-red-500/5 p-3 text-sm">
       <p className="mb-1 flex items-center gap-2 font-medium text-red-700 dark:text-red-300">
-        <Wrench className="h-4 w-4" /> {list.length === 1 ? t("1 véhicule immobilisé sur la période") : `${list.length} ${t("véhicules immobilisés sur la période")}`}
+        <Wrench className="h-4 w-4" /> {list.length === 1 ? t("1 véhicule immobilisé sur la période") : t("{0} véhicules immobilisés sur la période", list.length)}
       </p>
       <ul className="space-y-0.5">
         {list.map((d) => (

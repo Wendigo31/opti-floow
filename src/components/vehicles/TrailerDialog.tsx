@@ -66,7 +66,7 @@ export function TrailerDialog({ open, onOpenChange, trailer, onSave }: TrailerDi
     const now = new Date().toISOString();
     const savedTrailer: Trailer = {
       id: trailer?.id || generateTrailerId(),
-      name: formData.name || 'Nouvelle remorque',
+      name: formData.name || t("Nouvelle remorque"),
       licensePlate: formData.licensePlate || '',
       brand: formData.brand || '',
       model: formData.model || '',

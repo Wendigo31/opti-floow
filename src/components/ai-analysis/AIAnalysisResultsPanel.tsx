@@ -473,7 +473,7 @@ export function AIAnalysisResultsPanel({
                           <span>{seg.distance}km • {seg.duration}h</span>
                         </div>
                         <div className="flex justify-between mt-1 text-muted-foreground">
-                          {seg.driver && <span>Conducteur: {seg.driver}</span>}
+                          {seg.driver && <span>{t("Conducteur :")} {seg.driver}</span>}
                           {seg.startTime && seg.endTime && (
                             <span>{seg.startTime} - {seg.endTime}</span>
                           )}

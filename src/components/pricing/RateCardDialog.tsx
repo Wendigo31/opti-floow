@@ -215,26 +215,26 @@ function BandsEditor({ basis, bands, onChange, prefix }: { basis: RateBasis; ban
       {bands.map((b, i) => (
         <div key={i} className="grid grid-cols-12 items-center gap-2">
           {isZone ? (
-            <Input className="col-span-5" value={b.zone ?? ''} onChange={(e) => setBand(i, { zone: e.target.value })} placeholder={t("Département (31) ou * pour les autres")} aria-label={`Zone de la tranche ${i + 1} ${prefix}`.trim()} />
+            <Input className="col-span-5" value={b.zone ?? ''} onChange={(e) => setBand(i, { zone: e.target.value })} placeholder={t("Département (31) ou * pour les autres")} aria-label={t("Zone de la tranche {0} {1}", i + 1, prefix).trim()} />
           ) : (
             <>
-              <Input className="col-span-2" inputMode="decimal" value={b.from ?? ''} onChange={(e) => setBand(i, { from: num(e.target.value) })} placeholder={t("de")} aria-label={`Début de la tranche ${i + 1} ${prefix}`.trim()} />
-              <Input className="col-span-3" inputMode="decimal" value={b.to ?? ''} onChange={(e) => setBand(i, { to: num(e.target.value) })} placeholder={t("à (vide = et plus) {0}", meta.unit)} aria-label={`Fin de la tranche ${i + 1} ${prefix}`.trim()} />
+              <Input className="col-span-2" inputMode="decimal" value={b.from ?? ''} onChange={(e) => setBand(i, { from: num(e.target.value) })} placeholder={t("de")} aria-label={t("Début de la tranche {0} {1}", i + 1, prefix).trim()} />
+              <Input className="col-span-3" inputMode="decimal" value={b.to ?? ''} onChange={(e) => setBand(i, { to: num(e.target.value) })} placeholder={t("à (vide = et plus) {0}", meta.unit)} aria-label={t("Fin de la tranche {0} {1}", i + 1, prefix).trim()} />
             </>
           )}
-          <Input className="col-span-3" inputMode="decimal" value={b.price} onChange={(e) => setBand(i, { price: num(e.target.value) ?? 0 })} aria-label={`Prix de la tranche ${i + 1} ${prefix}`.trim()} />
+          <Input className="col-span-3" inputMode="decimal" value={b.price} onChange={(e) => setBand(i, { price: num(e.target.value) ?? 0 })} aria-label={t("Prix de la tranche {0} {1}", i + 1, prefix).trim()} />
           {isZone ? (
             <span className="col-span-3 text-xs text-muted-foreground">{t("€ HT par envoi")}</span>
           ) : (
             <Select value={b.mode} onValueChange={(v) => setBand(i, { mode: v as RateBand['mode'] })}>
-              <SelectTrigger className="col-span-3" aria-label={`Type de prix de la tranche ${i + 1} ${prefix}`.trim()}><SelectValue /></SelectTrigger>
+              <SelectTrigger className="col-span-3" aria-label={t("Type de prix de la tranche {0} {1}", i + 1, prefix).trim()}><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="unit">€ / {meta.unit}</SelectItem>
                 <SelectItem value="flat">{t("forfait")}</SelectItem>
               </SelectContent>
             </Select>
           )}
-          <Button type="button" variant="ghost" size="icon" className="col-span-1" onClick={() => onChange(bands.filter((_, j) => j !== i))} aria-label={`Supprimer la tranche ${i + 1} ${prefix}`.trim()} disabled={bands.length === 1}>
+          <Button type="button" variant="ghost" size="icon" className="col-span-1" onClick={() => onChange(bands.filter((_, j) => j !== i))} aria-label={t("Supprimer la tranche {0} {1}", i + 1, prefix).trim()} disabled={bands.length === 1}>
             <Trash2 className="h-4 w-4 text-destructive" />
           </Button>
         </div>

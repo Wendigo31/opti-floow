@@ -145,7 +145,7 @@ export function LineMontageTab() {
           };
         })
       : Array.from({ length: driverCount }, (_, i) => ({
-          name: `Conducteur ${i + 1}`,
+          name: t("Conducteur {0}", i + 1),
           hourlyCost: 15,
           dailyCost: 120,
           dailyBonuses: 0,

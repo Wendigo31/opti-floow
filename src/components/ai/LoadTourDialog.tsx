@@ -138,7 +138,7 @@ export function LoadTourDialog({ open, onOpenChange, onSelect }: LoadTourDialogP
                         <span className={cn(
                           tour.profit >= 0 ? 'text-success' : 'text-destructive'
                         )}>
-                          Marge: {tour.profit_margin.toFixed(1)}%
+                          {t("Marge :")} {tour.profit_margin.toFixed(1)}%
                         </span>
                       </div>
                     </div>

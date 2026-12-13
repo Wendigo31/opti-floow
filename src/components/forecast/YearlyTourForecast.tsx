@@ -83,7 +83,7 @@ export function YearlyTourForecast() {
             <tbody>
               {months.map(m => (
                 <tr key={m.monthIndex} className="border-b border-border/50">
-                  <td className="p-2">{MONTHS[m.monthIndex]}</td>
+                  <td className="p-2">{t(MONTHS[m.monthIndex])}</td>
                   <td className="p-2 text-right">{m.missions}</td>
                   <td className="p-2 text-right">{fmt(m.revenue)}</td>
                   <td className="p-2 text-right">{fmt(m.realCost)}</td>

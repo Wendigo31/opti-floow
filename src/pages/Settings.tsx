@@ -124,8 +124,8 @@ export default function Settings() {
           <Accordion type="single" collapsible className="w-full">
             {FAQ.map((f) => (
               <AccordionItem key={f.q} value={f.q}>
-                <AccordionTrigger className="text-left text-sm">{f.q}</AccordionTrigger>
-                <AccordionContent><p className="text-sm text-muted-foreground">{f.a}</p></AccordionContent>
+                <AccordionTrigger className="text-left text-sm">{t(f.q)}</AccordionTrigger>
+                <AccordionContent><p className="text-sm text-muted-foreground">{t(f.a)}</p></AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>

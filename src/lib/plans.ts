@@ -19,5 +19,7 @@ export const nextPlanLabel = (key: string | null | undefined): string =>
   key === 'start' ? 'Pro' : 'Entreprise';
 
 export const lockedByPlanText = (key: string | null | undefined): string =>
-  `Cette fonctionnalité n'est pas incluse dans votre forfait ${planLabel(key)}. ` +
-  `Elle est disponible avec le forfait ${nextPlanLabel(key)} : votre Direction peut demander le changement de forfait à OptiGroup.`;
+  t("Cette fonctionnalité n'est pas incluse dans votre forfait {0}.", planLabel(key)) + ' ' +
+  t("Elle est disponible avec le forfait {0} : votre Direction peut demander le changement de forfait à OptiGroup.", nextPlanLabel(key));
+
+import { t } from '@/lib/i18n';

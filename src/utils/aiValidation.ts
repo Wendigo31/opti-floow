@@ -77,11 +77,11 @@ export function validateDrivers(
   const sanitizedDrivers: DriverForAI[] = [];
 
   if (!driversData || driversData.length === 0) {
-    return { isValid: false, errors: ['Aucun conducteur sélectionné'], sanitizedDrivers: [] };
+    return { isValid: false, errors: [t("Aucun conducteur sélectionné")], sanitizedDrivers: [] };
   }
 
   driversData.forEach((d, index) => {
-    const name = d.name || `Conducteur ${index + 1}`;
+    const name = d.name || t("Conducteur {0}", index + 1);
     const hourlyCost = calculateSafeHourlyCost(d);
 
     // Only warn if hourlyCost is 0 but don't block - use a default
@@ -139,7 +139,7 @@ export function validateCurrentCosts(
 
   // If everything is 0, that's suspicious for an existing tour
   if (total === 0 && fuel === 0 && driver === 0) {
-    errors.push('Les coûts de la tournée chargée sont tous à zéro. Vérifiez les données.');
+    errors.push(t("Les coûts de la tournée chargée sont tous à zéro. Vérifiez les données."));
   }
 
   return {
@@ -190,22 +190,22 @@ export function validateAIRequest(params: {
   }
 
   if (!params.destination?.trim()) {
-    errors.push("La destination est requise");
+    errors.push(t("La destination est requise"));
   }
 
   if (!params.vehicle) {
-    errors.push("Veuillez sélectionner un véhicule");
+    errors.push(t("Veuillez sélectionner un véhicule"));
   } else {
     if (!params.vehicle.type) {
-      errors.push("Type de véhicule non défini");
+      errors.push(t("Type de véhicule non défini"));
     }
     if (typeof params.vehicle.fuelConsumption !== 'number' || params.vehicle.fuelConsumption <= 0) {
-      errors.push("Consommation du véhicule invalide");
+      errors.push(t("Consommation du véhicule invalide"));
     }
   }
 
   if (typeof params.fuelPrice !== 'number' || params.fuelPrice <= 0) {
-    errors.push("Prix du carburant invalide");
+    errors.push(t("Prix du carburant invalide"));
   }
 
   // Validate drivers
@@ -227,3 +227,5 @@ export function validateAIRequest(params: {
     sanitizedCosts: costsValidation.sanitizedCosts,
   };
 }
+
+import { t } from '@/lib/i18n';

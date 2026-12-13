@@ -161,7 +161,7 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
       {canEdit && (pending.length > 0 || pendingVu.length > 0) && (
         <Card className="border-primary/40">
           <CardHeader className="pb-2">
-            <CardTitle className="text-base">{[pending.length ? `${pending.length} carte(s)` : '', pendingVu.length ? `${pendingVu.length} fichier(s) véhicule` : ''].filter(Boolean).join(' et ')} {t("à enregistrer")}</CardTitle>
+            <CardTitle className="text-base">{[pending.length ? t("{0} carte(s)", pending.length) : '', pendingVu.length ? t("{0} fichier(s) véhicule", pendingVu.length) : ''].filter(Boolean).join(t(" et "))} {t("à enregistrer")}</CardTitle>
             <CardDescription>{t("Vérifiez le conducteur de chaque carte. Les journées déjà enregistrées sont mises à jour, pas dupliquées.")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-2">
@@ -302,7 +302,7 @@ export function TachoRecordsPanel({ licenseId, drivers, canEdit = false }: { lic
                             <TableCell className="text-right">{hm(d.availabilityMin)}</TableCell>
                             <TableCell className="text-right font-medium">{hm(d.serviceMin)}</TableCell>
                             <TableCell className="text-right">{d.nightMin ? hm(d.nightMin) : '—'}</TableCell>
-                            <TableCell className="text-xs">{[d.meals ? `${d.meals} repas` : '', d.nightMeal ? 'repas de nuit' : '', d.casseCroute ? 'casse-croûte' : '', current.category === 'longue_distance' && d.shortRestAfter ? 'découcher ?' : ''].filter(Boolean).join(' · ') || '—'}</TableCell>
+                            <TableCell className="text-xs">{[d.meals ? t("{0} repas", d.meals) : '', d.nightMeal ? t("repas de nuit") : '', d.casseCroute ? t("casse-croûte") : '', current.category === 'longue_distance' && d.shortRestAfter ? t("découcher ?") : ''].filter(Boolean).join(' · ') || '—'}</TableCell>
                             <TableCell className="text-xs">
                               {al.length === 0 ? <span className="text-muted-foreground">{t("OK")}</span> : al.map((a, i) => (
                                 <p key={i} className={a.level === 'infraction' ? 'text-destructive' : 'text-warning'}>{a.message}</p>

@@ -41,7 +41,7 @@ export interface PublicPlan {
 }
 
 export const PUBLIC_PRICE_LABEL = t("Sur devis");
-export const PUBLIC_PRICE_HELPER = 'Tarif communiqué sur demande';
+export const PUBLIC_PRICE_HELPER = t("Tarif communiqué sur demande");
 export const PUBLIC_CTA_LABEL = 'Nous contacter';
 
 const ICONS: Record<PlanKey, LucideIcon> = { start: Star, pro: Zap, enterprise: Crown };

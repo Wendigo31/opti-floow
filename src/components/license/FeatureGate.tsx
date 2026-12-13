@@ -222,7 +222,7 @@ export function lockReason(
   licenseData: { planName?: string | null; planFeatures?: Record<string, Record<string, unknown>> | null; userFeatureOverrides?: { feature_key: string; enabled: boolean }[] | null } | null | undefined,
 ): { short: string; long: string } {
   if (licenseData?.userFeatureOverrides?.some((o) => o.feature_key === feature && !o.enabled)) {
-    return { short: 'Désactivé pour votre compte', long: 'La Direction de votre société a désactivé cette option pour votre compte.' };
+    return { short: t("Désactivé pour votre compte"), long: t("La Direction de votre société a désactivé cette option pour votre compte.") };
   }
   const current = licenseData?.planName ?? null;
   const plans = licenseData?.planFeatures ?? null;
@@ -231,11 +231,11 @@ export function lockReason(
   if (includedIn && rank(includedIn) > rank(current)) {
     const mine = planDisplayName(current);
     return {
-      short: `Forfait ${PLAN_NAMES[includedIn]}`,
-      long: `Option incluse dans le forfait ${PLAN_NAMES[includedIn]}${mine ? ` (votre forfait : ${mine})` : ''}. Contactez OptiGroup pour l'ajouter.`,
+      short: t("Forfait {0}", PLAN_NAMES[includedIn]),
+      long: mine ? t("Option incluse dans le forfait {0} (votre forfait : {1}). Contactez OptiGroup pour l'ajouter.", PLAN_NAMES[includedIn], mine) : t("Option incluse dans le forfait {0}. Contactez OptiGroup pour l'ajouter.", PLAN_NAMES[includedIn]),
     };
   }
-  return { short: 'Option non activée', long: "Option non activée pour votre société. Contactez OptiGroup pour l'activer." };
+  return { short: t("Option non activée"), long: t("Option non activée pour votre société. Contactez OptiGroup pour l'activer.") };
 }
 
 export function FeatureGate({ 

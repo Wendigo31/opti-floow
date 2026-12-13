@@ -106,7 +106,7 @@ export const optionsFor = (k: string | null | undefined): PlanOption[] =>
 
 /** « 3 véhicules et 3 accès inclus » ; « accès illimités ». */
 export function includedText(p: PlanInfo): string {
-  const v = p.vehicles == null ? 'véhicules illimités' : `${p.vehicles} véhicule${p.vehicles > 1 ? 's' : ''}`;
-  const u = p.users == null ? 'accès illimités' : `${p.users} accès`;
+  const v = p.vehicles == null ? t("véhicules illimités") : p.vehicles > 1 ? t("{0} véhicules", p.vehicles) : t("{0} véhicule", p.vehicles);
+  const u = p.users == null ? t("accès illimités") : t("{0} accès", p.users);
   return t("{0} et {1} inclus", v, u);
 }

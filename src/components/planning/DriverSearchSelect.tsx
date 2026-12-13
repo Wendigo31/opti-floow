@@ -30,7 +30,7 @@ export function DriverSearchSelect({
   drivers,
   value,
   onChange,
-  placeholder = 'Sélectionner un conducteur',
+  placeholder = t("Sélectionner un conducteur"),
   excludeId,
 }: DriverSearchSelectProps) {
   const [open, setOpen] = useState(false);

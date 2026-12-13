@@ -3,6 +3,7 @@ import { MapPin, Loader2 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { useAddressAutocomplete } from '@/hooks/useAddressAutocomplete';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n';
 
 interface AddressInputProps {
   value: string;
@@ -18,7 +19,7 @@ export function AddressInput({
   value,
   onChange,
   onSelect,
-  placeholder = "Entrez une adresse...",
+  placeholder = t("Entrez une adresse…"),
   label,
   icon = 'start',
   className,

@@ -50,7 +50,7 @@ import { t } from '@/lib/i18n';
        const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet);
  
        if (rows.length === 0) {
-         setParseError('Le fichier ne contient aucune donnée');
+         setParseError(t("Le fichier ne contient aucune donnée"));
          return;
        }
  
@@ -80,14 +80,14 @@ import { t } from '@/lib/i18n';
        }).filter(c => c.name); // Filter out rows without a name
  
        if (clients.length === 0) {
-         setParseError('Aucun client valide trouvé (colonne "Nom" requise)');
+         setParseError(t("Aucun client valide trouvé (colonne « Nom » requise)"));
          return;
        }
  
        setParsedClients(clients);
      } catch (error) {
        console.error('Error parsing Excel file:', error);
-       setParseError('Erreur de lecture du fichier Excel');
+       setParseError(t("Erreur de lecture du fichier Excel"));
      }
    }, []);
  

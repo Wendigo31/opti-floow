@@ -22,7 +22,7 @@ export function CreditNoteDialog({
   open,
   onOpenChange,
   onConfirm,
-  rebillHint = "la facture passe « annulée » et la prestation peut être refacturée.",
+  rebillHint = t("la facture passe « annulée » et la prestation peut être refacturée."),
 }: {
   invoiceNumber: string;
   /** Montant HT encore créditable (facture moins les avoirs déjà émis). */

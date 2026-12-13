@@ -112,7 +112,7 @@ export function computeKeyIndicators(rows: IndicatorRow[]): KeyIndicators {
     if (ok != null && ok >= 0) stopsOk += ok;
     if (ko != null && ko >= 0) stopsKo += ko;
 
-    const name = (r.client || '').trim() || 'Sans client';
+    const name = (r.client || '').trim() || t("Sans client");
     const cur = byClient.get(name) ?? { count: 0, revenue: 0, costedRevenue: 0, cost: 0, costed: 0 };
     cur.count += 1;
     cur.revenue += rev;
@@ -169,3 +169,5 @@ export function inPeriod<T extends { date: string }>(rows: T[], start: string, e
     return d >= start && d <= end;
   });
 }
+
+import { t } from '@/lib/i18n';

@@ -95,7 +95,7 @@ export function DataImportDialog({
       setMap(tt.map);
       setWhere(
         (wb.SheetNames.length > 1 ? `feuille « ${tt.sheet} », ` : '') +
-          (tt.headerLine ? `intitulés ligne ${tt.headerLine}` : 'sans intitulés : colonnes reconnues par leur contenu'),
+          (tt.headerLine ? t("intitulés ligne {0}", tt.headerLine) : t("sans intitulés : colonnes reconnues par leur contenu")),
       );
     } catch (e) {
       setError(e instanceof Error ? e.message : t("Lecture du fichier impossible"));

@@ -90,7 +90,7 @@ export function FuelCardsView({ licenseId, vehicles, fleetLabel = 'Véhicules', 
       const v = vehicles.find((x) => x.id === k);
       const s = vehicleFuelStats(list);
       const planned = v?.planned || null;
-      return { key: k, name: v ? (v.plate && v.plate !== v.name ? `${v.name} · ${v.plate}` : v.name) : `Non rattaché (${list[0].plate || 'sans immatriculation'})`, linked: !!v, planned, ...s };
+      return { key: k, name: v ? (v.plate && v.plate !== v.name ? `${v.name} · ${v.plate}` : v.name) : t("Non rattaché ({0})", list[0].plate || t("sans immatriculation")), linked: !!v, planned, ...s };
     }).sort((a, b) => b.amountHt - a.amountHt);
   }, [tx, vehicles]);
   const total = stats.reduce((a, s) => ({ l: a.l + s.liters, ht: a.ht + s.amountHt }), { l: 0, ht: 0 });
@@ -146,7 +146,7 @@ export function FuelCardsView({ licenseId, vehicles, fleetLabel = 'Véhicules', 
         )}
 
         <div className="flex flex-wrap items-center gap-2">
-          {[30, 90, 365].map((d) => <Button key={d} size="sm" variant={days === d ? 'default' : 'outline'} onClick={() => setDays(d)}>{d === 365 ? t("12 mois") : `${d} jours`}</Button>)}
+          {[30, 90, 365].map((d) => <Button key={d} size="sm" variant={days === d ? 'default' : 'outline'} onClick={() => setDays(d)}>{d === 365 ? t("12 mois") : t("{0} jours", d)}</Button>)}
           <span className="ml-auto text-sm text-muted-foreground">{num(total.l, 0)} L · {eur(total.ht)} HT</span>
         </div>
 

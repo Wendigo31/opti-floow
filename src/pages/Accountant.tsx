@@ -61,7 +61,7 @@ export default function Accountant() {
       { label: invCount > 1 ? 'factures' : 'facture', count: invCount },
       { label: creditCount > 1 ? 'avoirs' : 'avoir', count: creditCount },
       { label: pay.count > 1 ? 'fiches de paie' : 'fiche de paie', count: pay.count },
-      { label: pen.count > 1 ? 'pénalités' : 'pénalité', count: pen.count },
+      { label: pen.count > 1 ? t("pénalités") : t("pénalité"), count: pen.count },
     ].filter((c) => c.count > 0);
     files.unshift(readme({
       app: 'OptiFlow',

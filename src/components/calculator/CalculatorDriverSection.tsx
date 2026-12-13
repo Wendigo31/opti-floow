@@ -117,7 +117,7 @@ export function CalculatorDriverSection({ formatCurrency, costs }: CalculatorDri
                       </div>
                       {(isDirection || canExploitationView('can_view_driver_cost')) && (
                         <div className="flex items-center gap-3 text-xs text-muted-foreground mt-0.5">
-                          <span>{formatCurrency(monthlyEmployerCost)}/mois chargé</span>
+                          <span>{t("{0}/mois chargé", formatCurrency(monthlyEmployerCost))}</span>
                           <span className="text-primary font-medium">{formatCurrency(totalDaily)}/jour</span>
                         </div>
                       )}

@@ -80,7 +80,7 @@ export default function DriverApp() {
     setBusy(true);
     try {
       await fn();
-      if (ok) toast.success(ok);
+      if (ok) toast.success(t(ok));
       await load();
       return true;
     } catch (e) {
@@ -189,8 +189,8 @@ function TodayTab({ token, day, date, setDate, today, busy, run }: { token: stri
           </div>
           {day.time.length > 0 && (
             <p className="text-sm text-muted-foreground">
-              Travail {fmtMinutes(hours.work)} · coupures {fmtMinutes(hours.breaks)}{hours.night ? ` · nuit ${fmtMinutes(hours.night)}` : ''}
-              <br />{day.time.map((tt) => `${{ start: 'Début', break_start: 'Coupure', break_end: 'Reprise', end: 'Fin' }[tt.kind]} ${clockTime(tt.at)}`).join(' · ')}
+              {t("Travail {0} · coupures {1}", fmtMinutes(hours.work), fmtMinutes(hours.breaks))}{hours.night ? ` · ${t("nuit {0}", fmtMinutes(hours.night))}` : ''}
+              <br />{day.time.map((tt) => `${t({ start: 'Début', break_start: 'Coupure', break_end: 'Reprise', end: 'Fin' }[tt.kind])} ${clockTime(tt.at)}`).join(' · ')}
             </p>
           )}
           <div className="grid grid-cols-2 gap-2">
@@ -221,7 +221,7 @@ function TodayTab({ token, day, date, setDate, today, busy, run }: { token: stri
               <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${STATUS[tt.status]?.cls ?? ''}`}>{STATUS[tt.status]?.label ?? tt.status}</span>
             </div>
             {(tt.start || tt.end) && <p className="flex items-center gap-2 text-sm"><Clock className="h-4 w-4 text-muted-foreground" /> {hm(tt.start)}{tt.end ? ` – ${hm(tt.end)}` : ''}</p>}
-            {tt.relay && <p className="rounded-lg bg-amber-500/10 p-2 text-sm">Relais{tt.relay_location ? ` à ${tt.relay_location}` : ''}{tt.relay_time ? ` vers ${hm(tt.relay_time)}` : ''}</p>}
+            {tt.relay && <p className="rounded-lg bg-amber-500/10 p-2 text-sm">{t("Relais")}{tt.relay_location ? ` ${t("à {0}", tt.relay_location)}` : ''}{tt.relay_time ? ` ${t("vers {0}", hm(tt.relay_time))}` : ''}</p>}
             {route.length > 0 && (
               <ol className="space-y-1 text-sm">
                 {route.map((a, i) => (
@@ -388,7 +388,7 @@ function VehicleTab({ token, day, busy, run, isToday }: { token: string; day: Da
   return (
     <>
       <section className="rounded-2xl border bg-card p-4">
-        <p className="flex items-center gap-2 font-semibold"><Truck className="h-4 w-4" /> {day.vehicle ? `${day.vehicle.name ?? 'Véhicule'} ${day.vehicle.plate ?? ''}` : t("Aucun véhicule prévu aujourd'hui")}</p>
+        <p className="flex items-center gap-2 font-semibold"><Truck className="h-4 w-4" /> {day.vehicle ? `${day.vehicle.name ?? t("Véhicule")} ${day.vehicle.plate ?? ''}` : t("Aucun véhicule prévu aujourd'hui")}</p>
         {!day.vehicle && <p className="mt-1 text-sm text-muted-foreground">{t("Les saisies restent enregistrées à votre nom.")}</p>}
       </section>
       {isToday ? (
@@ -421,8 +421,8 @@ function VehicleTab({ token, day, busy, run, isToday }: { token: string; day: Da
           <div className="space-y-3">
             {form === 'checklist' && CHECKS.map((c) => (
               <label key={c} className="flex items-center justify-between gap-3 text-sm">
-                <span className={checks[c] ? '' : 'text-destructive'}>{c}</span>
-                <Switch checked={!!checks[c]} onCheckedChange={(v) => setChecks((p) => ({ ...p, [c]: v }))} aria-label={c} />
+                <span className={checks[c] ? '' : 'text-destructive'}>{t(c)}</span>
+                <Switch checked={!!checks[c]} onCheckedChange={(v) => setChecks((p) => ({ ...p, [c]: v }))} aria-label={t(c)} />
               </label>
             ))}
             {form === 'toll' && (

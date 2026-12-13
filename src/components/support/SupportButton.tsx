@@ -50,7 +50,7 @@ const KIND_ICONS = {
 } as const;
 const STATUS: Record<SupportThread["status"], string> = {
   open: "En attente",
-  answered: "Répondu",
+  answered: t("Répondu"),
   closed: "Clos",
 };
 const time = (s: string) =>
@@ -404,8 +404,8 @@ export function SupportButton({
                             onClick={() => setSeverity(k)}
                             className={`rounded-lg border p-2 text-left text-xs transition-colors ${severity === k ? tone : "hover:bg-accent"}`}
                           >
-                            <span className="block font-semibold">{title}</span>
-                            <span className="block text-muted-foreground">{hint}</span>
+                            <span className="block font-semibold">{t(title)}</span>
+                            <span className="block text-muted-foreground">{t(hint)}</span>
                           </button>
                         );
                       })}
@@ -446,7 +446,7 @@ export function SupportButton({
                       >
                         {Object.entries(FREQUENCY).map(([k, v]) => (
                           <option key={k} value={k}>
-                            {v}
+                            {t(v)}
                           </option>
                         ))}
                       </select>
@@ -467,7 +467,7 @@ export function SupportButton({
                           onClick={() => setTopic(tt)}
                           className={`rounded-full border px-3 py-1 text-xs transition-colors ${topic === tt ? "border-primary bg-primary/10 text-foreground" : "text-muted-foreground hover:bg-accent"}`}
                         >
-                          {tt}
+                          {t(tt)}
                         </button>
                       ))}
                     </div>
@@ -527,7 +527,7 @@ export function SupportButton({
 
               <div>
                 <p className="mb-1.5 text-xs font-medium text-muted-foreground">
-                  {t("Captures d'écran (")}{shots.length}/3) — vous pouvez aussi les coller (Ctrl + V)
+                  {t("Captures d'écran ({0}/3) — vous pouvez aussi les coller (Ctrl + V)", shots.length)}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {shots.map((src, i) => (

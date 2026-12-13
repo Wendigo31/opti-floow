@@ -65,7 +65,7 @@ export function ExcelImportDialog({ open, onOpenChange, type, onImport, tourLook
   const handleImport = () => {
     if (preview.length === 0) return;
     onImport(preview);
-    toast.success(`${preview.length} ${type === 'charges' ? 'charges' : 'tournées'} importées`);
+    toast.success(type === 'charges' ? t("{0} charges importées", preview.length) : t("{0} tournées importées", preview.length));
     handleClose();
   };
 
@@ -85,7 +85,7 @@ export function ExcelImportDialog({ open, onOpenChange, type, onImport, tourLook
             {t("Importer depuis Excel")}
           </DialogTitle>
           <DialogDescription>
-            Importez vos {type === 'charges' ? 'charges fixes' : 'tournées'} depuis un fichier Excel (.xlsx, .xls, .csv)
+            {type === 'charges' ? t("Importez vos charges fixes depuis un fichier Excel (.xlsx, .xls, .csv)") : t("Importez vos tournées depuis un fichier Excel (.xlsx, .xls, .csv)")}
           </DialogDescription>
         </DialogHeader>
 
@@ -142,7 +142,7 @@ export function ExcelImportDialog({ open, onOpenChange, type, onImport, tourLook
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium">
-                  Aperçu ({preview.length} éléments)
+                  {t("Aperçu ({0} éléments)", preview.length)}
                 </p>
                 <Badge variant="secondary" className="bg-success/20 text-success">
                   <Check className="w-3 h-3 mr-1" />
@@ -194,7 +194,7 @@ export function ExcelImportDialog({ open, onOpenChange, type, onImport, tourLook
                 </table>
                 {preview.length > 10 && (
                   <p className="text-xs text-muted-foreground text-center py-2">
-                    ... et {preview.length - 10} autres
+                    … {t("et {0} autres", preview.length - 10)}
                   </p>
                 )}
               </ScrollArea>

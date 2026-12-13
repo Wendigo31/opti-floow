@@ -1,4 +1,5 @@
 import type { DriverAbsence } from '@/hooks/useDriverAbsences';
+import { t, dateLocale } from '@/lib/i18n';
 
 /**
  * Vrai si deux périodes [aStart, aEnd] et [bStart, bEnd] se chevauchent.
@@ -34,8 +35,8 @@ export function getOverlappingAbsences(
 }
 
 export function formatAbsencePeriod(absence: DriverAbsence): string {
-  const start = new Date(absence.start_date + 'T00:00').toLocaleDateString('fr-FR');
-  if (!absence.end_date) return `depuis le ${start}`;
-  const end = new Date(absence.end_date + 'T00:00').toLocaleDateString('fr-FR');
-  return `du ${start} au ${end}`;
+  const start = new Date(absence.start_date + 'T00:00').toLocaleDateString(dateLocale());
+  if (!absence.end_date) return t("depuis le {0}", start);
+  const end = new Date(absence.end_date + 'T00:00').toLocaleDateString(dateLocale());
+  return t("du {0} au {1}", start, end);
 }

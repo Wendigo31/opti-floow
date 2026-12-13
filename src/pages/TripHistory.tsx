@@ -427,7 +427,7 @@ export default function TripHistory() {
                             <span>{t("Péages:")} {tour.toll_cost.toFixed(2)}€</span>
                           )}
                           {tour.driver_cost > 0 && (
-                            <span>Conducteur: {tour.driver_cost.toFixed(2)}€</span>
+                            <span>{t("Conducteur :")} {tour.driver_cost.toFixed(2)}€</span>
                           )}
                         </div>
                       </div>

@@ -233,7 +233,7 @@ export default function DriverActivity() {
                 {keep(docs).map((d) => (
                   <li key={d.id} className="flex flex-wrap items-center gap-3 p-3 text-sm">
                     <div className="min-w-0 flex-1">
-                      <p className="font-medium">{fr(d.work_date)} · {name(d.driver_id)} · {DOC[d.kind] ?? d.kind}</p>
+                      <p className="font-medium">{fr(d.work_date)} · {name(d.driver_id)} · {t(DOC[d.kind] ?? d.kind)}</p>
                       <p className="text-xs text-muted-foreground">{[d.entry_id ? lines.get(d.entry_id) ?? 'Ligne' : '', d.note ?? ''].filter(Boolean).join(' · ')}</p>
                     </div>
                     {d.path && <Button size="sm" variant="outline" onClick={() => void openFile(d.path!)}>{t("Ouvrir")}</Button>}

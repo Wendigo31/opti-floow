@@ -90,7 +90,7 @@ export default function Invoices() {
   const run = async (fn: () => Promise<unknown>, ok?: string) => {
     try {
       await fn();
-      if (ok) toast.success(ok);
+      if (ok) toast.success(t(ok));
     } catch (e) {
       toast.error((e as Error).message);
     }
@@ -145,7 +145,7 @@ export default function Invoices() {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {card('À encaisser', formatEuro(totals.pending), Clock, 'text-sky-600')}
         {card('En retard', formatEuro(totals.overdue), AlertTriangle, 'text-destructive')}
-        {card('Encaissé', formatEuro(totals.paid), CheckCircle, 'text-emerald-600')}
+        {card(t("Encaissé"), formatEuro(totals.paid), CheckCircle, 'text-emerald-600')}
         {card('Brouillons', String(totals.drafts), FileText, 'text-muted-foreground')}
       </div>
 

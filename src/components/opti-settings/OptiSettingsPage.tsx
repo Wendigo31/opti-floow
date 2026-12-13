@@ -448,7 +448,7 @@ function FeaturesCard({ features, plan }: { features: PlanFeature[]; plan?: stri
   const active = features.filter((f) => f.active).length;
   const groups = useMemo(() => {
     const m = new Map<string, PlanFeature[]>();
-    for (const f of features) m.set(f.space ?? 'Fonctionnalités', [...(m.get(f.space ?? 'Fonctionnalités') ?? []), f]);
+    for (const f of features) { const k = f.space ?? t("Fonctionnalités"); m.set(k, [...(m.get(k) ?? []), f]); }
     return [...m.entries()];
   }, [features]);
   return (

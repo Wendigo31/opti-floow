@@ -138,7 +138,7 @@ export function AIRouteMap({
             position: [geocodeResults[0].position.lat, geocodeResults[0].position.lon],
             label: t("Départ"),
             type: 'start',
-            popup: `<strong>{t("🚀 Départ")}</strong><br/>${origin}`
+            popup: `<strong>${t("🚀 Départ")}</strong><br/>${origin}`
           });
         }
 
@@ -150,7 +150,7 @@ export function AIRouteMap({
               position: [result.position.lat, result.position.lon],
               label: t("Étape {0}", idx + 1),
               type: 'stop',
-              popup: `<strong>📍 Étape ${idx + 1}</strong><br/>${stop}`
+              popup: `<strong>📍 ${t("Étape {0}", idx + 1)}</strong><br/>${stop}`
             });
           }
         });
@@ -162,7 +162,7 @@ export function AIRouteMap({
             position: [lastResult.position.lat, lastResult.position.lon],
             label: t("Arrivée"),
             type: 'end',
-            popup: `<strong>{t("🏁 Arrivée")}</strong><br/>${destination}`
+            popup: `<strong>${t("🏁 Arrivée")}</strong><br/>${destination}`
           });
         }
 

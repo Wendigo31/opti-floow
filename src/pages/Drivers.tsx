@@ -172,7 +172,7 @@ export default function Drivers() {
       if (successCount === driverIds.length) {
         toast.success(t("{0} conducteur{1} supprimé{2}", successCount, successCount > 1 ? 's' : '', successCount > 1 ? 's' : ''));
       } else {
-        toast.warning(`${successCount}/${driverIds.length} conducteurs supprimés`);
+        toast.warning(t("{0}/{1} conducteurs supprimés", successCount, driverIds.length));
       }
       
       clearSelection();
@@ -334,7 +334,7 @@ export default function Drivers() {
     if (isAdding) {
       const newDriver: ExtendedDriver = {
         id: crypto.randomUUID(),
-        name: formData.name || 'Nouveau conducteur',
+        name: formData.name || t("Nouveau conducteur"),
         baseSalary: formData.baseSalary || 0,
         hourlyRate: formData.hourlyRate || 0,
         hoursPerDay: formData.hoursPerDay || 10,

@@ -320,7 +320,7 @@ export default function Vehicles() {
       const now = new Date().toISOString();
       const newVehicle: Vehicle = {
         id: generateVehicleId(),
-        name: formData.name || 'Nouveau véhicule',
+        name: formData.name || t("Nouveau véhicule"),
         licensePlate: formData.licensePlate || '',
         brand: formData.brand || '',
         model: formData.model || '',

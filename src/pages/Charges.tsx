@@ -151,7 +151,7 @@ export default function Charges() {
     if (isAdding) {
       const newCharge: FixedCharge = {
         id: Date.now().toString(),
-        name: formData.name || 'Nouvelle charge',
+        name: formData.name || t("Nouvelle charge"),
         amount: formData.amount || 0,
         isHT: formData.isHT ?? false,
         periodicity: formData.periodicity as 'daily' | 'monthly' | 'yearly' || 'monthly',
@@ -187,7 +187,7 @@ export default function Charges() {
     const duplicatedCharge: FixedCharge = {
       ...charge,
       id: Date.now().toString(),
-      name: `${charge.name} (copie)`,
+      name: t("{0} (copie)", charge.name),
     };
     void createCloudCharge(duplicatedCharge);
   };
@@ -216,7 +216,7 @@ export default function Charges() {
         category: CAT[c.kind],
       }, { silent: true });
       if (ok) created++;
-      else errors.push(`${c.name} : non enregistrée`);
+      else errors.push(t("{0} : non enregistrée", c.name));
     }
     return { created, skipped: list.length - created - errors.length, errors };
   };

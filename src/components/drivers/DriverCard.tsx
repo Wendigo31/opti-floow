@@ -132,8 +132,8 @@ export function DriverCard({
                 </div>
                 <p className="text-sm text-muted-foreground">
                   {isInterim
-                    ? `${driver.interimAgency || 'Intérim'} • ${formatCurrency(driver.interimHourlyRate || 0)}/h`
-                    : `${formatCurrency(driver.baseSalary)} brut/mois`
+                    ? `${driver.interimAgency || t("Intérim")} • ${formatCurrency(driver.interimHourlyRate || 0)}/h`
+                    : t("{0} brut/mois", formatCurrency(driver.baseSalary))
                   }
                 </p>
                 {driver.phone && (

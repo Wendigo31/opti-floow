@@ -63,9 +63,9 @@ export const ROLE_LABEL: Record<string, string> = {
 };
 
 export const ACTION_VERB: Record<TeamActivity['action'], string> = {
-  create: 'a créé',
-  update: 'a modifié',
-  delete: 'a supprimé',
+  create: t("a créé"),
+  update: t("a modifié"),
+  delete: t("a supprimé"),
 };
 
 // Réglages enregistrés sous une clé technique.

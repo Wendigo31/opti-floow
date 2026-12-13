@@ -231,7 +231,7 @@ export function SendRouteDialog({ open, onOpenChange, title, stops, truck, drive
           <div className="flex flex-wrap items-center gap-2 rounded-lg border bg-muted/40 p-2 text-sm">
             <span className="flex-1">
               {t("Itinéraire envoyé le")} {new Date(current.sentAt).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}
-              {current.sentBy ? ` par ${current.sentBy}` : ''} — {current.distanceKm.toLocaleString('fr-FR')} km
+              {current.sentBy ? ` ${t("par {0}", current.sentBy)}` : ''} — {current.distanceKm.toLocaleString('fr-FR')} km
             </span>
             <Button size="sm" variant="ghost" className="gap-1 text-destructive" disabled={!!busy} onClick={() => void remove()}>
               <Trash2 className="h-3.5 w-3.5" /> {t("Retirer")}

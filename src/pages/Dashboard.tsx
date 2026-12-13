@@ -460,7 +460,7 @@ export default function Dashboard() {
             <div className="flex items-center gap-2">
               {selectedClientId && (
                 <Badge variant="secondary" className="gap-1">
-                  Client: {clients.find(c => c.id === selectedClientId)?.company || clients.find(c => c.id === selectedClientId)?.name}
+                  {t("Client :")} {clients.find(c => c.id === selectedClientId)?.company || clients.find(c => c.id === selectedClientId)?.name}
                   <X 
                     className="w-3 h-3 cursor-pointer hover:text-destructive" 
                     onClick={() => setSelectedClientId(null)}

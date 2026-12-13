@@ -170,7 +170,7 @@ export function PenaltiesPanel({
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium">{fr(p.occurred_on)} · {nameOf(clients, p.client_id)} · {eur(p.amount)}</p>
                     <p className="text-xs text-muted-foreground">
-                      {p.reason}{p.route_id ? ` · ${workLabel} : ${nameOf(works, p.route_id)}` : ''}{p.reference ? t(" · réf. {0}", p.reference) : ''}
+                      {p.reason ? t(p.reason) : ''}{p.route_id ? ` · ${workLabel} : ${nameOf(works, p.route_id)}` : ''}{p.reference ? t(" · réf. {0}", p.reference) : ''}
                     </p>
                     {p.notes && <p className="text-xs text-muted-foreground">{p.notes}</p>}
                   </div>
@@ -281,7 +281,7 @@ export function PenaltiesPanel({
                   <Field label={t("Motif")}>
                     <Select value={edit.reason ?? WITHHOLDING_REASONS[0]} onValueChange={(v) => setEdit({ ...edit, reason: v })}>
                       <SelectTrigger><SelectValue /></SelectTrigger>
-                      <SelectContent>{WITHHOLDING_REASONS.map((r) => <SelectItem key={r} value={r}>{r}</SelectItem>)}</SelectContent>
+                      <SelectContent>{WITHHOLDING_REASONS.map((r) => <SelectItem key={r} value={r}>{t(r)}</SelectItem>)}</SelectContent>
                     </Select>
                   </Field>
                   {works.length > 0 && (

@@ -9,6 +9,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n';
 
 const KEY = 'opti-target-margin';
 const EVENT = 'opti:target-margin';
@@ -67,7 +68,7 @@ export function marginLevel(marginPct: number, targetPct: number): 'good' | 'war
 export function TargetMarginControl({
   value,
   onChange,
-  label = 'Marge visée',
+  label = t("Marge visée"),
   className,
   compact = false,
 }: {

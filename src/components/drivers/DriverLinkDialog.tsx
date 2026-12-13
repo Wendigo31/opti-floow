@@ -52,7 +52,7 @@ export function DriverLinkDialog({ driverId, driverName, phone, open, onOpenChan
       await navigator.clipboard.writeText(link);
       toast.success(t("Lien copié"));
     } catch {
-      window.prompt('Lien de l\'application conducteur :', link);
+      window.prompt(t("Lien de l'application conducteur :"), link);
     }
   };
   const sms = `sms:${(phone || '').replace(/\s/g, '')}?&body=${encodeURIComponent(`Bonjour ${driverName}, voici ton appli conducteur OptiFlow (planning, pointage, documents, frais). ${pin ? `Dans l'appli « OptiGroup Conducteur » (App Store / Google Play), saisis le code ${pin}. ` : ''}Ou ouvre ce lien puis « Ajouter à l'écran d'accueil » : ${link}`)}`;

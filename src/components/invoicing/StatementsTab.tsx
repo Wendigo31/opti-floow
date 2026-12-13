@@ -160,7 +160,7 @@ export function StatementsTab() {
                       {s.status === 'validated' ? <CheckCircle2 className="mr-1 h-3 w-3" /> : s.status === 'contested' ? <MessageSquareWarning className="mr-1 h-3 w-3" /> : null}
                       {STATUS[s.status].label}
                     </Badge>
-                    {s.answer_name && <span className="ml-2 text-xs text-muted-foreground">par {s.answer_name}{s.answered_at ? ` le ${new Date(s.answered_at).toLocaleDateString(dateLocale())}` : ''}</span>}
+                    {s.answer_name && <span className="ml-2 text-xs text-muted-foreground">{t("par {0}", s.answer_name)}{s.answered_at ? ` ${t("le {0}", new Date(s.answered_at).toLocaleDateString(dateLocale()))}` : ''}</span>}
                     {s.answer_comment && <p className="mt-1 text-xs italic text-muted-foreground">« {s.answer_comment} »</p>}
                   </TableCell>
                   <TableCell className="whitespace-nowrap text-right">

@@ -12,6 +12,15 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.28.6",
+    date: "2026-12-13",
+    title: "Traductions : textes calculés",
+    changes: [
+      "Messages, alertes, aides, tutoriel et libellés construits par le logiciel s'affichent maintenant dans la langue choisie (anglais, espagnol, italien, polonais)",
+      "Les documents, exports et messages envoyés aux clients restent en français",
+    ],
+  },
+  {
     version: "2.28.5",
     date: "2026-12-12",
     title: "Dates dans la langue choisie (suite)",

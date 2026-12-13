@@ -54,10 +54,10 @@ export function CloudStatus({
   const shown = others.slice(0, 3);
   const label = {
     offline: 'Hors ligne',
-    session: 'Session expirée',
+    session: t("Session expirée"),
     error: t("À vérifier"),
     syncing: 'Synchronisation…',
-    ok: 'Synchronisé',
+    ok: t("Synchronisé"),
   }[kind];
   const tone = {
     offline: 'text-destructive',

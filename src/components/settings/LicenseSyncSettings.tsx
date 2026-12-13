@@ -432,7 +432,7 @@ export function LicenseSyncSettings() {
                   >
                     <div className="flex items-center gap-3">
                       <CategoryIcon className="w-4 h-4 text-primary" />
-                      <span className="font-medium">{category.name}</span>
+                      <span className="font-medium">{t(category.name)}</span>
                       <Badge variant="secondary" className="text-xs">
                         {categoryEnabledCount}/{category.features.length}
                       </Badge>

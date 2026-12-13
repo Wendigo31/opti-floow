@@ -7,6 +7,7 @@
  */
 import { supabase } from '@/integrations/supabase/client';
 import { completeMfaIfNeeded } from '@/lib/mfa';
+import { t } from '@/lib/i18n';
 
 type RpcResult = { data: unknown; error: { message: string } | null };
 // Fonctions absentes des types générés : appel non typé.
@@ -141,8 +142,8 @@ export async function changeOwnPassword(password: string): Promise<void> {
 
 export const PASSWORD_MIN = 8;
 export function passwordProblem(p: string, confirm: string): string | null {
-  if (p.length < PASSWORD_MIN) return `Au moins ${PASSWORD_MIN} caractères.`;
-  if (!/[A-Za-z]/.test(p) || !/\d/.test(p)) return 'Mélangez lettres et chiffres.';
-  if (p !== confirm) return 'Les deux mots de passe ne correspondent pas.';
+  if (p.length < PASSWORD_MIN) return t("Au moins {0} caractères.", PASSWORD_MIN);
+  if (!/[A-Za-z]/.test(p) || !/\d/.test(p)) return t("Mélangez lettres et chiffres.");
+  if (p !== confirm) return t("Les deux mots de passe ne correspondent pas.");
   return null;
 }

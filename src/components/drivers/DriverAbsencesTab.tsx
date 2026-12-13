@@ -166,7 +166,7 @@ export function DriverAbsencesTab({ allDrivers }: DriverAbsencesTabProps) {
   const getAbsenceDuration = (start: string, end: string | null) => {
     if (!end) return 'En cours';
     const days = differenceInDays(parseISO(end), parseISO(start)) + 1;
-    return `${days} jour${days > 1 ? 's' : ''}`;
+    return days > 1 ? t("{0} jours", days) : t("{0} jour", days);
   };
 
   const isAbsenceActive = (absence: DriverAbsence) => {

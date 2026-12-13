@@ -26,7 +26,7 @@ export function CnrComparisonCard({ operations, licenseId, periodLabel }: { oper
 
   const field = (key: 'ck' | 'cc' | 'cj' | 'hoursPerDay', label: string, step: string) => (
     <div className="space-y-1">
-      <Label className="text-xs">{label}</Label>
+      <Label className="text-xs">{t(label)}</Label>
       <Input type="number" step={step} value={ref[key]} onChange={(e) => setRef({ ...ref, [key]: Number(e.target.value) || 0, label: t("Valeurs de la société") })} />
     </div>
   );

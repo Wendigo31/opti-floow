@@ -103,7 +103,7 @@ export function TutorialDialog({ open, onOpenChange }: TutorialDialogProps) {
   const categories = useVisibleNavigation();
   const { licenseData } = useLicense();
   const openPaths = new Set(categories.flatMap((c) => c.pages.map((p) => p.to)));
-  const planStep = planTutorialStep(licenseData?.planName, 'OptiFlow', 'Paramètres › Votre forfait');
+  const planStep = planTutorialStep(licenseData?.planName, 'OptiFlow', t("Paramètres › Votre forfait"));
   const [step, setStep] = useState(0);
 
   const steps: Step[] = [
@@ -194,7 +194,7 @@ export function TutorialDialog({ open, onOpenChange }: TutorialDialogProps) {
               {current.details.map((d) => (
                 <li key={d} className="flex items-start gap-2.5 text-sm text-foreground/80">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: current.accent.from }} />
-                  {d}
+                  {t(d)}
                 </li>
               ))}
             </ul>

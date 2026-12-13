@@ -116,9 +116,9 @@ export function DeclareAbsenceDialog({ open, onOpenChange, allDrivers, initialDr
       });
       if (!ok) return;
 
-      const driverName = driverMap.get(formData.driver_id) || 'Conducteur';
+      const driverName = driverMap.get(formData.driver_id) || t("Conducteur");
       const typeLabel = (ABSENCE_TYPES[formData.absence_type] || ABSENCE_TYPES.autre).label;
-      const periodLabel = `du ${format(parseISO(formData.start_date), 'dd/MM/yyyy', { locale: dfLocale() })}${formData.end_date ? ` au ${format(parseISO(formData.end_date), 'dd/MM/yyyy', { locale: dfLocale() })}` : ''}`;
+      const periodLabel = formData.end_date ? t("du {0} au {1}", format(parseISO(formData.start_date), 'dd/MM/yyyy', { locale: dfLocale() }), format(parseISO(formData.end_date), 'dd/MM/yyyy', { locale: dfLocale() })) : t("le {0}", format(parseISO(formData.start_date), 'dd/MM/yyyy', { locale: dfLocale() }));
 
       await broadcast({
         event_type: 'driver_absence',
@@ -158,7 +158,7 @@ export function DeclareAbsenceDialog({ open, onOpenChange, allDrivers, initialDr
               const label = e.tour_name || e.line_reference || e.mission_order || `${e.origin_address || '?'} → ${e.destination_address || '?'}`;
               return `• ${format(parseISO(e.planning_date), 'dd/MM', { locale: dfLocale() })} : ${label}`;
             }).join('\n');
-            const more = affected.length > 8 ? `\n…et ${affected.length - 8} autre(s)` : '';
+            const more = affected.length > 8 ? `\n…${t("et {0} autre(s)", affected.length - 8)}` : '';
 
             await broadcast({
               event_type: 'driver_absence_unreplaced',
