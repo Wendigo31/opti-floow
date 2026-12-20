@@ -158,7 +158,7 @@ export function monthBounds(d: Date = new Date()): { start: string; end: string;
   const y = d.getFullYear();
   const m = d.getMonth();
   const last = new Date(y, m + 1, 0).getDate();
-  const label = d.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+  const label = d.toLocaleDateString(dateLocale(), { month: 'long', year: 'numeric' });
   return { start: `${y}-${p(m + 1)}-01`, end: `${y}-${p(m + 1)}-${p(last)}`, label };
 }
 
@@ -170,4 +170,4 @@ export function inPeriod<T extends { date: string }>(rows: T[], start: string, e
   });
 }
 
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';

@@ -75,7 +75,7 @@ export interface OptiSettingsPageProps {
 const SITE = 'https://opti-group.fr';
 const fr = (iso?: string | null) => (iso ? new Date(iso).toLocaleDateString(dateLocale()) : '');
 const frDateTime = (iso: string) =>
-  new Date(iso).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  new Date(iso).toLocaleString(dateLocale(), { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
 function Row({ label, value }: { label: string; value?: ReactNode }) {
   return (

@@ -1,4 +1,4 @@
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 /**
  * Immobilisations de véhicules et remorques (table vehicle_downtimes).
  * Fichier commun à OptiFret, OptiFlow et OptiXpress.
@@ -59,7 +59,7 @@ export function downtimeStatus(d: Pick<VehicleDowntime, 'start_date' | 'end_date
 }
 
 export const frDate = (d: string | null | undefined) =>
-  d ? new Date(`${d.slice(0, 10)}T00:00:00`).toLocaleDateString('fr-FR') : '';
+  d ? new Date(`${d.slice(0, 10)}T00:00:00`).toLocaleDateString(dateLocale()) : '';
 
 /** « depuis le 02/12 » / « du 02/12 au 05/12 » / « jusqu'à nouvel ordre ». */
 export function periodText(d: Pick<VehicleDowntime, 'start_date' | 'end_date'>): string {

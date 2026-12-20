@@ -1,5 +1,5 @@
 import type { DriverDocument, DriverDocumentType } from '@/types';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 
 export const driverDocumentTypes: readonly { value: DriverDocumentType; label: string }[] = [
   { value: 'permis', label: t("Permis de conduire") },
@@ -43,7 +43,7 @@ export function getDocumentsNeedingAttention(
 
 export function formatExpiryStatus(doc: Pick<DriverDocument, 'expiryDate'>, today: Date = new Date()): string {
   const daysLeft = getDaysUntilExpiry(doc.expiryDate, today);
-  const dateLabel = new Date(doc.expiryDate + 'T00:00').toLocaleDateString('fr-FR');
+  const dateLabel = new Date(doc.expiryDate + 'T00:00').toLocaleDateString(dateLocale());
   if (daysLeft < 0) return `expiré depuis le ${dateLabel}`;
   if (daysLeft === 0) return `expire aujourd'hui (${dateLabel})`;
   return `expire le ${dateLabel} (dans ${daysLeft} j)`;

@@ -3701,4 +3701,7 @@ export const es: Record<string, string> = {
   "Équipe : invitez vos collaborateurs et choisissez leurs onglets": "Equipo: invite a sus colaboradores y elija sus pestañas",
   "à {0}": "en {0}",
   "Oui : elles sont hébergées en Union européenne, séparées de celles des autres sociétés, et chaque membre n'accède qu'à ce que permet son rôle.": "Sí: se alojan en la Unión Europea, separados de los de otras empresas, y cada miembro solo accede a lo que permite su rol.",
+  "il y a {0} s": "hace {0} s",
+  "il y a {0} min": "hace {0} min",
+  "il y a {0} h": "hace {0} h",
 };

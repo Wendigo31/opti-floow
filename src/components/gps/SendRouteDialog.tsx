@@ -26,7 +26,7 @@ import {
   type LatLng,
   type TruckSpecs,
 } from '@/lib/truckGps';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 
 const SEMI: TruckSpecs = { weight: 44000, height: 4, length: 16.5, width: 2.55, axles: 5 };
 
@@ -230,8 +230,8 @@ export function SendRouteDialog({ open, onOpenChange, title, stops, truck, drive
         {current && (
           <div className="flex flex-wrap items-center gap-2 rounded-lg border bg-muted/40 p-2 text-sm">
             <span className="flex-1">
-              {t("Itinéraire envoyé le")} {new Date(current.sentAt).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}
-              {current.sentBy ? ` ${t("par {0}", current.sentBy)}` : ''} — {current.distanceKm.toLocaleString('fr-FR')} km
+              {t("Itinéraire envoyé le")} {new Date(current.sentAt).toLocaleString(dateLocale(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}
+              {current.sentBy ? ` ${t("par {0}", current.sentBy)}` : ''} — {current.distanceKm.toLocaleString(dateLocale())} km
             </span>
             <Button size="sm" variant="ghost" className="gap-1 text-destructive" disabled={!!busy} onClick={() => void remove()}>
               <Trash2 className="h-3.5 w-3.5" /> {t("Retirer")}
@@ -281,8 +281,8 @@ export function SendRouteDialog({ open, onOpenChange, title, stops, truck, drive
             <div ref={mapEl} className="h-64 w-full overflow-hidden rounded-lg border md:h-80" />
             {preview && (
               <p className="text-sm">
-                <strong>{preview.distanceKm.toLocaleString('fr-FR')} km</strong> · {formatDuration(preview.durationH * 3600)}
-                {preview.tollCost ? t(" · péages ≈ {0} €", preview.tollCost.toLocaleString('fr-FR')) : ''} · {preview.steps.length} {t("manœuvres")}
+                <strong>{preview.distanceKm.toLocaleString(dateLocale())} km</strong> · {formatDuration(preview.durationH * 3600)}
+                {preview.tollCost ? t(" · péages ≈ {0} €", preview.tollCost.toLocaleString(dateLocale())) : ''} · {preview.steps.length} {t("manœuvres")}
               </p>
             )}
           </div>

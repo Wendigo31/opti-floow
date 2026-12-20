@@ -12,6 +12,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.28.9",
+    date: "2026-12-20",
+    title: "Dates dans la langue choisie",
+    changes: [
+      "Dernières dates et heures dans la langue choisie : indicateurs du mois, indice CNR, échéances, immobilisations, synchronisation (« il y a 5 min »), réglages.",
+    ],
+  },
+  {
     version: "2.28.8",
     date: "2026-12-13",
     title: "Code de licence retiré",

@@ -11,7 +11,7 @@ import { useSyncExternalStore } from 'react';
 import type { QueryClient } from '@tanstack/react-query';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { toast } from 'sonner';
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 
 export type CloudState = {
   online: boolean;
@@ -159,10 +159,10 @@ export function sinceText(at: number | null, now = Date.now()): string {
   if (!at) return t("pas encore");
   const s = Math.max(0, Math.round((now - at) / 1000));
   if (s < 10) return t("à l'instant");
-  if (s < 60) return `il y a ${s} s`;
+  if (s < 60) return t("il y a {0} s", s);
   const m = Math.round(s / 60);
-  if (m < 60) return `il y a ${m} min`;
+  if (m < 60) return t("il y a {0} min", m);
   const h = Math.round(m / 60);
-  if (h < 24) return `il y a ${h} h`;
-  return new Date(at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  if (h < 24) return t("il y a {0} h", h);
+  return new Date(at).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 }

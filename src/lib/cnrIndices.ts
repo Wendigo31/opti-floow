@@ -1,4 +1,4 @@
-import { t } from '@/lib/i18n';
+import { t, dateLocale } from '@/lib/i18n';
 /**
  * Indices CNR gazole professionnels publiés (indexation gazole des factures).
  * Fichier IDENTIQUE dans OptiFret, OptiFlow et OptiXpress (src/lib/cnrIndices.ts).
@@ -28,7 +28,7 @@ export interface CnrLatest { series: CnrSeries; month: string; value: number; la
 export function cnrMonthLabel(month: string): string {
   const [y, m] = month.split('-').map(Number);
   if (!y || !m) return month;
-  return new Date(y, m - 1, 1).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+  return new Date(y, m - 1, 1).toLocaleDateString(dateLocale(), { month: 'long', year: 'numeric' });
 }
 
 export function latestCnr(data: CnrData | null | undefined, series: CnrSeries): CnrLatest | null {
