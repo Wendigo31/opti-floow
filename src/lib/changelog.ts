@@ -12,6 +12,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.28.10",
+    date: "2026-12-21",
+    title: "Derniers textes traduits",
+    changes: [
+      "Logiciel en anglais, espagnol, italien ou polonais : les cartes de la page Factures, les postes du graphique des coûts et du calculateur de devis, le bouton « Comparer » de l'historique, le filtre « Tous » des palettes et le bouton « Quitter » de la session support s'affichent dans la langue choisie.",
+    ],
+  },
+  {
     version: "2.28.9",
     date: "2026-12-20",
     title: "Dates dans la langue choisie",

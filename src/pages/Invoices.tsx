@@ -143,10 +143,10 @@ export default function Invoices() {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {card('À encaisser', formatEuro(totals.pending), Clock, 'text-sky-600')}
-        {card('En retard', formatEuro(totals.overdue), AlertTriangle, 'text-destructive')}
+        {card(t("À encaisser"), formatEuro(totals.pending), Clock, 'text-sky-600')}
+        {card(t("En retard"), formatEuro(totals.overdue), AlertTriangle, 'text-destructive')}
         {card(t("Encaissé"), formatEuro(totals.paid), CheckCircle, 'text-emerald-600')}
-        {card('Brouillons', String(totals.drafts), FileText, 'text-muted-foreground')}
+        {card(t("Brouillons"), String(totals.drafts), FileText, 'text-muted-foreground')}
       </div>
 
       <Tabs value={tab} onValueChange={setTab}>

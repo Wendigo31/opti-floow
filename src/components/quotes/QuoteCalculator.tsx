@@ -172,7 +172,7 @@ export function QuoteCalculator({ initial, onSaved }: { initial?: QuoteCalculato
       <div className="space-y-3 rounded-lg bg-muted p-4 text-sm">
         <h3 className="font-semibold text-foreground">{t("Coût réel")}</h3>
         {rows.map(([l, v]) => (
-          <div key={l} className="flex justify-between"><span className="text-muted-foreground">{l}</span><span>{eur(v)}</span></div>
+          <div key={l} className="flex justify-between"><span className="text-muted-foreground">{t(l)}</span><span>{eur(v)}</span></div>
         ))}
         <div className="flex justify-between border-t pt-2 font-medium"><span>{t("Coût de revient")}</span><span>{eur(est.cost.totalCost)}</span></div>
         <div className={`flex justify-between ${marginAmount < 0 ? 'text-destructive' : ''}`}><span>{t("Marge (")}{gridPrice != null ? marginPct : margin} %)</span><span>{eur(marginAmount)}</span></div>

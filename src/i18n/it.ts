@@ -3704,4 +3704,9 @@ export const it: Record<string, string> = {
   "il y a {0} s": "{0} s fa",
   "il y a {0} min": "{0} min fa",
   "il y a {0} h": "{0} h fa",
+  "Brouillons": "Bozze",
+  "Salaires": "Stipendi",
+  "Quitter": "Esci",
+  "Quitter comparaison": "Esci dal confronto",
+  "Comparer": "Confronta",
 };

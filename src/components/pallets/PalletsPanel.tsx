@@ -164,7 +164,7 @@ export function PalletsPanel({ licenseId, clients, company = {} }: {
             <CardDescription>{t("Cliquez sur un client pour voir ses échanges.")}</CardDescription>
           </div>
           <div className="flex flex-wrap gap-1" role="group" aria-label={t("Filtrer les soldes")}>
-            {([['all', 'Tous'], ['dues', t("Dûes")], ['rendre', t("À rendre")]] as const).map(([v, l]) => (
+            {([['all', t("Tous")], ['dues', t("Dûes")], ['rendre', t("À rendre")]] as const).map(([v, l]) => (
               <Button key={v} size="sm" variant={side === v ? 'default' : 'outline'} onClick={() => setSide(v)}>{l}</Button>
             ))}
           </div>

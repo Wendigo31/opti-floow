@@ -182,7 +182,7 @@ export function SupportSessionBanner() {
         onClick={() => void endSupportSession()}
         className="shrink-0 rounded-full bg-amber-950 px-3 py-1 text-xs font-semibold text-amber-50 hover:bg-amber-900"
       >
-        Quitter
+        {t("Quitter")}
       </button>
     </div>
   );

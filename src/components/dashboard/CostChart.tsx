@@ -26,15 +26,15 @@ const COLORS = [
 
 export function CostChart({ costs, chartType, onChartTypeChange }: CostChartProps) {
   const data = [
-    { name: 'Gazole', value: costs.fuel, color: COLORS[0] },
-    { name: 'AdBlue', value: costs.adBlue, color: COLORS[1] },
-    { name: 'Péages', value: costs.tolls, color: COLORS[2] },
-    { name: 'Conducteur', value: costs.driverCost, color: COLORS[3] },
-    { name: 'Primes', value: costs.driverBonuses || 0, color: COLORS[4] },
-    { name: 'Indemnités', value: costs.driverAllowances || 0, color: COLORS[5] },
-    { name: 'Structure', value: costs.structureCost, color: COLORS[6] },
-    { name: 'Véhicule', value: costs.vehicleCost || 0, color: COLORS[7] },
-    { name: 'Remorque', value: costs.trailerCost || 0, color: COLORS[8] },
+    { name: t("Gazole"), value: costs.fuel, color: COLORS[0] },
+    { name: t("AdBlue"), value: costs.adBlue, color: COLORS[1] },
+    { name: t("Péages"), value: costs.tolls, color: COLORS[2] },
+    { name: t("Conducteur"), value: costs.driverCost, color: COLORS[3] },
+    { name: t("Primes"), value: costs.driverBonuses || 0, color: COLORS[4] },
+    { name: t("Indemnités"), value: costs.driverAllowances || 0, color: COLORS[5] },
+    { name: t("Structure"), value: costs.structureCost, color: COLORS[6] },
+    { name: t("Véhicule"), value: costs.vehicleCost || 0, color: COLORS[7] },
+    { name: t("Remorque"), value: costs.trailerCost || 0, color: COLORS[8] },
   ].filter(item => item.value > 0);
 
   const formatValue = (value: number) => `${value.toFixed(2)} €`;

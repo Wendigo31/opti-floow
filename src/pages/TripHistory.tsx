@@ -203,7 +203,7 @@ export default function TripHistory() {
                 onClick={() => { setCompareMode(!compareMode); setSelectedTours([]); }}
               >
                 <Scale className="w-4 h-4 mr-2" />
-                {compareMode ? 'Quitter comparaison' : 'Comparer'}
+                {compareMode ? t("Quitter comparaison") : t("Comparer")}
               </Button>
             ) : (
               <Button variant="outline" onClick={() => toast({ title: t("Fonctionnalité PRO"), description: t("Contactez-nous pour accéder à la comparaison de tournées.") })} className="gap-2">
