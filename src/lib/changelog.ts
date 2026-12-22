@@ -12,6 +12,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.28.11",
+    date: "2026-12-22",
+    title: "Ajout d'une tournée plus clair",
+    changes: [
+      "Ajouter une tournée : le rappel « Sélectionnez au moins un jour » ne s'affiche plus en rouge dès l'ouverture, seulement une fois le nom saisi si aucun jour n'est coché.",
+    ],
+  },
+  {
     version: "2.28.10",
     date: "2026-12-21",
     title: "Derniers textes traduits",

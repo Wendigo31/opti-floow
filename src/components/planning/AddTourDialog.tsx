@@ -328,7 +328,8 @@ import { t } from '@/lib/i18n';
                  </button>
                ))}
              </div>
-             {formData.recurring_days.length === 0 && (
+             {/* Rappel affiché une fois le nom saisi (le bouton reste grisé sans jour) ; plus en rouge à l'ouverture (22/12). */}
+             {formData.tour_name.trim() !== '' && formData.recurring_days.length === 0 && (
                <p className="text-xs text-destructive">{t("Sélectionnez au moins un jour")}</p>
              )}
            </div>
