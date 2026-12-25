@@ -2036,7 +2036,6 @@ export type Database = {
           legal_form: string | null
           licence_copies: number | null
           licence_copies_updated_at: string | null
-          license_code: string
           manager_name: string | null
           max_clients: number | null
           max_daily_charges: number | null
@@ -2092,7 +2091,6 @@ export type Database = {
           legal_form?: string | null
           licence_copies?: number | null
           licence_copies_updated_at?: string | null
-          license_code: string
           manager_name?: string | null
           max_clients?: number | null
           max_daily_charges?: number | null
@@ -2147,7 +2145,6 @@ export type Database = {
           legal_form?: string | null
           licence_copies?: number | null
           licence_copies_updated_at?: string | null
-          license_code?: string
           manager_name?: string | null
           max_clients?: number | null
           max_daily_charges?: number | null
