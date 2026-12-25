@@ -30,7 +30,9 @@ serve(async (req) => {
     const { data, error } = await admin.rpc("forgot_password_issue", { p_login: login });
     if (error || !data || data.limited || !data.code) return done;
 
-    const appName = Deno.env.get("APP_NAME") || (typeof app === "string" ? app.slice(0, 40) : "OptiGroup");
+    // Nom du logiciel dans le mail : seulement un nom connu (jamais un texte libre envoyé par le demandeur).
+    const KNOWN_APPS = ["OptiFret", "OptiCom", "OptiFlow", "OptiXpress", "OptiLog", "OptiGroup"];
+    const appName = Deno.env.get("APP_NAME") || (KNOWN_APPS.find((a) => a.toLowerCase() === String(app ?? "").trim().toLowerCase()) ?? "OptiGroup");
     const url = (Deno.env.get("PUBLIC_APP_URL") || "").replace(/\/$/, "");
     const from = Deno.env.get("MAIL_FROM") || `${appName} <contact@opti-group.fr>`;
     const key = Deno.env.get("RESEND_API_KEY");

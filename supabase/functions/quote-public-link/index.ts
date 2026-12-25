@@ -150,11 +150,10 @@ async function handleGenerate(req: Request, body: Record<string, unknown>): Prom
     return jsonResponse({ success: false, error: "Ce devis n'a pas de client associé" }, 400);
   }
 
-  const { data: client } = await supabase
-    .from("clients")
-    .select("name, email")
-    .eq("id", quote.client_id)
-    .maybeSingle();
+  // Le client doit appartenir à la même société que le devis (jamais le client d'une autre société).
+  let clientQuery = supabase.from("clients").select("name, email").eq("id", quote.client_id);
+  clientQuery = quote.license_id ? clientQuery.eq("license_id", quote.license_id) : clientQuery.eq("user_id", quote.user_id);
+  const { data: client } = await clientQuery.maybeSingle();
 
   if (!client?.email) {
     return jsonResponse({ success: false, error: "Ce client n'a pas d'adresse email renseignée" }, 400);
@@ -276,7 +275,9 @@ async function handleGet(body: Record<string, unknown>): Promise<Response> {
 
   let clientName: string | null = null;
   if (quote.client_id) {
-    const { data: client } = await supabase.from("clients").select("name").eq("id", quote.client_id).maybeSingle();
+    let nameQuery = supabase.from("clients").select("name").eq("id", quote.client_id);
+    if (link.license_id) nameQuery = nameQuery.eq("license_id", link.license_id);
+    const { data: client } = await nameQuery.maybeSingle();
     clientName = client?.name ?? null;
   }
 

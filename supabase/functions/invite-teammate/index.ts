@@ -175,7 +175,10 @@ serve(async (req: Request): Promise<Response> => {
     // vérification du lien) pour que src/pages/AcceptInvite.tsx puisse
     // finaliser l'activation via le même chemin (validateLicense) que les
     // membres déjà présents, sans que la personne invitée ait à le ressaisir.
-    const redirectTo = `${origin || "https://opti-flow.app"}/accept-invite?lc=${encodeURIComponent(license.company_identifier)}`;
+    // Lien de l'invitation : seulement vers OptiFlow (jamais vers une adresse choisie par l'appelant).
+    const ALLOWED_ORIGINS = ["https://opti-flow.app", "https://www.opti-flow.app"];
+    const safeOrigin = origin && ALLOWED_ORIGINS.includes(origin.replace(/\/+$/, "")) ? origin.replace(/\/+$/, "") : "https://opti-flow.app";
+    const redirectTo = `${safeOrigin}/accept-invite?lc=${encodeURIComponent(license.company_identifier)}`;
     const { data: linkData, error: linkError } = await supabase.auth.admin.generateLink({
       type: "invite",
       email,

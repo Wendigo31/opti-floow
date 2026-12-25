@@ -12,6 +12,16 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.28.12",
+    date: "2026-12-25",
+    title: "Sécurité renforcée",
+    changes: [
+      "Devis envoyé en ligne : ne part qu'au client de votre société.",
+      "Invitation d'un membre d'équipe : le lien mène toujours à OptiFlow.",
+      "Mot de passe oublié : le mail porte toujours le nom du logiciel, jamais un texte choisi par le demandeur.",
+    ],
+  },
+  {
     version: "2.28.11",
     date: "2026-12-22",
     title: "Ajout d'une tournée plus clair",
