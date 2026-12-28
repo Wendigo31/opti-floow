@@ -12,6 +12,15 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "2.29.0",
+    date: "2026-12-28",
+    title: "Logiciel disponible en allemand",
+    changes: [
+      "Nouvelle langue : allemand (Deutsch), à choisir par chaque utilisateur dans Paramètres ou sur l'écran de connexion.",
+      "Mêmes textes traduits que dans les autres langues ; dates au format allemand. Les documents (factures, CMR, exports) et les messages aux clients restent en français.",
+    ],
+  },
+  {
     version: "2.28.12",
     date: "2026-12-25",
     title: "Sécurité renforcée",

@@ -1504,7 +1504,7 @@ export default function Vehicles() {
               <p className="text-muted-foreground mb-4">
                 {t("Commencez par ajouter un véhicule ou importez depuis Excel.")}
               </p>
-              <div className="flex justify-center gap-2">
+              <div className="flex flex-wrap justify-center gap-2">
                 <Button variant="outline" onClick={() => fileInputRef.current?.click()}>
                   <Upload className="w-4 h-4 mr-2" />
                   {t("Importer Excel")}
